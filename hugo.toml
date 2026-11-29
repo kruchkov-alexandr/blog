@@ -1,11 +1,11 @@
 baseURL = "https://example.com/"
-languageCode = "ru"
+locale = "ru"
 defaultContentLanguage = "ru"
 title = "Make. Build. Break. Reflect."
 
 [params]
   description = "DevOps/SRE notes, mirrored from Telegram"
-  telegram = "kruchkov_alexandr"
+  telegram = "makebreakreflect"
 
 [pagination]
   pagerSize = 20

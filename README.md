@@ -10,7 +10,7 @@ Personal blog mirrored from the Telegram channel. Posts live in `content/posts/`
 2. Run:
 
    ```
-   python3 tools/import_telegram.py --export ~/Downloads/Telegram\ Desktop/ChatExport_YYYY-MM-DD --channel kruchkov_alexandr
+   python3 tools/import_telegram.py --export ~/Downloads/Telegram\ Desktop/ChatExport_YYYY-MM-DD --channel makebreakreflect
    ```
 
    Re-running skips posts that already exist (pass `--force` to overwrite), so edits made in the repo are safe.

@@ -16,6 +16,7 @@ import shutil
 import sys
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import quote
 
 ALBUM_WINDOW_SEC = 2  # album items share (almost) the same timestamp
 TITLE_MAX = 80
@@ -31,11 +32,24 @@ def escape_md(text: str) -> str:
     return re.sub(r"(?m)^(\s*)#", r"\1\\#", text)
 
 
+HTML_TAGS = {"**": "strong", "*": "em", "~~": "del"}
+
+
 def wrap(inner: str, mark: str) -> str:
-    """Wrap inline markup, keeping surrounding whitespace outside the markers."""
+    """Wrap inline markup, keeping surrounding whitespace outside the markers.
+
+    Markdown emphasis does not open/close next to punctuation inside a word
+    (e.g. `word**:**`), so fall back to HTML tags unless the text starts and
+    ends with a letter or digit.
+    """
     m = re.match(r"^(\s*)(.*?)(\s*)$", inner, re.S)
     lead, core, trail = m.groups()
-    return f"{lead}{mark}{core}{mark}{trail}" if core else inner
+    if not core:
+        return inner
+    if re.match(r"\w", core) and re.search(r"\w$", core):
+        return f"{lead}{mark}{core}{mark}{trail}"
+    tag = HTML_TAGS[mark]
+    return f"{lead}<{tag}>{core}</{tag}>{trail}"
 
 
 def entity_to_md(ent: dict) -> str:
@@ -79,6 +93,8 @@ def entities_to_md(entities: list) -> str:
 
 
 def plain_text(msg: dict) -> str:
+    if msg.get("rich_message"):
+        return "\n".join(rich_plain(b) for b in msg["rich_message"].get("blocks", []))
     if msg.get("text_entities") is not None:
         return "".join(e.get("text", "") for e in msg["text_entities"])
     text = msg.get("text", "")
@@ -87,7 +103,101 @@ def plain_text(msg: dict) -> str:
     return "".join(p if isinstance(p, str) else p.get("text", "") for p in text)
 
 
-def message_md(msg: dict) -> str:
+# --- "rich_message" posts (newer Telegram format: a tree of blocks) ---------
+
+def rich_plain(node) -> str:
+    if isinstance(node, str):
+        return node
+    if isinstance(node, list):
+        return "".join(rich_plain(n) for n in node)
+    if isinstance(node, dict):
+        return rich_plain(node.get("text", ""))
+    return ""
+
+
+def rich_inline(node) -> str:
+    if isinstance(node, list):
+        return "".join(rich_inline(n) for n in node)
+    if not isinstance(node, dict):
+        return escape_md(node or "")
+    t = node.get("type")
+    inner = node.get("text", "")
+    if t == "plain":
+        return escape_md(inner if isinstance(inner, str) else rich_plain(inner))
+    if t == "empty":
+        return ""
+    if t == "concat":
+        return rich_inline(inner)
+    if t == "code":
+        raw = rich_plain(inner)
+        tick = "``" if "`" in raw else "`"
+        return f"{tick}{raw}{tick}"
+    if t in ("link", "url"):
+        label = rich_plain(inner)
+        url = node.get("url") or label
+        return f"<{url}>" if label == url else f"[{rich_inline(inner)}]({url})"
+    marks = {"bold": "**", "italic": "*", "strikethrough": "~~"}
+    if t in marks:
+        return wrap(rich_inline(inner), marks[t])
+    if t == "underline":
+        return f"<u>{rich_inline(inner)}</u>"
+    if t == "spoiler":
+        return f'<span class="spoiler">{rich_inline(inner)}</span>'
+    # hashtag, custom_emoji, mention, ... -> just the text
+    return escape_md(inner) if isinstance(inner, str) else rich_inline(inner)
+
+
+def rich_blocks_md(blocks: list, media: list) -> str:
+    out = []
+    for b in blocks:
+        t = b.get("type")
+        if t == "paragraph":
+            out.append(rich_inline(b.get("text")).strip("\n"))
+        elif t == "code":
+            out.append(f"```{b.get('language', '')}\n{rich_plain(b.get('text')).strip(chr(10))}\n```")
+        elif t == "list":
+            ordered = b.get("kind") == "ordered"
+            items = []
+            for i, it in enumerate(b.get("items", []), 1):
+                body = rich_inline(it.get("text")).strip("\n")
+                if it.get("blocks"):
+                    body = rich_blocks_md(it["blocks"], media)
+                marker = f"{i}." if ordered else "-"
+                pad = " " * (len(marker) + 1)
+                lines = body.split("\n")
+                items.append(marker + " " + "\n".join([lines[0]] + [pad + l if l else "" for l in lines[1:]]))
+            out.append("\n\n".join(items))
+        elif t == "photo" and b.get("photo"):
+            media.append((b["photo"], "image"))
+            md = media_md(Path(b["photo"]).name, "image")
+            cap = rich_inline(b.get("caption", {}).get("text"))
+            out.append(md + (f"\n*{cap.strip()}*" if cap.strip() else ""))
+        elif t == "blockquote":
+            body = rich_blocks_md(b["blocks"], media) if b.get("blocks") else rich_inline(b.get("text"))
+            out.append("\n".join("> " + l for l in body.split("\n")))
+        else:
+            txt = rich_inline(b.get("text"))
+            if txt.strip():
+                out.append(txt)
+    return "\n\n".join(x for x in out if x.strip())
+
+
+def rich_nodes(node, ntype: str):
+    if isinstance(node, list):
+        for n in node:
+            yield from rich_nodes(n, ntype)
+    elif isinstance(node, dict):
+        if node.get("type") == ntype:
+            yield node
+        for v in node.values():
+            yield from rich_nodes(v, ntype)
+
+
+def message_md(msg: dict) -> tuple:
+    """Return (markdown, inline_media) for a message."""
+    if msg.get("rich_message"):
+        media = []
+        return rich_blocks_md(msg["rich_message"].get("blocks", []), media).strip(), media
     entities = msg.get("text_entities")
     if entities is None:  # very old exports have only "text"
         text = msg.get("text", "")
@@ -96,16 +206,15 @@ def message_md(msg: dict) -> str:
             if isinstance(text, str)
             else [p if isinstance(p, dict) else {"type": "plain", "text": p} for p in text]
         )
-    return entities_to_md(entities).strip()
+    return entities_to_md(entities).strip(), []
 
 
 def hashtags(msg: dict) -> list:
-    tags = [
-        e["text"].lstrip("#").lower()
-        for e in msg.get("text_entities", [])
-        if e.get("type") == "hashtag"
-    ]
-    return list(dict.fromkeys(tags))
+    if msg.get("rich_message"):
+        raw = [rich_plain(n) for n in rich_nodes(msg["rich_message"], "hashtag")]
+    else:
+        raw = [e["text"] for e in msg.get("text_entities", []) if e.get("type") == "hashtag"]
+    return list(dict.fromkeys(t.lstrip("#").lower() for t in raw))
 
 
 def make_title(msg: dict) -> str:
@@ -113,7 +222,10 @@ def make_title(msg: dict) -> str:
         line = re.sub(r"#[\w\d_]+", "", line).strip(" .,:;-—")
         line = re.sub(r"\s{2,}", " ", line)
         if line:
-            return line if len(line) <= TITLE_MAX else line[: TITLE_MAX - 1].rstrip() + "…"
+            if len(line) <= TITLE_MAX:
+                return line
+            cut = line[:TITLE_MAX].rsplit(" ", 1)[0].rstrip(" ,.:;-—")
+            return cut + "…"
     return f"Пост #{msg['id']}"
 
 
@@ -159,6 +271,7 @@ def group_albums(messages: list) -> list:
 
 
 def media_md(name: str, kind: str) -> str:
+    name = quote(name)
     if kind == "image":
         return f"![]({name})"
     if kind == "video":
@@ -196,7 +309,13 @@ def render_post(post: dict, export_dir: Path, bundle: Path, channel: str, stats:
     body_parts = []
     if main.get("forwarded_from"):
         body_parts.append(f"*Переслано из: {escape_md(main['forwarded_from'])}*")
-    text_md = message_md(main)
+    text_md, inline_media = message_md(main)
+    for rel, _ in inline_media:
+        src = export_dir / rel
+        if src.is_file():
+            shutil.copy2(src, bundle / src.name)
+        else:
+            stats["missing_media"] += 1
     if text_md:
         body_parts.append(text_md)
     if media_lines:
@@ -238,7 +357,7 @@ def main() -> int:
     stats = {"written": 0, "skipped": 0, "empty": 0, "missing_media": 0}
     for post in group_albums(messages):
         main_msg = main_msg_of(post)
-        if not any(plain_text(m).strip() or media_of(m) for m in post["msgs"]):
+        if not any(plain_text(m).strip() or media_of(m) or m.get("rich_message") for m in post["msgs"]):
             stats["empty"] += 1  # polls, stickers-only, etc.
             continue
         date = datetime.fromisoformat(main_msg["date"])
