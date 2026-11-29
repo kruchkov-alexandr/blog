@@ -1,0 +1,5 @@
+<article class="item">
+  <div class="meta">{{ .Date | time.Format "2 January 2006" }}</div>
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <div>{{ .Summary | plainify | truncate 220 }}</div>
+</article>

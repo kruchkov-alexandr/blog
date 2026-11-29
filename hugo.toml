@@ -1,0 +1,24 @@
+baseURL = "https://example.com/"
+languageCode = "ru"
+defaultContentLanguage = "ru"
+title = "Make. Build. Break. Reflect."
+
+[params]
+  description = "DevOps/SRE notes, mirrored from Telegram"
+  telegram = "kruchkov_alexandr"
+
+[pagination]
+  pagerSize = 20
+
+[taxonomies]
+  tag = "tags"
+
+[markup.goldmark.renderer]
+  hardWraps = true   # Telegram line breaks are meaningful
+  unsafe = true      # allow <video>, <audio>, <u>, spoilers
+
+[markup.goldmark.extensions]
+  linkify = true
+
+[outputs]
+  home = ["html", "rss"]

@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""Convert a Telegram Desktop channel export (JSON) into Hugo page bundles.
+
+Usage:
+    python3 tools/import_telegram.py --export ~/Downloads/ChatExport_2026-11-29 \
+        --channel kruchkov_alexandr [--out content/posts] [--force]
+
+Each post becomes content/posts/YYYY/MM-DD-<id>/index.md with its media copied
+next to it. Existing posts are skipped unless --force is given, so manual edits
+in the repo are not overwritten by a re-import.
+"""
+import argparse
+import json
+import re
+import shutil
+import sys
+from datetime import datetime
+from pathlib import Path
+
+ALBUM_WINDOW_SEC = 2  # album items share (almost) the same timestamp
+TITLE_MAX = 80
+VIDEO_TYPES = {"video_file", "animation", "video_message"}
+AUDIO_TYPES = {"voice_message", "audio_file"}
+
+MD_SPECIAL = re.compile(r"([\\`*_\[\]<>])")
+
+
+def escape_md(text: str) -> str:
+    text = MD_SPECIAL.sub(r"\\\1", text)
+    # A hashtag at the start of a line would otherwise become a heading.
+    return re.sub(r"(?m)^(\s*)#", r"\1\\#", text)
+
+
+def wrap(inner: str, mark: str) -> str:
+    """Wrap inline markup, keeping surrounding whitespace outside the markers."""
+    m = re.match(r"^(\s*)(.*?)(\s*)$", inner, re.S)
+    lead, core, trail = m.groups()
+    return f"{lead}{mark}{core}{mark}{trail}" if core else inner
+
+
+def entity_to_md(ent: dict) -> str:
+    etype = ent.get("type", "plain")
+    raw = ent.get("text", "")
+    if etype == "pre":
+        lang = ent.get("language", "")
+        return f"\n```{lang}\n{raw.strip(chr(10))}\n```\n"
+    if etype == "code":
+        tick = "``" if "`" in raw else "`"
+        return f"{tick}{raw}{tick}"
+    if etype == "text_link":
+        return f"[{escape_md(raw)}]({ent.get('href', '')})"
+    if etype in ("link", "url"):
+        return f"<{raw}>" if raw.startswith(("http://", "https://")) else raw
+    if etype == "email":
+        return f"<{raw}>"
+    if etype == "mention":
+        return f"[{raw}](https://t.me/{raw.lstrip('@')})"
+    if etype == "blockquote":
+        body = entities_to_md([{"type": "plain", "text": raw}])
+        return "\n" + "\n".join("> " + line for line in body.split("\n")) + "\n"
+
+    text = escape_md(raw)
+    if etype == "bold":
+        return wrap(text, "**")
+    if etype == "italic":
+        return wrap(text, "*")
+    if etype == "strikethrough":
+        return wrap(text, "~~")
+    if etype == "underline":
+        return f"<u>{text}</u>" if text.strip() else text
+    if etype == "spoiler":
+        return f'<span class="spoiler">{text}</span>' if text.strip() else text
+    # plain, hashtag, cashtag, custom_emoji, phone, bot_command, mention_name...
+    return text
+
+
+def entities_to_md(entities: list) -> str:
+    return "".join(entity_to_md(e) for e in entities)
+
+
+def plain_text(msg: dict) -> str:
+    if msg.get("text_entities") is not None:
+        return "".join(e.get("text", "") for e in msg["text_entities"])
+    text = msg.get("text", "")
+    if isinstance(text, str):
+        return text
+    return "".join(p if isinstance(p, str) else p.get("text", "") for p in text)
+
+
+def message_md(msg: dict) -> str:
+    entities = msg.get("text_entities")
+    if entities is None:  # very old exports have only "text"
+        text = msg.get("text", "")
+        entities = (
+            [{"type": "plain", "text": text}]
+            if isinstance(text, str)
+            else [p if isinstance(p, dict) else {"type": "plain", "text": p} for p in text]
+        )
+    return entities_to_md(entities).strip()
+
+
+def hashtags(msg: dict) -> list:
+    tags = [
+        e["text"].lstrip("#").lower()
+        for e in msg.get("text_entities", [])
+        if e.get("type") == "hashtag"
+    ]
+    return list(dict.fromkeys(tags))
+
+
+def make_title(msg: dict) -> str:
+    for line in plain_text(msg).splitlines():
+        line = re.sub(r"#[\w\d_]+", "", line).strip(" .,:;-—")
+        line = re.sub(r"\s{2,}", " ", line)
+        if line:
+            return line if len(line) <= TITLE_MAX else line[: TITLE_MAX - 1].rstrip() + "…"
+    return f"Пост #{msg['id']}"
+
+
+def media_of(msg: dict) -> list:
+    """Return [(relative_path_in_export, kind)] for a message."""
+    out = []
+    if msg.get("photo"):
+        out.append((msg["photo"], "image"))
+    f = msg.get("file")
+    if f:
+        mtype = msg.get("media_type", "")
+        if mtype == "sticker":
+            pass  # stickers add little on the web
+        elif mtype in VIDEO_TYPES:
+            out.append((f, "video"))
+        elif mtype in AUDIO_TYPES:
+            out.append((f, "audio"))
+        elif (msg.get("mime_type") or "").startswith("image/"):
+            out.append((f, "image"))
+        else:
+            out.append((f, "file"))
+    return out
+
+
+def group_albums(messages: list) -> list:
+    """Merge album items (media-only messages sent together) into one post."""
+    posts = []
+    for msg in messages:
+        ts = int(msg.get("date_unixtime", 0))
+        has_text = bool(plain_text(msg).strip())
+        prev = posts[-1] if posts else None
+        if (
+            prev
+            and media_of(msg)
+            and abs(ts - prev["ts"]) <= ALBUM_WINDOW_SEC
+            and any(media_of(m) for m in prev["msgs"])
+            and not (has_text and any(plain_text(m).strip() for m in prev["msgs"]))
+        ):
+            prev["msgs"].append(msg)
+            continue
+        posts.append({"ts": ts, "msgs": [msg]})
+    return posts
+
+
+def media_md(name: str, kind: str) -> str:
+    if kind == "image":
+        return f"![]({name})"
+    if kind == "video":
+        return f'<video controls preload="metadata" src="{name}"></video>'
+    if kind == "audio":
+        return f'<audio controls src="{name}"></audio>'
+    return f"[📎 {name}]({name})"
+
+
+def yaml_str(s: str) -> str:
+    return json.dumps(s, ensure_ascii=False)
+
+
+def main_msg_of(post: dict) -> dict:
+    """The message that carries the caption; it defines the post id and date."""
+    return next((m for m in post["msgs"] if plain_text(m).strip()), post["msgs"][0])
+
+
+def render_post(post: dict, export_dir: Path, bundle: Path, channel: str, stats: dict) -> str:
+    msgs = post["msgs"]
+    main = main_msg_of(post)
+    date = datetime.fromisoformat(main["date"])
+
+    media_lines = []
+    for m in msgs:
+        for rel, kind in media_of(m):
+            src = export_dir / rel
+            if not src.is_file():
+                stats["missing_media"] += 1
+                continue
+            dst = bundle / src.name
+            shutil.copy2(src, dst)
+            media_lines.append(media_md(src.name, kind))
+
+    body_parts = []
+    if main.get("forwarded_from"):
+        body_parts.append(f"*Переслано из: {escape_md(main['forwarded_from'])}*")
+    text_md = message_md(main)
+    if text_md:
+        body_parts.append(text_md)
+    if media_lines:
+        body_parts.append("\n\n".join(media_lines))
+
+    fm = [
+        "---",
+        f"title: {yaml_str(make_title(main))}",
+        f"date: {date.isoformat()}",
+    ]
+    if main.get("edited"):
+        fm.append(f"lastmod: {datetime.fromisoformat(main['edited']).isoformat()}")
+    tags = hashtags(main)
+    if tags:
+        fm.append("tags: [" + ", ".join(yaml_str(t) for t in tags) + "]")
+    fm.append(f"telegram_id: {main['id']}")
+    if channel:
+        url = f"https://t.me/{channel}/{main['id']}"
+        fm.append(f"telegram_url: {yaml_str(url)}")
+    fm.append("---")
+    return "\n".join(fm) + "\n\n" + "\n\n".join(body_parts) + "\n"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--export", required=True, type=Path, help="Telegram export dir (contains result.json)")
+    ap.add_argument("--channel", default="", help="public channel username, for t.me links")
+    ap.add_argument("--out", default="content/posts", type=Path)
+    ap.add_argument("--force", action="store_true", help="overwrite posts that already exist")
+    args = ap.parse_args()
+
+    result = args.export.expanduser() / "result.json"
+    if not result.is_file():
+        print(f"error: {result} not found", file=sys.stderr)
+        return 1
+    data = json.loads(result.read_text(encoding="utf-8"))
+    messages = [m for m in data.get("messages", []) if m.get("type") == "message"]
+
+    stats = {"written": 0, "skipped": 0, "empty": 0, "missing_media": 0}
+    for post in group_albums(messages):
+        main_msg = main_msg_of(post)
+        if not any(plain_text(m).strip() or media_of(m) for m in post["msgs"]):
+            stats["empty"] += 1  # polls, stickers-only, etc.
+            continue
+        date = datetime.fromisoformat(main_msg["date"])
+        bundle = args.out / f"{date:%Y}" / f"{date:%m-%d}-{main_msg['id']}"
+        index = bundle / "index.md"
+        if index.exists() and not args.force:
+            stats["skipped"] += 1
+            continue
+        bundle.mkdir(parents=True, exist_ok=True)
+        index.write_text(
+            render_post(post, args.export.expanduser(), bundle, args.channel, stats),
+            encoding="utf-8",
+        )
+        stats["written"] += 1
+
+    print(
+        f"channel: {data.get('name', '?')} | written {stats['written']}, "
+        f"skipped (exist) {stats['skipped']}, empty {stats['empty']}, "
+        f"missing media {stats['missing_media']}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

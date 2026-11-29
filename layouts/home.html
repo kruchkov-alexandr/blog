@@ -1,0 +1,9 @@
+{{ define "main" }}
+  {{ $pages := where site.RegularPages "Section" "posts" }}
+  {{ $pager := .Paginate $pages }}
+  {{ range $pager.Pages }}{{ partial "item.html" . }}{{ end }}
+  <div class="pager">
+    {{ with $pager.Prev }}<a href="{{ .URL }}">← Новее</a>{{ else }}<span></span>{{ end }}
+    {{ with $pager.Next }}<a href="{{ .URL }}">Старее →</a>{{ end }}
+  </div>
+{{ end }}

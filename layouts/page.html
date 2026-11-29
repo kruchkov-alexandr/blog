@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article class="post">
+  <div class="meta">
+    {{ .Date | time.Format "2 January 2006" }}
+    {{ with .Params.telegram_url }} · <a href="{{ . }}">оригинал в Telegram</a>{{ end }}
+  </div>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{ with .GetTerms "tags" }}<p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .Title }}</a>{{ end }}</p>{{ end }}
+</article>
+{{ end }}

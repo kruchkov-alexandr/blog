@@ -1,0 +1,8 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{ if eq .Kind "taxonomy" }}
+    <p class="tags">{{ range .Data.Terms.ByCount }}<a href="{{ .Page.RelPermalink }}">#{{ .Page.Title }} ({{ .Count }})</a> {{ end }}</p>
+  {{ else }}
+    {{ range .Pages }}{{ partial "item.html" . }}{{ end }}
+  {{ end }}
+{{ end }}
