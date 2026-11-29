@@ -21,8 +21,7 @@ Personal blog mirrored from the Telegram channel. Posts live in `content/posts/`
 hugo server
 ```
 
-## Deploy (Cloudflare Pages)
+## Deploy (GitHub Pages)
 
-Connect this repo in Cloudflare Pages: framework preset Hugo, build command `hugo --minify`,
-output dir `public`, env var `HUGO_VERSION=0.170.1`. Every push to `main` redeploys.
-Set `baseURL` in `hugo.toml` to the final domain.
+`.github/workflows/pages.yml` builds the site with Hugo and deploys it to GitHub Pages on every push to `main`.
+`baseURL` is taken from the Pages settings at build time (custom domain included).
