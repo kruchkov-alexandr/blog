@@ -72,7 +72,9 @@
   <script>
     document.addEventListener("click", (e) => {
       const s = e.target.closest(".spoiler:not(.revealed)");
-      if (s) { s.classList.add("revealed"); e.preventDefault(); }
+      if (!s) return;
+      e.preventDefault();
+      (s.closest("article") || document).querySelectorAll(".spoiler").forEach((x) => x.classList.add("revealed"));
     });
   </script>
 </body>
