@@ -1,7 +1,7 @@
 baseURL = "https://kruchkov-alexandr.github.io/blog/"
 locale = "ru"
 capitalizeListTitles = false
-timeZone = "CET"  # dates from the Telegram export have no offset
+timeZone = "Europe/Berlin"  # CET/CEST; dates from the Telegram export have no offset
 defaultContentLanguage = "ru"
 title = "Make. Build. Break. Reflect."
 

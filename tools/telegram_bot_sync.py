@@ -36,7 +36,7 @@ import import_telegram as it  # noqa: E402
 API = "https://api.telegram.org"
 ALLOWED_UPDATES = ["channel_post", "edited_channel_post"]
 # Telegram Desktop exported local (Central European) time; keep new posts consistent.
-TZ = ZoneInfo("CET")
+TZ = ZoneInfo("Europe/Berlin")  # CET/CEST, same rules as the export
 
 # When entities overlap, the segment takes the most specific one.
 PRIORITY = [
