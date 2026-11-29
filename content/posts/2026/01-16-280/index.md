@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/280"
 
 [\#victorialogs](../../../tags/victorialogs/) [\#victoriametrics](../../../tags/victoriametrics/) [\#grafana](../../../tags/grafana/) [\#troubleshooting](../../../tags/troubleshooting/)
 
-**Самобичевание**, <u>часть 2 из 2</u>.
-
 <u>Особенности Grafana, о которых я забыл</u>
 Потом всплыли нюансы самой Grafana. 
 В плагине VictoriaLogs для Grafana (victoriametrics-logs-datasource) есть несколько queryType:

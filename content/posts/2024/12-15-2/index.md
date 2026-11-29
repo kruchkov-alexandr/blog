@@ -7,8 +7,6 @@ telegram_id: 2
 telegram_url: "https://t.me/makebreakreflect/2"
 ---
 
-<u>ℹ️ Оптимизация расходов на AWS SQS</u>
-
 Если вы используете [AWS SQS](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sqs_queue) с дефолтными настройками и у вас более миллиона сообщений в день, обратите внимание на параметр `receive_wait_time_seconds`.
 **По умолчанию** его значение равно `0`, что означает использование Short Polling. 
 При таком подходе AWS будет брать с вас плату за каждый API-запрос, <u>даже если очередь пуста</u>.

@@ -9,7 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/218"
 
 [\#DNS](../../../tags/dns/) [\#cloudflare](../../../tags/cloudflare/)
 
-Подстава, откуда не ждал.
 Наверное все знали, и лишь я не знал.
 
 Надо было для одной задачи проверить кое-что.

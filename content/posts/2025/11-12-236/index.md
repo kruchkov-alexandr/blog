@@ -6,7 +6,6 @@ telegram_id: 236
 telegram_url: "https://t.me/makebreakreflect/236"
 ---
 
-Прям день интересных событий.
 - то релиз helm 4 <https://helm.sh/docs/overview/>
 - то nginx retirement  <https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/>
 

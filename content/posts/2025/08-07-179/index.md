@@ -9,10 +9,7 @@ telegram_url: "https://t.me/makebreakreflect/179"
 
 [\#всратость](../../../tags/%D0%B2%D1%81%D1%80%D0%B0%D1%82%D0%BE%D1%81%D1%82%D1%8C/) 
 
-Приходят ко мне недавно 
-
 > "мы тут придумали на коленке в метро и за два дня внедрили AI!AI!AI!AI!AI!-voice сервис, всё уже продали клиентам, уже даже заработали с него, а ты нет(лох),  и поняли, что твой кубервсратос всё ломает при деплое/редеплое и связь рвётся, это всё твой кубер виноват, чини скорее, ЕТА на завтра, а то мы клиентов теряем".
-
 
 Грубо говоря ситуация такая:
 2 Пода в кубере.
@@ -51,7 +48,6 @@ telegram_url: "https://t.me/makebreakreflect/179"
 ```
 We also set terminationGracePeriodSeconds to 5 hours in the helm chart, ensuring Kubernetes gives sufficient time for the pod to gracefully shut down.
 ```
-
 
 Ставим таску на on-hold, отписываем это как *временное* решение и трекаем время за траблшутинг.
 

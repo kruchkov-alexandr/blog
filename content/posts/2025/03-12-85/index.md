@@ -8,7 +8,6 @@ telegram_url: "https://t.me/makebreakreflect/85"
 ---
 
 [\#aws](../../../tags/aws/) [\#eks](../../../tags/eks/) [\#sqs](../../../tags/sqs/) [\#CostOptimization](../../../tags/costoptimization/)
-<em>Материал уровня middle.</em>
 
 Снова про экономию.
 
@@ -108,6 +107,5 @@ spec:
       scaleOnInFlight: "false"   << - - вот это вот важное нам
 ...
 ```
-
 
 Отлично. Теперь самая точная и потрясающая настройка.

@@ -7,11 +7,10 @@ telegram_id: 367
 telegram_url: "https://t.me/makebreakreflect/367"
 ---
 
-[\#security](../../../tags/security/) [\#docker](../../../tags/docker/) [\#devops](../../../tags/devops/) и немного [\#всратость](../../../tags/%D0%B2%D1%81%D1%80%D0%B0%D1%82%D0%BE%D1%81%D1%82%D1%8C/) 
+[\#security](../../../tags/security/) [\#docker](../../../tags/docker/) [\#devops](../../../tags/devops/) [\#всратость](../../../tags/%D0%B2%D1%81%D1%80%D0%B0%D1%82%D0%BE%D1%81%D1%82%D1%8C/)
 
 <em>Заметка носит скорее исследовательский и развлекательный характер.</em>
 <em>Никакого поиска правды, настаивании на этом мнении или призыва к действию.</em>
-
 
 Однажды приходит алерт от инфобеза: критическая уязвимость, CVE-666lupa666pupa в zlib, надо фиксить.
 
@@ -59,13 +58,11 @@ lrwxrwxrwx  /usr/local/lib/libz.so.1 -> libz.so.1.3.1
 -rwxr-xr-x  /usr/local/lib/libz.so.1.3.1
 ```
 
-
 ```
 $ ldconfig -p | grep libz
 libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1  <- dpkg-пакет, 1.2.13
 libz.so.1 => /usr/local/lib/libz.so.1  <- скомпилированная 1.3.1
 ```
-
 
 Запускаю триви - снова цве критикал <span class="ce" data-ce="2b82b0b23a63.webm">😬</span>
 
@@ -139,7 +136,6 @@ RUN go build -o myapp . \
   && apt-get purge -y binutils && apt-get autoremove -y
 ```
 
-
 Бинарь работает и функционально идентичен, проверяю:
 
 ```
@@ -158,7 +154,6 @@ Total: 9 (HIGH: 6, CRITICAL: 3)   только пакеты операционк
 
 На мультистейдже с финальным `FROM scratch` это тоже легко обходится - например, через upx, который пакует бинарь в свой формат и триви перестаёт читать билдинфо. 
 Суть та же: все варианты работают, сканер молчит. Безопасность <span class="ce" data-ce="36894152b41f.webm">😁</span>
-
 
 <u>Так что с итогом:</u>
 Да ничо, это просто было увлекательно. Изначальная проблема была решена чисто флагом вообще то. 

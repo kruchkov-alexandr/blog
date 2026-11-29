@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/292"
 
 [\#longread](../../../tags/longread/) [\#troubleshooting](../../../tags/troubleshooting/) [\#operators](../../../tags/operators/) [\#kubectl](../../../tags/kubectl/) [\#kubernetes](../../../tags/kubernetes/) [\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/) 
 
-Внезапный и незапланированный лонгрид.
-
 Разбирал по работе задачу, узнал новое про фичу `kubectl cache discovery`.
 Теперь делюсь историей и знаниями с вами.
 Приятного прочтения.

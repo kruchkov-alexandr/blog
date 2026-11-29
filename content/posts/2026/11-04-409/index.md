@@ -6,8 +6,6 @@ telegram_id: 409
 telegram_url: "https://t.me/makebreakreflect/409"
 ---
 
-Впервые созрел и поменял подпись PR от клод кода на честную.
-
 <strong>~/.claude/settings.json</strong>
 
 ```

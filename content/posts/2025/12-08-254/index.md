@@ -9,7 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/254"
 
 [\#costoptimization](../../../tags/costoptimization/) [\#newrelic](../../../tags/newrelic/)
 
-И снова Newrelic.
 <em>"Алекс, у нас за последний год возрос биллинг за newrelic.
 Можно ли как-то это оптимизировать?"</em>
 
@@ -62,7 +61,6 @@ SELECT bytecountestimate()/10e8 FROM `Transaction`, `TransactionError` FACET app
 ```sql
 SELECT bytecountestimate()/10e8 FROM `Metric` WHERE instrumentation.provider != 'kentik' AND instrumentation.provider != 'pixie' FACET CASES (WHERE newrelic.source = 'agent' AS 'Metric Time Slices', WHERE newrelic.source != 'agent' OR newrelic.source IS NULL AS 'Dimensional Metrics') SINCE unixtimestamp UNTIL unixtimestamp
 ```
-
 
 Делаю несколько запросов за последние 30/60/90/180 дней сперва по типу трафика. 
 

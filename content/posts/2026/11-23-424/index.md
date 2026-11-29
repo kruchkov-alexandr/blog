@@ -9,7 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/424"
 
 [\#longread](../../../tags/longread/) [\#AWScommunity](../../../tags/awscommunity/) [\#aurora](../../../tags/aurora/) [\#mysql](../../../tags/mysql/) [\#troubleshooting](../../../tags/troubleshooting/) [\#devops](../../../tags/devops/)
 
-Однажды мы включили audit log в проде на Aurora MySQL.
 Задача чисто секьюритишная: видеть, кто логинится в базу, кто что меняет в схеме и кто раздаёт гранты. Классика под SOC 2. 
 
 До этого мы не знали кто что и как делает в базе. Планы были чисто смотреть кто и что, про запреты пока не было речи. Первый этап это научиться логировать.

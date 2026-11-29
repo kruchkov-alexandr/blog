@@ -323,6 +323,34 @@ def yaml_str(s: str) -> str:
     return json.dumps(s, ensure_ascii=False)
 
 
+TAG_LINK = re.compile(r"\[\\#[^\]]+\]\([^)]*\)")
+
+
+def norm(text: str) -> str:
+    text = re.sub(r"<[^>]+>|\\|\*\*|~~|(?<!\w)\*|\*(?!\w)", "", text)
+    return re.sub(r"\s+", " ", text).strip(" .,:;-—!?")
+
+
+def drop_title_line(md: str, title: str) -> str:
+    """Remove the first text line when it just repeats the post title."""
+    if title.endswith("…"):
+        return md
+    lines = md.split("\n")
+    for i, line in enumerate(lines):
+        tags = TAG_LINK.findall(line)
+        rest = TAG_LINK.sub("", line)
+        if not rest.strip():
+            continue  # empty line or hashtags only
+        if line.lstrip().startswith(("```", "- ", "> ", "![", "<video", "<audio")):
+            return md
+        if norm(rest) != norm(title):
+            return md
+        lines[i] = " ".join(tags)
+        out = "\n".join(lines)
+        return re.sub(r"\n{3,}", "\n\n", out).strip()
+    return md
+
+
 def main_msg_of(post: dict) -> dict:
     """The message that carries the caption; it defines the post id and date."""
     return next((m for m in post["msgs"] if plain_text(m).strip()), post["msgs"][0])
@@ -354,6 +382,8 @@ def render_post(post: dict, export_dir: Path, bundle: Path, channel: str, stats:
             shutil.copy2(src, bundle / src.name)
         else:
             stats["missing_media"] += 1
+    title = make_title(main)
+    text_md = drop_title_line(text_md, title)
     if text_md:
         body_parts.append(text_md)
     if media_lines:
@@ -361,7 +391,7 @@ def render_post(post: dict, export_dir: Path, bundle: Path, channel: str, stats:
 
     fm = [
         "---",
-        f"title: {yaml_str(make_title(main))}",
+        f"title: {yaml_str(title)}",
         f"date: {date.isoformat()}",
     ]
     if main.get("edited"):

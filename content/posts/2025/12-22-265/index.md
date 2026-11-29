@@ -9,7 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/265"
 
 [\#aws](../../../tags/aws/) [\#aurora](../../../tags/aurora/) [\#rds](../../../tags/rds/) [\#troubleshooting](../../../tags/troubleshooting/)
 
-Делаем бэкап параметр группы (привычка), потом выключаем в правильном порядке:
 Сначала проверяем, включён ли Enhanced Binlog:
 
 ```sql
@@ -25,7 +24,6 @@ SHOW VARIABLES LIKE 'aurora_enhanced_binlog';
 aurora_enhanced_binlog = 0
 binlog_backup = 1 (возвращаем обычный бэкап)
 ```
-
 
 Перезагружаем. Ждём перезагрузки.
 

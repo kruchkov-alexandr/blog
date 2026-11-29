@@ -6,8 +6,6 @@ telegram_id: 240
 telegram_url: "https://t.me/makebreakreflect/240"
 ---
 
-Из новостей мира AI.
-
 1) Скачал тут IDE от Google и поработал пару часов. (да-да, там внутри всё равно VSCode style).
 Первое впечатление - очень круто, в том числе за счет бесплатности моделей.
 Даже новейшая <u>Gemini 3</u> в комплекте<span class="ce" data-ce="6bb2992a537d.json">🔥</span>.

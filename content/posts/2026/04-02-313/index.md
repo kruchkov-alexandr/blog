@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/313"
 
 [\#guardduty](../../../tags/guardduty/) [\#aws](../../../tags/aws/) [\#eks](../../../tags/eks/) [\#security](../../../tags/security/) [\#troubleshooting](../../../tags/troubleshooting/)
 
-<strong>Guardduty, фишинг. Часть 1 из 2.</strong>
-
 Никого не трогаю. Прилетает алёрт от AWS GuardDuty.
 
 ```

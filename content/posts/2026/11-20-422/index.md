@@ -6,6 +6,4 @@ telegram_id: 422
 telegram_url: "https://t.me/makebreakreflect/422"
 ---
 
-Рынок IT в 2026 би лайк
-
 ![](photo_190%4020-11-2026_10-46-13.jpg)

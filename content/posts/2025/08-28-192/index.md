@@ -6,7 +6,6 @@ telegram_id: 192
 telegram_url: "https://t.me/makebreakreflect/192"
 ---
 
-Скоро обновлять подписку JetBrains.
 Немного расстроен.
 
 Всегда любил продукты JetBrains.

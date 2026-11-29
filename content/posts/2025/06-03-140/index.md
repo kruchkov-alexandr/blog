@@ -8,7 +8,6 @@ telegram_url: "https://t.me/makebreakreflect/140"
 
 *Переслано из: DevOps & SRE notes*
 
-Kaniko is dead
 `🧊 This project is archived and no longer developed or maintained. 🧊`
 
 <https://github.com/GoogleContainerTools/kaniko>

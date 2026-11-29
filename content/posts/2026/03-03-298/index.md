@@ -9,7 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/298"
 
 [\#AWScommunity](../../../tags/awscommunity/) [\#aws](../../../tags/aws/)
 
-Какие интересные письма порой приходят.
 И это отлично.
 
 Впереди будет много интересного и, надеюсь, полезного.

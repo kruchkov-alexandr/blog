@@ -9,9 +9,7 @@ telegram_url: "https://t.me/makebreakreflect/376"
 
 [\#devops](../../../tags/devops/) [\#tools](../../../tags/tools/) 
 
-Просто набор интересных ссылок, которые у меня накопились для шаринга.
 По каждой отдельно писать немного странно, так что всё вместе будет.
-
 
 - <https://blog.cloudflare.com/dns-cache-memory-optimization-1111/>
 

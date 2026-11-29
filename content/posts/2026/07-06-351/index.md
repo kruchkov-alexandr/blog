@@ -9,9 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/351"
 
 [\#aws](../../../tags/aws/) [\#AWScommunity](../../../tags/awscommunity/) [\#kubernetes](../../../tags/kubernetes/) [\#eks](../../../tags/eks/) [\#troubleshooting](../../../tags/troubleshooting/) [\#база](../../../tags/%D0%B1%D0%B0%D0%B7%D0%B0/)
 
-<strong>Дефолты.</strong>
-
-
 Однажды прилетает алёрт. Чот поломалось. Захожу в слак прочитать.
 Сперва поднялся трафик бизнес нагрузки. Затем поднялся лаг на топиках кафки.
 Был рост SQS очередей. Какие-то алерты по куберу.

@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/326"
 
 [\#aws](../../../tags/aws/) [\#eks](../../../tags/eks/) [\#kubernetes](../../../tags/kubernetes/) [\#bottlerocket](../../../tags/bottlerocket/) [\#troubleshooting](../../../tags/troubleshooting/) [\#security](../../../tags/security/) [\#linux](../../../tags/linux/) [\#CVE](../../../tags/cve/)
 
-<span class="spoiler">Сорри за частые посты сегодня</span><span class="spoiler">☔️</span>
-
 Пока я был в отпуске и спал, снова сломали все интернеты.
 
 В мае 2026 вышла пара свежих уязвимостей ядра linux в ос
@@ -35,7 +33,6 @@ kubectl debug node/<имя_ноды> -it --image=busybox -- sh
 ```
 chroot /host modprobe algif_aead
 ```
-
 
 Если в ответ получаете:
 
@@ -132,7 +129,6 @@ aws ssm send-command \
   --region us-east-1
 ```
 
-
 Смотрим результат:
 
 ```shell
@@ -162,7 +158,6 @@ aws ssm get-command-invocation \
 }
 ```
 
-
 Если патч не применён, только lockdown, без modules:
 
 ```json
@@ -174,7 +169,6 @@ aws ssm get-command-invocation \
   }
 }
 ```
-
 
 Это показывает конфиг именно так, как его видит сама OS. 
 Лучше чем смотреть файлы руками.

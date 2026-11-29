@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/286"
 
 [\#kubernetes](../../../tags/kubernetes/)
 
-Пока я спал там взломали все инторнеты и все кубернетисы.
-
 Источник на английском с глубоким разбором.
 - <https://grahamhelton.com/blog/nodes-proxy-rce>
 

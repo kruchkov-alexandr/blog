@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/220"
 
 [\#troubleshooting](../../../tags/troubleshooting/) [\#alertmanager](../../../tags/alertmanager/) 
 
-Заметка для самых маленьких.
-
 Прилетает алерт "`KubernetesStatefulsetDown`".
 Брр, ну ок, смотрю что не так.
 А, понял! Судя по названию приложения `statefulset`, это же наш новый тестовый неймспейс `test-project`.

@@ -9,7 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/133"
 
 [\#azure](../../../tags/azure/) [\#metrics](../../../tags/metrics/) [\#aks](../../../tags/aks/)
 
-А какие же есть преимущества у ажура?
 <strong>Всратость❤️</strong>.
 
 Взять, к примеру, метрики контрол плейна. 

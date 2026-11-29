@@ -7,7 +7,6 @@ telegram_id: 11
 telegram_url: "https://t.me/makebreakreflect/11"
 ---
 
-Мой старый отзыв на PMM + Kubernetes.
 Продублирую тут для истории.
 <https://docs.percona.com/percona-monitoring-and-management/2/index.html>
 

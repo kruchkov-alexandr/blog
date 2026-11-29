@@ -9,7 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/203"
 
 [\#victoriametrics](../../../tags/victoriametrics/) [\#traces](../../../tags/traces/)
 
-Я ждал-ждал и наконец-то дождался.
 Helm чарт трейсов в VM и саппорт в операторе.
 Скорее всего с багами, ибо первый релиз, но всё равно в dev домой накачу вечером.
 

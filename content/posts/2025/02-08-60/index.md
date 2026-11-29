@@ -6,8 +6,6 @@ telegram_id: 60
 telegram_url: "https://t.me/makebreakreflect/60"
 ---
 
-Airflow. Алёртинг.
-
 К сожалению я так и не нашёл нормального эспортёра для метрик.
 Пробовал около 5 разных, все не ок и пахнут коричневой магией.
 В основном метрики "*у вас где-то что-то случилось, возможно упал DAG, но я не знаю почему* и это не точно".
@@ -24,7 +22,6 @@ repoURL: https://airflow.apache.org/
 targetRevision: 1.11.0
 chart: airflow
 ```
-
 
 Порядок действия:
 - добавляем новый git репозиторий для хранения файлов
@@ -107,7 +104,6 @@ config:
   - name: ORC_FAILURE_EMAIL
     value: "airflow-alerts@pupupu.ded"
 ```
-
 
 Финальная часть не забываем в глобал конфиге(уже в DAG) добавить в `global_config.py`
 

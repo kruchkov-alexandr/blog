@@ -6,8 +6,6 @@ telegram_id: 155
 telegram_url: "https://t.me/makebreakreflect/155"
 ---
 
-Правило пяти.
-
 Последние годы я выработал в себе привычку "правила пяти" - обновлять на новые версии только с 6 патча.
 Сколько же я разных проблем находил: Argo CD, Apache Superset, Kubernetes, Debezium, Trino, Laravel и сотни их было.
 И большая их часть именно в 1-5 патч версиях.

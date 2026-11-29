@@ -9,7 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/256"
 
 [\#kubernetes](../../../tags/kubernetes/) [\#devops](../../../tags/devops/)
 
-Последнюю неделю на работе игрался с KRO, AWS ACK и CrossPlane.
 - <https://github.com/crossplane/crossplane>
 - <https://github.com/aws-controllers-k8s/community>
 - <https://github.com/kubernetes-sigs/kro>

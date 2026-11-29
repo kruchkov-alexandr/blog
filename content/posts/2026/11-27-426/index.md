@@ -6,7 +6,6 @@ telegram_id: 426
 telegram_url: "https://t.me/makebreakreflect/426"
 ---
 
-Какое время, такие и награды.
 <span class="spoiler">
 Конец недели, сил ноль, ебучие вирусы и сопли. 
 Пришлось наградить себя самому </span><span class="spoiler">😁</span>

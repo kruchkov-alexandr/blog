@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/394"
 
 [\#troubleshooting](../../../tags/troubleshooting/) [\#devops](../../../tags/devops/) [\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/) 
 
-Однажды пришёл на работу, я oncall, вижу алерт - поды рестартятся.
-
 Смотрю, что там:
 
 ```shell
@@ -107,7 +105,6 @@ metadata:
     app.kubernetes.io/managed-by: Helm
 ```
 
-
 Helm. Но сам по себе Helm ничего не откатывает: reconcile у него нет, ресурсы он трогает только на helm upgrade.
 Кто именно подсунул поду старый шаблон, я так и не выяснил. Если поймаете такое, смотрите managedFields: там видно, кто и когда писал в объект.
 `kubectl get statefulset redis-ha-server -n <namespace> --show-managed-fields -o yaml`
@@ -128,7 +125,6 @@ kubectl patch statefulset redis-ha-server -n <namespace> --type=json -p='[
   {"op": "replace", "path": "/spec/updateStrategy/type", "value": "RollingUpdate"}
 ]'
 ```
-
 
 Проверяю новый под:
 
@@ -175,7 +171,6 @@ kubectl exec redis-ha-server-0 -c redis -n <namespace> --
   sh -c 'redis-cli -a $AUTH CONFIG SET client-output-buffer-limit "slave 1073741824 536870912 60"'
 ```
 
-
 Теперь hard limit 1 GB, soft limit 512 MB. CONFIG SET применяется сразу, без рестарта. Важен он именно на мастере, но я прописал его на всех нодах: sentinel может переключить мастера в любой момент.
 
 Заодно поднимаю repl-backlog-size до 512 MB. Full sync это не лечит: backlog нужен, чтобы после короткого разрыва реплика догналась частичным PSYNC, а не начинала полный синк заново. Но и памяти он съедает столько же, так что проверь лимиты, если не хочешь поймать OOMKill.
@@ -200,7 +195,6 @@ redis-ha:
       client-output-buffer-limit: "slave 1073741824 536870912 60"
       repl-backlog-size: "512mb"
 ```
-
 
 Итог.
 - дефолты редиса (или чарта редиса?) не рассчитаны на 550 MB кеша (на тот момент было около 25000+ аппилкейшнов)

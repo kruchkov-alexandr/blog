@@ -9,7 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/214"
 
 [\#aws](../../../tags/aws/) [\#azure](../../../tags/azure/) [\#gcp](../../../tags/gcp/) [\#kubernetes](../../../tags/kubernetes/)
 
-Допустим вы сменили место работы.
 На новом месте GCP, Azure, AWS. Миллионы куберов.
 Разные тенанты, разные сабскрипшны, разные профили, разные аккаунты, разные регионы.
 
@@ -55,7 +54,6 @@ aws configure sso
 aws configure sso --profile profilename
 az login
 ```
-
 
 Теперь нам надо <u>один раз</u> залогиниться в ажур и амазон.
 Где-то достаточно 

@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/177"
 
 [\#azure](../../../tags/azure/) [\#всратость](../../../tags/%D0%B2%D1%81%D1%80%D0%B0%D1%82%D0%BE%D1%81%D1%82%D1%8C/) [\#troubleshooting](../../../tags/troubleshooting/)
 
-Утро, вторник, кофе, трёп.
-
 Прилетает ишшуя от кастомера - не работает %фигнянейм%.
 Лог приложений говорит о каких-то несовместимых полях и параметров с API MS Teams/Azure.
 

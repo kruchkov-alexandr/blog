@@ -8,7 +8,6 @@ telegram_url: "https://t.me/makebreakreflect/115"
 ---
 
 [\#aws](../../../tags/aws/) [\#rds](../../../tags/rds/)
-<em>Короткий материал на уровне senior+</em>
 
 Нырни на самое дно. Без страховки.
 

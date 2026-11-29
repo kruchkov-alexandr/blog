@@ -6,7 +6,6 @@ telegram_id: 352
 telegram_url: "https://t.me/makebreakreflect/352"
 ---
 
-CV мальчика: 
 - <em>"мы сократили time-to-market с 2 дней до 5 минут 🚀"</em>
 
 CV мужчины: 

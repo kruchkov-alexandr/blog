@@ -6,8 +6,6 @@ telegram_id: 267
 telegram_url: "https://t.me/makebreakreflect/267"
 ---
 
-Адвент-календарь декабря 2025 ❤️
-
 После шикарных подарков от CloudFlare и GitHub, красочно подхватывает эстафету и выдаёт DockerHub.
 <https://www.dockerstatus.com/>
 

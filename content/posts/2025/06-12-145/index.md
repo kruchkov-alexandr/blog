@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/145"
 
 [\#security](../../../tags/security/) [\#git](../../../tags/git/) [\#devops](../../../tags/devops/)
 
-<u>Часть 2 из 2.</u>
-
 - теперь мы выдыхаем, принимаем решение и чистим
 
 ```shell

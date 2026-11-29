@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/346"
 
 [\#пятница](../../../tags/%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D0%B0/) 
 
-Похоже цепочка замыкается.  <span class="ce" data-ce="2b82b0b23a63.webm">😬</span>
-
 anykey <span class="ce" data-ce="f75aa0033c3a.webm">🦍</span>
 sysadmin
 devops

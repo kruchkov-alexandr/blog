@@ -9,7 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/147"
 
 [\#docker](../../../tags/docker/) [\#troubleshooting](../../../tags/troubleshooting/) [\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/)
 
-Иногда нам всем нужна <u>Лицензия на Убийство Костыль</u>.
 Как в одном из [фильмов](https://en.wikipedia.org/wiki/Licence_to_Kill) про Бонда.
 
 <u>Ситуация</u>: резко к вам прибегают и говорят "У НАС ПРОБЛЕЕЕМА".

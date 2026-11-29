@@ -9,7 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/205"
 
 [\#aws](../../../tags/aws/) [\#eks](../../../tags/eks/) [\#kubernetes](../../../tags/kubernetes/) [\#bottlerocket](../../../tags/bottlerocket/) [\#troubleshooting](../../../tags/troubleshooting/) 
 
-<u>Case: </u>
 AWS EKS, Bottlerocket AMI. Случайно уронили коллектор логов, сбора не было несколько часов, но логи нужны прям сейчас. Если коллектор починить, то ждать долго(кстати какого фига долго я хз). 
 Нужных логов в поде нет, в ArgoCD их тоже нет(логично же).
 Как быть?
@@ -75,7 +74,6 @@ argo-cd-argocd-application-controller-0_argo-cd_application-controller-dfb4d12f6
 cat argo-cd-argocd-application-controller-0_argo-cd_application-controller-dfb4d12f601e71ac373b30bfaad8d02b56141218e7bcc5f1358f3a7d8f7df7f7.log
 ```
 
-
 <em>"но Алекс, нам нужны все логи, как их слить к себе локально?"</em>
 Ок, запускаем сборку логов в шелти
 
@@ -97,7 +95,6 @@ kubectl get --raw "/api/v1/nodes/ip-10-1-114-226.ec2.internal/proxy/logs/support
 
 У нас локально теперь все логи в `bottlerocket-logs.tar.gz`
 Задача решена.`**`
-
 
 `*` Если изначально админ доступ не включён, то всё не ок. По идее если его включаешь в момент задачи, то ноды пересоздаются и старые логи с нод исчезают в пучине небытия и бездны. Тогда уж лучше ждать окончания работы починенного коллектора логов.
 

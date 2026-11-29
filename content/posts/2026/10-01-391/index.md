@@ -6,8 +6,6 @@ telegram_id: 391
 telegram_url: "https://t.me/makebreakreflect/391"
 ---
 
-Интересно, а что там внутри?
-
 Типа полетели алёрты в слак из датадог/ньюрелик/алертменеджер.
 Потом включается Claude on-call.
 *Caramelizing...

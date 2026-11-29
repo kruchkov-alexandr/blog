@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/317"
 
 [\#devops](../../../tags/devops/) [\#ai](../../../tags/ai/) [\#mcp](../../../tags/mcp/) [\#skills](../../../tags/skills/) [\#troubleshooting](../../../tags/troubleshooting/)
 
-<em>MCP, скиллы, ИИ, \*уи.</em>
-
 Последние месяцы отказываюсь от MCP серверов.
 Прям вот по минимуму оставляю и только от безысходности.
 Slack, Linear, Jira, Grafana, VM (Victoria metrics), VL (victoria logs) и так далее.

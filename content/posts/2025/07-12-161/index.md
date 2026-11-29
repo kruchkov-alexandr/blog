@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/161"
 
 [\#helm](../../../tags/helm/) [\#devops](../../../tags/devops/)
 
-Поехали проверять. 
-
 ```
 helm template alexk-test charts/cluster/
 ```
@@ -39,7 +37,6 @@ Error: values don't meet the specifications of the schema(s) in the following ch
 cluster:
 - recovery.endpointCA.create: Invalid type. Expected: boolean, given: string
 ```
-
 
 Отлично, у меня есть
 - мой чарт/чарты

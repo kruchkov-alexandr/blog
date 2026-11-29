@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/166"
 
 [\#github](../../../tags/github/) [\#devops](../../../tags/devops/)
 
-<em>Заметка капитана очевидности.</em>
-
 Когда мне надо что-то найти для задачи/работы, но <em>"я пока не знаю что"</em>, то я начинаю запрос с `awesome`.
 Иногда ищу в Google, иногда сразу на GitHub.
 99.9% результата поиска в Google всё равно ведёт в GitHub. 

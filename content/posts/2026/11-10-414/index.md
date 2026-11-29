@@ -6,8 +6,6 @@ telegram_id: 414
 telegram_url: "https://t.me/makebreakreflect/414"
 ---
 
-Чтение утренних новостей be like:
-
 ИИ НАС ЗАМЕНИТ!
 ИИ ВСЕХ УНИЧТОЖИТ!
 ИИ ВЗЛОМАЕТ ВСЕМ ЖЁППЫ!

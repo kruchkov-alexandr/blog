@@ -6,8 +6,6 @@ telegram_id: 57
 telegram_url: "https://t.me/makebreakreflect/57"
 ---
 
-Мониторинг. Алёртинг. Трейсинг.
-
 Мы любим всё мониторить и алёртить.
 Смотрим на показатели `kube-state-metrics` и его метриками, чтобы узнать как часто поды рестартились `kube_pod_container_status_restarts_total`.
 Смотрим в `node-exporter`, чтобы оценить нагрузку ЦПу на нодах `node_cpu_seconds_total`.

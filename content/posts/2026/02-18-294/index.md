@@ -6,8 +6,6 @@ telegram_id: 294
 telegram_url: "https://t.me/makebreakreflect/294"
 ---
 
-Перешёл на **Ask every time** в Cursor IDE.
-
 Устал разгребать дерьмо от агента.
 Прям утомился и устал.
 

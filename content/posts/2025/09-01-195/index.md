@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/195"
 
 [\#kubernetes](../../../tags/kubernetes/) 
 
-Тупости и лени пост.
-
 Иногда бывает такое, что кластер обновился, развалился, автоматически секьюрити апдейтнулся(аригато, Azure), руками апгрейднулся(аригато, AWS, за принудительно-добровольные апгрейды, иначе денег-денег-денег дай).
 Всё тоже самое, но с релизами приложений.
 Выбрать любое.
@@ -35,7 +33,6 @@ Grafana красивее, нагляднее и удобнее, но привы�
 ```shell
 alias kkndp="k delete pod --field-selector 'status.phase!=Running' -A --force"
 ```
-
 
 ```shell
 alias kkndj="kubectl delete jobs --all-namespaces --field-selector status.successful=0"

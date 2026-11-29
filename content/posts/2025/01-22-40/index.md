@@ -7,10 +7,7 @@ telegram_id: 40
 telegram_url: "https://t.me/makebreakreflect/40"
 ---
 
-<em>\* старый репост</em>
-
 <em>"Как я проетерял полдня, но понял что не всегда свежая версия это хорошая версия..."</em>
-
 
 ```
 Switched terragrunt to version "0.72.3" 
@@ -24,7 +21,6 @@ user    0m28.351s
 sys     0m2.390s
 ```
 
-
 ```bash
 Switched terragrunt to version "0.54.15"
 time terragrunt plan
@@ -37,7 +33,6 @@ user    0m31.284s
 sys     0m4.366s
 ```
 
-
 ```bash
 Switched terragrunt to version "0.56.0"
 time terragrunt plan
@@ -49,7 +44,6 @@ real    3m29.356s
 user    2m27.303s
 sys     0m14.885s
 ```
-
 
 Утомили постоянные `circular dependency hell` на `terragrunt`, но ничего не поделать, каждые 5-15 версий это говно вылезает, приходится просто подбирать вариант "*и багов немного, и время выполнения не больше 50 секунд(по "эталонному*" модулю).
 

@@ -7,7 +7,7 @@ telegram_id: 197
 telegram_url: "https://t.me/makebreakreflect/197"
 ---
 
-[\#aws](../../../tags/aws/) [\#smallindiecompany](../../../tags/smallindiecompany/) [\#ui](../../../tags/ui/) \#<span class="ce" data-ce="61bd70b3542a.webm">🐒</span>
+[\#aws](../../../tags/aws/) [\#smallindiecompany](../../../tags/smallindiecompany/) [\#ui](../../../tags/ui/)
 
 **ALRIGHT AWS, ALRIGHT, I GET IT**
 

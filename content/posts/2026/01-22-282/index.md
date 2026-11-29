@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/282"
 
 [\#devops](../../../tags/devops/) [\#git](../../../tags/git/)
 
-Никакого рокетсайнса или, прости господи, лайфхаков, просто делюсь наблюдением.
-
 Последние месяцы для работы со схемами/диаграммами вместо привычных ресурсов (draw.io excalidraw.com diagrams.mingrammer.com) перешёл на связку:
 - любой AI ассистент, любая модель
 - markdown файл <https://www.markdownguide.org/>
@@ -33,7 +31,6 @@ telegram_url: "https://t.me/makebreakreflect/282"
 ```
 Нарисуй flowchart в mermaid, который показывает, как Pod с toleration scheduling'ится на tainted node в Kubernetes
 ```
-
 
 Рандомный пример кода (в файлах формата `*.md`)
 

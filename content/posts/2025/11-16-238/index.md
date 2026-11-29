@@ -9,7 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/238"
 
 [\#kubernetes](../../../tags/kubernetes/)  [\#troubleshooting](../../../tags/troubleshooting/) [\#база](../../../tags/%D0%B1%D0%B0%D0%B7%D0%B0/)
 
-Так  какого рожна сломалось именно после обновления?
 Вот тут самое вкусное.
 Разработчики изменили не приложение, а `Dockerfile`<span class="ce" data-ce="0f591c09cfcf.webp">🤡</span>:
 
@@ -25,7 +24,6 @@ fsGroup: 2000
 runAsUser: 1001
 runAsGroup: 1001
 ```
-
 
 <u>fsGroup != runAsGroup</u> и kubelet пытается менять владельцев!!!
 А tmpfs создаётся уже внутри контейнера процессом с UID 1001!!!

@@ -7,7 +7,7 @@ telegram_id: 230
 telegram_url: "https://t.me/makebreakreflect/230"
 ---
 
-[\#troubleshooting](../../../tags/troubleshooting/) [\#kubernetes](../../../tags/kubernetes/) [\#bottlerocket](../../../tags/bottlerocket/) [\#aws](../../../tags/aws/) \# linux [\#база](../../../tags/%D0%B1%D0%B0%D0%B7%D0%B0/)
+[\#troubleshooting](../../../tags/troubleshooting/) [\#kubernetes](../../../tags/kubernetes/) [\#bottlerocket](../../../tags/bottlerocket/) [\#aws](../../../tags/aws/) [\#база](../../../tags/%D0%B1%D0%B0%D0%B7%D0%B0/)
 
 Прилетает аномалия: клиенты(живые люди), при обращении к нашему UI, начинают видеть таймауты  и ошибки (5xx), особенно при резком росте нагрузки.
 Ну ничего необычного. Кроме того, что такого быть не должно.

@@ -9,7 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/168"
 
 [\#azure](../../../tags/azure/) [\#docker](../../../tags/docker/) [\#opersource](../../../tags/opersource/)
 
-<em>OpenSource. Latest. Apache.</em>
 Да, пусть заметка называется Apache.
 
 Прихожу на работу, а там десяток ~~алёртов~~ жалоб пользователей и всё UI нерабочий.

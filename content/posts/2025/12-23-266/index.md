@@ -6,8 +6,6 @@ telegram_id: 266
 telegram_url: "https://t.me/makebreakreflect/266"
 ---
 
-Заметка ненависти.
-
 Бесят три типа переменных:
 1) `double negative` (Двойное/обратное отрицание).
 Примеры:
@@ -47,7 +45,6 @@ variable "fqdnvmname" {
   default     = false
 }
 ```
-
 
 3)` cryptic names` (Криптические имена)
 Примеры:

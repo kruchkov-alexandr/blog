@@ -6,6 +6,4 @@ telegram_id: 15
 telegram_url: "https://t.me/makebreakreflect/15"
 ---
 
-Ну и сами метрики доступны для прометея/виктории
-
 ![](photo_5%4002-01-2025_19-31-22.jpg)

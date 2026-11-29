@@ -9,7 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/312"
 
 [\#troubleshooting](../../../tags/troubleshooting/) [\#aws](../../../tags/aws/) [\#azure](../../../tags/azure/) [\#kubernetes](../../../tags/kubernetes/) [\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/)
 
-Пришёл алерт ранним утром. Ровно после начала рабочего дня в 10.01.
 Чёткий. Конкретный. С именем сервиса, неймспейсом и метрикой.
 Не что-то не то с подами, а прям: HighMemoryUsage, payment-service, namespace production, порог 85%, текущее значение 91%.
 

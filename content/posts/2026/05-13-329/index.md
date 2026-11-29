@@ -9,7 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/329"
 
 [\#devops](../../../tags/devops/) [\#linux](../../../tags/linux/) [\#security](../../../tags/security/) 
 
-Только-только отгремели два LPE 
 - <https://copy.fail/>
 - <https://github.com/V4bel/dirtyfrag>
 

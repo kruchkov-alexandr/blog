@@ -6,8 +6,6 @@ telegram_id: 356
 telegram_url: "https://t.me/makebreakreflect/356"
 ---
 
-Амазон такие: " а давайте уволим инженеров и заменим на ИИ, что может произойти"
-
 <https://www.reddit.com/r/jobs/comments/1uwdxs9/amazon_replaced_a_50person_team_with_5_guys_and/>
 
 Да ничего необычного:

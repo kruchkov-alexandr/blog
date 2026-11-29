@@ -7,8 +7,6 @@ telegram_id: 71
 telegram_url: "https://t.me/makebreakreflect/71"
 ---
 
-Снова terragrunt.
-
 Рано или поздно все хотят шаблонов. 
 Появляется структура каталогов, файлов, модулей.
 Пишутся свои и переипользуются чужие.
@@ -101,7 +99,6 @@ environments/dev/networking/
             └── ...
 ```
 
-
 Насколько мне известно нельзя полностью перетащить файлы модуля терраформа к бинарям, так как 
 - разные модули могут требовать разные версии одного и того же кода
 - при параллельном выполнении, например `terragrunt run-all `нужны <u>изолированные</u> рабочие каталоги
@@ -118,6 +115,5 @@ environments/dev/networking/
 >cat .gitignore |grep -i terra
 .terragrunt-cache/
 ```
-
 
 [\#terragrunt](../../../tags/terragrunt/) [\#terraform](../../../tags/terraform/)

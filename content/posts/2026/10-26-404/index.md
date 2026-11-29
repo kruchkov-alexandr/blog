@@ -6,6 +6,4 @@ telegram_id: 404
 telegram_url: "https://t.me/makebreakreflect/404"
 ---
 
-*Уникальный дизайн* всех *продуктов 2026 би лайк*
-
 ![](photo_178%4026-10-2026_10-45-01.jpg)

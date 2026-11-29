@@ -9,7 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/216"
 
 [\#aws](../../../tags/aws/) [\#opensearch](../../../tags/opensearch/) [\#elasticsearch](../../../tags/elasticsearch/)
 
-Поехали к проду <span class="ce" data-ce="f4ecf6972b3d.webm">🍷</span>
 Объявили время на апдейт, утвердили даты на выходные, ну а когда же.
 Время апдейта? А время апдейта я написал, что "да за 6 часа управимся!"<span class="ce" data-ce="61bd70b3542a.webm">🐒</span><span class="ce" data-ce="61bd70b3542a.webm">🐒</span><span class="ce" data-ce="61bd70b3542a.webm">🐒</span>
 О, как же я ошибался в сроках.<span class="ce" data-ce="4be539f7ac4b.webm">😭</span>

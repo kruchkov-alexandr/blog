@@ -6,7 +6,6 @@ telegram_id: 222
 telegram_url: "https://t.me/makebreakreflect/222"
 ---
 
-17 октября 2025 года человек уходит из AWS.
 <https://nekrolm.github.io/blog.html>
 
 20 октября 2025 года сразу же крупнейший инцидент.

@@ -9,7 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/251"
 
 [\#eks](../../../tags/eks/) [\#aks](../../../tags/aks/) [\#kubernetes](../../../tags/kubernetes/) 
 
-Апгрейд кластера кубернетис.
 С чего начинать?
 
 Начать сперва с проверки совместимости.

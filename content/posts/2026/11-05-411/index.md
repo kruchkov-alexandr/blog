@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/411"
 
 [\#security](../../../tags/security/) [\#всратость](../../../tags/%D0%B2%D1%81%D1%80%D0%B0%D1%82%D0%BE%D1%81%D1%82%D1%8C/)
 
-Прошу прощения за частый постинг, но это ор выше гор.
-
 <https://sshhole.com/>
 
 Новая штука, теперь в OpenSSH на musl: Alpine, OpenWrt, Buildroot, Yocto.

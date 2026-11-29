@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/193"
 
 [\#kubernetes](../../../tags/kubernetes/) [\#azure](../../../tags/azure/) [\#aks](../../../tags/aks/) [\#troubleshooting](../../../tags/troubleshooting/) [\#argo](../../../tags/argo/) [\#dapr](../../../tags/dapr/) [\#api](../../../tags/api/)
 
-<strong>Ныряем в Azure AKS API.</strong>
-
 <u>Часть 1 из 2.</u>
 
 У нас болел кубернетис апи.

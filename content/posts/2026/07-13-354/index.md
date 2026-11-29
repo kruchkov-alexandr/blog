@@ -9,7 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/354"
 
 [\#aws](../../../tags/aws/) [\#azure](../../../tags/azure/)
 
-Синергия близко.    
 <span class="ce" data-ce="2e908455c87a.webp">☑️</span>»<span class="ce" data-ce="69e1780be1cd.webp">☁️</span>
 
 <https://aws.amazon.com/about-aws/whats-new/2026/06/aws-security-hub-supports-monitoring-microsoft-azure/>
@@ -27,7 +26,6 @@ SH сам находит эти ресурсы, гоняет их по CIS Bench
 
 Так же у них появился новый функционал.
 <https://aws.amazon.com/about-aws/whats-new/2026/07/aws-security-hub-network-scanning/>
-
 
 Самое забавное тут не факт фичи, а то, что Амазон в принципе полез мониторить чужое облако. Обычно multi-cloud security продают Wiz, Orca и другие - потому что у самих вендоров конфликт интересов "з*ачем нам следить за конкурентом*". 
 А тут AWS такой: <em>"сейчас наведём порядок и в вашем Ажуре всё будет в ажуре"</em>

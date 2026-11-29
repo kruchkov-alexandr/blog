@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/237"
 
 [\#kubernetes](../../../tags/kubernetes/)  [\#troubleshooting](../../../tags/troubleshooting/) [\#база](../../../tags/%D0%B1%D0%B0%D0%B7%D0%B0/)
 
-Просыпаюсь, иду работать, ничего не предвещает беды.
-
 Хрен.
 Через пару часов падает часть подов. UI - таймауты. Бэкенд - 5xx. 
 Приложение пишет, что не может создать файл. 

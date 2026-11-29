@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/234"
 
 [\#terragrunt](../../../tags/terragrunt/)
 
-Интересную штуку подглядел у коллеги.
-
 ```
 provider "aws" {
 ...

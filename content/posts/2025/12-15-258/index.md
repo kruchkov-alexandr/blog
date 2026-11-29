@@ -6,6 +6,4 @@ telegram_id: 258
 telegram_url: "https://t.me/makebreakreflect/258"
 ---
 
-Зачем? Зачем в наше время вы ещё держитесь за свои ноды и эхи?
-
 ![](photo_112%4015-12-2025_13-11-55.jpg)

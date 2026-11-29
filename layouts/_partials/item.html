@@ -1,8 +1,6 @@
 {{- $summary := .Summary | plainify | htmlUnescape -}}
 {{- $summary = replaceRE `#[\p{L}\p{N}_]+\s*` "" $summary -}}
 {{- $summary = strings.TrimSpace $summary -}}
-{{- $title := strings.TrimSuffix "…" .Title -}}
-{{- if hasPrefix $summary $title -}}{{- $summary = strings.TrimLeft " .,:;!?-—" (strings.TrimPrefix $title $summary) -}}{{- end -}}
 <article class="item">
   <div class="meta">{{ .Date | time.Format "2 January 2006" }}</div>
   <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>

@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/368"
 
 [\#ai](../../../tags/ai/)
 
-Удивительное рядом.
-
 - Декабрь 2025. Cloudflare.
   Инженеры рукожопят обновление WAF и роняют половину интернета.
 

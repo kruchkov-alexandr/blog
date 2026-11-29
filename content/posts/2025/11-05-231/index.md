@@ -6,6 +6,4 @@ telegram_id: 231
 telegram_url: "https://t.me/makebreakreflect/231"
 ---
 
-Да камон, по три раза в день стали апдейты.
-
 ![](photo_101%4005-11-2025_13-49-48.jpg)

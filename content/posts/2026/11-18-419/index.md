@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/419"
 
 [\#security](../../../tags/security/) 
 
-Приехали. Конечная. Выходим.
-
 <https://nginx2root.com/>
 
 Даже Wiz подтвердили.

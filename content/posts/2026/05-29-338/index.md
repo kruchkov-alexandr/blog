@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/338"
 
 [\#пятница](../../../tags/%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D0%B0/) [\#aws](../../../tags/aws/) [\#azure](../../../tags/azure/) 
 
-Неплохо бизнес день в штатах начинается.<span class="ce" data-ce="2b82b0b23a63.webm">😬</span>
-
 AWS:
 - <em>We are investigating increased 503 service unavailable errors for some Claude models in the us-east-1 Region.</em>
 

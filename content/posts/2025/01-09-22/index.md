@@ -6,7 +6,6 @@ telegram_id: 22
 telegram_url: "https://t.me/makebreakreflect/22"
 ---
 
-Обожаю новые фичи, в частности от яндекс браузера онлайн перевод на русский язык.
 Однако есть проект, который может делать тоже самое, но в браузерах сафари/кром.
 Сам проект с очень хорошим ридми
 <https://github.com/ilyhalight/voice-over-translation?tab=readme-ov-file>

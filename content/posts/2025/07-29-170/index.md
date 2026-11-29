@@ -6,8 +6,6 @@ telegram_id: 170
 telegram_url: "https://t.me/makebreakreflect/170"
 ---
 
-Как узнать есть ли у тебя новая таска?
-
 - прочитать в новостях <https://github.com/bitnami/charts/issues/35164>
 
 - похихикать над картиночками <https://t.me/devops_untraveled/1879>
@@ -25,7 +23,6 @@ kubectl get pods --all-namespaces -o jsonpath='{range .items[*]}{.metadata.names
 ```shell
 kubectl get deployment,statefulset,daemonset,job,cronjob --all-namespaces -o jsonpath='{range .items[*]}{.metadata.namespace}{"\t"}{.metadata.name}{"\t"}{.kind}{"\t"}{.spec.template.spec.containers[*].image}{"\n"}{end}' | grep bitnami
 ```
-
 
 - осознать, что часть напрямую чарты, а часть просто депенденси (Redis<span class="ce" data-ce="61bd70b3542a.webm">🐒</span>) и теперь предстоит масса работы
 

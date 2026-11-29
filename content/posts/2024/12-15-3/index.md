@@ -7,8 +7,6 @@ telegram_id: 3
 telegram_url: "https://t.me/makebreakreflect/3"
 ---
 
-ℹ️<u>Оптимизация расходов на AWS RDS Proxy и CloudWatch</u>
-
 Если у вас есть RDS MySQL с read replica и RDS proxy, то вы можете сильно сэкономить на CloudWatch логах.
 <u>Проблема:</u>
 - RDS Proxy по умолчанию отправляет ВСЕ логи уровня INFO в CloudWatch

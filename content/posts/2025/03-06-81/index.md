@@ -7,7 +7,6 @@ telegram_id: 81
 telegram_url: "https://t.me/makebreakreflect/81"
 ---
 
-2) <em>"как дебажить vmrule?"</em>
 Например чтобы отправить собственную метрику для проверки каких-то кондишнов
 - коннектимся к vmagent
 

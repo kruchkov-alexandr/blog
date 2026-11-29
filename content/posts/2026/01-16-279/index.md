@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/279"
 
 [\#victorialogs](../../../tags/victorialogs/) [\#victoriametrics](../../../tags/victoriametrics/) [\#grafana](../../../tags/grafana/) [\#troubleshooting](../../../tags/troubleshooting/) 
 
-Когда простая задача превращается в тупик: 
-
 > миграция дашбордов с Loki на VictoriaLogs
 
 **Самобичевание**, <u>часть 1 из 2</u>.

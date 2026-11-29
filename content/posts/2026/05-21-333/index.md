@@ -9,8 +9,6 @@ telegram_url: "https://t.me/makebreakreflect/333"
 
 [\#troubleshooting](../../../tags/troubleshooting/) [\#terragrunt](../../../tags/terragrunt/) [\#devops](../../../tags/devops/) [\#всратость](../../../tags/%D0%B2%D1%81%D1%80%D0%B0%D1%82%D0%BE%D1%81%D1%82%D1%8C/)
 
-Очередная всратая история<span class="spoiler"> про Tailscale</span>.
-
 Была задача: заменить один легаси Tailscale узел нормальной HA парой.
 Два EC2 в Auto Scaling Group, два AZ, автоматическая ротация auth-key через Lambda + Vault. 
 Красиво, надёжно, как в книжках и доке написано.
@@ -61,7 +59,6 @@ TCP до других адресов в `10.72/16` работало нормал
 В terra модуле добавили вычисление адреса резолвера через `cidrhost(var.vpc_cidr, 2)` и автоматически подклеиваем его как `/32` к списку `advertised_routes`. 
 Плюс в tailscale ACL нужна отдельная запись в `autoApprovers.routes` под этот `/32` - общий `/16` его не покрывает, там тоже exact match <span class="ce" data-ce="2b82b0b23a63.webm">😬</span>.
 
-
 ```hcl
 locals {
   vpc_dns_resolver  = cidrhost(var.vpc_cidr, 2)
@@ -70,7 +67,6 @@ locals {
   )
 }
 ```
-
 
 Теперь при любой замене ноды все HA-пиры анонсируют и `/16`, и `/32` резолвера - файловер работает корректно, ДНС не падает.
 
