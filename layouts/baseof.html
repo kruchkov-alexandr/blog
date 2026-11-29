@@ -46,6 +46,11 @@
     article.item h2 a { color:var(--fg); text-decoration:none; }
     article.item h2 a:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
     article.item .cover img { display:block; width:auto; height:auto; max-width:100%; max-height:560px; border-radius:6px; margin:4px 0 14px; }
+    article.item .summary p, article.item .summary pre, article.item .summary ul { margin:0 0 .7em; }
+    article.item .summary a { color:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+    article.item .summary pre { font-size:13px; }
+    article.item .more { display:inline-block; margin-top:2px; font:14px var(--sans); color:var(--muted); text-decoration:none; }
+    article.item .more:hover { color:var(--fg); }
     article.item .summary { font:17px/1.55 var(--serif); color:var(--muted); }
     .tags { display:flex; flex-wrap:wrap; gap:6px 8px; margin-top:12px; }
     .tags a { font:13px/1 var(--sans); color:var(--muted); background:var(--code); padding:6px 10px; border-radius:99px; text-decoration:none; }

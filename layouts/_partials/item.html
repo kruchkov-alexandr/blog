@@ -1,6 +1,10 @@
-{{- $summary := .Summary | plainify | htmlUnescape -}}
-{{- $summary = replaceRE `#[\p{L}\p{N}_]+\s*` "" $summary -}}
-{{- $summary = strings.TrimSpace $summary -}}
+{{- /* Feed preview: post HTML without media and hashtag links (shown separately). */ -}}
+{{- $s := string .Summary -}}
+{{- $s = replaceRE `(?s)<img[^>]*>|<video.*?</video>|<audio.*?</audio>` "" $s -}}
+{{- $s = replaceRE `<a href="(\.\./)+tags/[^"]*">[^<]*</a>[ \t]*` "" $s -}}
+{{- $s = replaceRE `<p>(\s*<br\s*/?>)+\s*` "<p>" $s -}}
+{{- $s = replaceRE `<p>\s*</p>` "" $s -}}
+{{- $s = strings.TrimSpace $s -}}
 <article class="item">
   <div class="meta">{{ .Date | time.Format "2 January 2006" }}</div>
   <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
@@ -9,6 +13,7 @@
     {{- if and (in (slice "jpeg" "png" "webp") .MediaType.SubType) (gt .Width 1456) }}{{ $img = .Resize "1456x webp q80" }}{{ end }}
   <a class="cover" href="{{ $.RelPermalink }}"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" loading="lazy" alt=""></a>
   {{- end }}{{ end }}
-  {{- with $summary }}<div class="summary">{{ . | truncate 320 }}</div>{{ end }}
+  {{- with $s }}<div class="summary">{{ . | safeHTML | truncate 320 "…" }}</div>{{ end }}
+  {{- if .Truncated }}<a class="more" href="{{ .RelPermalink }}">Читать дальше →</a>{{ end }}
   {{- with .GetTerms "tags" }}<div class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</div>{{ end }}
 </article>
