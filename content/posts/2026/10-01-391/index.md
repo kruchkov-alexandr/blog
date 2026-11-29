@@ -45,9 +45,9 @@ Opening a revert PR*...
 
 Оказалось, что живёт он не в наших кластерах, а в **песочнице** Антропика, так что IRSA мимо. 
 Креды берёт из сервисных учёток, которые мне надо завести и отдать им, и ходит только по HTTPS. 
-VPN, SSH, SMM и прямой доступ к базам ему недоступны, тоже мимо.😁
+VPN, SSH, SMM и прямой доступ к базам ему недоступны, тоже мимо.<span class="ce" data-ce="36894152b41f.webm">😁</span>
 Если весь обсервабилити в SaaS (Datadog, New Relic) - ок, выдал read-only апи ключ и поехали.
-А если Prometheus/VictoriaMetrics, логи и кубер живут за VPN - либо открывать ему всё наружу🤣, либо получаешь тот самый "<em>It was Release… Opening a revert PR…</em>".
+А если Prometheus/VictoriaMetrics, логи и кубер живут за VPN - либо открывать ему всё наружу<span class="ce" data-ce="3ef3d115514b.webm">🤣</span>, либо получаешь тот самый "<em>It was Release… Opening a revert PR…</em>".
 
 Ну в общем пока поживём на локальных/кубер агентах (типа <https://github.com/kagent-dev/kagent> или <http://github.com/mezmo/aura>, тысячи их), без клод онколла.
 

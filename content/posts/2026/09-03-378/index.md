@@ -6,7 +6,7 @@ telegram_id: 378
 telegram_url: "https://t.me/makebreakreflect/378"
 ---
 
-Классный вышел тред и официальный платиновый ответ.😁
+Классный вышел тред и официальный платиновый ответ.<span class="ce" data-ce="36894152b41f.webm">😁</span>
 
 Чувствую много болей в ближайшие дни.
 <https://github.com/orgs/community/discussions/206581#discussioncomment-18269083>

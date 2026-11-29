@@ -20,4 +20,4 @@ telegram_url: "https://t.me/makebreakreflect/409"
 
 ![](photo_182%4004-11-2026_08-01-49.jpg)
 
-Теперь хотя бы git blame и подпись говорят одно и то же 🤡
+Теперь хотя бы git blame и подпись говорят одно и то же <span class="ce" data-ce="7396ecacd56a.webm">🤡</span>

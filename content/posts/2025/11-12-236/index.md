@@ -12,4 +12,4 @@ telegram_url: "https://t.me/makebreakreflect/236"
 
 > To prioritize the safety and security of the ecosystem, Kubernetes SIG Network and the Security Response Committee are announcing the upcoming retirement of Ingress NGINX
 
-Всё же придётся ехать на k8s [Gateway](https://gateway-api.sigs.k8s.io/) API? 😭
+Всё же придётся ехать на k8s [Gateway](https://gateway-api.sigs.k8s.io/) API? <span class="ce" data-ce="4be539f7ac4b.webm">😭</span>

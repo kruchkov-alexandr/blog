@@ -6,7 +6,7 @@ telegram_id: 182
 telegram_url: "https://t.me/makebreakreflect/182"
 ---
 
-Tell me this is a joke. Please. 😢
+Tell me this is a joke. Please. <span class="ce" data-ce="47eed3cb6472.webm">😢</span>
 
 
 ```shell

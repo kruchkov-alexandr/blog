@@ -12,7 +12,7 @@ telegram_url: "https://t.me/makebreakreflect/334"
 Хочу иметь такие же стальные яйца уверенности, как у Леди Гаги, пришедшей на репетицию легендарной Metallica в максимально удобном ей наряде. 
 - <https://youtu.be/jLZ2P_QiLZo?si=njfREiqlO6fIvcd-&t=139>
 
-Хочу обладать той же непоколебимой самоуверенностью, что и Slack - с десятками инцидентов в год и при этом с гордым <u>100% uptime</u> на статус-пейдже. 😎
+Хочу обладать той же непоколебимой самоуверенностью, что и Slack - с десятками инцидентов в год и при этом с гордым <u>100% uptime</u> на статус-пейдже. <span class="ce" data-ce="8aedc3f5d6d7.webm">😎</span>
 - <https://slack-status.com/>
 - <https://slack-status.com/calendar>
 

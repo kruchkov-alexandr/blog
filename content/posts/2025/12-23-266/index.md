@@ -37,7 +37,7 @@ module "example-server-fqdnvmname" {
   fqdnvmname   = true
 ```
 
-По имени ожидаешь строку с FQDN, а это флаг "создавать имя как FQDN" 🐒
+По имени ожидаешь строку с FQDN, а это флаг "создавать имя как FQDN" <span class="ce" data-ce="61bd70b3542a.webm">🐒</span>
 <https://github.com/Terraform-VMWare-Modules/terraform-vsphere-vm/blob/master/variables.tf#L144-L148>
 
 ```hcl

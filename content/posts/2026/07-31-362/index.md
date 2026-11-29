@@ -17,7 +17,7 @@ telegram_url: "https://t.me/makebreakreflect/362"
 Ну штош, хотя бы видно, что не всё вайбкодят ребята.
 Что-то даже пишут сами, руками.
 
-Welcome to the tea**n**, folks. 😁
+Welcome to the tea**n**, folks. <span class="ce" data-ce="36894152b41f.webm">😁</span>
 
 ![](photo_155%4031-07-2026_15-04-36.jpg)
 

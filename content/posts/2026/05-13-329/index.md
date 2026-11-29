@@ -16,7 +16,7 @@ telegram_url: "https://t.me/makebreakreflect/329"
 Не успели донести ещё до продакшна изменения-фиксы, так уже третья проблема прилетела.
 - <https://github.com/v12-security/pocs/tree/main/fragnesia>
 
-Какой ад, если честно 🤦‍♂️🤦‍♂️🤦‍♂️
+Какой ад, если честно <span class="ce" data-ce="3dbd044f9abd.webm">🤦‍♂️</span><span class="ce" data-ce="3dbd044f9abd.webm">🤦‍♂️</span><span class="ce" data-ce="3dbd044f9abd.webm">🤦‍♂️</span>
 
 Чот всё как-то проклято с этими LPE.
 Ведь точно не последняя будет с такой-то волной интереса и доступностью AI агентов и ассистентов.

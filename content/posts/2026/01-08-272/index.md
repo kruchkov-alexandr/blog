@@ -15,7 +15,7 @@ Legacy страницы типа /welcome, /login-start, /login-end пока н�
 А всё остальное - на свежий `app-v2`.
 По сути частичная миграция на новое приложение, не ломая старое.
 
-Казалось бы, что может пойти не так? 😁
+Казалось бы, что может пойти не так? <span class="ce" data-ce="36894152b41f.webm">😁</span>
 
 Задача звучит просто:
 -` /* `      \> новый bucket (app-v2)
@@ -39,7 +39,7 @@ Apply. Жду. Готово.
 ```
 
 
-Чо. 🤡
+Чо. <span class="ce" data-ce="0f591c09cfcf.webp">🤡</span>
 
 Первая мысль - кэш CloudFront. Делаю *invalidation*. Жду. Проверяю.
 Та же херня.
@@ -97,7 +97,7 @@ curl -s "https://stage-app.example.com/welcome" | head -20
 JS файлы возвращают HTML вместо JavaScript. 
 Браузер пытается выполнить HTML как JavaScript. 
 Приложение падает с "Server Error".
-Сука. 😁
+Сука. <span class="ce" data-ce="36894152b41f.webm">😁</span>
 
 Проверяю напрямую S3:
 
@@ -141,4 +141,4 @@ CloudFront отдаёт HTML. И `x-cache: Error from cloudfront.` Красот�
 12. CloudFront custom\_error\_response \> /index.html
 13. Браузер получает index.html (HTML) вместо JavaScript
 14. JavaScript парсер: "че за херня, это не JS"
-15. Приложение: "Server Error"🐒
+15. Приложение: "Server Error"<span class="ce" data-ce="61bd70b3542a.webm">🐒</span>

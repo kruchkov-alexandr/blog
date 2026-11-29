@@ -21,7 +21,7 @@ telegram_url: "https://t.me/makebreakreflect/177"
 Всё ок.
 
 Ладно. Гугл, реддит, QA Azure, нейронки.
-Внезапно(!) обнаружили, что с 31 июля 2025 года multitenancy bot депрекейтед. 🤡
+Внезапно(!) обнаружили, что с 31 июля 2025 года multitenancy bot депрекейтед. <span class="ce" data-ce="0f591c09cfcf.webp">🤡</span>
 Ни уведомлений, ни анонса, ни писем, ни RSS, ни уведомлений в Azure console.
 Ни-че-го ни-как и ни-где. 
 

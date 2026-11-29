@@ -10,7 +10,7 @@ telegram_url: "https://t.me/makebreakreflect/392"
 
 Позиция простая: либо приходите сами, либо сами нажимайте "разрешить" своим ботам и идите по своим делам.
 
-Всю жизнь мечтал работать **швейцаром у ботов** в Zoom/Teams/Google Meet 🙂
+Всю жизнь мечтал работать **швейцаром у ботов** в Zoom/Teams/Google Meet <span class="ce" data-ce="4ba0ed45fcc8.webm">🙂</span>
 
 <span class="spoiler">На самом деле бесит пздц.</span>
 

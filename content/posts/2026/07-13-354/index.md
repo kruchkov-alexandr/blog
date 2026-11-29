@@ -10,7 +10,7 @@ telegram_url: "https://t.me/makebreakreflect/354"
 [\#aws](../../../tags/aws/) [\#azure](../../../tags/azure/)
 
 Синергия близко.    
-☑️»☁️
+<span class="ce" data-ce="2e908455c87a.webp">☑️</span>»<span class="ce" data-ce="69e1780be1cd.webp">☁️</span>
 
 <https://aws.amazon.com/about-aws/whats-new/2026/06/aws-security-hub-supports-monitoring-microsoft-azure/>
 
@@ -23,7 +23,7 @@ SH сам находит эти ресурсы, гоняет их по CIS Bench
 То есть findings по AWS и Azure - <u>в одной консоли</u>, <u>в одном формате</u>!
 Нечто невероятное как по мне.
 
-Из минусов - не работает в ОАЭ ❔, Бахрейне и Новой Зеландии, ну да не в первый раз с региональными огрызками сталкиваемся.
+Из минусов - не работает в ОАЭ <span class="ce" data-ce="f8f959737d09.webp">❔</span>, Бахрейне и Новой Зеландии, ну да не в первый раз с региональными огрызками сталкиваемся.
 
 Так же у них появился новый функционал.
 <https://aws.amazon.com/about-aws/whats-new/2026/07/aws-security-hub-network-scanning/>

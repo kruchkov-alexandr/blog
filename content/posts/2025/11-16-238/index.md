@@ -11,7 +11,7 @@ telegram_url: "https://t.me/makebreakreflect/238"
 
 Так  какого рожна сломалось именно после обновления?
 Вот тут самое вкусное.
-Разработчики изменили не приложение, а `Dockerfile`🤡:
+Разработчики изменили не приложение, а `Dockerfile`<span class="ce" data-ce="0f591c09cfcf.webp">🤡</span>:
 
 ```docker
 USER 1001

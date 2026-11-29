@@ -29,7 +29,7 @@ telegram_url: "https://t.me/makebreakreflect/179"
 
 У меня очень плохо с многими областями в айти.
 Чуток почитал про фреймворки, воип, сип и многое другое с голосом
-Ну как почитал - спросил нейронку "*все про войс за 7 абзацев*". 😁
+Ну как почитал - спросил нейронку "*все про войс за 7 абзацев*". <span class="ce" data-ce="36894152b41f.webm">😁</span>
 Да не, вру, я многое про войс и так знал.
 
 Ладно, спрашиваю у чатике кубера, набрасывая этой дичью.
@@ -46,7 +46,7 @@ telegram_url: "https://t.me/makebreakreflect/179"
 
 > During an upgrade deployment, older pods will need to be terminated. This could be extremely disruptive if there are active sessions running on those pods. LiveKit handles this by allowing that instance to drain prior to shutting down.
 
-И самое сладкое ❤️
+И самое сладкое <span class="ce" data-ce="a3b3c3e2b264.webm">❤️</span>
 
 ```
 We also set terminationGracePeriodSeconds to 5 hours in the helm chart, ensuring Kubernetes gives sufficient time for the pod to gracefully shut down.
@@ -55,6 +55,6 @@ We also set terminationGracePeriodSeconds to 5 hours in the helm chart, ensuring
 
 Ставим таску на on-hold, отписываем это как *временное* решение и трекаем время за траблшутинг.
 
-Какие времена, такой софт и такие решения... 😀
+Какие времена, такой софт и такие решения... <span class="ce" data-ce="4a4bfebddf3c.webp">😀</span>
 
 ![](photo_87%4007-08-2025_19-37-46.jpg)

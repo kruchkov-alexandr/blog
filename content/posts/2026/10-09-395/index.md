@@ -12,7 +12,7 @@ telegram_url: "https://t.me/makebreakreflect/395"
 2016 год.
 `AWS re:Invent`. Под музыку прямо на сцену въезжает фура.
 Это AWS Snowmobile: контейнер на 100 петабайт с охраной и GPS.
-Зал аплодирует 😲😮😮. 
+Зал аплодирует <span class="ce" data-ce="0c5d84bcd5e2.json">😲</span><span class="ce" data-ce="242eb9397e2c.json">😮</span><span class="ce" data-ce="bafdd61356ad.json">😮</span>. 
 Никто не понимает, зачем это нужно, но все снимают на телефон.
 
 2024 год.
@@ -35,12 +35,12 @@ telegram_url: "https://t.me/makebreakreflect/395"
 Рулит ИИ-агент со своим роем сабагентов. 
 Каждые 50 миль он спрашивает: 
 - "Продолжить? (y/n)". 
-Охранник в кабине жмёт Y 🤪.
+Охранник в кабине жмёт Y <span class="ce" data-ce="70b416270a15.webm">🤪</span>.
 
 За грузовиком летят дроны. Чьи - никто уже не помнит.
 Дронов сбивают беспилотные Waymo, впервые в истории никому не перегородив дорогу. Роботы Unitree забрасывают остальных сетками.
 Кто согласовал эту поддержку, неизвестно. 
-Кажется, просто чёт так навайбкодилось 🤷.
+Кажется, просто чёт так навайбкодилось <span class="ce" data-ce="b4e72663f1df.webp">🤷</span>.
 
 Ночью помятый и в подпалинах грузовик с гирляндой на кабине въезжает в резервный дата-центр.
 Играет "Праздник к нам приходит" из рекламы Кока-Колы.
@@ -58,7 +58,7 @@ telegram_url: "https://t.me/makebreakreflect/395"
 [The Chemical Brothers - Go](https://www.youtube.com/watch?v=LO2RPDZkY88) прямо на сцену въезжает фура. С шипами.
 На борту надпись 
 <strong>"Snowmobile AI. Now with AI agents. AI!".</strong>
-Зал аплодирует 😲😮😮.
+Зал аплодирует <span class="ce" data-ce="0c5d84bcd5e2.json">😲</span><span class="ce" data-ce="242eb9397e2c.json">😮</span><span class="ce" data-ce="bafdd61356ad.json">😮</span>.
 Никто не понимает, зачем там агенты, но все снимают на телефон.
 
 ![](photo_173%4009-10-2026_12-00-34.jpg)

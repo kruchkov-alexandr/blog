@@ -15,6 +15,6 @@ telegram_url: "https://t.me/makebreakreflect/136"
 Лишь бы ничего не напоминало о работе. Забыть обо всём.
 
 <u>Улица:</u>
-Ага, ну давай 🤣
+Ага, ну давай <span class="ce" data-ce="07b5091bc646.webp">🤣</span>
 
 ![](photo_65%4030-05-2025_21-57-59.jpg)

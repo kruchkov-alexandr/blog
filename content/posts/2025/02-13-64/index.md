@@ -66,10 +66,10 @@ resource "aws_elasticache_replication_group" "this" {
 
 4) Так, сообщение от Redis(ElastiCache) короткое и удобно читать в слаке, а вот через лямбду некрасивое и много лишней метаданных, давайте порежем лямбду... 
 
-<em>oh wait,</em> а час и закончился, сдаём как есть🤣.
+<em>oh wait,</em> а час и закончился, сдаём как есть<span class="ce" data-ce="b827b25d6e1a.webm">🤣</span>.
 
 Кому хочется красоты и лаконичности, тот знает прайс.
 
-5) Не забываем напомнить заказчику не мьютить сразу новый слак канал `#aws-backup-daily-notifications` 😁
+5) Не забываем напомнить заказчику не мьютить сразу новый слак канал `#aws-backup-daily-notifications` <span class="ce" data-ce="36894152b41f.webm">😁</span>
 
 [\#aws](../../../tags/aws/)

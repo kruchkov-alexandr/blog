@@ -41,7 +41,7 @@ telegram_url: "https://t.me/makebreakreflect/407"
 Овнер (у других прав нет) пишет в чате:
 `Show me the two secure secret cards for AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY.`
 Затем вводит в специальные поля в чате секретные данные и ..
-.. и всё 😬
+.. и всё <span class="ce" data-ce="2b82b0b23a63.webm">😬</span>
 
 Такое же для ажура
 `Show me the three secure secret cards for AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET`
@@ -51,7 +51,7 @@ telegram_url: "https://t.me/makebreakreflect/407"
 `"Using the stored Azure credentials, list the subscriptions you can see and show month-to-date cost for PUPA and LUPA subscriptions by service".`
 
 Никакой архитектуры, никакого гита (ну кроме ролей и пермишнов).
-Никакого девопс инженера😁
+Никакого девопс инженера<span class="ce" data-ce="36894152b41f.webm">😁</span>
 
 Открытые для меня вопросы:
   <em>- кто отвечает за сохранность секретов?
@@ -64,7 +64,7 @@ telegram_url: "https://t.me/makebreakreflect/407"
 
 Вероятно это наше будущее.
 Немного страшно, но оно реально работает и весьма легко настраивается даже обычным человеком.
-Правда тут была верификация процесса через меня-знакомого, но смогли бы в итоге сделать и без меня и за бесплатно 😬
+Правда тут была верификация процесса через меня-знакомого, но смогли бы в итоге сделать и без меня и за бесплатно <span class="ce" data-ce="2b82b0b23a63.webm">😬</span>
 
 
 > Мы годами строили least privilege, ротацию и аудит. 

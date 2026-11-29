@@ -11,8 +11,8 @@ telegram_url: "https://t.me/makebreakreflect/377"
 
 Ну-да, ну-да.
 Это так и работает, ага.
-Больше ничего не надо вводить.🥴
+Больше ничего не надо вводить.<span class="ce" data-ce="16ef56bd596f.webp">🥴</span>
 
-Похоже и правда пора в отпуск.🤡
+Похоже и правда пора в отпуск.<span class="ce" data-ce="0f591c09cfcf.webp">🤡</span>
 
 ![](photo_161%4002-09-2026_10-52-26.jpg)

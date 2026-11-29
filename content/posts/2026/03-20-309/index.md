@@ -16,4 +16,4 @@ telegram_url: "https://t.me/makebreakreflect/309"
 Классный ивент.
 Примите, пожалуйста, и распишитесь.
 
-Я просто сгораю со стыда.😦
+Я просто сгораю со стыда.<span class="ce" data-ce="825ac6e53886.webm">😦</span>

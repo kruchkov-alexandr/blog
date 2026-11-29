@@ -88,4 +88,4 @@ bash-5.1# cat /proc/sys/net/netfilter/nf_conntrack_tcp_timeout_time_wait
 Выкатываем и фикс на прод, пятисоток больше нет, кастомеры довольны.
 Белиссимо!
 
-Не дай вселенная вам такое дебажить.😭
+Не дай вселенная вам такое дебажить.<span class="ce" data-ce="4be539f7ac4b.webm">😭</span>

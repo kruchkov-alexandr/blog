@@ -10,7 +10,7 @@ telegram_url: "https://t.me/makebreakreflect/169"
 [\#azure](../../../tags/azure/) [\#docker](../../../tags/docker/) [\#opersource](../../../tags/opersource/)
 
 В последствии оказалось, что это было на 100% верное решение, потому что у библиотек выходило ещё пару багов и были проблемы другие, а так менеджить свой докерфайл это удобнее, потому что можно добавлять свои библиотеки.
-Например штатно ни в одной из версий SuperSet не хватает `psycopg2` 🐒
+Например штатно ни в одной из версий SuperSet не хватает `psycopg2` <span class="ce" data-ce="61bd70b3542a.webm">🐒</span>
 Да, это можно добавить в `bootstrap`, но потом мы захотели включить алертинг, а это подтянуло ещё и `selenium` `webdriver` и многое многое другое. 
 <https://superset.apache.org/docs/configuration/alerts-reports/>
 Удобнее в форке держать и это ок.

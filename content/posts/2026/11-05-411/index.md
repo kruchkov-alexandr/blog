@@ -25,4 +25,4 @@ Key-only юзеры, LDAP-юзеры и root на некоторых образ�
 - 2016: OpenSSH добавляет fake-salt против перебора юзеров
 - 2019–2022: Alpine меняет блокировку root
 
-И "\*", который "никогда ни с чем не совпадёт", внезапно совпадает 🤣🤣🤣🤣🤣
+И "\*", который "никогда ни с чем не совпадёт", внезапно совпадает <span class="ce" data-ce="3ef3d115514b.webm">🤣</span><span class="ce" data-ce="3ef3d115514b.webm">🤣</span><span class="ce" data-ce="3ef3d115514b.webm">🤣</span><span class="ce" data-ce="3ef3d115514b.webm">🤣</span><span class="ce" data-ce="3ef3d115514b.webm">🤣</span>

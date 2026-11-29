@@ -38,7 +38,7 @@ _acme-challenge.domain.com. 297 IN TXT "blabla"
 
 Гугл, изучение админки CloudFlare приводят меня в и к документации.
 
-❗️Дефолтное поведение Cloudflare при покупке домена включает Universal SSL/Edge Certificate.
+<span class="ce" data-ce="6a4637ea52c2.json">❗️</span>Дефолтное поведение Cloudflare при покупке домена включает Universal SSL/Edge Certificate.
 Cloudflare автоматически выписывает вайлдкард сертификат на 3 месяца.
 Для подтверждения владения Cloudflare сам автоматически создает собственные TXT-записи с префиксом \_acme-challenge.\*.<u> Эти TXT записи не отображаются в стандартном интерфейсе DNS-записей Cloudflare</u>.
 Их наличие можно подтвердить только через внешний DNS-запрос, например dig.

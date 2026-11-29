@@ -60,7 +60,7 @@ kubectl logs -n kube-system daemonset/fluent-bit --since=30m
 несколько месяцев назад мигрировали с filebeat на fluent-bit.
 Индексный <u>префикс</u> поменяли.
 Ну там было нечто типа `eks-filebeat-*` на `eks-fluentbit-*`, не помню уже.
-А retention policy, как это обычно бывает в суровой реальности, осталась смотреть на старое имя индекса ☔️.
+А retention policy, как это обычно бывает в суровой реальности, осталась смотреть на старое имя индекса <span class="ce" data-ce="f165ab0479f8.webm">☔️</span>.
 
 Итог:
 - новые индексы копились

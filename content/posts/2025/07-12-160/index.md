@@ -40,7 +40,7 @@ helm package helm-chart
 Они могут в values файлах своих репозиториев при использовании нашего общего чарта допустить ошибку.
 Ну так бывает, все ошибаются.
 Могут написать "true" вместо true, могут не там сделать indent или вообще половину indent(1/3).
-Которые при любых проблемах обвиняют девопсов 😮🫵😮.
+Которые при любых проблемах обвиняют девопсов <span class="ce" data-ce="242eb9397e2c.json">😮</span><span class="ce" data-ce="51dd2c0bbf7c.json">🫵</span><span class="ce" data-ce="bafdd61356ad.json">😮</span>.
 Как быть тут?
 
 На помощь мне приходит `schema validation`.
@@ -57,9 +57,9 @@ git clone git@github.com:cloudnative-pg/charts.git
 
 Затем мне надо написать схему.
 Буду ли я просить нейронки? 
-👎Да пошли они в хер, с ними голова вообще перестала работать.🐒
+<span class="ce" data-ce="a6acc2e644c9.webm">👎</span>Да пошли они в хер, с ними голова вообще перестала работать.<span class="ce" data-ce="61bd70b3542a.webm">🐒</span>
 Буду ли я сам писать схему? 
-Да щас 🤣.
+Да щас <span class="ce" data-ce="b827b25d6e1a.webm">🤣</span>.
 
 Иду в awesome helm репу, ищу есть ли чего у нас там для скима валидейшн.
 <https://github.com/cdwv/awesome-helm> 

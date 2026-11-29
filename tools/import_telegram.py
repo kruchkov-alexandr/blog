@@ -10,6 +10,9 @@ next to it. Existing posts are skipped unless --force is given, so manual edits
 in the repo are not overwritten by a re-import.
 """
 import argparse
+import gzip
+import hashlib
+import html
 import json
 import re
 import shutil
@@ -22,6 +25,27 @@ ALBUM_WINDOW_SEC = 2  # album items share (almost) the same timestamp
 TITLE_MAX = 80
 VIDEO_TYPES = {"video_file", "animation", "video_message"}
 AUDIO_TYPES = {"voice_message", "audio_file"}
+
+# Custom (Premium) emoji: files are copied once into static/emoji/<hash>.<ext>
+# and referenced from posts; the standard emoji stays as the fallback text.
+EMOJI = {"export": None, "static": None}
+
+
+def custom_emoji(fallback: str, document_id: str) -> str:
+    src = EMOJI["export"] / document_id if EMOJI["export"] and document_id else None
+    if not src or not src.is_file():
+        return escape_md(fallback)
+    data = src.read_bytes()
+    ext = src.suffix.lower()
+    if ext == ".tgs":  # gzipped Lottie JSON; store it unpacked for lottie-web
+        data, ext = gzip.decompress(data), ".json"
+    name = hashlib.sha1(data).hexdigest()[:12] + ext
+    dst = EMOJI["static"] / "emoji" / name
+    if not dst.exists():
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes(data)
+    return f'<span class="ce" data-ce="{name}">{html.escape(fallback)}</span>'
+
 
 MD_SPECIAL = re.compile(r"([\\`*_\[\]<>])")
 
@@ -81,6 +105,8 @@ def entity_to_md(ent: dict) -> str:
 
     if etype == "hashtag":
         return tag_link(raw)
+    if etype == "custom_emoji":
+        return custom_emoji(raw, ent.get("document_id", ""))
     text = escape_md(raw)
     if etype == "bold":
         return wrap(text, "**")
@@ -153,6 +179,8 @@ def rich_inline(node) -> str:
         return f'<span class="spoiler">{rich_inline(inner)}</span>'
     if t == "hashtag":
         return tag_link(rich_plain(inner))
+    if t == "custom_emoji":
+        return custom_emoji(rich_plain(inner), node.get("document_id", ""))
     # custom_emoji, mention, ... -> just the text
     return escape_md(inner) if isinstance(inner, str) else rich_inline(inner)
 
@@ -354,6 +382,7 @@ def main() -> int:
     ap.add_argument("--export", required=True, type=Path, help="Telegram export dir (contains result.json)")
     ap.add_argument("--channel", default="", help="public channel username, for t.me links")
     ap.add_argument("--out", default="content/posts", type=Path)
+    ap.add_argument("--static", default="static", type=Path, help="Hugo static dir (custom emoji go to <static>/emoji)")
     ap.add_argument("--force", action="store_true", help="overwrite posts that already exist")
     args = ap.parse_args()
 
@@ -362,6 +391,7 @@ def main() -> int:
         print(f"error: {result} not found", file=sys.stderr)
         return 1
     data = json.loads(result.read_text(encoding="utf-8"))
+    EMOJI["export"], EMOJI["static"] = args.export.expanduser(), args.static
     messages = [m for m in data.get("messages", []) if m.get("type") == "message"]
 
     stats = {"written": 0, "skipped": 0, "empty": 0, "missing_media": 0}

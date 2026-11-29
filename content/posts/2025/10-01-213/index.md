@@ -10,6 +10,6 @@ If you upgraded to macOS Tahoe and it feels **super slow**, you can disable tran
 
 My mac had been terrible since I upgraded, but after doing this it improved a lot.
 
-Why did I even update the fckng OS?😭
+Why did I even update the fckng OS?<span class="ce" data-ce="4be539f7ac4b.webm">😭</span>
 
 ![](photo_97%4001-10-2025_16-53-39.jpg)

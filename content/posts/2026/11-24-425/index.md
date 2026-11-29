@@ -17,11 +17,11 @@ telegram_url: "https://t.me/makebreakreflect/425"
 Что с ним не так:
 - Настройки кнопок и профили слетают после обновлений. Д<u>аже с выключенным автоапдейтом </u><u>🤨</u>
 - Драйвер для мышки жрёт память. А ещё в него зачем-то встроили AI-ассистента с ChatGPT. В драйвер. Мышки. Soooooqa.
-- Требует аккаунт и облако, при этом каждые несколько дней разлогинивает 🥲
+- Требует аккаунт и облако, при этом каждые несколько дней разлогинивает <span class="ce" data-ce="77edcd0d4d44.webm">🥲</span>
 - Его даже не удалить нормально, после удаления остаются хвосты, на реддите в r/MacOS есть отдельные гайды "как снести полностью".
 
 Замена:
-- <https://github.com/AprilNEA/OpenLogi>  ❤️❤️❤️
+- <https://github.com/AprilNEA/OpenLogi>  <span class="ce" data-ce="cc2bd053fe1b.webm">❤️</span><span class="ce" data-ce="cc2bd053fe1b.webm">❤️</span><span class="ce" data-ce="cc2bd053fe1b.webm">❤️</span>
 
 `OpenLogi` нативная, без облака, без телеметрии и аккаунтов<span class="spoiler">, на Rust</span>. 
 Кнопки, DPI, SmartShift - всё на месте.
@@ -29,7 +29,7 @@ telegram_url: "https://t.me/makebreakreflect/425"
 
 Ещё из моих последних замен:
 - Postman -\> Bruno <https://github.com/usebruno/bruno>
-- Docker Desktop -\> Colima <https://github.com/abiosoft/colima> ❤️❤️❤️
+- Docker Desktop -\> Colima <https://github.com/abiosoft/colima> <span class="ce" data-ce="cc2bd053fe1b.webm">❤️</span><span class="ce" data-ce="cc2bd053fe1b.webm">❤️</span><span class="ce" data-ce="cc2bd053fe1b.webm">❤️</span>
 - CleanMyMac -\> Mole <https://github.com/tw93/Mole>
 
 Мышки у Logitech - ок (не отличные, кстати). 
