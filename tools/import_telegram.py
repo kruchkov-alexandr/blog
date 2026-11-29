@@ -377,6 +377,33 @@ def render_post(post: dict, export_dir: Path, bundle: Path, channel: str, stats:
     return "\n".join(fm) + "\n\n" + "\n\n".join(body_parts) + "\n"
 
 
+SOURCE_DROP = {"reactions", "from", "from_id"}
+
+
+def bundle_dir(out: Path, main_msg: dict) -> Path:
+    date = datetime.fromisoformat(main_msg["date"])
+    return out / f"{date:%Y}" / f"{date:%m-%d}-{main_msg['id']}"
+
+
+def write_post(post: dict, export_dir: Path, out: Path, channel: str, stats: dict, force: bool) -> str:
+    """Render one post into its bundle. Returns 'written', 'skipped' or 'empty'.
+
+    The source messages are kept next to the post (source.json, media paths
+    relative to the export), so a later edit can be re-rendered in full.
+    """
+    if not any(plain_text(m).strip() or media_of(m) or m.get("rich_message") for m in post["msgs"]):
+        return "empty"  # polls, stickers-only, etc.
+    bundle = bundle_dir(out, main_msg_of(post))
+    index = bundle / "index.md"
+    if index.exists() and not force:
+        return "skipped"
+    bundle.mkdir(parents=True, exist_ok=True)
+    index.write_text(render_post(post, export_dir, bundle, channel, stats), encoding="utf-8")
+    source = [{k: v for k, v in m.items() if k not in SOURCE_DROP} for m in post["msgs"]]
+    (bundle / "source.json").write_text(json.dumps(source, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return "written"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--export", required=True, type=Path, help="Telegram export dir (contains result.json)")
@@ -396,22 +423,7 @@ def main() -> int:
 
     stats = {"written": 0, "skipped": 0, "empty": 0, "missing_media": 0}
     for post in group_albums(messages):
-        main_msg = main_msg_of(post)
-        if not any(plain_text(m).strip() or media_of(m) or m.get("rich_message") for m in post["msgs"]):
-            stats["empty"] += 1  # polls, stickers-only, etc.
-            continue
-        date = datetime.fromisoformat(main_msg["date"])
-        bundle = args.out / f"{date:%Y}" / f"{date:%m-%d}-{main_msg['id']}"
-        index = bundle / "index.md"
-        if index.exists() and not args.force:
-            stats["skipped"] += 1
-            continue
-        bundle.mkdir(parents=True, exist_ok=True)
-        index.write_text(
-            render_post(post, args.export.expanduser(), bundle, args.channel, stats),
-            encoding="utf-8",
-        )
-        stats["written"] += 1
+        stats[write_post(post, args.export.expanduser(), args.out, args.channel, stats, args.force)] += 1
 
     print(
         f"channel: {data.get('name', '?')} | written {stats['written']}, "

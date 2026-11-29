@@ -1,0 +1,50 @@
+[
+ {
+  "id": 6,
+  "type": "message",
+  "date": "2024-12-20T18:26:11",
+  "date_unixtime": "1734715571",
+  "edited": "2024-12-21T15:40:55",
+  "edited_unixtime": "1734792055",
+  "text": [
+   {
+    "type": "italic",
+    "text": "Комментарии стоит писать так, чтобы любой участник команды понимал что в конфиге, что это за код  и почему такие цифры (с) "
+   },
+   "\n\n",
+   {
+    "type": "pre",
+    "text": "# Node: 32Gi RAM total (100%)\n#\n# Memory allocation and thresholds visualization:\n#\n# Memory (Gi)     % of total\n# 32.00 (100%) ┌──────────────────────────────────────────────┐\n#              │                                              │\n# 30.13 (94.2%)│               Safe working zone              │ ← Allocatable: 30.13Gi (32 - 1 - 0.87)\n#              │                 (26.93Gi)                    │\n#              │                 (84.2%)                      │\n# 20.00 (62.5%)│                                              │\n#              │                                              │\n#              │                                              │\n# 10.00 (31.3%)│                                              │\n#              │                                              │\n#  3.20 (10.0%)│- - - - - - - - - - - - - - - - - - - - - - │ ← Soft eviction starts (10% of total)\n#              │           Soft eviction zone                 │ ← 30s grace period\n#  1.00 (3.1%) │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│ ← Hard eviction starts\n#              │           Hard eviction zone                 │\n# 0.00 (0%)    └──────────────────────────────────────────────┘ ← Node is \"not ready\" and \"dead\" (memory pressure)\n#\n# Reserved (total 1.87Gi, 5.8%):\n# - system-reserved: 1Gi (3.1%) - OS & system daemons\n# - kube-reserved: 893Mi ≈ 0.87Gi (2.7%) - k8s components\n#\n# Working ranges:\n# - 30.13Gi - 3.2Gi:  Safe working zone (26.93Gi, 84.2% usable)\n# - 3.2Gi - 1Gi:      Soft eviction zone (2.2Gi, 6.9%)\n# - <1Gi (3.1%):      Hard eviction zone (immediate pod killing)\n\n# https://github.com/bottlerocket-os/bottlerocket/blob/develop/README.md#description-of-settings\n[settings.kubernetes]\napi-server = \"${endpoint}\"\ncluster-certificate = \"${cluster_auth_base64}\"\ncluster-name = \"${cluster_name}\"\npod-pids-limit = 1024\nimage-gc-high-threshold-percent = 85\nimage-gc-low-threshold-percent = 80\ncontainer-log-max-files = 50\ncontainer-log-max-size = \"100Mi\"\n\n[settings.kubernetes.system-reserved]\ncpu = \"200m\"\nephemeral-storage = \"1Gi\"\nmemory = \"1Gi\"\n\n[settings.kubernetes.kube-reserved]\n# memory_to_reserve = max_num_pods * 11 + 255\n# memory_to_reserve = 58 * 11 + 255 = 638 + 255 = 893 MiB\nmemory = \"893Mi\"\n\n[settings.kernel]\nlockdown = \"integrity\"\n\n[settings.host-containers.admin]\nenabled = ${enable_admin_container}\n\n[settings.host-containers.control]\nenabled = ${enable_control_container}\n\n[settings.kubernetes.eviction-hard]\n\"memory.available\" = \"1Gi\"\n\"nodefs.available\" = \"20%\"\n\"nodefs.inodesFree\" = \"5%\"\n\"imagefs.available\" = \"15%\"\n\n[settings.kubernetes.eviction-soft]\n\"memory.available\" = \"10%\"\n\n[settings.kubernetes.eviction-soft-grace-period]\n\"memory.available\" = \"30s\"",
+    "language": "toml"
+   },
+   "\nТут, конечно же с телефона полная херня, но с ПК клиента все отлично.\n\n",
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "italic",
+    "text": "Комментарии стоит писать так, чтобы любой участник команды понимал что в конфиге, что это за код  и почему такие цифры (с) "
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "pre",
+    "text": "# Node: 32Gi RAM total (100%)\n#\n# Memory allocation and thresholds visualization:\n#\n# Memory (Gi)     % of total\n# 32.00 (100%) ┌──────────────────────────────────────────────┐\n#              │                                              │\n# 30.13 (94.2%)│               Safe working zone              │ ← Allocatable: 30.13Gi (32 - 1 - 0.87)\n#              │                 (26.93Gi)                    │\n#              │                 (84.2%)                      │\n# 20.00 (62.5%)│                                              │\n#              │                                              │\n#              │                                              │\n# 10.00 (31.3%)│                                              │\n#              │                                              │\n#  3.20 (10.0%)│- - - - - - - - - - - - - - - - - - - - - - │ ← Soft eviction starts (10% of total)\n#              │           Soft eviction zone                 │ ← 30s grace period\n#  1.00 (3.1%) │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│ ← Hard eviction starts\n#              │           Hard eviction zone                 │\n# 0.00 (0%)    └──────────────────────────────────────────────┘ ← Node is \"not ready\" and \"dead\" (memory pressure)\n#\n# Reserved (total 1.87Gi, 5.8%):\n# - system-reserved: 1Gi (3.1%) - OS & system daemons\n# - kube-reserved: 893Mi ≈ 0.87Gi (2.7%) - k8s components\n#\n# Working ranges:\n# - 30.13Gi - 3.2Gi:  Safe working zone (26.93Gi, 84.2% usable)\n# - 3.2Gi - 1Gi:      Soft eviction zone (2.2Gi, 6.9%)\n# - <1Gi (3.1%):      Hard eviction zone (immediate pod killing)\n\n# https://github.com/bottlerocket-os/bottlerocket/blob/develop/README.md#description-of-settings\n[settings.kubernetes]\napi-server = \"${endpoint}\"\ncluster-certificate = \"${cluster_auth_base64}\"\ncluster-name = \"${cluster_name}\"\npod-pids-limit = 1024\nimage-gc-high-threshold-percent = 85\nimage-gc-low-threshold-percent = 80\ncontainer-log-max-files = 50\ncontainer-log-max-size = \"100Mi\"\n\n[settings.kubernetes.system-reserved]\ncpu = \"200m\"\nephemeral-storage = \"1Gi\"\nmemory = \"1Gi\"\n\n[settings.kubernetes.kube-reserved]\n# memory_to_reserve = max_num_pods * 11 + 255\n# memory_to_reserve = 58 * 11 + 255 = 638 + 255 = 893 MiB\nmemory = \"893Mi\"\n\n[settings.kernel]\nlockdown = \"integrity\"\n\n[settings.host-containers.admin]\nenabled = ${enable_admin_container}\n\n[settings.host-containers.control]\nenabled = ${enable_control_container}\n\n[settings.kubernetes.eviction-hard]\n\"memory.available\" = \"1Gi\"\n\"nodefs.available\" = \"20%\"\n\"nodefs.inodesFree\" = \"5%\"\n\"imagefs.available\" = \"15%\"\n\n[settings.kubernetes.eviction-soft]\n\"memory.available\" = \"10%\"\n\n[settings.kubernetes.eviction-soft-grace-period]\n\"memory.available\" = \"30s\"",
+    "language": "toml"
+   },
+   {
+    "type": "plain",
+    "text": "\nТут, конечно же с телефона полная херня, но с ПК клиента все отлично.\n\n"
+   },
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   }
+  ]
+ }
+]

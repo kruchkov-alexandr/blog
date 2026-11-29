@@ -1,0 +1,48 @@
+[
+ {
+  "id": 182,
+  "type": "message",
+  "date": "2025-08-12T15:06:00",
+  "date_unixtime": "1755003960",
+  "edited": "2025-08-12T15:07:09",
+  "edited_unixtime": "1755004029",
+  "photo": "photos/photo_88@12-08-2025_15-06-00.jpg",
+  "photo_file_size": 26023,
+  "width": 377,
+  "height": 327,
+  "text": [
+   "Tell me this is a joke. Please. ",
+   {
+    "type": "custom_emoji",
+    "text": "😢",
+    "document_id": "video_files/sticker (17).webm"
+   },
+   "\n\n",
+   {
+    "type": "pre",
+    "text": "awk -F'@' '/^is-/ {print $1}' yarn.lock | sort -u\n\nis-alphabetical\nis-alphanumerical\nis-arguments\nis-array-buffer\nis-arrayish\nis-async-function\nis-bigint\nis-binary-path\nis-boolean-object\nis-buffer\nis-bun-module\nis-callable\nis-ci\nis-core-module\nis-data-view\nis-date-object\nis-decimal\nis-docker\nis-extglob\nis-finalizationregistry\nis-fullwidth-code-point\nis-function\nis-generator-fn\nis-generator-function\nis-glob\nis-hexadecimal\nis-interactive\nis-lambda\nis-map\nis-node-process\nis-number\nis-number-object\nis-obj\nis-path-inside\nis-plain-obj\nis-potential-custom-element-name\nis-regex\nis-retina\nis-set\nis-shared-array-buffer\nis-stream\nis-string\nis-symbol\nis-typed-array\nis-unicode-supported\nis-weakmap\nis-weakref\nis-weakset\nis-wsl",
+    "language": "shell"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Tell me this is a joke. Please. "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😢",
+    "document_id": "video_files/sticker (17).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "pre",
+    "text": "awk -F'@' '/^is-/ {print $1}' yarn.lock | sort -u\n\nis-alphabetical\nis-alphanumerical\nis-arguments\nis-array-buffer\nis-arrayish\nis-async-function\nis-bigint\nis-binary-path\nis-boolean-object\nis-buffer\nis-bun-module\nis-callable\nis-ci\nis-core-module\nis-data-view\nis-date-object\nis-decimal\nis-docker\nis-extglob\nis-finalizationregistry\nis-fullwidth-code-point\nis-function\nis-generator-fn\nis-generator-function\nis-glob\nis-hexadecimal\nis-interactive\nis-lambda\nis-map\nis-node-process\nis-number\nis-number-object\nis-obj\nis-path-inside\nis-plain-obj\nis-potential-custom-element-name\nis-regex\nis-retina\nis-set\nis-shared-array-buffer\nis-stream\nis-string\nis-symbol\nis-typed-array\nis-unicode-supported\nis-weakmap\nis-weakref\nis-weakset\nis-wsl",
+    "language": "shell"
+   }
+  ]
+ }
+]

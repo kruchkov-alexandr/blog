@@ -1,0 +1,100 @@
+[
+ {
+  "id": 406,
+  "type": "message",
+  "date": "2026-10-30T09:34:32",
+  "date_unixtime": "1793349272",
+  "edited": "2026-10-30T09:34:56",
+  "edited_unixtime": "1793349296",
+  "photo": "photos/photo_180@30-10-2026_09-34-32.jpg",
+  "photo_file_size": 51877,
+  "width": 1024,
+  "height": 658,
+  "text": [
+   {
+    "type": "underline",
+    "text": "20"
+   },
+   " октября 2026\n",
+   {
+    "type": "blockquote",
+    "text": "The certificates have been blocked in Firefox and Chrome since the 17th of October, on Microsoft platforms since the 20th and on Apple products since the 22nd.",
+    "collapsed": false
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://emudhra.we-have-a-problem.com/"
+   },
+   "\n\n\n",
+   {
+    "type": "underline",
+    "text": "29"
+   },
+   " октября 2026\n",
+   {
+    "type": "blockquote",
+    "text": "For GitLab CE/EE, GitLab has removed trust for eight eMudhra intermediate CA certificates whose private keys have been compromised.",
+    "collapsed": false
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-5-3-released/"
+   },
+   "\n\n\nAI-first компания, ага"
+  ],
+  "text_entities": [
+   {
+    "type": "underline",
+    "text": "20"
+   },
+   {
+    "type": "plain",
+    "text": " октября 2026\n"
+   },
+   {
+    "type": "blockquote",
+    "text": "The certificates have been blocked in Firefox and Chrome since the 17th of October, on Microsoft platforms since the 20th and on Apple products since the 22nd.",
+    "collapsed": false
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://emudhra.we-have-a-problem.com/"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "29"
+   },
+   {
+    "type": "plain",
+    "text": " октября 2026\n"
+   },
+   {
+    "type": "blockquote",
+    "text": "For GitLab CE/EE, GitLab has removed trust for eight eMudhra intermediate CA certificates whose private keys have been compromised.",
+    "collapsed": false
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-5-3-released/"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n\nAI-first компания, ага"
+   }
+  ]
+ }
+]

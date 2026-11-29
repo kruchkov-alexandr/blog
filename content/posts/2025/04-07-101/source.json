@@ -1,0 +1,335 @@
+[
+ {
+  "id": 101,
+  "type": "message",
+  "date": "2025-04-07T18:56:22",
+  "date_unixtime": "1744044982",
+  "edited": "2025-04-07T19:00:27",
+  "edited_unixtime": "1744045227",
+  "photo": "photos/photo_42@07-04-2025_18-56-22.jpg",
+  "photo_file_size": 66704,
+  "width": 1280,
+  "height": 889,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#eks"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   "\nЗадача уровня ",
+   {
+    "type": "code",
+    "text": "junior+/middle-\n"
+   },
+   "\nНу вот подключил ты Karpenter/Cluster Autoscaler + ",
+   {
+    "type": "text_link",
+    "text": "SPOT",
+    "href": "https://aws.amazon.com/ec2/spot/"
+   },
+   " инстансы через разные node group.\nВсё даже работает, ты проверяешь в EKS web консоли.\n\n",
+   {
+    "type": "underline",
+    "text": "Задача"
+   },
+   ": как быстро и ",
+   {
+    "type": "underline",
+    "text": "удобно"
+   },
+   " понять когда/сколько у тебя ",
+   {
+    "type": "code",
+    "text": "on-demand"
+   },
+   " нод, а когда ",
+   {
+    "type": "code",
+    "text": "spot"
+   },
+   " нод?\nДля аналитики использования и вообще для удобства.\nПеребираешь все метрики и не видишь ничего сходу.\nА сходу их и нет.",
+   {
+    "type": "spoiler",
+    "text": " (а, ну или мне сейчас накидают горелых пирожков с гусятками в мою печурку в комментариях)"
+   },
+   "\nПрометей/VM не знает ничего про споты или не споты.\nА давайте мы сделаем всё сами.\n\nСперва в наших существующих нод группах вешаем лейблы \n",
+   {
+    "type": "pre",
+    "text": "resource \"aws_eks_node_group\" \"on-demand-group\" {\n...\n  labels = {\n    \"node-type\" = \"on-demand\"\n...\n  }\n...\n}\n\n\nresource \"aws_eks_node_group\" \"spot-group\" {\n...\n  labels = {\n    \"node-type\" = \"spot\"\n...\n  }\n...\n}",
+    "language": ""
+   },
+   "\nЗадеплоили, проверяем, есть ли лейблы\n",
+   {
+    "type": "pre",
+    "text": "kubectl get nodes -L node-role,node-type\n\nNAME                           STATUS   ROLES    AGE   VERSION               NODE-ROLE        NODE-TYPE\nip-10-1-123-114.ec2.internal   Ready    <none>   70d   v1.31.4-eks-aeac579   infrastructure   on-demand\nip-10-1-14-194.ec2.internal    Ready    <none>   42m   v1.31.6-eks-aad632c   applications     on-demand\nip-10-1-24-165.ec2.internal    Ready    <none>   52s   v1.31.6-eks-aad632c   applications     spot",
+    "language": ""
+   },
+   "\nВидим свои лейблы:\n- ",
+   {
+    "type": "code",
+    "text": "NODE-TYPE"
+   },
+   ", тип ноды - нам нужно как раз это\n- - spot\n- - on-demand\n\nОк, лейбл повесили, теперь ноды с разных нод-групп имеют лейбл, по которому мы определяем кто есть кто.\nА что же дальше? \n\nДальше нам нужно научить ",
+   {
+    "type": "italic",
+    "text": "\"какой-то\""
+   },
+   " компонент обсервабилити кубернетиса собирать его.\nУ нас есть метрика с именем ",
+   {
+    "type": "code",
+    "text": "kube_node_labels"
+   },
+   " от компонента ",
+   {
+    "type": "code",
+    "text": "kube-state-metrics"
+   },
+   "\nКомпонент",
+   {
+    "type": "code",
+    "text": " kube-state-metrics"
+   },
+   " вы можете ставить разными способами: от оператора, отдельный манифест, стак набор, да не важно.\nСмотрим в прометиусе/ВМ - метрика есть, но наших новых лейблов нет.\nКак бы вы его не ставили, добавьте в его конфиг такой параметр\n",
+   {
+    "type": "pre",
+    "text": "kube-state-metrics:\n...\n  extraArgs:\n    - --metric-labels-allowlist=nodes=[node-type,node-role]",
+    "language": ""
+   },
+   "\nТем самым, мы разрешаем ",
+   {
+    "type": "underline",
+    "text": "обогащать"
+   },
+   " метрику новыми лейблами из списка.\n",
+   {
+    "type": "italic",
+    "text": "* Звездочку писать не рекомендую - этим вы лишь будете занимать сильно больше лишнего места в хранилище прометиуса/викиторииметрикс."
+   },
+   "\nПрименяем, смотрим в графане - красота(скриншот).\n",
+   {
+    "type": "pre",
+    "text": "sum(kube_node_labels) by (label_node_type)",
+    "language": ""
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "Результат"
+   },
+   ": пару простых движений и у нас есть график в графане сколько каких нод у нас было в нужный момент времени.\nВидим график и понимаем \"",
+   {
+    "type": "italic",
+    "text": "ага, нам есть над чем работать, надо сделать тюнинг спот инстансов больше, чем он деманд, чтобы платить меньше"
+   },
+   "\", но об этом мы поговорим в следующий раз.\n\n",
+   {
+    "type": "italic",
+    "text": "* параметр extraArgs может отличаться синтаксисом вашего чарта, читайте документацию по тому способу, как вы ставили куб стейт метрикс."
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#eks"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": "\nЗадача уровня "
+   },
+   {
+    "type": "code",
+    "text": "junior+/middle-\n"
+   },
+   {
+    "type": "plain",
+    "text": "\nНу вот подключил ты Karpenter/Cluster Autoscaler + "
+   },
+   {
+    "type": "text_link",
+    "text": "SPOT",
+    "href": "https://aws.amazon.com/ec2/spot/"
+   },
+   {
+    "type": "plain",
+    "text": " инстансы через разные node group.\nВсё даже работает, ты проверяешь в EKS web консоли.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Задача"
+   },
+   {
+    "type": "plain",
+    "text": ": как быстро и "
+   },
+   {
+    "type": "underline",
+    "text": "удобно"
+   },
+   {
+    "type": "plain",
+    "text": " понять когда/сколько у тебя "
+   },
+   {
+    "type": "code",
+    "text": "on-demand"
+   },
+   {
+    "type": "plain",
+    "text": " нод, а когда "
+   },
+   {
+    "type": "code",
+    "text": "spot"
+   },
+   {
+    "type": "plain",
+    "text": " нод?\nДля аналитики использования и вообще для удобства.\nПеребираешь все метрики и не видишь ничего сходу.\nА сходу их и нет."
+   },
+   {
+    "type": "spoiler",
+    "text": " (а, ну или мне сейчас накидают горелых пирожков с гусятками в мою печурку в комментариях)"
+   },
+   {
+    "type": "plain",
+    "text": "\nПрометей/VM не знает ничего про споты или не споты.\nА давайте мы сделаем всё сами.\n\nСперва в наших существующих нод группах вешаем лейблы \n"
+   },
+   {
+    "type": "pre",
+    "text": "resource \"aws_eks_node_group\" \"on-demand-group\" {\n...\n  labels = {\n    \"node-type\" = \"on-demand\"\n...\n  }\n...\n}\n\n\nresource \"aws_eks_node_group\" \"spot-group\" {\n...\n  labels = {\n    \"node-type\" = \"spot\"\n...\n  }\n...\n}",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nЗадеплоили, проверяем, есть ли лейблы\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get nodes -L node-role,node-type\n\nNAME                           STATUS   ROLES    AGE   VERSION               NODE-ROLE        NODE-TYPE\nip-10-1-123-114.ec2.internal   Ready    <none>   70d   v1.31.4-eks-aeac579   infrastructure   on-demand\nip-10-1-14-194.ec2.internal    Ready    <none>   42m   v1.31.6-eks-aad632c   applications     on-demand\nip-10-1-24-165.ec2.internal    Ready    <none>   52s   v1.31.6-eks-aad632c   applications     spot",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nВидим свои лейблы:\n- "
+   },
+   {
+    "type": "code",
+    "text": "NODE-TYPE"
+   },
+   {
+    "type": "plain",
+    "text": ", тип ноды - нам нужно как раз это\n- - spot\n- - on-demand\n\nОк, лейбл повесили, теперь ноды с разных нод-групп имеют лейбл, по которому мы определяем кто есть кто.\nА что же дальше? \n\nДальше нам нужно научить "
+   },
+   {
+    "type": "italic",
+    "text": "\"какой-то\""
+   },
+   {
+    "type": "plain",
+    "text": " компонент обсервабилити кубернетиса собирать его.\nУ нас есть метрика с именем "
+   },
+   {
+    "type": "code",
+    "text": "kube_node_labels"
+   },
+   {
+    "type": "plain",
+    "text": " от компонента "
+   },
+   {
+    "type": "code",
+    "text": "kube-state-metrics"
+   },
+   {
+    "type": "plain",
+    "text": "\nКомпонент"
+   },
+   {
+    "type": "code",
+    "text": " kube-state-metrics"
+   },
+   {
+    "type": "plain",
+    "text": " вы можете ставить разными способами: от оператора, отдельный манифест, стак набор, да не важно.\nСмотрим в прометиусе/ВМ - метрика есть, но наших новых лейблов нет.\nКак бы вы его не ставили, добавьте в его конфиг такой параметр\n"
+   },
+   {
+    "type": "pre",
+    "text": "kube-state-metrics:\n...\n  extraArgs:\n    - --metric-labels-allowlist=nodes=[node-type,node-role]",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nТем самым, мы разрешаем "
+   },
+   {
+    "type": "underline",
+    "text": "обогащать"
+   },
+   {
+    "type": "plain",
+    "text": " метрику новыми лейблами из списка.\n"
+   },
+   {
+    "type": "italic",
+    "text": "* Звездочку писать не рекомендую - этим вы лишь будете занимать сильно больше лишнего места в хранилище прометиуса/викиторииметрикс."
+   },
+   {
+    "type": "plain",
+    "text": "\nПрименяем, смотрим в графане - красота(скриншот).\n"
+   },
+   {
+    "type": "pre",
+    "text": "sum(kube_node_labels) by (label_node_type)",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Результат"
+   },
+   {
+    "type": "plain",
+    "text": ": пару простых движений и у нас есть график в графане сколько каких нод у нас было в нужный момент времени.\nВидим график и понимаем \""
+   },
+   {
+    "type": "italic",
+    "text": "ага, нам есть над чем работать, надо сделать тюнинг спот инстансов больше, чем он деманд, чтобы платить меньше"
+   },
+   {
+    "type": "plain",
+    "text": "\", но об этом мы поговорим в следующий раз.\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "* параметр extraArgs может отличаться синтаксисом вашего чарта, читайте документацию по тому способу, как вы ставили куб стейт метрикс."
+   }
+  ]
+ }
+]

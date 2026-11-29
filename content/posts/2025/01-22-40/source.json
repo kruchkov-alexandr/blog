@@ -1,0 +1,135 @@
+[
+ {
+  "id": 40,
+  "type": "message",
+  "date": "2025-01-22T16:22:56",
+  "date_unixtime": "1737559376",
+  "edited": "2025-01-22T16:24:14",
+  "edited_unixtime": "1737559454",
+  "text": [
+   {
+    "type": "italic",
+    "text": "* старый репост"
+   },
+   "\n\n",
+   {
+    "type": "italic",
+    "text": "\"Как я проетерял полдня, но понял что не всегда свежая версия это хорошая версия...\""
+   },
+   "\n\n",
+   {
+    "type": "pre",
+    "text": "Switched terragrunt to version \"0.72.3\" \ntime terragrunt plan\nAcquiring state lock. This may take a few moments...\n\nNo changes. Your infrastructure matches the configuration.\n\nreal    0m54.200s\nuser    0m28.351s\nsys     0m2.390s",
+    "language": ""
+   },
+   {
+    "type": "italic",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "Switched terragrunt to version \"0.54.15\"\ntime terragrunt plan\nAcquiring state lock. This may take a few moments...\n\nNo changes. Your infrastructure matches the configuration.\n\nreal    0m43.498s\nuser    0m31.284s\nsys     0m4.366s",
+    "language": "bash"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "Switched terragrunt to version \"0.56.0\"\ntime terragrunt plan\nAcquiring state lock. This may take a few moments...\n\nNo changes. Your infrastructure matches the configuration.\n\nreal    3m29.356s\nuser    2m27.303s\nsys     0m14.885s",
+    "language": "bash"
+   },
+   "\n\nУтомили постоянные ",
+   {
+    "type": "code",
+    "text": "circular dependency hell"
+   },
+   " на ",
+   {
+    "type": "code",
+    "text": "terragrunt"
+   },
+   ", но ничего не поделать, каждые 5-15 версий это говно вылезает, приходится просто подбирать вариант \"",
+   {
+    "type": "italic",
+    "text": "и багов немного, и время выполнения не больше 50 секунд(по \"эталонному"
+   },
+   "\" модулю).\n\n",
+   {
+    "type": "hashtag",
+    "text": "#terragrunt"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "italic",
+    "text": "* старый репост"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "\"Как я проетерял полдня, но понял что не всегда свежая версия это хорошая версия...\""
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "pre",
+    "text": "Switched terragrunt to version \"0.72.3\" \ntime terragrunt plan\nAcquiring state lock. This may take a few moments...\n\nNo changes. Your infrastructure matches the configuration.\n\nreal    0m54.200s\nuser    0m28.351s\nsys     0m2.390s",
+    "language": ""
+   },
+   {
+    "type": "italic",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "Switched terragrunt to version \"0.54.15\"\ntime terragrunt plan\nAcquiring state lock. This may take a few moments...\n\nNo changes. Your infrastructure matches the configuration.\n\nreal    0m43.498s\nuser    0m31.284s\nsys     0m4.366s",
+    "language": "bash"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "Switched terragrunt to version \"0.56.0\"\ntime terragrunt plan\nAcquiring state lock. This may take a few moments...\n\nNo changes. Your infrastructure matches the configuration.\n\nreal    3m29.356s\nuser    2m27.303s\nsys     0m14.885s",
+    "language": "bash"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nУтомили постоянные "
+   },
+   {
+    "type": "code",
+    "text": "circular dependency hell"
+   },
+   {
+    "type": "plain",
+    "text": " на "
+   },
+   {
+    "type": "code",
+    "text": "terragrunt"
+   },
+   {
+    "type": "plain",
+    "text": ", но ничего не поделать, каждые 5-15 версий это говно вылезает, приходится просто подбирать вариант \""
+   },
+   {
+    "type": "italic",
+    "text": "и багов немного, и время выполнения не больше 50 секунд(по \"эталонному"
+   },
+   {
+    "type": "plain",
+    "text": "\" модулю).\n\n"
+   },
+   {
+    "type": "hashtag",
+    "text": "#terragrunt"
+   }
+  ]
+ }
+]

@@ -1,0 +1,256 @@
+[
+ {
+  "id": 331,
+  "type": "message",
+  "date": "2026-05-18T18:02:20",
+  "date_unixtime": "1779120140",
+  "edited": "2026-05-18T18:03:15",
+  "edited_unixtime": "1779120195",
+  "photo": "photos/photo_139@18-05-2026_18-02-20.jpg",
+  "photo_file_size": 193218,
+  "width": 1280,
+  "height": 853,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#kubelet"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#observability"
+   },
+   "\n\nЯ, конечно, понимаю, что сейчас все вокруг ИИ агент-нейтив супер синёры и все всё знают, так что заметка для обычных инженеров, которые ещё чего-то не знают.\n\nСвежая статья от LearnKube про то, откуда на самом деле берутся метрики в Kubernetes\n- ",
+   {
+    "type": "link",
+    "text": "https://learnkube.com/kubernetes-metrics-cadvisor-kubelet-cri"
+   },
+   " 🔥🔥🔥\n\nПо мне так прям годная разборка пайплайна метрик кубера: kubelet > cAdvisor > CRI. \nНе маркетинговая жыжа инфоцыган, а прям пошагово на minikube с containerd, с командами, выводами, ",
+   {
+    "type": "code",
+    "text": "/sys/fs/cgroup/"
+   },
+   " наизнанку.\n\nО чём в двух словах:\n- как кублет на старте решает, cgroup v1 или v2 у ноды, и какой cgroup driver брать (",
+   {
+    "type": "code",
+    "text": "systemd"
+   },
+   " vs ",
+   {
+    "type": "code",
+    "text": "cgroupfs"
+   },
+   ")\n- как QoS класс пода (Guaranteed/Burstable/BestEffort) определяет, в какой слайс он улетит. С трейсом от UID пода в API до .scope юнита на диске\n- что такое пауз-контейнер и почему у тебя у каждого пода два скоуп юнита, даже если контейнер один\n- четыре эндпоинта кублета и чем они отличаются, типа:\n- -   /metrics/cadvisor - контейнерные метрики в прометей формате от cAdvisor\n- -   /stats/summary - JSON по нодам/подам/контейнерам/волюмам\n- -   /metrics/resource - лёгкие cpu/memory, на это сейчас смотрит metrics-server 0.6+\n- -   ",
+   {
+    "type": "bot_command",
+    "text": "/metrics"
+   },
+   " - внутренняя кухня самого кублета (",
+   {
+    "type": "code",
+    "text": "kubelet_runtime_operations_duration_seconds"
+   },
+   " и тд)\n- зачем ваще сделали фичу ",
+   {
+    "type": "code",
+    "text": "PodAndContainerStatsFromCRI"
+   },
+   " - чтобы кублет тащил статы пода/контейнера прямо из рантайма через gRPC, а не гонял cAdvisor по cgroup-фс второй раз\n- что произойдёт с твоим ",
+   {
+    "type": "code",
+    "text": "/metrics/cadvisor"
+   },
+   " если её включить (спойлер: ",
+   {
+    "type": "strikethrough",
+    "text": "пздц"
+   },
+   " контейнерные метрики оттуда исчезнут, останется только machine-level)\n- про ",
+   {
+    "type": "code",
+    "text": "KubeletCgroupDriverFromCRI"
+   },
+   " (я честно скипнул, пипец нудятина про рантайм драйвера)\n\nКому полезно:\n- SRE/DevOps/SysAdmin, кто прометиусом/викторииметрикс скрейпит",
+   {
+    "type": "code",
+    "text": " /metrics/cadvisor "
+   },
+   "и думает, что всё ок навсегда. Включат гейт, обнаружат пропавшие метрики и сюрприз-сюрприз ",
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "document_id": "video_files/sticker (31).webm"
+   },
+   "\n- тем, кто сидит на кластерах с cgroup v1 - пора планировать миграцию, иначе 1.35 встретите со сломанным кублетом\n- тем, кто хоть раз получал баг репорт \"у нас метрик нет на /metrics/cadvisor\" и не понимал откуда они вообще должны прилетать\n- начинающим, кто хочет понять физику процессов, а не \"ну вот стоит прометеус и метрики откуда-то есть\"\n- шизикам-любителям полазить по",
+   {
+    "type": "code",
+    "text": " /sys/fs/cgroup/kubepods.slice/"
+   },
+   ", потому что половина статьи это именно ssh + ls -la ",
+   {
+    "type": "custom_emoji",
+    "text": "😀",
+    "document_id": "stickers/sticker (5).webp"
+   },
+   "\n\nПо мне статья прям полезная, дочитал до конца под кофеёк \nНа русском такого подробного и пошагового я давно не видел, ну может у крутых ребят из Флант есть, но я разленился их читать, так что точно не скажу.\n\nНикакого AI, сорян, чисто инженерный документ для инженеров про кубы."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#kubelet"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#observability"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЯ, конечно, понимаю, что сейчас все вокруг ИИ агент-нейтив супер синёры и все всё знают, так что заметка для обычных инженеров, которые ещё чего-то не знают.\n\nСвежая статья от LearnKube про то, откуда на самом деле берутся метрики в Kubernetes\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://learnkube.com/kubernetes-metrics-cadvisor-kubelet-cri"
+   },
+   {
+    "type": "plain",
+    "text": " 🔥🔥🔥\n\nПо мне так прям годная разборка пайплайна метрик кубера: kubelet > cAdvisor > CRI. \nНе маркетинговая жыжа инфоцыган, а прям пошагово на minikube с containerd, с командами, выводами, "
+   },
+   {
+    "type": "code",
+    "text": "/sys/fs/cgroup/"
+   },
+   {
+    "type": "plain",
+    "text": " наизнанку.\n\nО чём в двух словах:\n- как кублет на старте решает, cgroup v1 или v2 у ноды, и какой cgroup driver брать ("
+   },
+   {
+    "type": "code",
+    "text": "systemd"
+   },
+   {
+    "type": "plain",
+    "text": " vs "
+   },
+   {
+    "type": "code",
+    "text": "cgroupfs"
+   },
+   {
+    "type": "plain",
+    "text": ")\n- как QoS класс пода (Guaranteed/Burstable/BestEffort) определяет, в какой слайс он улетит. С трейсом от UID пода в API до .scope юнита на диске\n- что такое пауз-контейнер и почему у тебя у каждого пода два скоуп юнита, даже если контейнер один\n- четыре эндпоинта кублета и чем они отличаются, типа:\n- -   /metrics/cadvisor - контейнерные метрики в прометей формате от cAdvisor\n- -   /stats/summary - JSON по нодам/подам/контейнерам/волюмам\n- -   /metrics/resource - лёгкие cpu/memory, на это сейчас смотрит metrics-server 0.6+\n- -   "
+   },
+   {
+    "type": "bot_command",
+    "text": "/metrics"
+   },
+   {
+    "type": "plain",
+    "text": " - внутренняя кухня самого кублета ("
+   },
+   {
+    "type": "code",
+    "text": "kubelet_runtime_operations_duration_seconds"
+   },
+   {
+    "type": "plain",
+    "text": " и тд)\n- зачем ваще сделали фичу "
+   },
+   {
+    "type": "code",
+    "text": "PodAndContainerStatsFromCRI"
+   },
+   {
+    "type": "plain",
+    "text": " - чтобы кублет тащил статы пода/контейнера прямо из рантайма через gRPC, а не гонял cAdvisor по cgroup-фс второй раз\n- что произойдёт с твоим "
+   },
+   {
+    "type": "code",
+    "text": "/metrics/cadvisor"
+   },
+   {
+    "type": "plain",
+    "text": " если её включить (спойлер: "
+   },
+   {
+    "type": "strikethrough",
+    "text": "пздц"
+   },
+   {
+    "type": "plain",
+    "text": " контейнерные метрики оттуда исчезнут, останется только machine-level)\n- про "
+   },
+   {
+    "type": "code",
+    "text": "KubeletCgroupDriverFromCRI"
+   },
+   {
+    "type": "plain",
+    "text": " (я честно скипнул, пипец нудятина про рантайм драйвера)\n\nКому полезно:\n- SRE/DevOps/SysAdmin, кто прометиусом/викторииметрикс скрейпит"
+   },
+   {
+    "type": "code",
+    "text": " /metrics/cadvisor "
+   },
+   {
+    "type": "plain",
+    "text": "и думает, что всё ок навсегда. Включат гейт, обнаружат пропавшие метрики и сюрприз-сюрприз "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "document_id": "video_files/sticker (31).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n- тем, кто сидит на кластерах с cgroup v1 - пора планировать миграцию, иначе 1.35 встретите со сломанным кублетом\n- тем, кто хоть раз получал баг репорт \"у нас метрик нет на /metrics/cadvisor\" и не понимал откуда они вообще должны прилетать\n- начинающим, кто хочет понять физику процессов, а не \"ну вот стоит прометеус и метрики откуда-то есть\"\n- шизикам-любителям полазить по"
+   },
+   {
+    "type": "code",
+    "text": " /sys/fs/cgroup/kubepods.slice/"
+   },
+   {
+    "type": "plain",
+    "text": ", потому что половина статьи это именно ssh + ls -la "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😀",
+    "document_id": "stickers/sticker (5).webp"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПо мне статья прям полезная, дочитал до конца под кофеёк \nНа русском такого подробного и пошагового я давно не видел, ну может у крутых ребят из Флант есть, но я разленился их читать, так что точно не скажу.\n\nНикакого AI, сорян, чисто инженерный документ для инженеров про кубы."
+   }
+  ]
+ }
+]

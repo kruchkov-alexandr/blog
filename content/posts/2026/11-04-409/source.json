@@ -1,0 +1,88 @@
+[
+ {
+  "id": 409,
+  "type": "message",
+  "date": "2026-11-04T08:01:49",
+  "date_unixtime": "1793775709",
+  "edited": "2026-11-04T08:02:50",
+  "edited_unixtime": "1793775770",
+  "rich_message": {
+   "rtl": false,
+   "part": false,
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "concat",
+      "text": [
+       {
+        "type": "plain",
+        "text": "Впервые созрел и поменял подпись PR от клод кода на честную.\n\n"
+       },
+       {
+        "type": "bold",
+        "text": {
+         "type": "plain",
+         "text": "~/.claude/settings.json"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "text": {
+      "type": "plain",
+      "text": "...\n  },\n  \"attribution\": {\n    \"pr\": \"🤖 Generated with [Claude Code](https://claude.com/claude-code), blamed on [AlexK](https://github.com/kruchkov-alexandr), merged by a brave human 🫡\"\n  }"
+     },
+     "language": ""
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "plain",
+      "text": "\n\n\n"
+     }
+    },
+    {
+     "type": "photo",
+     "photo_id": "5427287462150610741",
+     "photo": "photos/photo_182@04-11-2026_08-01-49.jpg",
+     "photo_file_size": 40249,
+     "width": 982,
+     "height": 579,
+     "spoiler": false,
+     "caption": {
+      "text": {
+       "type": "empty"
+      },
+      "credit": {
+       "type": "empty"
+      }
+     }
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "concat",
+      "text": [
+       {
+        "type": "plain",
+        "text": "\n\n\n\nТеперь хотя бы git blame и подпись говорят одно и то же "
+       },
+       {
+        "type": "custom_emoji",
+        "text": "🤡",
+        "document_id": "video_files/sticker (29).webm"
+       },
+       {
+        "type": "plain",
+        "text": "\n"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+]

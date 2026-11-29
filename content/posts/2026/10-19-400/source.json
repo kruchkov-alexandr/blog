@@ -1,0 +1,43 @@
+[
+ {
+  "id": 400,
+  "type": "message",
+  "date": "2026-10-19T11:15:01",
+  "date_unixtime": "1792401301",
+  "edited": "2026-10-19T11:15:34",
+  "edited_unixtime": "1792401334",
+  "reply_to_message_id": 399,
+  "text": [
+   "Но на собесе тебя всё равно в тысячный раз спросят, что происходит, когда вводишь \n",
+   {
+    "type": "code",
+    "text": "kubectl apply -f pod.yaml "
+   },
+   "\n",
+   {
+    "type": "custom_emoji",
+    "text": "😀",
+    "document_id": "stickers/sticker (5).webp"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Но на собесе тебя всё равно в тысячный раз спросят, что происходит, когда вводишь \n"
+   },
+   {
+    "type": "code",
+    "text": "kubectl apply -f pod.yaml "
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😀",
+    "document_id": "stickers/sticker (5).webp"
+   }
+  ]
+ }
+]

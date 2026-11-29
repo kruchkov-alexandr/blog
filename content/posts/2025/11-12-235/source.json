@@ -1,0 +1,21 @@
+[
+ {
+  "id": 235,
+  "type": "message",
+  "date": "2025-11-12T18:05:36",
+  "date_unixtime": "1762967136",
+  "edited": "2025-11-12T18:05:52",
+  "edited_unixtime": "1762967152",
+  "photo": "photos/photo_102@12-11-2025_18-05-36.jpg",
+  "photo_file_size": 61579,
+  "width": 572,
+  "height": 721,
+  "text": "Не пятница, но всё же",
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Не пятница, но всё же"
+   }
+  ]
+ }
+]

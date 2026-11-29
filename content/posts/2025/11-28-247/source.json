@@ -1,0 +1,111 @@
+[
+ {
+  "id": 247,
+  "type": "message",
+  "date": "2025-11-28T18:40:45",
+  "date_unixtime": "1764351645",
+  "edited": "2025-11-28T18:48:49",
+  "edited_unixtime": "1764352129",
+  "photo": "photos/photo_105@28-11-2025_18-40-45.jpg",
+  "photo_file_size": 33812,
+  "width": 1024,
+  "height": 367,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   " \n\nМои прогнозы на ",
+   {
+    "type": "text_link",
+    "text": "re:Invent 2025",
+    "href": "https://reinvent.awsevents.com/"
+   },
+   ":\n",
+   {
+    "type": "italic",
+    "text": "- AI\n- GenAI\n- MCP agents\n- Agentic AI\n- Generative AI Workflows\n- Serverless-VPC-in-a-Container "
+   },
+   "\nНикто не знает, зачем, но звучит очень глубоко.\n",
+   {
+    "type": "italic",
+    "text": "- Zero-ETL-to-Zero-Code\n- The Data Lake House Lakehouse Warehouse Mesh Fabric\n"
+   },
+   "Просто потому, что ",
+   {
+    "type": "code",
+    "text": "Data Mesh"
+   },
+   " уже недостаточно сложно.",
+   {
+    "type": "italic",
+    "text": "\n- The Multi-Region-Multi-AZ-Multi-Cloud-Multi-Everything-Architecture"
+   },
+   "\nЗарезервировано 100% времени работы, но 1000% затрат.\n",
+   {
+    "type": "italic",
+    "text": "- AI"
+   },
+   "\nНу, а вдруг вы забыли?"
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nМои прогнозы на "
+   },
+   {
+    "type": "text_link",
+    "text": "re:Invent 2025",
+    "href": "https://reinvent.awsevents.com/"
+   },
+   {
+    "type": "plain",
+    "text": ":\n"
+   },
+   {
+    "type": "italic",
+    "text": "- AI\n- GenAI\n- MCP agents\n- Agentic AI\n- Generative AI Workflows\n- Serverless-VPC-in-a-Container "
+   },
+   {
+    "type": "plain",
+    "text": "\nНикто не знает, зачем, но звучит очень глубоко.\n"
+   },
+   {
+    "type": "italic",
+    "text": "- Zero-ETL-to-Zero-Code\n- The Data Lake House Lakehouse Warehouse Mesh Fabric\n"
+   },
+   {
+    "type": "plain",
+    "text": "Просто потому, что "
+   },
+   {
+    "type": "code",
+    "text": "Data Mesh"
+   },
+   {
+    "type": "plain",
+    "text": " уже недостаточно сложно."
+   },
+   {
+    "type": "italic",
+    "text": "\n- The Multi-Region-Multi-AZ-Multi-Cloud-Multi-Everything-Architecture"
+   },
+   {
+    "type": "plain",
+    "text": "\nЗарезервировано 100% времени работы, но 1000% затрат.\n"
+   },
+   {
+    "type": "italic",
+    "text": "- AI"
+   },
+   {
+    "type": "plain",
+    "text": "\nНу, а вдруг вы забыли?"
+   }
+  ]
+ }
+]

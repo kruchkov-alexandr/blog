@@ -1,0 +1,88 @@
+[
+ {
+  "id": 70,
+  "type": "message",
+  "date": "2025-02-24T13:45:56",
+  "date_unixtime": "1740401156",
+  "edited": "2025-11-10T18:43:11",
+  "edited_unixtime": "1762796591",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   "\n\nТри темы писем, которые боюсь получать:\n",
+   {
+    "type": "italic",
+    "text": "- Urgent: cloud cost anomaly detected\n- "
+   },
+   {
+    "type": "italic",
+    "text": "⚠️"
+   },
+   {
+    "type": "italic",
+    "text": "Prod is down. Last email alert. Slack is unavailable.\n- 🎉"
+   },
+   {
+    "type": "italic",
+    "text": "🚀"
+   },
+   {
+    "type": "italic",
+    "text": "2025 Performance Review. 🎉"
+   },
+   {
+    "type": "italic",
+    "text": "🚀"
+   },
+   "\n\n",
+   {
+    "type": "spoiler",
+    "text": "Бл, лучше бы сейчас пришло второе"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nТри темы писем, которые боюсь получать:\n"
+   },
+   {
+    "type": "italic",
+    "text": "- Urgent: cloud cost anomaly detected\n- "
+   },
+   {
+    "type": "italic",
+    "text": "⚠️"
+   },
+   {
+    "type": "italic",
+    "text": "Prod is down. Last email alert. Slack is unavailable.\n- 🎉"
+   },
+   {
+    "type": "italic",
+    "text": "🚀"
+   },
+   {
+    "type": "italic",
+    "text": "2025 Performance Review. 🎉"
+   },
+   {
+    "type": "italic",
+    "text": "🚀"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "spoiler",
+    "text": "Бл, лучше бы сейчас пришло второе"
+   }
+  ]
+ }
+]

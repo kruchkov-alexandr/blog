@@ -1,0 +1,94 @@
+[
+ {
+  "id": 170,
+  "type": "message",
+  "date": "2025-07-29T12:32:54",
+  "date_unixtime": "1753785174",
+  "edited": "2025-07-29T13:51:15",
+  "edited_unixtime": "1753789875",
+  "photo": "photos/photo_81@29-07-2025_12-32-54.jpg",
+  "photo_file_size": 32433,
+  "width": 559,
+  "height": 556,
+  "text": [
+   "Как узнать есть ли у тебя новая таска?\n\n- прочитать в новостях ",
+   {
+    "type": "link",
+    "text": "https://github.com/bitnami/charts/issues/35164"
+   },
+   "\n\n- похихикать над картиночками ",
+   {
+    "type": "link",
+    "text": "https://t.me/devops_untraveled/1879"
+   },
+   "\n\n- нахмурить брови и проверить у себя на проде\n",
+   {
+    "type": "pre",
+    "text": "kubectl get pods --all-namespaces -o jsonpath='{range .items[*]}{.metadata.namespace}{\"\\t\"}{.metadata.name}{\"\\t\"}{.spec.containers[*].image}{\"\\n\"}{end}' | grep bitnami | wc -l\n\n36",
+    "language": "shell"
+   },
+   "\nну или точнее таргеты\n",
+   {
+    "type": "pre",
+    "text": "kubectl get deployment,statefulset,daemonset,job,cronjob --all-namespaces -o jsonpath='{range .items[*]}{.metadata.namespace}{\"\\t\"}{.metadata.name}{\"\\t\"}{.kind}{\"\\t\"}{.spec.template.spec.containers[*].image}{\"\\n\"}{end}' | grep bitnami",
+    "language": "shell"
+   },
+   "\n\n- осознать, что часть напрямую чарты, а часть просто депенденси (Redis",
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   ") и теперь предстоит масса работы\n\n- сказать \"штош\" и пойти дальше это перепиливать, ну а чё делать ещё"
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Как узнать есть ли у тебя новая таска?\n\n- прочитать в новостях "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/bitnami/charts/issues/35164"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n- похихикать над картиночками "
+   },
+   {
+    "type": "link",
+    "text": "https://t.me/devops_untraveled/1879"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n- нахмурить брови и проверить у себя на проде\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get pods --all-namespaces -o jsonpath='{range .items[*]}{.metadata.namespace}{\"\\t\"}{.metadata.name}{\"\\t\"}{.spec.containers[*].image}{\"\\n\"}{end}' | grep bitnami | wc -l\n\n36",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nну или точнее таргеты\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get deployment,statefulset,daemonset,job,cronjob --all-namespaces -o jsonpath='{range .items[*]}{.metadata.namespace}{\"\\t\"}{.metadata.name}{\"\\t\"}{.kind}{\"\\t\"}{.spec.template.spec.containers[*].image}{\"\\n\"}{end}' | grep bitnami",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n- осознать, что часть напрямую чарты, а часть просто депенденси (Redis"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   {
+    "type": "plain",
+    "text": ") и теперь предстоит масса работы\n\n- сказать \"штош\" и пойти дальше это перепиливать, ну а чё делать ещё"
+   }
+  ]
+ }
+]

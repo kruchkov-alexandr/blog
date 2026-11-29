@@ -1,0 +1,232 @@
+[
+ {
+  "id": 37,
+  "type": "message",
+  "date": "2025-01-21T09:43:31",
+  "date_unixtime": "1737449011",
+  "edited": "2025-01-21T11:19:18",
+  "edited_unixtime": "1737454758",
+  "text": [
+   "Мне уже двое написали про ",
+   {
+    "type": "code",
+    "text": "bottlerocket"
+   },
+   ", так что не теряя времени, пока смелые духом не запустили это в прод, продолжу.\n\nНемного теории:\nВ Kubernetes существует два типа эвикции (выселения) подов:\n",
+   {
+    "type": "code",
+    "text": "Soft Eviction"
+   },
+   " (Мягкое выселение):\n- Kubernetes сначала посылает сигнал SIGTERM поду, давая ему время корректно завершить работу\n- Pod получает grace period (период отсрочки) для завершения работы\n- По умолчанию grace period составляет 30 секунд\nМожно настроить через параметр ",
+   {
+    "type": "code",
+    "text": "--eviction-soft-grace-period"
+   },
+   " /",
+   {
+    "type": "code",
+    "text": "--eviction-soft"
+   },
+   "\n\n",
+   {
+    "type": "code",
+    "text": "Hard Eviction"
+   },
+   " (Жёсткое выселение):\n- Происходит немедленное удаление пода\n- Pod получает сигнал SIGKILL\n- Используется когда нужно срочно освободить ресурсы\nНастраивается через параметр ",
+   {
+    "type": "code",
+    "text": "--eviction-hard"
+   },
+   "\n\nОсновные триггеры эвикции:\n- ",
+   {
+    "type": "code",
+    "text": "memory.available"
+   },
+   ": доступная память\n- ",
+   {
+    "type": "code",
+    "text": "nodefs.available"
+   },
+   ": место на диске ноды\n- ",
+   {
+    "type": "code",
+    "text": "nodefs.inodesFree"
+   },
+   ": свободные иноды\n- ",
+   {
+    "type": "code",
+    "text": "imagefs.available"
+   },
+   ": место для образов контейнеров\nПороговые значения можно задавать как в процентах, так и в абсолютных величинах (например, 100Mi для памяти).\n\nДефолтные значения ванильного k8s можете посмотреть тут:\n",
+   {
+    "type": "link",
+    "text": "https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/"
+   },
+   "\nДля ",
+   {
+    "type": "code",
+    "text": "AL2023"
+   },
+   " вот такие дефолт значения:",
+   {
+    "type": "italic",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "memory.available: \"100Mi\" \nnodefs.available: \"10%\" \nnodefs.inodesFree: \"5%\" \nimagefs.available: \"15%\"",
+    "language": ""
+   },
+   "\n\n❕Выше была общая теория, ниже практика.\n\n",
+   {
+    "type": "hashtag",
+    "text": "#AWS"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#EKS"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#bottlerocket"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Мне уже двое написали про "
+   },
+   {
+    "type": "code",
+    "text": "bottlerocket"
+   },
+   {
+    "type": "plain",
+    "text": ", так что не теряя времени, пока смелые духом не запустили это в прод, продолжу.\n\nНемного теории:\nВ Kubernetes существует два типа эвикции (выселения) подов:\n"
+   },
+   {
+    "type": "code",
+    "text": "Soft Eviction"
+   },
+   {
+    "type": "plain",
+    "text": " (Мягкое выселение):\n- Kubernetes сначала посылает сигнал SIGTERM поду, давая ему время корректно завершить работу\n- Pod получает grace period (период отсрочки) для завершения работы\n- По умолчанию grace period составляет 30 секунд\nМожно настроить через параметр "
+   },
+   {
+    "type": "code",
+    "text": "--eviction-soft-grace-period"
+   },
+   {
+    "type": "plain",
+    "text": " /"
+   },
+   {
+    "type": "code",
+    "text": "--eviction-soft"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "code",
+    "text": "Hard Eviction"
+   },
+   {
+    "type": "plain",
+    "text": " (Жёсткое выселение):\n- Происходит немедленное удаление пода\n- Pod получает сигнал SIGKILL\n- Используется когда нужно срочно освободить ресурсы\nНастраивается через параметр "
+   },
+   {
+    "type": "code",
+    "text": "--eviction-hard"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nОсновные триггеры эвикции:\n- "
+   },
+   {
+    "type": "code",
+    "text": "memory.available"
+   },
+   {
+    "type": "plain",
+    "text": ": доступная память\n- "
+   },
+   {
+    "type": "code",
+    "text": "nodefs.available"
+   },
+   {
+    "type": "plain",
+    "text": ": место на диске ноды\n- "
+   },
+   {
+    "type": "code",
+    "text": "nodefs.inodesFree"
+   },
+   {
+    "type": "plain",
+    "text": ": свободные иноды\n- "
+   },
+   {
+    "type": "code",
+    "text": "imagefs.available"
+   },
+   {
+    "type": "plain",
+    "text": ": место для образов контейнеров\nПороговые значения можно задавать как в процентах, так и в абсолютных величинах (например, 100Mi для памяти).\n\nДефолтные значения ванильного k8s можете посмотреть тут:\n"
+   },
+   {
+    "type": "link",
+    "text": "https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/"
+   },
+   {
+    "type": "plain",
+    "text": "\nДля "
+   },
+   {
+    "type": "code",
+    "text": "AL2023"
+   },
+   {
+    "type": "plain",
+    "text": " вот такие дефолт значения:"
+   },
+   {
+    "type": "italic",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "memory.available: \"100Mi\" \nnodefs.available: \"10%\" \nnodefs.inodesFree: \"5%\" \nimagefs.available: \"15%\"",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\n❕Выше была общая теория, ниже практика.\n\n"
+   },
+   {
+    "type": "hashtag",
+    "text": "#AWS"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#EKS"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#bottlerocket"
+   }
+  ]
+ }
+]

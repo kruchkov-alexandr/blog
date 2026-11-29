@@ -1,0 +1,488 @@
+[
+ {
+  "id": 382,
+  "type": "message",
+  "date": "2026-09-16T09:15:05",
+  "date_unixtime": "1789542905",
+  "edited": "2026-09-16T09:17:57",
+  "edited_unixtime": "1789543077",
+  "rich_message": {
+   "rtl": false,
+   "part": false,
+   "blocks": [
+    {
+     "type": "photo",
+     "photo_id": "5280823141712207650",
+     "photo": "photos/photo_163@16-09-2026_09-15-05.jpg",
+     "photo_file_size": 169908,
+     "width": 963,
+     "height": 1024,
+     "spoiler": false,
+     "caption": {
+      "text": {
+       "type": "empty"
+      },
+      "credit": {
+       "type": "empty"
+      }
+     }
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "concat",
+      "text": [
+       {
+        "type": "hashtag",
+        "text": {
+         "type": "plain",
+         "text": "#kubernetes"
+        }
+       },
+       {
+        "type": "plain",
+        "text": " "
+       },
+       {
+        "type": "hashtag",
+        "text": {
+         "type": "plain",
+         "text": "#aws"
+        }
+       },
+       {
+        "type": "plain",
+        "text": " "
+       },
+       {
+        "type": "hashtag",
+        "text": {
+         "type": "plain",
+         "text": "#devops"
+        }
+       },
+       {
+        "type": "plain",
+        "text": " \n\nНовости из моей страны Слоупокии.\n\nНаконец-то руки дошли до новых фичей кубернетиса "
+       },
+       {
+        "type": "underline",
+        "text": {
+         "type": "plain",
+         "text": "1.35+"
+        }
+       },
+       {
+        "type": "plain",
+        "text": ".\nОдна из фичей - "
+       },
+       {
+        "type": "underline",
+        "text": {
+         "type": "plain",
+         "text": "менять на ходу, без рестарта пода, некоторые параметры. "
+        }
+       },
+       {
+        "type": "plain",
+        "text": "\nЯ тестировал не все, лишь то, что мне было интересно.\n\nНикаких средств автоматизации не хотел использовать, захотелось попробовать руками.\nКороче это работает, ребята. Прикольно.\n\nПилим под без деплоймента"
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "text": {
+      "type": "plain",
+      "text": "cat <<'EOF' | kubectl apply -f -\napiVersion: v1\nkind: Pod\nmetadata:\n  name: resize-demo\nspec:\n  containers:\n    - name: nginx\n      image: nginx:alpine\n      resizePolicy:\n        - resourceName: cpu\n          restartPolicy: NotRequired\n        - resourceName: memory\n          restartPolicy: NotRequired\n      resources:\n        requests:\n          cpu: \"100m\"\n          memory: \"64Mi\"\n        limits:\n          cpu: \"200m\"\n          memory: \"128Mi\"\nEOF"
+     },
+     "language": "shell"
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "concat",
+      "text": [
+       {
+        "type": "plain",
+        "text": "получаем\n"
+       },
+       {
+        "type": "code",
+        "text": {
+         "type": "plain",
+         "text": "pod/resize-demo created"
+        }
+       },
+       {
+        "type": "plain",
+        "text": "\n\nсмотрим реквесты лимиты и restartCount ДО ресайза\n"
+       },
+       {
+        "type": "code",
+        "text": {
+         "type": "plain",
+         "text": "kubectl get pod resize-demo -o jsonpath='requests={.spec.containers[0].resources.requests} restarts={.status.containerStatuses[0].restartCount}{\"\\n\"}'"
+        }
+       },
+       {
+        "type": "plain",
+        "text": "\nв ответе\n"
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "text": {
+      "type": "plain",
+      "text": "requests={\"cpu\":\"100m\",\"memory\":\"64Mi\"} restarts=0"
+     },
+     "language": ""
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "concat",
+      "text": [
+       {
+        "type": "plain",
+        "text": "херачим патч ресайза (без пересоздания пода!!)\n"
+       },
+       {
+        "type": "code",
+        "text": {
+         "type": "plain",
+         "text": "kubectl patch pod resize-demo --subresource=resize --patch '\n{\n  \"spec\": {\n    \"containers\": [{\n      \"name\": \"nginx\",\n      \"resources\": {\n        \"requests\": {\"cpu\": \"250m\", \"memory\": \"128Mi\"},\n        \"limits\":   {\"cpu\": \"500m\", \"memory\": \"256Mi\"}\n      }\n    }]\n  }\n}'\n"
+        }
+       },
+       {
+        "type": "plain",
+        "text": "получаем"
+       },
+       {
+        "type": "code",
+        "text": {
+         "type": "plain",
+         "text": "\n"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "text": {
+      "type": "concat",
+      "text": [
+       {
+        "type": "code",
+        "text": {
+         "type": "plain",
+         "text": "pod/resize-demo patched"
+        }
+       },
+       {
+        "type": "plain",
+        "text": "\n"
+       }
+      ]
+     },
+     "language": ""
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "concat",
+      "text": [
+       {
+        "type": "plain",
+        "text": "\nпроверяем, что под НЕ рестартовал (RESTARTS=0, AGE не сброшен)\n"
+       },
+       {
+        "type": "code",
+        "text": {
+         "type": "plain",
+         "text": "kubectl get pod resize-demo"
+        }
+       },
+       {
+        "type": "plain",
+        "text": "\nда, рестарта нет"
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "text": {
+      "type": "plain",
+      "text": "# NAME          READY   STATUS    RESTARTS   AGE\n# resize-demo   1/1     Running   0          35s"
+     },
+     "language": ""
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "concat",
+      "text": [
+       {
+        "type": "plain",
+        "text": "смотрим реквесты лимиты ПОСЛЕ ресайза (spec и фактический status у kubelet)\n"
+       },
+       {
+        "type": "code",
+        "text": {
+         "type": "plain",
+         "text": "kubectl get pod resize-demo -o jsonpath='requests(status)={.status.containerStatuses[0].resources.requests} restarts={.status.containerStatuses[0].restartCount}{\"\\n\"}'"
+        }
+       },
+       {
+        "type": "plain",
+        "text": "\nохренеть, оно поменялось!!!\n"
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "text": {
+      "type": "code",
+      "text": {
+       "type": "plain",
+       "text": "requests(status)={\"cpu\":\"250m\",\"memory\":\"128Mi\"} restarts=0"
+      }
+     },
+     "language": ""
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "plain",
+      "text": "\n\nЕщё раз недоверчиво проверяем"
+     }
+    },
+    {
+     "type": "code",
+     "text": {
+      "type": "plain",
+      "text": "kubectl get pod resize-demo\n                                                                                                                 \nNAME          READY   STATUS    RESTARTS   AGE\nresize-demo   1/1     Running   0          68s"
+     },
+     "language": ""
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "plain",
+      "text": "ну и чистим за собой"
+     }
+    },
+    {
+     "type": "code",
+     "text": {
+      "type": "plain",
+      "text": "kubectl delete pod resize-demo                                                                                                                           \n\npod \"resize-demo\" deleted from default namespace"
+     },
+     "language": "shell"
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "empty"
+     }
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "concat",
+      "text": [
+       {
+        "type": "plain",
+        "text": "\nПроверялось на "
+       },
+       {
+        "type": "underline",
+        "text": {
+         "type": "plain",
+         "text": "v1.36.2-eks-bca9cf6"
+        }
+       },
+       {
+        "type": "plain",
+        "text": "\n"
+       }
+      ]
+     }
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "empty"
+     }
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "plain",
+      "text": "\nЛимиты понятны и из документации и при дальнейших тестах:"
+     }
+    },
+    {
+     "type": "list",
+     "kind": "bullet",
+     "items": [
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "concat",
+        "text": [
+         {
+          "type": "plain",
+          "text": "патч самого деплоймента = классик роллаут (новый RS, новый под) а вот патч конкретного пода, "
+         },
+         {
+          "type": "underline",
+          "text": {
+           "type": "plain",
+           "text": "даже если он под деплойментом"
+          }
+         },
+         {
+          "type": "plain",
+          "text": " - работает без рестарта, только это временно - при следующем роллауте/скейле возврат к значениям из шаблона"
+         }
+        ]
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "не работает уменьшение памяти при нагрузке (будет оом и рестарт, я проверил 😄)"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "чуток разное поведение при разном resizePolicy, что очевидно"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "при скейлинге/роллаут/роллбек будет возврат к старым значениям"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "руками патчить анреал, там джейсон, это не по-человечески"
+       }
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "empty"
+     }
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "concat",
+      "text": [
+       {
+        "type": "plain",
+        "text": "Пока не понятно как это использовать,"
+       },
+       {
+        "type": "spoiler",
+        "text": {
+         "type": "plain",
+         "text": " ну камон, я не работаю напрямую с подами"
+        }
+       },
+       {
+        "type": "plain",
+        "text": ".\nКороче фича прикольная, надо будет глубже с VPA поиграться.\nVPA как раз будет править на уровне подов, а не на уровне деплоймента\n\n"
+       },
+       {
+        "type": "italic",
+        "text": {
+         "type": "plain",
+         "text": "Предполагаю"
+        }
+       },
+       {
+        "type": "plain",
+        "text": ", что эта фича вкупе с"
+       }
+      ]
+     }
+    },
+    {
+     "type": "list",
+     "kind": "bullet",
+     "items": [
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "VPA "
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "нехваткой физических ресурсов в финтехе на проектах"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "JAVA стеком с их высоким usage во время холодного старта и не высоким usage в последствии   "
+       }
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "concat",
+      "text": [
+       {
+        "type": "plain",
+        "text": "Будет весьма востребована.\n\n"
+       },
+       {
+        "type": "link",
+        "text": {
+         "type": "plain",
+         "text": "https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-eks-distro-kubernetes-version-1-36/"
+        }
+       },
+       {
+        "type": "plain",
+        "text": " "
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+]

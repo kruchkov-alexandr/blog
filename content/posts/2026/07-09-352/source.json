@@ -1,0 +1,53 @@
+[
+ {
+  "id": 352,
+  "type": "message",
+  "date": "2026-07-09T15:27:53",
+  "date_unixtime": "1783603673",
+  "edited": "2026-07-09T15:28:59",
+  "edited_unixtime": "1783603739",
+  "text": [
+   "CV мальчика: \n- ",
+   {
+    "type": "italic",
+    "text": "\"мы сократили time-to-market с 2 дней до 5 минут 🚀\""
+   },
+   "\n\nCV мужчины: \n- ",
+   {
+    "type": "italic",
+    "text": "\"For a period of approximately 20 minutes, ~96% of GitHub Actions runs on GitHub-hosted runners were failing to start, with start delays exceeding 5 minutes\""
+   },
+   "\n\nМы разные.\n\n",
+   {
+    "type": "link",
+    "text": "https://www.githubstatus.com/incidents/cstx3v63mklm"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "CV мальчика: \n- "
+   },
+   {
+    "type": "italic",
+    "text": "\"мы сократили time-to-market с 2 дней до 5 минут 🚀\""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nCV мужчины: \n- "
+   },
+   {
+    "type": "italic",
+    "text": "\"For a period of approximately 20 minutes, ~96% of GitHub Actions runs on GitHub-hosted runners were failing to start, with start delays exceeding 5 minutes\""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nМы разные.\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://www.githubstatus.com/incidents/cstx3v63mklm"
+   }
+  ]
+ }
+]

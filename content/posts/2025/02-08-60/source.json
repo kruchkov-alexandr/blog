@@ -1,0 +1,284 @@
+[
+ {
+  "id": 60,
+  "type": "message",
+  "date": "2025-02-08T13:53:59",
+  "date_unixtime": "1739019239",
+  "edited": "2025-02-08T16:13:09",
+  "edited_unixtime": "1739027589",
+  "text": [
+   "Airflow. Алёртинг.\n\nК сожалению я так и не нашёл нормального эспортёра для метрик.\nПробовал около 5 разных, все не ок и пахнут коричневой магией.\nВ основном метрики \"",
+   {
+    "type": "italic",
+    "text": "у вас где-то что-то случилось, возможно упал DAG, но я не знаю почему"
+   },
+   " и это не точно\".\nВ худшем варианте экспортёры вообще не сообщали, что падают даги.\n\nРешено использовать нативный способ алёртинга на email.",
+   {
+    "type": "custom_emoji",
+    "text": "😭",
+    "document_id": "stickers/sticker (1).webp"
+   },
+   "\nНиже описание для AirFlow, задеплоенный в кубернетес через helm chart.\n",
+   {
+    "type": "pre",
+    "text": "---\nname: airflow\nnamespace: airflow\nrepoURL: https://airflow.apache.org/\ntargetRevision: 1.11.0\nchart: airflow",
+    "language": ""
+   },
+   "\n\nПорядок действия:\n- добавляем новый git репозиторий для хранения файлов\nВ GIT у нас будут храниться html темплейты(airflow не умеет в хранение этого в переменных). \n- пилим ",
+   {
+    "type": "strikethrough",
+    "text": "GitLab PAT токен"
+   },
+   " ",
+   {
+    "type": "text_link",
+    "text": "service account",
+    "href": "https://docs.gitlab.com/ee/user/profile/service_accounts.html"
+   },
+   " bot для доступа к git\n- в новом гит репозитории создаём файл\n",
+   {
+    "type": "pre",
+    "text": "/templates/html_content_template.html",
+    "language": ""
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "https://gist.github.com/kruchkov-alexandr/a5c5387e1ba5cac773d60aa144fa6a90"
+   },
+   "\n",
+   {
+    "type": "italic",
+    "text": "* в данном примере я напихал в html ВСЁ!!!. "
+   },
+   "\nВы можете сформировать ",
+   {
+    "type": "underline",
+    "text": "свой"
+   },
+   " формат html файла, который будет приходить к вам на почту. \nМожно оставить только кластер и ошибку, можно ссылку на лог упавшего дага. ",
+   {
+    "type": "underline",
+    "text": "Как вам удобнее"
+   },
+   ".\n\nС гитом мы закончили. переходим к чарту AirFlow и его values.\n- добавляем креды для SMTP\n",
+   {
+    "type": "pre",
+    "text": "config:\n  smtp:\n    smtp_host: smtp.sendgrid.net\n    smtp_starttls: True\n    smtp_ssl: False\n    smtp_user: *****\n    smtp_password: ****\n    smtp_port: 587\n    smtp_mail_from: \"no-reply@pupupu.ded\"",
+    "language": ""
+   },
+   "\nИспользуя эти креды будут рассылаться письма.\n- добавляем сайдкар контейнер, который будет запускаться рядом с AirFlow и запихивать к себе вовнутрь html темплейт (вовнутрь контейнера в директорию ",
+   {
+    "type": "code",
+    "text": "/opt/airflow/"
+   },
+   " )\n",
+   {
+    "type": "pre",
+    "text": "  extraContainers:\n...\n    - name: git-sync-templates\n      image: registry.k8s.io/git-sync/git-sync:v4.1.0\n      volumeMounts:\n        - name: templates\n          mountPath: /templates\n      env:\n        - name: GITSYNC_REPO\n          value: https://****/templates-airflow.git\n        - name: GITSYNC_REF\n          value: master\n        - name: GITSYNC_ROOT\n          value: /templates\n        - name: GITSYNC_LINK\n          value: repo\n        - name: GITSYNC_PERIOD\n          value: 60s\n        - name: GITSYNC_ONE_TIME\n          value: \"false\"\n        - name: GITSYNC_USERNAME\n          value: airflow-git-sync\n        - name: GITSYNC_PASSWORD\n          valueFrom:\n            secretKeyRef:\n              name: airflow-gitsync-password\n              key: password",
+    "language": ""
+   },
+   "\n- теперь переходим к переменным, которые будут отвечать за темплейтирование\n",
+   {
+    "type": "pre",
+    "text": "  env:\n    - name: AIRFLOW__EMAIL__HTML_CONTENT_TEMPLATE\n      value: /opt/airflow/templates/repo/templates/html_content_template.html",
+    "language": ""
+   },
+   "\nТут мы говорим откуда брать html шаблон\n- ну и наконец включаем сам алёртинг через переменные\n",
+   {
+    "type": "pre",
+    "text": "  # email notifications:\n  - name: ORC_ALERT_ON_FAILURE\n    value: \"True\"\n  - name: ORC_FAILURE_EMAIL\n    value: \"airflow-alerts@pupupu.ded\"",
+    "language": ""
+   },
+   "\n\nФинальная часть не забываем в глобал конфиге(уже в DAG) добавить в ",
+   {
+    "type": "code",
+    "text": "global_config.py"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "ORC_FAILURE_EMAIL = os.getenv(\"ORC_FAILURE_EMAIL\")\nORC_ALERT_ON_FAILURE = os.getenv(\"ORC_ALERT_ON_FAILURE\") in [\"True\", \"true\"]\n\nAIRFLOW_DEFAULT_ARGS = {\n    \"owner\": \"airflow\",\n    \"email\": [\"pupupu@pupupu.ded\" if is_development() else ORC_FAILURE_EMAIL],\n    \"email_on_failure\": ORC_ALERT_ON_FAILURE,\n    \"email_on_retry\": False,\n    \"retries\": 0,\n    \"retry_delay\": timedelta(seconds=10),\n}",
+    "language": "python"
+   },
+   "\n",
+   {
+    "type": "italic",
+    "text": "* у вас может отличаться, спросите у ваших датасатанистов как настроен alerting"
+   },
+   "!!! и я хз почему исторически там префикс orc.\n\nКак это работает вкратце:\n- airflow стартует, сайдкар тянет из гита html шаблон\n- падает DAG\n- AirFlow берёт свои данные и переменные, генерирует на базе html шаблона ответ и отправляет на почту\n- вы получаете сообщение\n- профит\n\nНеудобно? Да, мне неудобно.\nЯ привык к Slack и почта мне неудобна.\nОднако этот способ алёртинга пока единственно мне известный способ выводить точную и ",
+   {
+    "type": "underline",
+    "text": "Детальную"
+   },
+   "(!) информацию."
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Airflow. Алёртинг.\n\nК сожалению я так и не нашёл нормального эспортёра для метрик.\nПробовал около 5 разных, все не ок и пахнут коричневой магией.\nВ основном метрики \""
+   },
+   {
+    "type": "italic",
+    "text": "у вас где-то что-то случилось, возможно упал DAG, но я не знаю почему"
+   },
+   {
+    "type": "plain",
+    "text": " и это не точно\".\nВ худшем варианте экспортёры вообще не сообщали, что падают даги.\n\nРешено использовать нативный способ алёртинга на email."
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😭",
+    "document_id": "stickers/sticker (1).webp"
+   },
+   {
+    "type": "plain",
+    "text": "\nНиже описание для AirFlow, задеплоенный в кубернетес через helm chart.\n"
+   },
+   {
+    "type": "pre",
+    "text": "---\nname: airflow\nnamespace: airflow\nrepoURL: https://airflow.apache.org/\ntargetRevision: 1.11.0\nchart: airflow",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПорядок действия:\n- добавляем новый git репозиторий для хранения файлов\nВ GIT у нас будут храниться html темплейты(airflow не умеет в хранение этого в переменных). \n- пилим "
+   },
+   {
+    "type": "strikethrough",
+    "text": "GitLab PAT токен"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "text_link",
+    "text": "service account",
+    "href": "https://docs.gitlab.com/ee/user/profile/service_accounts.html"
+   },
+   {
+    "type": "plain",
+    "text": " bot для доступа к git\n- в новом гит репозитории создаём файл\n"
+   },
+   {
+    "type": "pre",
+    "text": "/templates/html_content_template.html",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://gist.github.com/kruchkov-alexandr/a5c5387e1ba5cac773d60aa144fa6a90"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "italic",
+    "text": "* в данном примере я напихал в html ВСЁ!!!. "
+   },
+   {
+    "type": "plain",
+    "text": "\nВы можете сформировать "
+   },
+   {
+    "type": "underline",
+    "text": "свой"
+   },
+   {
+    "type": "plain",
+    "text": " формат html файла, который будет приходить к вам на почту. \nМожно оставить только кластер и ошибку, можно ссылку на лог упавшего дага. "
+   },
+   {
+    "type": "underline",
+    "text": "Как вам удобнее"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nС гитом мы закончили. переходим к чарту AirFlow и его values.\n- добавляем креды для SMTP\n"
+   },
+   {
+    "type": "pre",
+    "text": "config:\n  smtp:\n    smtp_host: smtp.sendgrid.net\n    smtp_starttls: True\n    smtp_ssl: False\n    smtp_user: *****\n    smtp_password: ****\n    smtp_port: 587\n    smtp_mail_from: \"no-reply@pupupu.ded\"",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nИспользуя эти креды будут рассылаться письма.\n- добавляем сайдкар контейнер, который будет запускаться рядом с AirFlow и запихивать к себе вовнутрь html темплейт (вовнутрь контейнера в директорию "
+   },
+   {
+    "type": "code",
+    "text": "/opt/airflow/"
+   },
+   {
+    "type": "plain",
+    "text": " )\n"
+   },
+   {
+    "type": "pre",
+    "text": "  extraContainers:\n...\n    - name: git-sync-templates\n      image: registry.k8s.io/git-sync/git-sync:v4.1.0\n      volumeMounts:\n        - name: templates\n          mountPath: /templates\n      env:\n        - name: GITSYNC_REPO\n          value: https://****/templates-airflow.git\n        - name: GITSYNC_REF\n          value: master\n        - name: GITSYNC_ROOT\n          value: /templates\n        - name: GITSYNC_LINK\n          value: repo\n        - name: GITSYNC_PERIOD\n          value: 60s\n        - name: GITSYNC_ONE_TIME\n          value: \"false\"\n        - name: GITSYNC_USERNAME\n          value: airflow-git-sync\n        - name: GITSYNC_PASSWORD\n          valueFrom:\n            secretKeyRef:\n              name: airflow-gitsync-password\n              key: password",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n- теперь переходим к переменным, которые будут отвечать за темплейтирование\n"
+   },
+   {
+    "type": "pre",
+    "text": "  env:\n    - name: AIRFLOW__EMAIL__HTML_CONTENT_TEMPLATE\n      value: /opt/airflow/templates/repo/templates/html_content_template.html",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nТут мы говорим откуда брать html шаблон\n- ну и наконец включаем сам алёртинг через переменные\n"
+   },
+   {
+    "type": "pre",
+    "text": "  # email notifications:\n  - name: ORC_ALERT_ON_FAILURE\n    value: \"True\"\n  - name: ORC_FAILURE_EMAIL\n    value: \"airflow-alerts@pupupu.ded\"",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nФинальная часть не забываем в глобал конфиге(уже в DAG) добавить в "
+   },
+   {
+    "type": "code",
+    "text": "global_config.py"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "ORC_FAILURE_EMAIL = os.getenv(\"ORC_FAILURE_EMAIL\")\nORC_ALERT_ON_FAILURE = os.getenv(\"ORC_ALERT_ON_FAILURE\") in [\"True\", \"true\"]\n\nAIRFLOW_DEFAULT_ARGS = {\n    \"owner\": \"airflow\",\n    \"email\": [\"pupupu@pupupu.ded\" if is_development() else ORC_FAILURE_EMAIL],\n    \"email_on_failure\": ORC_ALERT_ON_FAILURE,\n    \"email_on_retry\": False,\n    \"retries\": 0,\n    \"retry_delay\": timedelta(seconds=10),\n}",
+    "language": "python"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "italic",
+    "text": "* у вас может отличаться, спросите у ваших датасатанистов как настроен alerting"
+   },
+   {
+    "type": "plain",
+    "text": "!!! и я хз почему исторически там префикс orc.\n\nКак это работает вкратце:\n- airflow стартует, сайдкар тянет из гита html шаблон\n- падает DAG\n- AirFlow берёт свои данные и переменные, генерирует на базе html шаблона ответ и отправляет на почту\n- вы получаете сообщение\n- профит\n\nНеудобно? Да, мне неудобно.\nЯ привык к Slack и почта мне неудобна.\nОднако этот способ алёртинга пока единственно мне известный способ выводить точную и "
+   },
+   {
+    "type": "underline",
+    "text": "Детальную"
+   },
+   {
+    "type": "plain",
+    "text": "(!) информацию."
+   }
+  ]
+ }
+]

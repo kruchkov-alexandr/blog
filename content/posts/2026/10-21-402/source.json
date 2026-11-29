@@ -1,0 +1,60 @@
+[
+ {
+  "id": 402,
+  "type": "message",
+  "date": "2026-10-21T12:45:11",
+  "date_unixtime": "1792579511",
+  "edited": "2026-10-21T12:47:08",
+  "edited_unixtime": "1792579628",
+  "photo": "photos/photo_176@21-10-2026_12-45-11.jpg",
+  "photo_file_size": 96648,
+  "width": 1024,
+  "height": 453,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   " \n\nОбычный день инженера в 2026 - сраные CVE и факапы со всех сторон.\n",
+   {
+    "type": "link",
+    "text": "https://www.youtube.com/watch?v=mr834Cs9ncs"
+   },
+   "\n\n",
+   {
+    "type": "spoiler",
+    "text": "Бл, да дайте просто поработать "
+   },
+   {
+    "type": "spoiler",
+    "text": "😢"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nОбычный день инженера в 2026 - сраные CVE и факапы со всех сторон.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://www.youtube.com/watch?v=mr834Cs9ncs"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "spoiler",
+    "text": "Бл, да дайте просто поработать "
+   },
+   {
+    "type": "spoiler",
+    "text": "😢"
+   }
+  ]
+ }
+]

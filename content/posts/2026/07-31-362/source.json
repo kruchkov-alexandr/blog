@@ -1,0 +1,94 @@
+[
+ {
+  "id": 362,
+  "type": "message",
+  "date": "2026-07-31T15:04:36",
+  "date_unixtime": "1785503076",
+  "edited": "2026-07-31T15:05:21",
+  "edited_unixtime": "1785503121",
+  "photo": "photos/photo_155@31-07-2026_15-04-36.jpg",
+  "photo_file_size": 149670,
+  "width": 720,
+  "height": 1280,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#AWScommunity"
+   },
+   " \n\nВ 2026 году появилось больше 1000 новичков в программе AWS Community builder.\n- ",
+   {
+    "type": "link",
+    "text": "https://builder.aws.com/content/3GMVsYO0NN5toIiTRkK0i2yU7i1/new-aws-community-builder-welcome-here-is-how-to-hit-the-ground-running"
+   },
+   "\n\nНа днях люди начали получать свой первый мерч.\n\nНу штош, хотя бы видно, что не всё вайбкодят ребята.\nЧто-то даже пишут сами, руками.\n\nWelcome to the tea",
+   {
+    "type": "bold",
+    "text": "n"
+   },
+   ", folks. ",
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "document_id": "video_files/sticker (5).webm"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#AWScommunity"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nВ 2026 году появилось больше 1000 новичков в программе AWS Community builder.\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://builder.aws.com/content/3GMVsYO0NN5toIiTRkK0i2yU7i1/new-aws-community-builder-welcome-here-is-how-to-hit-the-ground-running"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНа днях люди начали получать свой первый мерч.\n\nНу штош, хотя бы видно, что не всё вайбкодят ребята.\nЧто-то даже пишут сами, руками.\n\nWelcome to the tea"
+   },
+   {
+    "type": "bold",
+    "text": "n"
+   },
+   {
+    "type": "plain",
+    "text": ", folks. "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "document_id": "video_files/sticker (5).webm"
+   }
+  ]
+ },
+ {
+  "id": 363,
+  "type": "message",
+  "date": "2026-07-31T15:04:36",
+  "date_unixtime": "1785503076",
+  "edited": "2026-07-31T15:04:40",
+  "edited_unixtime": "1785503080",
+  "photo": "photos/photo_156@31-07-2026_15-04-36.jpg",
+  "photo_file_size": 154913,
+  "width": 1279,
+  "height": 905,
+  "text": "",
+  "text_entities": []
+ }
+]

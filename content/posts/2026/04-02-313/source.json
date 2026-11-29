@@ -1,0 +1,333 @@
+[
+ {
+  "id": 313,
+  "type": "message",
+  "date": "2026-04-02T13:02:09",
+  "date_unixtime": "1775127729",
+  "edited": "2026-04-02T15:18:55",
+  "edited_unixtime": "1775135935",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#guardduty"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#eks"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   "\n\n",
+   {
+    "type": "bold",
+    "text": "Guardduty, фишинг. Часть 1 из 2."
+   },
+   "\n\nНикого не трогаю. Прилетает алёрт от AWS GuardDuty.\n",
+   {
+    "type": "pre",
+    "text": "Backdoor:EC2/C&CActivity.B!DNS",
+    "language": ""
+   },
+   "\nПродакшн нода в EKS делает DNS-запрос к ",
+   {
+    "type": "code",
+    "text": "x****.cn"
+   },
+   " - по базам GuardDuty это известный фишинговый/DGA домен. \nСерьёзность - High. В слаке шум, все смотрят на меня.\nБлин, почему в мою смену секьюрити инциденты ",
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "document_id": "video_files/sticker (31).webm"
+   },
+   "\n\nОкей. Поехали.\nCмотрим что за нода\n",
+   {
+    "type": "pre",
+    "text": "aws ec2 describe-instances \\\n  --instance-ids i-0xxxxxxxxxxxxxxxxx \\\n  --region us-east-1 \\\n  --query 'Reservations[0].Instances[0].{IP:PrivateIpAddress,State:State.Name,LaunchTime:LaunchTime}'",
+    "language": "shell"
+   },
+   "\nНода уже terminated. Karpenter убил её раньше, чем я добрался до расследования. \nЖивого ",
+   {
+    "type": "italic",
+    "text": "форензика"
+   },
+   " (digital forensics) нет. \nПрекрасное начало.\n",
+   {
+    "type": "pre",
+    "text": "kubectl get nodes -o wide\n# ноды нет",
+    "language": "shell"
+   },
+   "\nЛадно, живыми данными не поработать, идём в логи.\n\nCмотрим что вообще крутилось на ноде\nХорошо, что у нас включено всё логирование control plane EKS. Идём в CloudWatch, смотрим логи шедулера - кто и когда был назначен на эту ноду.\n",
+   {
+    "type": "pre",
+    "text": "aws logs start-query \\\n  --log-group-name /aws/eks/my-cluster/cluster \\\n  --start-time $(date -v-83H +%s) \\\n  --end-time $(date +%s) \\\n  --query-string 'fields @timestamp, @message | filter @logStream like \"scheduler\" | filter @message like \"ip-10-0-25-132\" | sort @timestamp asc | limit 50' \\\n  --region us-east-1",
+    "language": "shell"
+   },
+   "\nПервая попытка падает с ",
+   {
+    "type": "code",
+    "text": "MalformedQueryException"
+   },
+   ". Оказывается, ретеншн у лог группы EKS - 84 часа. Нода жила 4 дня. Часть ранних данных уже недоступна. Запоминаем это на потом.\n\nЗа те данные, что есть, видим волну деплоя примерно за час до алёрта: новые ReplicaSet хеши, несколько сервисов прокатились роллинг апдейтом. Подозрительно по тайминингу. Ухожу копать туда.\n\nCмотрим образы, которые пушились незадолго до инцидента\n",
+   {
+    "type": "pre",
+    "text": "aws ecr describe-images \\\n  --repository-name my-ecr-repo \\\n  --region us-east-1 \\\n  --query 'sort_by(imageDetails, &imagePushedAt)[-10:].[imagePushedAt,imageTags[0],imageDigest]' \\\n  --output table",
+    "language": "shell"
+   },
+   "\nВижу два образа, которые запушились за ~30-60 минут до алёрта GuardDuty. Первая ",
+   {
+    "type": "underline",
+    "text": "гипотеза"
+   },
+   ": кто-то накатил заражённый образ.\n\nЛезу в git, смотрю коммиты.\nОдин коммит - это Dependabot, обновил grpc. Проверяю go.sum - стандартные пакеты, нормальные хеши. Второй коммит - двухфайловый вайтспейс-фикс в SQL query builder, strings.TrimSpace в одном файле.\n\nВсё это вообще не то. ",
+   {
+    "type": "italic",
+    "text": "Red herring,"
+   },
+   " мать ее.\n\nИсключаем DaemonSet\n",
+   {
+    "type": "pre",
+    "text": "kubectl get daemonsets -A",
+    "language": "shell"
+   },
+   "\nDaemonSet крутится на всех нодах кластера - их там под 44 штуки. Если бы DaemonSet был заражён, GuardDuty бы полыхал по всем нодам разом. Сработало только на одну. ",
+   {
+    "type": "underline",
+    "text": "Значит, не DaemonSet."
+   },
+   "\n\nБазовый образ Dockerfile смотрю - официальный golang bookworm, мультистейдж, всё чисто.\n\nСмотрю дополнительные файндинги GuardDuty\n",
+   {
+    "type": "pre",
+    "text": "aws guardduty list-findings \\\n  --detector-id $(aws guardduty list-detectors --query 'DetectorIds[0]' --output text) \\\n  --finding-criteria '{\"Criterion\":{\"type\":{\"Eq\":[\"Backdoor:EC2/C&CActivity.B!DNS\",\"Trojan:EC2/DNSDataExfiltration\",\"DefenseEvasion:EC2/UnusualDoHActivity\"]}}}' \\\n  --region us-east-1",
+    "language": "shell"
+   },
+   "\nНашлось ещё пара файндингов - не игнорируем, но пока продолжаем копать основное.\n\nНаконец-то заглядываю в логи приложения (когда же я, бл, научусь это смотреть первым ",
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "video_files/sticker (15).webm"
+   },
+   ")\nОткрываю OpenSearch, ищу по домену ",
+   {
+    "type": "code",
+    "text": "x********.cn"
+   },
+   " ,  в индексе EKS-логов.\n8 записей. Все - из одного контейнера. Смотрю на таймстемпы:\n",
+   {
+    "type": "pre",
+    "text": "12:51:19 - PaymentWebhookProcessor: starting to parse note\n12:51:19 - PaymentWebhookProcessor: no images found in note\n...\n13:21:38 - PaymentWebhookProcessor: starting to parse note  <- ВОООТ ОНО\n13:21:38 - PaymentWebhookProc...\n\n13:21:38 UTC - точь-в-точь время алёрта GuardDuty.",
+    "language": ""
+   },
+   "\nПопался!"
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#guardduty"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#eks"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "bold",
+    "text": "Guardduty, фишинг. Часть 1 из 2."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНикого не трогаю. Прилетает алёрт от AWS GuardDuty.\n"
+   },
+   {
+    "type": "pre",
+    "text": "Backdoor:EC2/C&CActivity.B!DNS",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nПродакшн нода в EKS делает DNS-запрос к "
+   },
+   {
+    "type": "code",
+    "text": "x****.cn"
+   },
+   {
+    "type": "plain",
+    "text": " - по базам GuardDuty это известный фишинговый/DGA домен. \nСерьёзность - High. В слаке шум, все смотрят на меня.\nБлин, почему в мою смену секьюрити инциденты "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "document_id": "video_files/sticker (31).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nОкей. Поехали.\nCмотрим что за нода\n"
+   },
+   {
+    "type": "pre",
+    "text": "aws ec2 describe-instances \\\n  --instance-ids i-0xxxxxxxxxxxxxxxxx \\\n  --region us-east-1 \\\n  --query 'Reservations[0].Instances[0].{IP:PrivateIpAddress,State:State.Name,LaunchTime:LaunchTime}'",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nНода уже terminated. Karpenter убил её раньше, чем я добрался до расследования. \nЖивого "
+   },
+   {
+    "type": "italic",
+    "text": "форензика"
+   },
+   {
+    "type": "plain",
+    "text": " (digital forensics) нет. \nПрекрасное начало.\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get nodes -o wide\n# ноды нет",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nЛадно, живыми данными не поработать, идём в логи.\n\nCмотрим что вообще крутилось на ноде\nХорошо, что у нас включено всё логирование control plane EKS. Идём в CloudWatch, смотрим логи шедулера - кто и когда был назначен на эту ноду.\n"
+   },
+   {
+    "type": "pre",
+    "text": "aws logs start-query \\\n  --log-group-name /aws/eks/my-cluster/cluster \\\n  --start-time $(date -v-83H +%s) \\\n  --end-time $(date +%s) \\\n  --query-string 'fields @timestamp, @message | filter @logStream like \"scheduler\" | filter @message like \"ip-10-0-25-132\" | sort @timestamp asc | limit 50' \\\n  --region us-east-1",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nПервая попытка падает с "
+   },
+   {
+    "type": "code",
+    "text": "MalformedQueryException"
+   },
+   {
+    "type": "plain",
+    "text": ". Оказывается, ретеншн у лог группы EKS - 84 часа. Нода жила 4 дня. Часть ранних данных уже недоступна. Запоминаем это на потом.\n\nЗа те данные, что есть, видим волну деплоя примерно за час до алёрта: новые ReplicaSet хеши, несколько сервисов прокатились роллинг апдейтом. Подозрительно по тайминингу. Ухожу копать туда.\n\nCмотрим образы, которые пушились незадолго до инцидента\n"
+   },
+   {
+    "type": "pre",
+    "text": "aws ecr describe-images \\\n  --repository-name my-ecr-repo \\\n  --region us-east-1 \\\n  --query 'sort_by(imageDetails, &imagePushedAt)[-10:].[imagePushedAt,imageTags[0],imageDigest]' \\\n  --output table",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nВижу два образа, которые запушились за ~30-60 минут до алёрта GuardDuty. Первая "
+   },
+   {
+    "type": "underline",
+    "text": "гипотеза"
+   },
+   {
+    "type": "plain",
+    "text": ": кто-то накатил заражённый образ.\n\nЛезу в git, смотрю коммиты.\nОдин коммит - это Dependabot, обновил grpc. Проверяю go.sum - стандартные пакеты, нормальные хеши. Второй коммит - двухфайловый вайтспейс-фикс в SQL query builder, strings.TrimSpace в одном файле.\n\nВсё это вообще не то. "
+   },
+   {
+    "type": "italic",
+    "text": "Red herring,"
+   },
+   {
+    "type": "plain",
+    "text": " мать ее.\n\nИсключаем DaemonSet\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get daemonsets -A",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nDaemonSet крутится на всех нодах кластера - их там под 44 штуки. Если бы DaemonSet был заражён, GuardDuty бы полыхал по всем нодам разом. Сработало только на одну. "
+   },
+   {
+    "type": "underline",
+    "text": "Значит, не DaemonSet."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nБазовый образ Dockerfile смотрю - официальный golang bookworm, мультистейдж, всё чисто.\n\nСмотрю дополнительные файндинги GuardDuty\n"
+   },
+   {
+    "type": "pre",
+    "text": "aws guardduty list-findings \\\n  --detector-id $(aws guardduty list-detectors --query 'DetectorIds[0]' --output text) \\\n  --finding-criteria '{\"Criterion\":{\"type\":{\"Eq\":[\"Backdoor:EC2/C&CActivity.B!DNS\",\"Trojan:EC2/DNSDataExfiltration\",\"DefenseEvasion:EC2/UnusualDoHActivity\"]}}}' \\\n  --region us-east-1",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nНашлось ещё пара файндингов - не игнорируем, но пока продолжаем копать основное.\n\nНаконец-то заглядываю в логи приложения (когда же я, бл, научусь это смотреть первым "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "video_files/sticker (15).webm"
+   },
+   {
+    "type": "plain",
+    "text": ")\nОткрываю OpenSearch, ищу по домену "
+   },
+   {
+    "type": "code",
+    "text": "x********.cn"
+   },
+   {
+    "type": "plain",
+    "text": " ,  в индексе EKS-логов.\n8 записей. Все - из одного контейнера. Смотрю на таймстемпы:\n"
+   },
+   {
+    "type": "pre",
+    "text": "12:51:19 - PaymentWebhookProcessor: starting to parse note\n12:51:19 - PaymentWebhookProcessor: no images found in note\n...\n13:21:38 - PaymentWebhookProcessor: starting to parse note  <- ВОООТ ОНО\n13:21:38 - PaymentWebhookProc...\n\n13:21:38 UTC - точь-в-точь время алёрта GuardDuty.",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nПопался!"
+   }
+  ]
+ }
+]

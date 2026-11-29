@@ -1,0 +1,188 @@
+[
+ {
+  "id": 64,
+  "type": "message",
+  "date": "2025-02-13T10:27:02",
+  "date_unixtime": "1739438822",
+  "edited": "2025-02-13T10:30:23",
+  "edited_unixtime": "1739439023",
+  "text": [
+   {
+    "type": "italic",
+    "text": "\"хей Алекс, у нас закончилась демо версия "
+   },
+   "Backup radar",
+   {
+    "type": "italic",
+    "text": ", теперь они хотят денег. Сможешь сделать аналог на AWS? Но денег и часов на задачу на один час. Нам просто надо ежедневно получать уведомления, что у нас успешно создаются бекапы. Сами снепшоты/бекапы создаются\"."
+   },
+   "\n\nНу один час, так один час.\n",
+   {
+    "type": "code",
+    "text": "EventBridge"
+   },
+   " в чистом виде неудобен, я дольше буду читать про типы сорсов и полей, занимаясь фильтрацией.\n\n1) Используем популярный модуль ",
+   {
+    "type": "bold",
+    "text": "ИЛИ"
+   },
+   " пилим те же ресурсы в чистом терраформе.\nВыбор каждого.\n- пример с модулем\n",
+   {
+    "type": "pre",
+    "text": "module \"aws-backup-notifications\" {\n  source                   = \"terraform-aws-modules/notify-slack/aws\"\n  version                  = \"6.5.1\"\n  sns_topic_name           = \"aws-backup-notifications\"\n  recreate_missing_package = false\n  slack_webhook_url        = data.sops_file.sops_file.data.slack-webhook-aws-backup-notifications.url\"]\n  slack_channel            = \"aws-backup-daily-notifications\"\n  lambda_function_name     = \"aws-backup-notifications\"\n  slack_username           = \"AWS Health Event\"\n}",
+    "language": "shell"
+   },
+   "\n- пример без модуля будет нечто типа того (в попытке обезличить мог чушь написать, но на то он и пример).\n",
+   {
+    "type": "link",
+    "text": "https://gist.github.com/kruchkov-alexandr/e9139d60658175a5a91c186bd7e0f6b3"
+   },
+   "\n\nОк теперь у нас есть лямбда, роли, пермишны, SNS топик.\nПри отправке мессаджа в SNS лямбда отправляет сообщение с метаданными в Slack.\n\n2) Теперь нам надо научиться подписываться на события:\n",
+   {
+    "type": "pre",
+    "text": "# RDS and DocumentDB cluster snapshot events\n\nresource \"aws_db_event_subscription\" \"db_snapshot_events\" {\n  name             = \"aws-backup-notifications\"\n  sns_topic        = \"arn:aws:sns:us-east-1:${data.aws_caller_identity.this.account_id}:aws-backup-notifications\"\n  source_type      = \"db-cluster-snapshot\"\n  event_categories = []\n  source_ids       = []\n  enabled          = true\n}",
+    "language": ""
+   },
+   "\n\nЕсли нам надо ещё и по Redis, то в существующих ресурсах добавить\n",
+   {
+    "type": "pre",
+    "text": "resource \"aws_elasticache_replication_group\" \"this\" {\n...\n  notification_topic_arn = \"arn:aws:sns:us-east-1:${data.aws_caller_identity.this.account_id}:aws-backup-notifications\"\n...\n}",
+    "language": ""
+   },
+   "\n\nОк, делаем вручную снепшот, видим мессаджи в Slack - задача выполнена.\n\n4) Так, сообщение от Redis(ElastiCache) короткое и удобно читать в слаке, а вот через лямбду некрасивое и много лишней метаданных, давайте порежем лямбду... \n\n",
+   {
+    "type": "italic",
+    "text": "oh wait,"
+   },
+   " а час и закончился, сдаём как есть",
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   ".\n\nКому хочется красоты и лаконичности, тот знает прайс.\n\n5) Не забываем напомнить заказчику не мьютить сразу новый слак канал ",
+   {
+    "type": "code",
+    "text": "#aws-backup-daily-notifications"
+   },
+   " ",
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "document_id": "video_files/sticker (5).webm"
+   },
+   "\n\n",
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "italic",
+    "text": "\"хей Алекс, у нас закончилась демо версия "
+   },
+   {
+    "type": "plain",
+    "text": "Backup radar"
+   },
+   {
+    "type": "italic",
+    "text": ", теперь они хотят денег. Сможешь сделать аналог на AWS? Но денег и часов на задачу на один час. Нам просто надо ежедневно получать уведомления, что у нас успешно создаются бекапы. Сами снепшоты/бекапы создаются\"."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНу один час, так один час.\n"
+   },
+   {
+    "type": "code",
+    "text": "EventBridge"
+   },
+   {
+    "type": "plain",
+    "text": " в чистом виде неудобен, я дольше буду читать про типы сорсов и полей, занимаясь фильтрацией.\n\n1) Используем популярный модуль "
+   },
+   {
+    "type": "bold",
+    "text": "ИЛИ"
+   },
+   {
+    "type": "plain",
+    "text": " пилим те же ресурсы в чистом терраформе.\nВыбор каждого.\n- пример с модулем\n"
+   },
+   {
+    "type": "pre",
+    "text": "module \"aws-backup-notifications\" {\n  source                   = \"terraform-aws-modules/notify-slack/aws\"\n  version                  = \"6.5.1\"\n  sns_topic_name           = \"aws-backup-notifications\"\n  recreate_missing_package = false\n  slack_webhook_url        = data.sops_file.sops_file.data.slack-webhook-aws-backup-notifications.url\"]\n  slack_channel            = \"aws-backup-daily-notifications\"\n  lambda_function_name     = \"aws-backup-notifications\"\n  slack_username           = \"AWS Health Event\"\n}",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- пример без модуля будет нечто типа того (в попытке обезличить мог чушь написать, но на то он и пример).\n"
+   },
+   {
+    "type": "link",
+    "text": "https://gist.github.com/kruchkov-alexandr/e9139d60658175a5a91c186bd7e0f6b3"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nОк теперь у нас есть лямбда, роли, пермишны, SNS топик.\nПри отправке мессаджа в SNS лямбда отправляет сообщение с метаданными в Slack.\n\n2) Теперь нам надо научиться подписываться на события:\n"
+   },
+   {
+    "type": "pre",
+    "text": "# RDS and DocumentDB cluster snapshot events\n\nresource \"aws_db_event_subscription\" \"db_snapshot_events\" {\n  name             = \"aws-backup-notifications\"\n  sns_topic        = \"arn:aws:sns:us-east-1:${data.aws_caller_identity.this.account_id}:aws-backup-notifications\"\n  source_type      = \"db-cluster-snapshot\"\n  event_categories = []\n  source_ids       = []\n  enabled          = true\n}",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЕсли нам надо ещё и по Redis, то в существующих ресурсах добавить\n"
+   },
+   {
+    "type": "pre",
+    "text": "resource \"aws_elasticache_replication_group\" \"this\" {\n...\n  notification_topic_arn = \"arn:aws:sns:us-east-1:${data.aws_caller_identity.this.account_id}:aws-backup-notifications\"\n...\n}",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nОк, делаем вручную снепшот, видим мессаджи в Slack - задача выполнена.\n\n4) Так, сообщение от Redis(ElastiCache) короткое и удобно читать в слаке, а вот через лямбду некрасивое и много лишней метаданных, давайте порежем лямбду... \n\n"
+   },
+   {
+    "type": "italic",
+    "text": "oh wait,"
+   },
+   {
+    "type": "plain",
+    "text": " а час и закончился, сдаём как есть"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nКому хочется красоты и лаконичности, тот знает прайс.\n\n5) Не забываем напомнить заказчику не мьютить сразу новый слак канал "
+   },
+   {
+    "type": "code",
+    "text": "#aws-backup-daily-notifications"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "document_id": "video_files/sticker (5).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   }
+  ]
+ }
+]

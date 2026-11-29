@@ -1,0 +1,178 @@
+[
+ {
+  "id": 295,
+  "type": "message",
+  "date": "2026-02-22T16:02:08",
+  "date_unixtime": "1771772528",
+  "edited": "2026-02-22T18:25:04",
+  "edited_unixtime": "1771781104",
+  "photo": "photos/photo_124@22-02-2026_16-02-08.jpg",
+  "photo_file_size": 247580,
+  "width": 1024,
+  "height": 1024,
+  "text": [
+   {
+    "type": "bold",
+    "text": "Ямлоделие"
+   },
+   "\n\nО, дивный мир, на работе я узнал об ограничении GitLab на парсинг YAML файла с пайплайном.\n\nПроскочила ошибка, уронила всё.\n",
+   {
+    "type": "pre",
+    "text": "Unable to run pipeline\n`gitlab-ci.yml`: The parsed YAML is too big",
+    "language": ""
+   },
+   "\nДокументация привела к \n",
+   {
+    "type": "link",
+    "text": "https://docs.gitlab.com/administration/instance_limits/#maximum-size-and-depth-of-cicd-configuration-yaml-files"
+   },
+   "\n\nИнтереса ради спуллил их репу ",
+   {
+    "type": "link",
+    "text": "https://gitlab.com/gitlab-org/gitlab"
+   },
+   " \n",
+   {
+    "type": "spoiler",
+    "text": "Аригато, кстати, что git репозиторий весит всего 2.79 GiB, просто невероятное удобство"
+   },
+   {
+    "type": "spoiler",
+    "text": "😊"
+   },
+   {
+    "type": "spoiler",
+    "text": "."
+   },
+   "\n\nЗатем спросил нейронку сколько памяти/ресурсов экономится при парсинге 2 или 4 мегабайтных файлов и какие причины такого ограничения.\n\nСамое интересное - ",
+   {
+    "type": "code",
+    "text": "max_yaml_size_bytes"
+   },
+   " это ",
+   {
+    "type": "underline",
+    "text": "не физический"
+   },
+   " размер файла, а ",
+   {
+    "type": "underline",
+    "text": "память"
+   },
+   ", выделяемая на объекты при парсинге. \nТо есть 2 MB YAML может жрать больше 2 MB RAM в зависимости от структуры.\n\nЗачем вообще лимит?\nПогуглил, почитал документацию, посмотрел код.\n- DoS защита\nодин огромный YAML может положить весь Sidekiq (классная архитектура ",
+   {
+    "type": "custom_emoji",
+    "text": "😀",
+    "document_id": "stickers/sticker (5).webp"
+   },
+   ")\n- OOM превенция\nпамять пре-аллоцируется, условно 100 пайплайнов по 100 MB = ",
+   {
+    "type": "strikethrough",
+    "text": "изда"
+   },
+   " RIP серверу\n- производительность\nпарсинг гигантских YAML тормозит всех (чужие проекты, пайплайны)\n- code smell детектор (это я/мы)\nесли у вас 2+ MB YAML, что-то пошло не так в архитектуре\n\nНу штош, значит пора оптимизировать содержимое пайплайнов.",
+   {
+    "type": "custom_emoji",
+    "text": "😭",
+    "document_id": "video_files/sticker (10).webm"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "bold",
+    "text": "Ямлоделие"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nО, дивный мир, на работе я узнал об ограничении GitLab на парсинг YAML файла с пайплайном.\n\nПроскочила ошибка, уронила всё.\n"
+   },
+   {
+    "type": "pre",
+    "text": "Unable to run pipeline\n`gitlab-ci.yml`: The parsed YAML is too big",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nДокументация привела к \n"
+   },
+   {
+    "type": "link",
+    "text": "https://docs.gitlab.com/administration/instance_limits/#maximum-size-and-depth-of-cicd-configuration-yaml-files"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nИнтереса ради спуллил их репу "
+   },
+   {
+    "type": "link",
+    "text": "https://gitlab.com/gitlab-org/gitlab"
+   },
+   {
+    "type": "plain",
+    "text": " \n"
+   },
+   {
+    "type": "spoiler",
+    "text": "Аригато, кстати, что git репозиторий весит всего 2.79 GiB, просто невероятное удобство"
+   },
+   {
+    "type": "spoiler",
+    "text": "😊"
+   },
+   {
+    "type": "spoiler",
+    "text": "."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЗатем спросил нейронку сколько памяти/ресурсов экономится при парсинге 2 или 4 мегабайтных файлов и какие причины такого ограничения.\n\nСамое интересное - "
+   },
+   {
+    "type": "code",
+    "text": "max_yaml_size_bytes"
+   },
+   {
+    "type": "plain",
+    "text": " это "
+   },
+   {
+    "type": "underline",
+    "text": "не физический"
+   },
+   {
+    "type": "plain",
+    "text": " размер файла, а "
+   },
+   {
+    "type": "underline",
+    "text": "память"
+   },
+   {
+    "type": "plain",
+    "text": ", выделяемая на объекты при парсинге. \nТо есть 2 MB YAML может жрать больше 2 MB RAM в зависимости от структуры.\n\nЗачем вообще лимит?\nПогуглил, почитал документацию, посмотрел код.\n- DoS защита\nодин огромный YAML может положить весь Sidekiq (классная архитектура "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😀",
+    "document_id": "stickers/sticker (5).webp"
+   },
+   {
+    "type": "plain",
+    "text": ")\n- OOM превенция\nпамять пре-аллоцируется, условно 100 пайплайнов по 100 MB = "
+   },
+   {
+    "type": "strikethrough",
+    "text": "изда"
+   },
+   {
+    "type": "plain",
+    "text": " RIP серверу\n- производительность\nпарсинг гигантских YAML тормозит всех (чужие проекты, пайплайны)\n- code smell детектор (это я/мы)\nесли у вас 2+ MB YAML, что-то пошло не так в архитектуре\n\nНу штош, значит пора оптимизировать содержимое пайплайнов."
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😭",
+    "document_id": "video_files/sticker (10).webm"
+   }
+  ]
+ }
+]

@@ -25,3 +25,13 @@ hugo server
 
 `.github/workflows/pages.yml` builds the site with Hugo and deploys it to GitHub Pages on every push to `main`.
 `baseURL` is taken from the Pages settings at build time (custom domain included).
+
+## New posts: Telegram bot
+
+`.github/workflows/telegram-sync.yml` runs every 15 minutes: it reads new and edited channel posts
+through the Bot API (`tools/telegram_bot_sync.py`), renders them with the same importer, commits,
+and triggers the Pages deploy.
+
+Setup: create a bot with @BotFather, add it to the channel as an admin, and store its token as the
+`TELEGRAM_BOT_TOKEN` repository secret (never commit it). Deleted posts are not reported by the
+Bot API — remove their folder from `content/posts/` by hand.

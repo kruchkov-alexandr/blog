@@ -1,0 +1,357 @@
+[
+ {
+  "id": 220,
+  "type": "message",
+  "date": "2025-10-16T17:17:01",
+  "date_unixtime": "1760627821",
+  "edited": "2025-10-16T17:18:14",
+  "edited_unixtime": "1760627894",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#alertmanager"
+   },
+   " \n\nЗаметка для самых маленьких.\n\nПрилетает алерт \"",
+   {
+    "type": "code",
+    "text": "KubernetesStatefulsetDown"
+   },
+   "\".\nБрр, ну ок, смотрю что не так.\nА, понял! Судя по названию приложения ",
+   {
+    "type": "code",
+    "text": "statefulset"
+   },
+   ", это же наш новый тестовый неймспейс ",
+   {
+    "type": "code",
+    "text": "test-project"
+   },
+   ".\nТам сейчас на пару месяцев будут тесты, нам не нужны эти алерты.\nМожно добавить и сайленс, но сайленс работает лишь до первого рестарта алертменеджера и не хранит стейт.\nХочу полностью отключить все алерты на этом неймспейсе.\n\nИду в алертменеджер, добавляю рут в начале типа\n",
+   {
+    "type": "pre",
+    "text": "      routes:\n...\n        - receiver: 'null'\n          matchers:\n            - namespace = \"test-project\"\n          continue: false\n....\nтут дальше остальные руты на нормальные ресиверы",
+    "language": ""
+   },
+   "\nПрименяю, всё ок.\nПроходит час - снова этот же алёрт.\n\nМожет опечатка? Может конфиг поломанный?\nСмотрим что у нас в логах vmalert/alertmanager.\n",
+   {
+    "type": "pre",
+    "text": "kubectl logs vmalert-podname\n...\n... Rules reloaded successfully from ... yaml\n...",
+    "language": ""
+   },
+   "\nДа не, время совпадает - применилось недавно мной.\n\nЛадно. Идём в git к алёрту, смотрим что там у него в ",
+   {
+    "type": "code",
+    "text": "expr"
+   },
+   ".\n",
+   {
+    "type": "pre",
+    "text": "expr: kube_statefulset_replicas != kube_statefulset_status_replicas_ready > 0",
+    "language": ""
+   },
+   "\nНу всё эээ понятно. Всё просто. Никаких вопросов.\nПока ковырялся, пришёл ещё алерт, такой же.\n\nНе понял, иду в ",
+   {
+    "type": "link",
+    "text": "https://prometheus.io/webtools/alerting/routing-tree-editor/"
+   },
+   "\nКопирую туда часть конфига алертменеджера с рутами.\nДальше проверяю на namespace",
+   {
+    "type": "code",
+    "text": " {namespace=\"test-project\")"
+   },
+   ". \nМатчинг, идёт в ",
+   {
+    "type": "code",
+    "text": "null"
+   },
+   ", как и должно.\n\nБред, возвращаюсь в git к алерту.\nКопирую expr\n",
+   {
+    "type": "pre",
+    "text": "kube_statefulset_replicas != kube_statefulset_status_replicas_ready > 0",
+    "language": ""
+   },
+   "\nиду в prometheus/VM/grafana explore, вставляю:\nДа, вижу респонс метрики с лейблами.\n",
+   {
+    "type": "pre",
+    "text": "kube_statefulset_replicas\n  {\n  container=\"kube-state-metrics\", \n  endpoint=\"http\", \n  instance=\"10.0.115.164:8080\", \n  job=\"kube-state-metrics\", \n  namespace=\"test-project\", \n  pod=\"kube-state-metrics-6794d79b55-sf879\", \n  service=\"kube-state-metrics\", \n  statefulset=\"fake-app\"\n  }",
+    "language": "shell"
+   },
+   "\nХм, всё есть - лейбл ",
+   {
+    "type": "code",
+    "text": "namespace"
+   },
+   " и он не пустой.\nПо второй метрике так же есть лейбл ",
+   {
+    "type": "code",
+    "text": "namespace"
+   },
+   ".\nНо ведь магии не бывает (ну кроме тех случаях, когда руководство постоянно забывает про наши просьбы поднять зарплату, там точно магия поработала, не иначе)\n\nВ третий раз, словно старик закидывает невод в море, иду к алёртам. Теперь смотрю всё и сразу.\n",
+   {
+    "type": "pre",
+    "text": "- alert: KubernetesStatefulsetDown\n  expr: kube_statefulset_replicas != kube_statefulset_status_replicas_ready > 0\n  for: 1m\n  labels:\n    ...\n    severity: critical\n    namespace: '{{ $labels.namespac }}'\n    statefulset: '{{ $labels.statefulset }}'\n    ...\n  annotations:\n    summary: ...",
+    "language": ""
+   },
+   "\nСразу же видна причина, можно было бы и раньше увидеть",
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   ".\n\nЗачем-то, скорее всего копипастой, был добавлен лейбл неймспейса. Дубль. С опечаткой в названии.\nЛейбла ",
+   {
+    "type": "code",
+    "text": "namespac"
+   },
+   " у нас нет в метрике, а значит пустым значением от ",
+   {
+    "type": "code",
+    "text": "namespac"
+   },
+   " перетирается значение ",
+   {
+    "type": "code",
+    "text": "namespace"
+   },
+   ". \nВ итоге до алёртменеджера алёрт приходил с пустым значением ",
+   {
+    "type": "code",
+    "text": "namespace"
+   },
+   " и все рулсы рутов игнорировались(ведь нет матчинга).\nЯ такие случаи называю \"",
+   {
+    "type": "code",
+    "text": "broken downstream-routing"
+   },
+   "\".\n\nПоиском поискал ещё опечатки, нашёл ещё три шутки, поправил(конкретно в этом алерте я просто удалил, он совсем тут не нужен), проверил в ВМ и отправил MR.\nНаступила тишина в слак канале и можно попить кофе.",
+   {
+    "type": "custom_emoji",
+    "text": "☕️",
+    "document_id": "stickers/AnimatedSticker (9).tgs"
+   },
+   "\n.\n..\n...\n....\nА не, хер мне, а не отдых.\nТеперь при верном неймспейсе заработали другие три алерта и прилетела новая проблема, ранее не замеченная из-за кривого лейбла. И это уже прод.\nЭх, ну значит потом кофе попью",
+   {
+    "type": "custom_emoji",
+    "text": "😭",
+    "document_id": "video_files/sticker (10).webm"
+   },
+   ".\nПоехали чинить.."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#alertmanager"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nЗаметка для самых маленьких.\n\nПрилетает алерт \""
+   },
+   {
+    "type": "code",
+    "text": "KubernetesStatefulsetDown"
+   },
+   {
+    "type": "plain",
+    "text": "\".\nБрр, ну ок, смотрю что не так.\nА, понял! Судя по названию приложения "
+   },
+   {
+    "type": "code",
+    "text": "statefulset"
+   },
+   {
+    "type": "plain",
+    "text": ", это же наш новый тестовый неймспейс "
+   },
+   {
+    "type": "code",
+    "text": "test-project"
+   },
+   {
+    "type": "plain",
+    "text": ".\nТам сейчас на пару месяцев будут тесты, нам не нужны эти алерты.\nМожно добавить и сайленс, но сайленс работает лишь до первого рестарта алертменеджера и не хранит стейт.\nХочу полностью отключить все алерты на этом неймспейсе.\n\nИду в алертменеджер, добавляю рут в начале типа\n"
+   },
+   {
+    "type": "pre",
+    "text": "      routes:\n...\n        - receiver: 'null'\n          matchers:\n            - namespace = \"test-project\"\n          continue: false\n....\nтут дальше остальные руты на нормальные ресиверы",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nПрименяю, всё ок.\nПроходит час - снова этот же алёрт.\n\nМожет опечатка? Может конфиг поломанный?\nСмотрим что у нас в логах vmalert/alertmanager.\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl logs vmalert-podname\n...\n... Rules reloaded successfully from ... yaml\n...",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nДа не, время совпадает - применилось недавно мной.\n\nЛадно. Идём в git к алёрту, смотрим что там у него в "
+   },
+   {
+    "type": "code",
+    "text": "expr"
+   },
+   {
+    "type": "plain",
+    "text": ".\n"
+   },
+   {
+    "type": "pre",
+    "text": "expr: kube_statefulset_replicas != kube_statefulset_status_replicas_ready > 0",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nНу всё эээ понятно. Всё просто. Никаких вопросов.\nПока ковырялся, пришёл ещё алерт, такой же.\n\nНе понял, иду в "
+   },
+   {
+    "type": "link",
+    "text": "https://prometheus.io/webtools/alerting/routing-tree-editor/"
+   },
+   {
+    "type": "plain",
+    "text": "\nКопирую туда часть конфига алертменеджера с рутами.\nДальше проверяю на namespace"
+   },
+   {
+    "type": "code",
+    "text": " {namespace=\"test-project\")"
+   },
+   {
+    "type": "plain",
+    "text": ". \nМатчинг, идёт в "
+   },
+   {
+    "type": "code",
+    "text": "null"
+   },
+   {
+    "type": "plain",
+    "text": ", как и должно.\n\nБред, возвращаюсь в git к алерту.\nКопирую expr\n"
+   },
+   {
+    "type": "pre",
+    "text": "kube_statefulset_replicas != kube_statefulset_status_replicas_ready > 0",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nиду в prometheus/VM/grafana explore, вставляю:\nДа, вижу респонс метрики с лейблами.\n"
+   },
+   {
+    "type": "pre",
+    "text": "kube_statefulset_replicas\n  {\n  container=\"kube-state-metrics\", \n  endpoint=\"http\", \n  instance=\"10.0.115.164:8080\", \n  job=\"kube-state-metrics\", \n  namespace=\"test-project\", \n  pod=\"kube-state-metrics-6794d79b55-sf879\", \n  service=\"kube-state-metrics\", \n  statefulset=\"fake-app\"\n  }",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nХм, всё есть - лейбл "
+   },
+   {
+    "type": "code",
+    "text": "namespace"
+   },
+   {
+    "type": "plain",
+    "text": " и он не пустой.\nПо второй метрике так же есть лейбл "
+   },
+   {
+    "type": "code",
+    "text": "namespace"
+   },
+   {
+    "type": "plain",
+    "text": ".\nНо ведь магии не бывает (ну кроме тех случаях, когда руководство постоянно забывает про наши просьбы поднять зарплату, там точно магия поработала, не иначе)\n\nВ третий раз, словно старик закидывает невод в море, иду к алёртам. Теперь смотрю всё и сразу.\n"
+   },
+   {
+    "type": "pre",
+    "text": "- alert: KubernetesStatefulsetDown\n  expr: kube_statefulset_replicas != kube_statefulset_status_replicas_ready > 0\n  for: 1m\n  labels:\n    ...\n    severity: critical\n    namespace: '{{ $labels.namespac }}'\n    statefulset: '{{ $labels.statefulset }}'\n    ...\n  annotations:\n    summary: ...",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nСразу же видна причина, можно было бы и раньше увидеть"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nЗачем-то, скорее всего копипастой, был добавлен лейбл неймспейса. Дубль. С опечаткой в названии.\nЛейбла "
+   },
+   {
+    "type": "code",
+    "text": "namespac"
+   },
+   {
+    "type": "plain",
+    "text": " у нас нет в метрике, а значит пустым значением от "
+   },
+   {
+    "type": "code",
+    "text": "namespac"
+   },
+   {
+    "type": "plain",
+    "text": " перетирается значение "
+   },
+   {
+    "type": "code",
+    "text": "namespace"
+   },
+   {
+    "type": "plain",
+    "text": ". \nВ итоге до алёртменеджера алёрт приходил с пустым значением "
+   },
+   {
+    "type": "code",
+    "text": "namespace"
+   },
+   {
+    "type": "plain",
+    "text": " и все рулсы рутов игнорировались(ведь нет матчинга).\nЯ такие случаи называю \""
+   },
+   {
+    "type": "code",
+    "text": "broken downstream-routing"
+   },
+   {
+    "type": "plain",
+    "text": "\".\n\nПоиском поискал ещё опечатки, нашёл ещё три шутки, поправил(конкретно в этом алерте я просто удалил, он совсем тут не нужен), проверил в ВМ и отправил MR.\nНаступила тишина в слак канале и можно попить кофе."
+   },
+   {
+    "type": "custom_emoji",
+    "text": "☕️",
+    "document_id": "stickers/AnimatedSticker (9).tgs"
+   },
+   {
+    "type": "plain",
+    "text": "\n.\n..\n...\n....\nА не, хер мне, а не отдых.\nТеперь при верном неймспейсе заработали другие три алерта и прилетела новая проблема, ранее не замеченная из-за кривого лейбла. И это уже прод.\nЭх, ну значит потом кофе попью"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😭",
+    "document_id": "video_files/sticker (10).webm"
+   },
+   {
+    "type": "plain",
+    "text": ".\nПоехали чинить.."
+   }
+  ]
+ }
+]

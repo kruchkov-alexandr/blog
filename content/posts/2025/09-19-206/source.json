@@ -1,0 +1,198 @@
+[
+ {
+  "id": 206,
+  "type": "message",
+  "date": "2025-09-19T10:47:26",
+  "date_unixtime": "1758271646",
+  "edited": "2025-09-19T10:48:47",
+  "edited_unixtime": "1758271727",
+  "photo": "photos/photo_96@19-09-2025_10-47-26.jpg",
+  "photo_file_size": 182080,
+  "width": 1280,
+  "height": 854,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   "\n\n",
+   {
+    "type": "italic",
+    "text": "Интервью где-то в параллельной вселенной."
+   },
+   "\n\n\n",
+   {
+    "type": "italic",
+    "text": "- Переходим к следующему вопросу. Что происходит, когда вы вводите команду "
+   },
+   {
+    "type": "code",
+    "text": "kubectl apply -f file.yaml"
+   },
+   {
+    "type": "italic",
+    "text": "?\n-"
+   },
+   " ",
+   {
+    "type": "code",
+    "text": "kubectl: command not found"
+   },
+   {
+    "type": "italic",
+    "text": "\n\n- А, ладно, допустим установлен. Попробуем снова.\n- "
+   },
+   {
+    "type": "code",
+    "text": "error: the path \"file.yaml\" does not exist"
+   },
+   {
+    "type": "italic",
+    "text": "\n\n- (Раздражённо) Нет-нет, файл точно есть.\n- "
+   },
+   {
+    "type": "code",
+    "text": "error: You must be logged in to the server (Unauthorized)"
+   },
+   {
+    "type": "italic",
+    "text": "\n\n- (Устало) Так, у нас есть все бинари, ямл и контекст\n- "
+   },
+   {
+    "type": "code",
+    "text": "Unable to connect to the server: dial tcp 10.0.0.1:443: i/o timeout"
+   },
+   {
+    "type": "italic",
+    "text": "\n\n- (обречённо) Да что же вы мне всё путаете, ок, есть файлы и контекст и доступ по сетке с VPN и с RBAC проблем нет\n- Хорошо, "
+   },
+   {
+    "type": "code",
+    "text": "kubectl apply"
+   },
+   {
+    "type": "italic",
+    "text": " по умолчанию использует"
+   },
+   {
+    "type": "code",
+    "text": " Server-Side Apply"
+   },
+   {
+    "type": "italic",
+    "text": ", если не ошибаюсь с Kubernetes 1.23, где сервер разрешает конфликты полей через field managers. На клиенте YAML конвертируется в JSON для отправки на API-сервер. В случае "
+   },
+   {
+    "type": "code",
+    "text": "client-side apply"
+   },
+   {
+    "type": "italic",
+    "text": " добавляется аннотация last-applied-configuration для 3-way merge. После получения запроса API-сервером объект проходит через mutating admission controllers и затем validating admission controllers, прежде чем сохраняется в etcd. В etcd данные хранятся в protobuf, а каждый write увеличивает resourceVersion - счётчик версий, который контроллеры используют для optimistic concurrency control, избегая race conditions. \nЗатем...\n\n- (удивлённо прерывая) Стоп-стоп,  эээ... я вообще думал про шедулер и поды с кублетом..\n- До этого мы ещё даже не дошли. Могу предложить перейти сразу к продакшн-кейсам по вашей вакансии для ведущего инженера, а не к тесту на внимательность и глубокое ныряние в омут, в котором, порой, можно потонуть всем и сразу?\n- Да-да, пожалуй вы правы, мне стоит пересмотреть точность и корректность вопросов практикующим инженерам.."
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "Интервью где-то в параллельной вселенной."
+   },
+   {
+    "type": "plain",
+    "text": "\n\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "- Переходим к следующему вопросу. Что происходит, когда вы вводите команду "
+   },
+   {
+    "type": "code",
+    "text": "kubectl apply -f file.yaml"
+   },
+   {
+    "type": "italic",
+    "text": "?\n-"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "code",
+    "text": "kubectl: command not found"
+   },
+   {
+    "type": "italic",
+    "text": "\n\n- А, ладно, допустим установлен. Попробуем снова.\n- "
+   },
+   {
+    "type": "code",
+    "text": "error: the path \"file.yaml\" does not exist"
+   },
+   {
+    "type": "italic",
+    "text": "\n\n- (Раздражённо) Нет-нет, файл точно есть.\n- "
+   },
+   {
+    "type": "code",
+    "text": "error: You must be logged in to the server (Unauthorized)"
+   },
+   {
+    "type": "italic",
+    "text": "\n\n- (Устало) Так, у нас есть все бинари, ямл и контекст\n- "
+   },
+   {
+    "type": "code",
+    "text": "Unable to connect to the server: dial tcp 10.0.0.1:443: i/o timeout"
+   },
+   {
+    "type": "italic",
+    "text": "\n\n- (обречённо) Да что же вы мне всё путаете, ок, есть файлы и контекст и доступ по сетке с VPN и с RBAC проблем нет\n- Хорошо, "
+   },
+   {
+    "type": "code",
+    "text": "kubectl apply"
+   },
+   {
+    "type": "italic",
+    "text": " по умолчанию использует"
+   },
+   {
+    "type": "code",
+    "text": " Server-Side Apply"
+   },
+   {
+    "type": "italic",
+    "text": ", если не ошибаюсь с Kubernetes 1.23, где сервер разрешает конфликты полей через field managers. На клиенте YAML конвертируется в JSON для отправки на API-сервер. В случае "
+   },
+   {
+    "type": "code",
+    "text": "client-side apply"
+   },
+   {
+    "type": "italic",
+    "text": " добавляется аннотация last-applied-configuration для 3-way merge. После получения запроса API-сервером объект проходит через mutating admission controllers и затем validating admission controllers, прежде чем сохраняется в etcd. В etcd данные хранятся в protobuf, а каждый write увеличивает resourceVersion - счётчик версий, который контроллеры используют для optimistic concurrency control, избегая race conditions. \nЗатем...\n\n- (удивлённо прерывая) Стоп-стоп,  эээ... я вообще думал про шедулер и поды с кублетом..\n- До этого мы ещё даже не дошли. Могу предложить перейти сразу к продакшн-кейсам по вашей вакансии для ведущего инженера, а не к тесту на внимательность и глубокое ныряние в омут, в котором, порой, можно потонуть всем и сразу?\n- Да-да, пожалуй вы правы, мне стоит пересмотреть точность и корректность вопросов практикующим инженерам.."
+   }
+  ]
+ }
+]

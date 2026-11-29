@@ -1,0 +1,87 @@
+[
+ {
+  "id": 300,
+  "type": "message",
+  "date": "2026-03-05T18:40:39",
+  "date_unixtime": "1772732439",
+  "edited": "2026-03-05T20:16:23",
+  "edited_unixtime": "1772738183",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#longread"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#бытовое"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   " \n\nЕщё один не запланированный лонгрид для вечернего чтения.\n\n",
+   {
+    "type": "bold",
+    "text": "Нули."
+   },
+   "\n\n",
+   {
+    "type": "link",
+    "text": "https://teletype.in/@kruchkov_alexandr/--Mo_yGq58L"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#longread"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#бытовое"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nЕщё один не запланированный лонгрид для вечернего чтения.\n\n"
+   },
+   {
+    "type": "bold",
+    "text": "Нули."
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://teletype.in/@kruchkov_alexandr/--Mo_yGq58L"
+   }
+  ]
+ }
+]

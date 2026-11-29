@@ -1,0 +1,247 @@
+[
+ {
+  "id": 55,
+  "type": "message",
+  "date": "2025-02-04T15:56:52",
+  "date_unixtime": "1738681012",
+  "edited": "2025-02-04T15:58:25",
+  "edited_unixtime": "1738681105",
+  "text": [
+   "Есть база данных AWS RDS(",
+   {
+    "type": "code",
+    "text": "8.0.mysql_aurora.3.08.0"
+   },
+   ") + RDS Proxy.\nК базе подключено N клиентов-приложений. Допустим их 10. Все подключены через прокси.\n\nПоявилась задача понять \"",
+   {
+    "type": "italic",
+    "text": "кто из приложений кушает больше всего коннекшнов и отобразить это на графике"
+   },
+   "\".\n\nБольшее обсервабилити, большая детализация. Больше SRE",
+   {
+    "type": "custom_emoji",
+    "text": "👏",
+    "document_id": "video_files/sticker (1).webm"
+   },
+   "\nОднако штатно таких метрик не существует(ну или же я просто не нашёл).\nВариант с лямбдой и \n",
+   {
+    "type": "pre",
+    "text": "SELECT usename, count(*) \nFROM pg_stat_activity \nGROUP BY usename;",
+    "language": "sql"
+   },
+   "\nМне показался туповатым.\n\n❕Я не знаю как это делают правильные инженеры, опишу свой вариант решения, который сделал в выходные.\n\n- создаем в базе данных 10 новых пользователей с нужными правами\n- добавляем креды новых юзеров в secret manager\n- добавляем аксесс этих юзеров на RDS proxy кредами из secret manager\n",
+   {
+    "type": "pre",
+    "text": "resource \"aws_db_proxy\" \"this\" {\n...\n  auth {\n    auth_scheme               = \"SECRETS\"\n    iam_auth                  = \"DISABLED\"\n    client_password_auth_type = \"MYSQL_NATIVE_PASSWORD\"\n    secret_arn                = aws_secretsmanager_secret.user1_credentials.arn\n  }\n  auth {\n    auth_scheme               = \"SECRETS\"\n    iam_auth                  = \"DISABLED\"\n    client_password_auth_type = \"MYSQL_NATIVE_PASSWORD\"\n    secret_arn                = aws_secretsmanager_secret.user2_credentials.arn\n  }\n...\n}",
+    "language": "go"
+   },
+   "\n\n- создаем новые rds proxy endpoint для ",
+   {
+    "type": "underline",
+    "text": "каждого"
+   },
+   " из приложений/юзера\n",
+   {
+    "type": "pre",
+    "text": "resource \"aws_db_proxy_endpoint\" \"this\" {\n...\n  db_proxy_endpoint_name = \"${var.project}-${var.environment}-user1\"\n  target_role            = \"READ_WRITE\"\n...\n}",
+    "language": "shell"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "resource \"aws_db_proxy_endpoint\" \"this\" {\n...\n  db_proxy_endpoint_name = \"${var.project}-${var.environment}-user2\"\n  target_role            = \"READ_WRITE\"\n...\n}",
+    "language": "shell"
+   },
+   "\n- переключаем каждое из приложение на свой собственный  RDS proxy endpoint через переменные окружения\n\nОтлично, теперь у нас каждый микросервис подключен к отдельному RDS proxy endpoint с отдельными кредами.\nТеперь идём в AWS CloudWatch в Dashboards.\nУ нас есть метрики и мы их можем смело раскинуть по каждому из RDS proxy Endpoint\n",
+   {
+    "type": "pre",
+    "text": "- ClientConnections \n- DatabaseConnections \n- AvailableConnectionPercent\n- ConnectionAttempts\n- QueryRequests\n- QueryRequestsPerSec",
+    "language": ""
+   },
+   "\nСмело строим графики и видим все интересующие параметры по каждому пользователю/приложению.\n\n",
+   {
+    "type": "underline",
+    "text": "Итог:"
+   },
+   "\nНа выходе у нас дашборд, который показывает массу деталей по ",
+   {
+    "type": "underline",
+    "text": "конкретно каждому юзеру/приложению"
+   },
+   ", что очень важно понять например кто больше делает нагрузки на БД.\n\n",
+   {
+    "type": "underline",
+    "text": "Дополнительно:"
+   },
+   "\n- перед реализацией не забывайте про ограничения:\n",
+   {
+    "type": "link",
+    "text": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html"
+   },
+   "\n- всё тоже самое можно сделать создав несколько RDS proxy для каждого приложения, но ",
+   {
+    "type": "underline",
+    "text": "и платить придётся сильно больше"
+   },
+   "\n- есть вы подключили в своей Grafana datasource=CloudWatch, то он пока не умеет выводить метрики дименшна по endpoint, только по отдельным RDS proxy. Пока красивые графики только в CloudWatch Dashboard.\n\n",
+   {
+    "type": "hashtag",
+    "text": "#AWS"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#observability"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#cloudwatch"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Есть база данных AWS RDS("
+   },
+   {
+    "type": "code",
+    "text": "8.0.mysql_aurora.3.08.0"
+   },
+   {
+    "type": "plain",
+    "text": ") + RDS Proxy.\nК базе подключено N клиентов-приложений. Допустим их 10. Все подключены через прокси.\n\nПоявилась задача понять \""
+   },
+   {
+    "type": "italic",
+    "text": "кто из приложений кушает больше всего коннекшнов и отобразить это на графике"
+   },
+   {
+    "type": "plain",
+    "text": "\".\n\nБольшее обсервабилити, большая детализация. Больше SRE"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "👏",
+    "document_id": "video_files/sticker (1).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\nОднако штатно таких метрик не существует(ну или же я просто не нашёл).\nВариант с лямбдой и \n"
+   },
+   {
+    "type": "pre",
+    "text": "SELECT usename, count(*) \nFROM pg_stat_activity \nGROUP BY usename;",
+    "language": "sql"
+   },
+   {
+    "type": "plain",
+    "text": "\nМне показался туповатым.\n\n❕Я не знаю как это делают правильные инженеры, опишу свой вариант решения, который сделал в выходные.\n\n- создаем в базе данных 10 новых пользователей с нужными правами\n- добавляем креды новых юзеров в secret manager\n- добавляем аксесс этих юзеров на RDS proxy кредами из secret manager\n"
+   },
+   {
+    "type": "pre",
+    "text": "resource \"aws_db_proxy\" \"this\" {\n...\n  auth {\n    auth_scheme               = \"SECRETS\"\n    iam_auth                  = \"DISABLED\"\n    client_password_auth_type = \"MYSQL_NATIVE_PASSWORD\"\n    secret_arn                = aws_secretsmanager_secret.user1_credentials.arn\n  }\n  auth {\n    auth_scheme               = \"SECRETS\"\n    iam_auth                  = \"DISABLED\"\n    client_password_auth_type = \"MYSQL_NATIVE_PASSWORD\"\n    secret_arn                = aws_secretsmanager_secret.user2_credentials.arn\n  }\n...\n}",
+    "language": "go"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n- создаем новые rds proxy endpoint для "
+   },
+   {
+    "type": "underline",
+    "text": "каждого"
+   },
+   {
+    "type": "plain",
+    "text": " из приложений/юзера\n"
+   },
+   {
+    "type": "pre",
+    "text": "resource \"aws_db_proxy_endpoint\" \"this\" {\n...\n  db_proxy_endpoint_name = \"${var.project}-${var.environment}-user1\"\n  target_role            = \"READ_WRITE\"\n...\n}",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "resource \"aws_db_proxy_endpoint\" \"this\" {\n...\n  db_proxy_endpoint_name = \"${var.project}-${var.environment}-user2\"\n  target_role            = \"READ_WRITE\"\n...\n}",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- переключаем каждое из приложение на свой собственный  RDS proxy endpoint через переменные окружения\n\nОтлично, теперь у нас каждый микросервис подключен к отдельному RDS proxy endpoint с отдельными кредами.\nТеперь идём в AWS CloudWatch в Dashboards.\nУ нас есть метрики и мы их можем смело раскинуть по каждому из RDS proxy Endpoint\n"
+   },
+   {
+    "type": "pre",
+    "text": "- ClientConnections \n- DatabaseConnections \n- AvailableConnectionPercent\n- ConnectionAttempts\n- QueryRequests\n- QueryRequestsPerSec",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nСмело строим графики и видим все интересующие параметры по каждому пользователю/приложению.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Итог:"
+   },
+   {
+    "type": "plain",
+    "text": "\nНа выходе у нас дашборд, который показывает массу деталей по "
+   },
+   {
+    "type": "underline",
+    "text": "конкретно каждому юзеру/приложению"
+   },
+   {
+    "type": "plain",
+    "text": ", что очень важно понять например кто больше делает нагрузки на БД.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Дополнительно:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- перед реализацией не забывайте про ограничения:\n"
+   },
+   {
+    "type": "link",
+    "text": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html"
+   },
+   {
+    "type": "plain",
+    "text": "\n- всё тоже самое можно сделать создав несколько RDS proxy для каждого приложения, но "
+   },
+   {
+    "type": "underline",
+    "text": "и платить придётся сильно больше"
+   },
+   {
+    "type": "plain",
+    "text": "\n- есть вы подключили в своей Grafana datasource=CloudWatch, то он пока не умеет выводить метрики дименшна по endpoint, только по отдельным RDS proxy. Пока красивые графики только в CloudWatch Dashboard.\n\n"
+   },
+   {
+    "type": "hashtag",
+    "text": "#AWS"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#observability"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#cloudwatch"
+   }
+  ]
+ }
+]

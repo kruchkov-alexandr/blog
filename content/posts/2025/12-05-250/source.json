@@ -1,0 +1,31 @@
+[
+ {
+  "id": 250,
+  "type": "message",
+  "date": "2025-12-05T09:57:47",
+  "date_unixtime": "1764925067",
+  "edited": "2025-12-10T21:44:21",
+  "edited_unixtime": "1765399461",
+  "photo": "photos/photo_107@05-12-2025_09-57-47.jpg",
+  "photo_file_size": 51040,
+  "width": 870,
+  "height": 521,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   "\n\nНу почему бы и да"
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНу почему бы и да"
+   }
+  ]
+ }
+]

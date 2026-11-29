@@ -1,0 +1,215 @@
+[
+ {
+  "id": 273,
+  "type": "message",
+  "date": "2026-01-08T09:01:23",
+  "date_unixtime": "1767859283",
+  "edited": "2026-01-08T09:28:05",
+  "edited_unixtime": "1767860885",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#cloudfront"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   "\n\nВот оно.\nДва разных SPA с разными static assets в одном CloudFront distribution.\nLegacy paths идут на старый bucket, но их",
+   {
+    "type": "code",
+    "text": " ./static/*"
+   },
+   " резолвится как",
+   {
+    "type": "code",
+    "text": " /static/*"
+   },
+   " и летит на default origin - новый bucket.\nА там этих файлов нет.\n\nКлассика жанра: симптомы в одном месте, причина в другом. \nОшибка \"Server Error\" от JavaScript, а проблема в CloudFront routing.\nЛоги чистые, метрики зелёные, status code 200 - всё отлично, только ничего не работает.\n\n",
+   {
+    "type": "underline",
+    "text": "Для визуалов:"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "ДО (работало):\n══════════════════════════════════════════\n                CloudFront\n                    │\n                    ▼\n              ┌─────────┐\n              │ OLD S3  │  ← всё идёт сюда\n              │ bucket  │\n              └─────────┘\n\nПОСЛЕ (сломалось):\n══════════════════════════════════════════\n                CloudFront\n                    │\n        ┌───────────┴───────────┐\n        ▼                       ▼\n  ┌─────────┐             ┌─────────┐\n  │ OLD S3  │             │ NEW S3  │ ← default\n  │ bucket  │             │ bucket  │\n  └─────────┘             └─────────┘\n   /welcome*               /* (всё остальное)\n   /login-*                включая /static/* ❌",
+    "language": ""
+   },
+   "\n\nНу или вот так, что не работало (красиво только на ПК):\n",
+   {
+    "type": "pre",
+    "text": "  Browser                     CloudFront                        S3\n     |                             |                             |\n     |  GET /welcome               |                             |\n     |------------- req ---------->|                             |\n     |                             |   /welcome* --> OLD bucket  |\n     |                             |------------- req ---------->| OLD bucket\n     |                             |                             | (app-v1)\n     |                             |<------------ res -----------| index.html\n     |<----------- res ------------|   HTML + <script>           |\n     |                             |                             |\n     |  GET /static/js/main.js     |                             |\n     |------------- req ---------->|                             |\n     |                             |   /* (default) --> NEW      |\n     |                             |------------- req ---------->| NEW bucket\n     |                             |                             | (app-v2)\n     |                             |                             |\n     |                             |      main.js NOT FOUND!     |\n     |                             |<------------ 404 -----------|\n     |                             |                             |\n     |                             |   custom_error_response     |\n     |                             |   404 --> /index.html       |\n     |                             |------------- req ---------->| NEW bucket\n     |                             |<------------ res -----------| index.html\n     |<----------- res ------------|   HTML (not JS!) WRONG!     | (app-v2!)\n     |                             |                             |\n     |  \"Server Error\"             |                             |\n     |  JS parser: WTF?!           |                             |",
+    "language": ""
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "Мораль: "
+   },
+   "\nНельзя без дополнительной логики ",
+   {
+    "type": "bold",
+    "text": "безопасно"
+   },
+   " смешать два SPA с разными static assets в одном CloudFront distribution, если они используют пересекающиеся пути (/static/*) и простой path-based routing.\nОтносительные пути (./static/...) превращаются в абсолютные (/static/...) и летят на default origin.\nИ не всегда виноват девопс, что криво пилит редирект или бихейвиор. ",
+   {
+    "type": "custom_emoji",
+    "text": "😀",
+    "document_id": "stickers/sticker (5).webp"
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "Решения:"
+   },
+   "\n- отдельные CloudFront distributions для старого и нового приложения\n- Cloudflare Workers / Lambda@Edge для умного роутинга\n- добавить /static/* behavior на старый bucket (но тогда сломается новое приложение)\n- не переключать default, тестировать новое приложение",
+   {
+    "type": "italic",
+    "text": " на отдельном домене"
+   },
+   "\n\nЯ выбрал вариант 4 (вроде, уже не помню) и пошёл пить кофе. \n\nА RFC переписали, убрав требование \"",
+   {
+    "type": "italic",
+    "text": "переключить трафик через один CloudFront"
+   },
+   "\".\nИногда лучшее решение - не решать задачу в лоб."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#cloudfront"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nВот оно.\nДва разных SPA с разными static assets в одном CloudFront distribution.\nLegacy paths идут на старый bucket, но их"
+   },
+   {
+    "type": "code",
+    "text": " ./static/*"
+   },
+   {
+    "type": "plain",
+    "text": " резолвится как"
+   },
+   {
+    "type": "code",
+    "text": " /static/*"
+   },
+   {
+    "type": "plain",
+    "text": " и летит на default origin - новый bucket.\nА там этих файлов нет.\n\nКлассика жанра: симптомы в одном месте, причина в другом. \nОшибка \"Server Error\" от JavaScript, а проблема в CloudFront routing.\nЛоги чистые, метрики зелёные, status code 200 - всё отлично, только ничего не работает.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Для визуалов:"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "ДО (работало):\n══════════════════════════════════════════\n                CloudFront\n                    │\n                    ▼\n              ┌─────────┐\n              │ OLD S3  │  ← всё идёт сюда\n              │ bucket  │\n              └─────────┘\n\nПОСЛЕ (сломалось):\n══════════════════════════════════════════\n                CloudFront\n                    │\n        ┌───────────┴───────────┐\n        ▼                       ▼\n  ┌─────────┐             ┌─────────┐\n  │ OLD S3  │             │ NEW S3  │ ← default\n  │ bucket  │             │ bucket  │\n  └─────────┘             └─────────┘\n   /welcome*               /* (всё остальное)\n   /login-*                включая /static/* ❌",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНу или вот так, что не работало (красиво только на ПК):\n"
+   },
+   {
+    "type": "pre",
+    "text": "  Browser                     CloudFront                        S3\n     |                             |                             |\n     |  GET /welcome               |                             |\n     |------------- req ---------->|                             |\n     |                             |   /welcome* --> OLD bucket  |\n     |                             |------------- req ---------->| OLD bucket\n     |                             |                             | (app-v1)\n     |                             |<------------ res -----------| index.html\n     |<----------- res ------------|   HTML + <script>           |\n     |                             |                             |\n     |  GET /static/js/main.js     |                             |\n     |------------- req ---------->|                             |\n     |                             |   /* (default) --> NEW      |\n     |                             |------------- req ---------->| NEW bucket\n     |                             |                             | (app-v2)\n     |                             |                             |\n     |                             |      main.js NOT FOUND!     |\n     |                             |<------------ 404 -----------|\n     |                             |                             |\n     |                             |   custom_error_response     |\n     |                             |   404 --> /index.html       |\n     |                             |------------- req ---------->| NEW bucket\n     |                             |<------------ res -----------| index.html\n     |<----------- res ------------|   HTML (not JS!) WRONG!     | (app-v2!)\n     |                             |                             |\n     |  \"Server Error\"             |                             |\n     |  JS parser: WTF?!           |                             |",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Мораль: "
+   },
+   {
+    "type": "plain",
+    "text": "\nНельзя без дополнительной логики "
+   },
+   {
+    "type": "bold",
+    "text": "безопасно"
+   },
+   {
+    "type": "plain",
+    "text": " смешать два SPA с разными static assets в одном CloudFront distribution, если они используют пересекающиеся пути (/static/*) и простой path-based routing.\nОтносительные пути (./static/...) превращаются в абсолютные (/static/...) и летят на default origin.\nИ не всегда виноват девопс, что криво пилит редирект или бихейвиор. "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😀",
+    "document_id": "stickers/sticker (5).webp"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Решения:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- отдельные CloudFront distributions для старого и нового приложения\n- Cloudflare Workers / Lambda@Edge для умного роутинга\n- добавить /static/* behavior на старый bucket (но тогда сломается новое приложение)\n- не переключать default, тестировать новое приложение"
+   },
+   {
+    "type": "italic",
+    "text": " на отдельном домене"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЯ выбрал вариант 4 (вроде, уже не помню) и пошёл пить кофе. \n\nА RFC переписали, убрав требование \""
+   },
+   {
+    "type": "italic",
+    "text": "переключить трафик через один CloudFront"
+   },
+   {
+    "type": "plain",
+    "text": "\".\nИногда лучшее решение - не решать задачу в лоб."
+   }
+  ]
+ }
+]

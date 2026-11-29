@@ -1,0 +1,171 @@
+[
+ {
+  "id": 218,
+  "type": "message",
+  "date": "2025-10-14T18:28:17",
+  "date_unixtime": "1760459297",
+  "edited": "2025-10-15T12:40:50",
+  "edited_unixtime": "1760524850",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#DNS"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#cloudflare"
+   },
+   "\n\nПодстава, откуда не ждал.\nНаверное все знали, и лишь я не знал.\n\nНадо было для одной задачи проверить кое-что.\nЯ в своём личном аккаунте CloudFlare купил домен, арендовал VPS на linode, создал рутовую A запись, поднял Nginx на 80 порту - всё ок.\nЗадача усложнилась, мне надо было 443 порт, а это сертификаты.\n\nОчевидно нужно сгенерить, на ум приходит cert-bot, ",
+   {
+    "type": "link",
+    "text": "acme.sh"
+   },
+   ".\nСперва я промучался с одним, потом с вторым, эти падлы не хотели генерировать мне серты.\nПросидев с логами я понял, что конфликт в TXT записи ",
+   {
+    "type": "code",
+    "text": "_acme-challenge.<domain>"
+   },
+   ".\n",
+   {
+    "type": "italic",
+    "text": "Всмыыысле"
+   },
+   ", подумал я, какие TXT, у меня ничего нет в DNS записях, только A.\nИду в UI, в DNS там только A record.\nНо логи говорят об обратном.\n\nЛадно, идём в dig. \n",
+   {
+    "type": "pre",
+    "text": "dig _acme-challenge.domain.com +answer TXT 8.8.8.8",
+    "language": ""
+   },
+   "\nА там, бл, я правда есть TXT записи.\n",
+   {
+    "type": "pre",
+    "text": ";; ANSWER SECTION:\n_acme-challenge.domain.com. 297 IN TXT \"blabla\"",
+    "language": ""
+   },
+   "\nГугл, изучение админки CloudFlare приводят меня в и к документации.\n\n",
+   {
+    "type": "custom_emoji",
+    "text": "❗️",
+    "document_id": "stickers/AnimatedSticker (8).tgs"
+   },
+   "Дефолтное поведение Cloudflare при покупке домена включает Universal SSL/Edge Certificate.\nCloudflare автоматически выписывает вайлдкард сертификат на 3 месяца.\nДля подтверждения владения Cloudflare сам автоматически создает собственные TXT-записи с префиксом _acme-challenge.*.",
+   {
+    "type": "underline",
+    "text": " Эти TXT записи не отображаются в стандартном интерфейсе DNS-записей Cloudflare"
+   },
+   ".\nИх наличие можно подтвердить только через внешний DNS-запрос, например dig.\nАйдишник от Cloudflare не совпадает с айдишником другой утилиты, вываливается ошибка, конфликт, нет серта. \n\nРешение очевидное: отключить Universal SSL/Edge Certificate Cloudflare:\nПерейти в раздел SSL/TLS → Edge Certificates .\nНайти блок Disable Universal SSL(в самом низу) и нажать кнопку Disable Universal SSL\nПодождать около 15 минут. Он ревоукнет сертификат и уберёт все не редактируемые неявные TXT записи.\n\nТеперь можно работать с любыми генераторами сертов, кто челленджит владение DNS зоной через создание ",
+   {
+    "type": "code",
+    "text": "_acme-challenge.domain"
+   },
+   ".\n\nТех, кто челленджит DNS через HTTP-01 Challenge, это поведение не аффектит.\n\n",
+   {
+    "type": "strikethrough",
+    "text": "* а бектики я не поставил, потому как телеграм глючит и любой код в этой заметке превращает в мусор из спецсимволов и тайский алфавит. Как, например, превращает TXT в "
+   },
+   {
+    "type": "code",
+    "text": "TXT"
+   },
+   ". Fixed."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#DNS"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#cloudflare"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПодстава, откуда не ждал.\nНаверное все знали, и лишь я не знал.\n\nНадо было для одной задачи проверить кое-что.\nЯ в своём личном аккаунте CloudFlare купил домен, арендовал VPS на linode, создал рутовую A запись, поднял Nginx на 80 порту - всё ок.\nЗадача усложнилась, мне надо было 443 порт, а это сертификаты.\n\nОчевидно нужно сгенерить, на ум приходит cert-bot, "
+   },
+   {
+    "type": "link",
+    "text": "acme.sh"
+   },
+   {
+    "type": "plain",
+    "text": ".\nСперва я промучался с одним, потом с вторым, эти падлы не хотели генерировать мне серты.\nПросидев с логами я понял, что конфликт в TXT записи "
+   },
+   {
+    "type": "code",
+    "text": "_acme-challenge.<domain>"
+   },
+   {
+    "type": "plain",
+    "text": ".\n"
+   },
+   {
+    "type": "italic",
+    "text": "Всмыыысле"
+   },
+   {
+    "type": "plain",
+    "text": ", подумал я, какие TXT, у меня ничего нет в DNS записях, только A.\nИду в UI, в DNS там только A record.\nНо логи говорят об обратном.\n\nЛадно, идём в dig. \n"
+   },
+   {
+    "type": "pre",
+    "text": "dig _acme-challenge.domain.com +answer TXT 8.8.8.8",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nА там, бл, я правда есть TXT записи.\n"
+   },
+   {
+    "type": "pre",
+    "text": ";; ANSWER SECTION:\n_acme-challenge.domain.com. 297 IN TXT \"blabla\"",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nГугл, изучение админки CloudFlare приводят меня в и к документации.\n\n"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "❗️",
+    "document_id": "stickers/AnimatedSticker (8).tgs"
+   },
+   {
+    "type": "plain",
+    "text": "Дефолтное поведение Cloudflare при покупке домена включает Universal SSL/Edge Certificate.\nCloudflare автоматически выписывает вайлдкард сертификат на 3 месяца.\nДля подтверждения владения Cloudflare сам автоматически создает собственные TXT-записи с префиксом _acme-challenge.*."
+   },
+   {
+    "type": "underline",
+    "text": " Эти TXT записи не отображаются в стандартном интерфейсе DNS-записей Cloudflare"
+   },
+   {
+    "type": "plain",
+    "text": ".\nИх наличие можно подтвердить только через внешний DNS-запрос, например dig.\nАйдишник от Cloudflare не совпадает с айдишником другой утилиты, вываливается ошибка, конфликт, нет серта. \n\nРешение очевидное: отключить Universal SSL/Edge Certificate Cloudflare:\nПерейти в раздел SSL/TLS → Edge Certificates .\nНайти блок Disable Universal SSL(в самом низу) и нажать кнопку Disable Universal SSL\nПодождать около 15 минут. Он ревоукнет сертификат и уберёт все не редактируемые неявные TXT записи.\n\nТеперь можно работать с любыми генераторами сертов, кто челленджит владение DNS зоной через создание "
+   },
+   {
+    "type": "code",
+    "text": "_acme-challenge.domain"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nТех, кто челленджит DNS через HTTP-01 Challenge, это поведение не аффектит.\n\n"
+   },
+   {
+    "type": "strikethrough",
+    "text": "* а бектики я не поставил, потому как телеграм глючит и любой код в этой заметке превращает в мусор из спецсимволов и тайский алфавит. Как, например, превращает TXT в "
+   },
+   {
+    "type": "code",
+    "text": "TXT"
+   },
+   {
+    "type": "plain",
+    "text": ". Fixed."
+   }
+  ]
+ }
+]

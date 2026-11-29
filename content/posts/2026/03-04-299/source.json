@@ -1,0 +1,217 @@
+[
+ {
+  "id": 299,
+  "type": "message",
+  "date": "2026-03-04T10:10:17",
+  "date_unixtime": "1772615417",
+  "edited": "2026-03-04T10:12:20",
+  "edited_unixtime": "1772615540",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#opensearch"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   "\n\n",
+   {
+    "type": "italic",
+    "text": "\"Алекс, у нас пропали логи.\nНо только на стейдже.\"\n"
+   },
+   "\nИду смотреть. \nКуб живой, метрики зелёные, поды в норме, а в OpenSearch тишина. \nНи одного алёрта. Ладно.\n\nПошёл проверять по классике:\n- не упал ли агент сбора логов\n- не отвалились ли права\n- не умер ли endpoint\n- не сломали ли что-то свежими коммитами\n\nПервый заход:\nНикаких коммитов, которые могли это поломать нет.\nОк, идём в куб.\n",
+   {
+    "type": "pre",
+    "text": "kubectl get ds -n kube-system",
+    "language": "shell"
+   },
+   "\nfluent-bit живой, все реплики ",
+   {
+    "type": "code",
+    "text": "Ready"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "kubectl get pods -n kube-system | grep fluent-bit",
+    "language": "shell"
+   },
+   "\nвсё раннит\n",
+   {
+    "type": "pre",
+    "text": "kubectl logs -n kube-system daemonset/fluent-bit --since=30m",
+    "language": "shell"
+   },
+   "\nИ вот там уже не тишина.\n\nВ логах:\n",
+   {
+    "type": "italic",
+    "text": "- validation_exception\n- this action would add [4] total shards\n- cluster currently has [1000]/[1000] maximum shards open"
+   },
+   "\n\nКрасота.\nЗначит не \"логов нет\", а \"логгер не может писать\".\n\nДальше мысль идёт так:\nкуб живой, агенты живые, опенсёрч живой, с pvc всё ок.\nно если шардов в потолок, значит retention не чистит старые индексы.🤔\n\nИ тут флешбек:\nнесколько месяцев назад мигрировали с filebeat на fluent-bit.\nИндексный ",
+   {
+    "type": "underline",
+    "text": "префикс"
+   },
+   " поменяли.\nНу там было нечто типа ",
+   {
+    "type": "code",
+    "text": "eks-filebeat-*"
+   },
+   " на ",
+   {
+    "type": "code",
+    "text": "eks-fluentbit-*"
+   },
+   ", не помню уже.\nА retention policy, как это обычно бывает в суровой реальности, осталась смотреть на старое имя индекса ",
+   {
+    "type": "custom_emoji",
+    "text": "☔️",
+    "document_id": "video_files/sticker (28).webm"
+   },
+   ".\n\nИтог:\n- новые индексы копились\n- старые правила их не трогали\n- шардов стало 1000/1000\n- OpenSearch начал отвечать 400 на bulk insert\n- fluent-bit ретраил, потом сдавался\n- в UI ощущение, что \"логи пропали только на stage\"\n\nТо есть виноват не новый деплой, не \"вчерашний коммит\", не магия.\nПросто policy смотрела не туда.\nИ да, жаль, что эта policy была не в IaC, а когда-то сделана руками в консоли.\nИменно поэтому при миграции её и проглядели.\n\nЧто проверил и что сработало:\n- поправил index pattern в retention/ISM policy на актуальный префикс\n- подчистил лишние старые индексы вручную (",
+   {
+    "type": "code",
+    "text": "DELETE /indexname*"
+   },
+   " предыдущих лет/месяцев)\n- освободились шарды\n- проверил повторно логи fluent-bit -> ошибки по maximum shards open ушли\n- в OpenSearch новые логи снова пошли\n\nКороткий вывод:\n- миграция агента логирования = почти всегда миграция index naming\n- если не обновить retention под новый pattern, инцидент это вопрос времени\n- всё, что не в IaC, рано или поздно теряется в памяти любой команды\n- алерт на долю открытых шардов нужен заранее (80-85%), а не в момент 1000/1000 (а алёрта и не было)\n\nПостмортем одной строкой:\nЛоги не пропали. Мы сами забили OpenSearch старыми индексами, потому что retention policy жила в прошлом и смотрела на имя эпохи filebeat."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#opensearch"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "\"Алекс, у нас пропали логи.\nНо только на стейдже.\"\n"
+   },
+   {
+    "type": "plain",
+    "text": "\nИду смотреть. \nКуб живой, метрики зелёные, поды в норме, а в OpenSearch тишина. \nНи одного алёрта. Ладно.\n\nПошёл проверять по классике:\n- не упал ли агент сбора логов\n- не отвалились ли права\n- не умер ли endpoint\n- не сломали ли что-то свежими коммитами\n\nПервый заход:\nНикаких коммитов, которые могли это поломать нет.\nОк, идём в куб.\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get ds -n kube-system",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nfluent-bit живой, все реплики "
+   },
+   {
+    "type": "code",
+    "text": "Ready"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get pods -n kube-system | grep fluent-bit",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nвсё раннит\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl logs -n kube-system daemonset/fluent-bit --since=30m",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nИ вот там уже не тишина.\n\nВ логах:\n"
+   },
+   {
+    "type": "italic",
+    "text": "- validation_exception\n- this action would add [4] total shards\n- cluster currently has [1000]/[1000] maximum shards open"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nКрасота.\nЗначит не \"логов нет\", а \"логгер не может писать\".\n\nДальше мысль идёт так:\nкуб живой, агенты живые, опенсёрч живой, с pvc всё ок.\nно если шардов в потолок, значит retention не чистит старые индексы.🤔\n\nИ тут флешбек:\nнесколько месяцев назад мигрировали с filebeat на fluent-bit.\nИндексный "
+   },
+   {
+    "type": "underline",
+    "text": "префикс"
+   },
+   {
+    "type": "plain",
+    "text": " поменяли.\nНу там было нечто типа "
+   },
+   {
+    "type": "code",
+    "text": "eks-filebeat-*"
+   },
+   {
+    "type": "plain",
+    "text": " на "
+   },
+   {
+    "type": "code",
+    "text": "eks-fluentbit-*"
+   },
+   {
+    "type": "plain",
+    "text": ", не помню уже.\nА retention policy, как это обычно бывает в суровой реальности, осталась смотреть на старое имя индекса "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "☔️",
+    "document_id": "video_files/sticker (28).webm"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nИтог:\n- новые индексы копились\n- старые правила их не трогали\n- шардов стало 1000/1000\n- OpenSearch начал отвечать 400 на bulk insert\n- fluent-bit ретраил, потом сдавался\n- в UI ощущение, что \"логи пропали только на stage\"\n\nТо есть виноват не новый деплой, не \"вчерашний коммит\", не магия.\nПросто policy смотрела не туда.\nИ да, жаль, что эта policy была не в IaC, а когда-то сделана руками в консоли.\nИменно поэтому при миграции её и проглядели.\n\nЧто проверил и что сработало:\n- поправил index pattern в retention/ISM policy на актуальный префикс\n- подчистил лишние старые индексы вручную ("
+   },
+   {
+    "type": "code",
+    "text": "DELETE /indexname*"
+   },
+   {
+    "type": "plain",
+    "text": " предыдущих лет/месяцев)\n- освободились шарды\n- проверил повторно логи fluent-bit -> ошибки по maximum shards open ушли\n- в OpenSearch новые логи снова пошли\n\nКороткий вывод:\n- миграция агента логирования = почти всегда миграция index naming\n- если не обновить retention под новый pattern, инцидент это вопрос времени\n- всё, что не в IaC, рано или поздно теряется в памяти любой команды\n- алерт на долю открытых шардов нужен заранее (80-85%), а не в момент 1000/1000 (а алёрта и не было)\n\nПостмортем одной строкой:\nЛоги не пропали. Мы сами забили OpenSearch старыми индексами, потому что retention policy жила в прошлом и смотрела на имя эпохи filebeat."
+   }
+  ]
+ }
+]

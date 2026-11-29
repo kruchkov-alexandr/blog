@@ -1,0 +1,104 @@
+[
+ {
+  "id": 52,
+  "type": "message",
+  "date": "2025-01-29T14:25:43",
+  "date_unixtime": "1738157143",
+  "edited": "2025-11-10T18:41:21",
+  "edited_unixtime": "1762796481",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   "\n\nКогда есть частая задача быстро смотреть содержимое секретов кубера, например пароли:\n\n",
+   {
+    "type": "code",
+    "text": "~/.bashrc"
+   },
+   " (или любой другой шелл)\n",
+   {
+    "type": "pre",
+    "text": "function kvs() {\n    kubectl get secret \"$1\" -o json | jq '.data | map_values(@base64d)'\n}",
+    "language": "shell"
+   },
+   "\n\nПример использования:\n",
+   {
+    "type": "pre",
+    "text": "> kvs grafana-monitoring\n\n{\n  \"admin-password\": \"pupupu\",\n  \"admin-user\": \"pupupu@pupupu.ded\",\n  \"ldap-toml\": \"\"\n}",
+    "language": "json"
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "Особенности:"
+   },
+   "\n- для тех, кто не любит тяжёлые плагины с kubectl или k9s\n- эта функция-пример не учитывает неймспейс, но я всегда юзаю ",
+   {
+    "type": "code",
+    "text": "kubens"
+   },
+   " и свичусь всегда, так что для меня ок\n\n",
+   {
+    "type": "italic",
+    "text": "*kvs - kube view secret"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nКогда есть частая задача быстро смотреть содержимое секретов кубера, например пароли:\n\n"
+   },
+   {
+    "type": "code",
+    "text": "~/.bashrc"
+   },
+   {
+    "type": "plain",
+    "text": " (или любой другой шелл)\n"
+   },
+   {
+    "type": "pre",
+    "text": "function kvs() {\n    kubectl get secret \"$1\" -o json | jq '.data | map_values(@base64d)'\n}",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПример использования:\n"
+   },
+   {
+    "type": "pre",
+    "text": "> kvs grafana-monitoring\n\n{\n  \"admin-password\": \"pupupu\",\n  \"admin-user\": \"pupupu@pupupu.ded\",\n  \"ldap-toml\": \"\"\n}",
+    "language": "json"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Особенности:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- для тех, кто не любит тяжёлые плагины с kubectl или k9s\n- эта функция-пример не учитывает неймспейс, но я всегда юзаю "
+   },
+   {
+    "type": "code",
+    "text": "kubens"
+   },
+   {
+    "type": "plain",
+    "text": " и свичусь всегда, так что для меня ок\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "*kvs - kube view secret"
+   }
+  ]
+ }
+]

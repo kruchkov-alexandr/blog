@@ -1,0 +1,205 @@
+[
+ {
+  "id": 93,
+  "type": "message",
+  "date": "2025-03-27T11:05:26",
+  "date_unixtime": "1743069926",
+  "edited": "2025-03-27T11:23:10",
+  "edited_unixtime": "1743070990",
+  "photo": "photos/photo_40@27-03-2025_11-05-26.jpg",
+  "photo_file_size": 16373,
+  "width": 594,
+  "height": 139,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   "\n",
+   {
+    "type": "italic",
+    "text": "Материал уровень крепкий джун(на который я тут не потянул, лол, самоуверенное овно)"
+   },
+   "\n\nНикого не трогаю, прилетает алёрт.\n",
+   {
+    "type": "italic",
+    "text": "\"Лаг между репликами на Patroni кластере в кубере\"."
+   },
+   "\nА я дежурный, блин. Ладно.\n\nСам алёрт вида\n",
+   {
+    "type": "pre",
+    "text": "- alert: PostgreSQLlaggingbehind\n  expr: pg_replication_lag_seconds{} > 7200\n  for: 5m\n  labels:\n    severity: warning\n  annotations:\n    summary: \"PSQLDB `{{ $labels.pod }}`/`{{ $labels.cluster }}`/`{{ $labels.namespace }}` has lag of `{{ $value }}`\"",
+    "language": ""
+   },
+   "\nДелаю свич на кластер кубера, NS, вижу поды.\nНикаких рестартов, никаких ООМираний.\nЛезу внутрь пода, смотрю \n",
+   {
+    "type": "pre",
+    "text": "patronictl list",
+    "language": "shell"
+   },
+   "\n0 - мастер, 1 и 2 - реплики. Лаг в 900 мегабайт на каждой реплике.\nПытаюсь сделать реинит для 1 реплики.\n",
+   {
+    "type": "pre",
+    "text": "patronictl reinit clustername instancename",
+    "language": "shell"
+   },
+   "\nВпервые в жизни вижу ошибку - нет соединения, спустя минут 15 ретраев всё отваливается питоновскими ошибками.\nОк, пытаюсь повторить со второй репликой, через 15 минут тот же ответ.\nЛадно, ",
+   {
+    "type": "italic",
+    "text": "семь бед - один ресет"
+   },
+   ".\nМастер трогать нельзя, ребутаю POD-ы c репликами.\nПосле рестарта снова попытка реинициализации - таймаут.\n\nХм. Просто так делать failover с 0 инстанса на 1 или 2 нельзя в данном случае - у нас везде лаг и мы может грохнуть то, что не надо.\nМастер так же не хочется рестартовать, я уже с этой ложки ел.\nОкунаемся в логи: да, прям внутри каждого пода смотрю журналы, ошибки, файлики.\nНет ничего. Таймаут. Да как так-то. \nНыряю выше, на уровень кластера: ивенты кубера, состояние нод, на каких нодах данные поды запустились. \nСмотрим нетворк полиси и прочие типичные радости кубера. Нет ничего, что мешало бы.\nДа все ок, ивенты пустые, все поды патрони кластера с БД на одной нод группе.\nПроверял даже наличие свободных IP адресов в кластере AKS. Всё есть. \nПосидел ещё минут 20 с логами и пошёл писать в общий чат \"спасити памагити\".\n\nСпустя время коллега пишет \"сорри аймсорри, это я\".\n\nОказалось вот что у нас было разделение на нод группы. Часть прожорливого перенесли на отдельные нод группы (Trino, AirFlow etc).\nПо стечению обстоятельств туда, на эту \"edge\" нод группу, по аффинити прилетел тот кластер Patroni.\n\nДелаем быстро исправление типа такого(это ",
+   {
+    "type": "italic",
+    "text": "внутренний"
+   },
+   " модуль террагранта)\n",
+   {
+    "type": "pre",
+    "text": "# Allow Security rule in NSG (allows communication between pods on edge node pool)\nresource \"azurerm_network_security_rule\" \"edge_asg_allow_pod_to_pod_rule\" {\n  count                        = local.edge_node_pool_exists ? 1 : 0\n  name                         = \"allow-pod-to-pod-edge-asg\"\n  priority                     = 960\n  direction                    = \"Outbound\"\n  access                       = \"Allow\"\n  protocol                     = \"*\"\n  source_address_prefixes      = azurerm_subnet.edge.address_prefixes\n  source_port_range            = \"*\"\n  destination_address_prefixes = azurerm_subnet.edge.address_prefixes\n  destination_port_range       = \"*\"\n  resource_group_name          = \"${var.kubernetes_cluster.name}-nrg\"\n  network_security_group_name  = data.azurerm_resources.nsg[0].resources.0.name\n}",
+    "language": ""
+   },
+   "\nПлан, апплай(а что вы мне сделаете?), МР, аппрув, мерж.\n\nТрафик начал ходить между подами внутри нод группы, лаг мгновенно пропадает, проверяем через \n",
+   {
+    "type": "pre",
+    "text": "patronictl list",
+    "language": "shell"
+   },
+   "\nАлёрт через минуту окрашивается зеленым ",
+   {
+    "type": "code",
+    "text": "resolved"
+   },
+   ".\n\nИтог: \n- не стоит быть самоуверенным \"синёром\", если мне белым по чёрному пишут, что нет сетевой связности между подами - ну проверь, блин, дебаг контейнер кто-то отменял? Ну кто виноват, что я селюк и не знал про существование asg rules между подами в одной нод группе AKS, только я сам и виноват.\n- девопс это не всегда про пайплайны, иногда это про общение. Надо общаться с коллегами и знать про подобные изменения.\n\n \n",
+   {
+    "type": "italic",
+    "text": "* Да, у нас 99% баз данных в кубере и мы с этим живём хорошо."
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "italic",
+    "text": "Материал уровень крепкий джун(на который я тут не потянул, лол, самоуверенное овно)"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНикого не трогаю, прилетает алёрт.\n"
+   },
+   {
+    "type": "italic",
+    "text": "\"Лаг между репликами на Patroni кластере в кубере\"."
+   },
+   {
+    "type": "plain",
+    "text": "\nА я дежурный, блин. Ладно.\n\nСам алёрт вида\n"
+   },
+   {
+    "type": "pre",
+    "text": "- alert: PostgreSQLlaggingbehind\n  expr: pg_replication_lag_seconds{} > 7200\n  for: 5m\n  labels:\n    severity: warning\n  annotations:\n    summary: \"PSQLDB `{{ $labels.pod }}`/`{{ $labels.cluster }}`/`{{ $labels.namespace }}` has lag of `{{ $value }}`\"",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nДелаю свич на кластер кубера, NS, вижу поды.\nНикаких рестартов, никаких ООМираний.\nЛезу внутрь пода, смотрю \n"
+   },
+   {
+    "type": "pre",
+    "text": "patronictl list",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n0 - мастер, 1 и 2 - реплики. Лаг в 900 мегабайт на каждой реплике.\nПытаюсь сделать реинит для 1 реплики.\n"
+   },
+   {
+    "type": "pre",
+    "text": "patronictl reinit clustername instancename",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nВпервые в жизни вижу ошибку - нет соединения, спустя минут 15 ретраев всё отваливается питоновскими ошибками.\nОк, пытаюсь повторить со второй репликой, через 15 минут тот же ответ.\nЛадно, "
+   },
+   {
+    "type": "italic",
+    "text": "семь бед - один ресет"
+   },
+   {
+    "type": "plain",
+    "text": ".\nМастер трогать нельзя, ребутаю POD-ы c репликами.\nПосле рестарта снова попытка реинициализации - таймаут.\n\nХм. Просто так делать failover с 0 инстанса на 1 или 2 нельзя в данном случае - у нас везде лаг и мы может грохнуть то, что не надо.\nМастер так же не хочется рестартовать, я уже с этой ложки ел.\nОкунаемся в логи: да, прям внутри каждого пода смотрю журналы, ошибки, файлики.\nНет ничего. Таймаут. Да как так-то. \nНыряю выше, на уровень кластера: ивенты кубера, состояние нод, на каких нодах данные поды запустились. \nСмотрим нетворк полиси и прочие типичные радости кубера. Нет ничего, что мешало бы.\nДа все ок, ивенты пустые, все поды патрони кластера с БД на одной нод группе.\nПроверял даже наличие свободных IP адресов в кластере AKS. Всё есть. \nПосидел ещё минут 20 с логами и пошёл писать в общий чат \"спасити памагити\".\n\nСпустя время коллега пишет \"сорри аймсорри, это я\".\n\nОказалось вот что у нас было разделение на нод группы. Часть прожорливого перенесли на отдельные нод группы (Trino, AirFlow etc).\nПо стечению обстоятельств туда, на эту \"edge\" нод группу, по аффинити прилетел тот кластер Patroni.\n\nДелаем быстро исправление типа такого(это "
+   },
+   {
+    "type": "italic",
+    "text": "внутренний"
+   },
+   {
+    "type": "plain",
+    "text": " модуль террагранта)\n"
+   },
+   {
+    "type": "pre",
+    "text": "# Allow Security rule in NSG (allows communication between pods on edge node pool)\nresource \"azurerm_network_security_rule\" \"edge_asg_allow_pod_to_pod_rule\" {\n  count                        = local.edge_node_pool_exists ? 1 : 0\n  name                         = \"allow-pod-to-pod-edge-asg\"\n  priority                     = 960\n  direction                    = \"Outbound\"\n  access                       = \"Allow\"\n  protocol                     = \"*\"\n  source_address_prefixes      = azurerm_subnet.edge.address_prefixes\n  source_port_range            = \"*\"\n  destination_address_prefixes = azurerm_subnet.edge.address_prefixes\n  destination_port_range       = \"*\"\n  resource_group_name          = \"${var.kubernetes_cluster.name}-nrg\"\n  network_security_group_name  = data.azurerm_resources.nsg[0].resources.0.name\n}",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nПлан, апплай(а что вы мне сделаете?), МР, аппрув, мерж.\n\nТрафик начал ходить между подами внутри нод группы, лаг мгновенно пропадает, проверяем через \n"
+   },
+   {
+    "type": "pre",
+    "text": "patronictl list",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nАлёрт через минуту окрашивается зеленым "
+   },
+   {
+    "type": "code",
+    "text": "resolved"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nИтог: \n- не стоит быть самоуверенным \"синёром\", если мне белым по чёрному пишут, что нет сетевой связности между подами - ну проверь, блин, дебаг контейнер кто-то отменял? Ну кто виноват, что я селюк и не знал про существование asg rules между подами в одной нод группе AKS, только я сам и виноват.\n- девопс это не всегда про пайплайны, иногда это про общение. Надо общаться с коллегами и знать про подобные изменения.\n\n \n"
+   },
+   {
+    "type": "italic",
+    "text": "* Да, у нас 99% баз данных в кубере и мы с этим живём хорошо."
+   }
+  ]
+ }
+]

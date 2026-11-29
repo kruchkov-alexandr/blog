@@ -1,0 +1,21 @@
+[
+ {
+  "id": 79,
+  "type": "message",
+  "date": "2025-03-06T14:22:59",
+  "date_unixtime": "1741267379",
+  "edited": "2025-03-06T15:55:49",
+  "edited_unixtime": "1741272949",
+  "file": "video_files/video_2@06-03-2025_14-22-59.mp4",
+  "file_size": 599703,
+  "thumbnail": "video_files/video_2@06-03-2025_14-22-59.mp4_thumb.jpg",
+  "thumbnail_file_size": 10688,
+  "media_type": "animation",
+  "mime_type": "video/mp4",
+  "duration_seconds": 5,
+  "width": 478,
+  "height": 854,
+  "text": "",
+  "text_entities": []
+ }
+]

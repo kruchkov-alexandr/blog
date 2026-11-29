@@ -1,0 +1,301 @@
+[
+ {
+  "id": 270,
+  "type": "message",
+  "date": "2026-01-05T15:02:21",
+  "date_unixtime": "1767621741",
+  "edited": "2026-01-05T15:07:46",
+  "edited_unixtime": "1767622066",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#nginx"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#tls"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#privacy"
+   },
+   "\n\nТихо и незаметно (для меня) ",
+   {
+    "type": "bold",
+    "text": "NGINX"
+   },
+   " 1.29.4 официально добавил поддержку Encrypted Client Hello (ECH).\nДля инженеров, которые следят за приватностью трафика, это важная новость.\n\n",
+   {
+    "type": "underline",
+    "text": "Что такое ECH и почему это важно."
+   },
+   "\n",
+   {
+    "type": "italic",
+    "text": "ECH - расширение TLS 1.3, которое шифрует полностью весь ClientHello, включая Server Name Indication (SNI). \nРаньше SNI передавался открытым текстом: любой наблюдатель на сети видел, к какому домену вы коннектитесь, даже если содержимое соединения зашифровано. ECH устраняет этот пробел."
+   },
+   "\n\nECH использует два ",
+   {
+    "type": "code",
+    "text": "ClientHello"
+   },
+   ":\n- ",
+   {
+    "type": "code",
+    "text": "ClientHelloOuter"
+   },
+   " - видимый, с \"dummy\" SNI\n- ",
+   {
+    "type": "code",
+    "text": "ClientHelloInner"
+   },
+   " - зашифрованный, с реальным SNI и другими параметрами\n\nШифрование происходит через HPKE (Hybrid Public Key Encryption). \nЕсли сервер не может расшифровать inner, он завершает handshake с outer и сообщает клиенту актуальный ключ для повторной попытки.\n\n",
+   {
+    "type": "underline",
+    "text": "Важные требования:"
+   },
+   "\n- DNS-over-HTTPS обязателен - без него публикация ключа в DNS небезопасна\n- Частая ротация - рекомендуется ротировать ключи каждый час (как Cloudflare)\n- HTTPS-записи -должны быть корректно настроены с параметром ",
+   {
+    "type": "code",
+    "text": "ech="
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "Для инженера это значит:"
+   },
+   "\n- провайдер или DPI-бокс не увидит, куда идёт трафик из вашей инфраструктуры\n- метаданные перестают быть источником утечек\n- комплаенс с требованиями privacy-by-design становится проще\n",
+   {
+    "type": "underline",
+    "text": "\nЧто уже работает:"
+   },
+   "\n- NGINX принимает директиву ssl_ech_file /path/to/ech-keys.pem\nВ контексте http/server - она указывает PEM‑файл с ECHConfig и ключами, необходимыми для включения TLS 1.3 ECH в shared‑режиме.\n​- поддержка HTTP и Stream модулей\n​- ротация ключей через несколько файлов и nginx -s reload - директива ssl_ech_file может указываться несколько раз для разных файлов, что позволяет операционно ротировать ECH‑ключи.\n​- мониторинг через переменные $ssl_ech_status и $ssl_ech_outer_server_name - они дают статус обработки ECH\n​\n",
+   {
+    "type": "underline",
+    "text": "Чего мне пока не хватает для продакшена:"
+   },
+   "\n- стабильная версия OpenSSL с ECH\nECH поддерживается только в экспериментальном бранче feature/ech OpenSSL. \nХотя OpenSSL 3.5 LTS вышел в апреле 2025, ECH не вошел в основной релиз и требует сборки из специального бранча.\n- отсутствие интеграции с инфраструктурой\nLet’s Encrypt и другие CA пока не выдают ECH‑ключи через ACME‑протокол - механизм ",
+   {
+    "type": "underline",
+    "text": "не стандартизирован"
+   },
+   ". Обычные TLS‑сертификаты работают с ECH без изменений, но получить и автоматически обновить ECHConfig‑ключи придётся вручную.\nПубликация ключей в DNS (через HTTPS/SVCB‑записи) требует ручного управления или кастомных скриптов.\n- ограниченная поддержка клиентами\nХотя Chrome и Firefox поддерживают ECH, некоторые корпоративные библиотеки еще не обновлены.\n\n",
+   {
+    "type": "underline",
+    "text": "Как же это плюсы для для девопс-команд?"
+   },
+   "\n1) Privacy-focused сервисы🔥🔥🔥\n",
+   {
+    "type": "pre",
+    "text": "server {\n    listen 443 ssl http2;\n    ssl_ech_file /etc/nginx/ech-keys.pem;\n    # Теперь SNI не виден провайдеру!\n}",
+    "language": "nginx"
+   },
+   "\n\n2) Мультитенант платформы\n- скрываете имена клиентских доменов от внешних наблюдателей\n- полезно при shared infrastructure с чувствительными данными\n\n3) Корпоративные VPN-шлюзы 🔥🔥🔥\n- скрываете конечные точки внутри корпоративной сети\n- провайдер видит только коннект к VPN-шлюзу, не к конкретным сервисам\n\n",
+   {
+    "type": "underline",
+    "text": "Что делал я для домашней лаборатории:"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "git clone -b feature/ech https://github.com/openssl/openssl.git\n./config --prefix=/opt/openssl-ech && make && sudo make install\n\n./configure --with-openssl=/opt/openssl-ech \\\n            --with-http_ssl_module \\\n            --with-stream_ssl_module\nmake && sudo make install\n\n/opt/openssl-ech/bin/openssl ech_keygen -out /etc/nginx/ech-keys.pem",
+    "language": "shell"
+   },
+   "\n+ крайне важно не забыть добавить DNS публикацию ECH-ключей.\nКлючи ECH не работают изолированно - их обязательно нужно опубликовать в DNS через HTTPS-записи (SVCB/HTTPS-тип). \nБез этого клиенты не узнают, что сервер поддерживает ECH.\n",
+   {
+    "type": "pre",
+    "text": "_443._https.example.com. IN HTTPS 1 . ech=AEj+DQBE..",
+    "language": ""
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#nginx"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#tls"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#privacy"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nТихо и незаметно (для меня) "
+   },
+   {
+    "type": "bold",
+    "text": "NGINX"
+   },
+   {
+    "type": "plain",
+    "text": " 1.29.4 официально добавил поддержку Encrypted Client Hello (ECH).\nДля инженеров, которые следят за приватностью трафика, это важная новость.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Что такое ECH и почему это важно."
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "italic",
+    "text": "ECH - расширение TLS 1.3, которое шифрует полностью весь ClientHello, включая Server Name Indication (SNI). \nРаньше SNI передавался открытым текстом: любой наблюдатель на сети видел, к какому домену вы коннектитесь, даже если содержимое соединения зашифровано. ECH устраняет этот пробел."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nECH использует два "
+   },
+   {
+    "type": "code",
+    "text": "ClientHello"
+   },
+   {
+    "type": "plain",
+    "text": ":\n- "
+   },
+   {
+    "type": "code",
+    "text": "ClientHelloOuter"
+   },
+   {
+    "type": "plain",
+    "text": " - видимый, с \"dummy\" SNI\n- "
+   },
+   {
+    "type": "code",
+    "text": "ClientHelloInner"
+   },
+   {
+    "type": "plain",
+    "text": " - зашифрованный, с реальным SNI и другими параметрами\n\nШифрование происходит через HPKE (Hybrid Public Key Encryption). \nЕсли сервер не может расшифровать inner, он завершает handshake с outer и сообщает клиенту актуальный ключ для повторной попытки.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Важные требования:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- DNS-over-HTTPS обязателен - без него публикация ключа в DNS небезопасна\n- Частая ротация - рекомендуется ротировать ключи каждый час (как Cloudflare)\n- HTTPS-записи -должны быть корректно настроены с параметром "
+   },
+   {
+    "type": "code",
+    "text": "ech="
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Для инженера это значит:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- провайдер или DPI-бокс не увидит, куда идёт трафик из вашей инфраструктуры\n- метаданные перестают быть источником утечек\n- комплаенс с требованиями privacy-by-design становится проще\n"
+   },
+   {
+    "type": "underline",
+    "text": "\nЧто уже работает:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- NGINX принимает директиву ssl_ech_file /path/to/ech-keys.pem\nВ контексте http/server - она указывает PEM‑файл с ECHConfig и ключами, необходимыми для включения TLS 1.3 ECH в shared‑режиме.\n​- поддержка HTTP и Stream модулей\n​- ротация ключей через несколько файлов и nginx -s reload - директива ssl_ech_file может указываться несколько раз для разных файлов, что позволяет операционно ротировать ECH‑ключи.\n​- мониторинг через переменные $ssl_ech_status и $ssl_ech_outer_server_name - они дают статус обработки ECH\n​\n"
+   },
+   {
+    "type": "underline",
+    "text": "Чего мне пока не хватает для продакшена:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- стабильная версия OpenSSL с ECH\nECH поддерживается только в экспериментальном бранче feature/ech OpenSSL. \nХотя OpenSSL 3.5 LTS вышел в апреле 2025, ECH не вошел в основной релиз и требует сборки из специального бранча.\n- отсутствие интеграции с инфраструктурой\nLet’s Encrypt и другие CA пока не выдают ECH‑ключи через ACME‑протокол - механизм "
+   },
+   {
+    "type": "underline",
+    "text": "не стандартизирован"
+   },
+   {
+    "type": "plain",
+    "text": ". Обычные TLS‑сертификаты работают с ECH без изменений, но получить и автоматически обновить ECHConfig‑ключи придётся вручную.\nПубликация ключей в DNS (через HTTPS/SVCB‑записи) требует ручного управления или кастомных скриптов.\n- ограниченная поддержка клиентами\nХотя Chrome и Firefox поддерживают ECH, некоторые корпоративные библиотеки еще не обновлены.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Как же это плюсы для для девопс-команд?"
+   },
+   {
+    "type": "plain",
+    "text": "\n1) Privacy-focused сервисы🔥🔥🔥\n"
+   },
+   {
+    "type": "pre",
+    "text": "server {\n    listen 443 ssl http2;\n    ssl_ech_file /etc/nginx/ech-keys.pem;\n    # Теперь SNI не виден провайдеру!\n}",
+    "language": "nginx"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n2) Мультитенант платформы\n- скрываете имена клиентских доменов от внешних наблюдателей\n- полезно при shared infrastructure с чувствительными данными\n\n3) Корпоративные VPN-шлюзы 🔥🔥🔥\n- скрываете конечные точки внутри корпоративной сети\n- провайдер видит только коннект к VPN-шлюзу, не к конкретным сервисам\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Что делал я для домашней лаборатории:"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "git clone -b feature/ech https://github.com/openssl/openssl.git\n./config --prefix=/opt/openssl-ech && make && sudo make install\n\n./configure --with-openssl=/opt/openssl-ech \\\n            --with-http_ssl_module \\\n            --with-stream_ssl_module\nmake && sudo make install\n\n/opt/openssl-ech/bin/openssl ech_keygen -out /etc/nginx/ech-keys.pem",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n+ крайне важно не забыть добавить DNS публикацию ECH-ключей.\nКлючи ECH не работают изолированно - их обязательно нужно опубликовать в DNS через HTTPS-записи (SVCB/HTTPS-тип). \nБез этого клиенты не узнают, что сервер поддерживает ECH.\n"
+   },
+   {
+    "type": "pre",
+    "text": "_443._https.example.com. IN HTTPS 1 . ech=AEj+DQBE..",
+    "language": ""
+   }
+  ]
+ }
+]

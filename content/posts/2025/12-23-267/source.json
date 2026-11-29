@@ -1,0 +1,31 @@
+[
+ {
+  "id": 267,
+  "type": "message",
+  "date": "2025-12-23T18:46:32",
+  "date_unixtime": "1766511992",
+  "edited": "2025-12-26T22:12:12",
+  "edited_unixtime": "1766783532",
+  "photo": "photos/photo_114@23-12-2025_18-46-32.jpg",
+  "photo_file_size": 66406,
+  "width": 1008,
+  "height": 779,
+  "text": [
+   "Адвент-календарь декабря 2025 ❤️\n\nПосле шикарных подарков от CloudFlare и GitHub, красочно подхватывает эстафету и выдаёт DockerHub.\n",
+   {
+    "type": "link",
+    "text": "https://www.dockerstatus.com/"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Адвент-календарь декабря 2025 ❤️\n\nПосле шикарных подарков от CloudFlare и GitHub, красочно подхватывает эстафету и выдаёт DockerHub.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://www.dockerstatus.com/"
+   }
+  ]
+ }
+]

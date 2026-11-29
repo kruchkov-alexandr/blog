@@ -1,0 +1,113 @@
+[
+ {
+  "id": 30,
+  "type": "message",
+  "date": "2025-01-17T17:59:40",
+  "date_unixtime": "1737133180",
+  "edited": "2025-01-18T12:11:10",
+  "edited_unixtime": "1737198670",
+  "text": [
+   "Использовать CloudWatch Alerts это достаточная большая боль, ",
+   {
+    "type": "underline",
+    "text": "если мы говорим про IaC"
+   },
+   ".\nНеблагодарная задача.\nНет нормальной поддержки циклов, автодискавери и фильтрации.\n\n",
+   {
+    "type": "italic",
+    "text": "* все примеры ниже без модулей, без костылей, без новой графаны, чистый терраформ и ямлописаки\n"
+   },
+   "\nНапример у вас есть AWS Redis.\nБанально с одним шардом для двух нод вам надо сделать буквально следующее:\n\n",
+   {
+    "type": "pre",
+    "text": "# Alarm for Primary Node\nresource \"aws_cloudwatch_metric_alarm\" \"redis_cpu_primary\" {\n  alarm_name          = \"${var.project_prefix}-${var.environment}-redis-cpu-primary\"\n  comparison_operator = \"GreaterThanThreshold\"\n  evaluation_periods  = \"300\"\n  metric_name         = \"CPUUtilization\"\n  namespace          = \"AWS/ElastiCache\"\n  period             = \"60\"\n  statistic          = \"Average\"\n  threshold          = \"80\"\n  alarm_description  = \"Redis CPU utilization is too high on primary node\"\n  alarm_actions      = [\"arn:aws:sns:us-east-1:${data.aws_caller_identity.this.account_id}:aws-health-notification\"]\n  ok_actions         = [\"arn:aws:sns:us-east-1:${data.aws_caller_identity.this.account_id}:aws-health-notification\"]\n  dimensions = {\n    CacheClusterId = \"${aws_elasticache_replication_group.******.id}-001\"\n  }\n}\n\n# Alarm for Replica Node\nresource \"aws_cloudwatch_metric_alarm\" \"redis_cpu_replica\" {\n  alarm_name          = \"${var.project_prefix}-${var.environment}-redis-cpu-replica\"\n  comparison_operator = \"GreaterThanThreshold\"\n  evaluation_periods  = \"300\"\n  metric_name         = \"CPUUtilization\"\n  namespace          = \"AWS/ElastiCache\"\n  period             = \"60\"\n  statistic          = \"Average\"\n  threshold          = \"80\"\n  alarm_description  = \"Redis CPU utilization is too high on replica node\"\n  alarm_actions      = [\"arn:aws:sns:us-east-1:${data.aws_caller_identity.this.account_id}:aws-health-notification\"]\n  ok_actions         = [\"arn:aws:sns:us-east-1:${data.aws_caller_identity.this.account_id}:aws-health-notification\"]\n  dimensions = {\n    CacheClusterId = \"${aws_elasticache_replication_group.******.id}-002\"\n  }\n}",
+    "language": "hcl"
+   },
+   "\n\nЭто лишь один шард, всего две ноды.\nПомножить на существующие 4 кластера + 3 окружения итого у нас сотни строчек.\nПотом это улетает в SNS, там, скорее всего на Lambda, оттуда скрипты питона на ваш Slack.\nПрямо скажем неудобно.\n\nМогу предложить решение лучше:\nесли у вас используется Alertmanager и AWS EKS(Kubernetes), то заметно удобнее держать его там.\n\nУстановка клаудвоч экспортера(разово):\n",
+   {
+    "type": "pre",
+    "text": "helm repo add prometheus-community https://prometheus-community.github.io/helm-charts\n\nhelm upgrade cloudwatch-exporter prometheus-community/prometheus-cloudwatch-exporter \\\n  --install \\\n  --version 0.25.0 \\\n  --namespace monitoring \\\n  --set aws.aws_access_key_id=\"${{ secrets.AWS_ACCESS_KEY_ID }}\" \\\n  --set aws.aws_secret_access_key=\"${{ secrets.AWS_SECRET_ACCESS_KEY }}\" \\\n  --values=EKS/cloudwatch-values.yaml",
+    "language": "bash"
+   },
+   "\nКонфиг клаудвоч экспортёра:\n",
+   {
+    "type": "pre",
+    "text": "config: |-\n  region: us-east-1\n  period_seconds: 30\n  delay_seconds: 30\n  metrics:\n  - aws_namespace: AWS/RDS\n    aws_metric_name: CPUUtilization\n    aws_dimensions: [DBInstanceIdentifier]\n    aws_dimension_select_regex:\n      DBInstanceIdentifier: [\".*production.*\"]\n    aws_statistics: [Average]\n  - aws_namespace: AWS/SQS\n    aws_metric_name: ApproximateNumberOfMessagesVisible\n    aws_dimensions: [QueueName]\n    aws_dimension_select_regex:\n      QueueName: [\".*production.*\"]\n    aws_statistics: [Sum]\n  - aws_namespace: AWS/ES\n    aws_metric_name: FreeStorageSpace\n    period_seconds: 60\n    aws_dimensions: [DomainName, ClientId, NodeId]\n    aws_statistics: [Minimum]\n  - aws_namespace: AWS/ElastiCache\n    aws_metric_name: CPUUtilization\n    period_seconds: 60\n    aws_dimensions: [CacheClusterId]\n    aws_statistics: [Average]",
+    "language": "yaml"
+   },
+   "\nВ данном примере показаны различные вариации использования.\n\nТак же научите(разово) собирать метрики от вашего прометиуса/виктории метрикс\n",
+   {
+    "type": "pre",
+    "text": "- job_name: 'cloudwatch-exporter'\n  scrape_interval: 30s\n  static_configs:\n    - targets: ['cloudwatch-exporter-prometheus-cloudwatch-exporter.monitoring.svc.cluster.local:9106']",
+    "language": "yaml"
+   },
+   "\n",
+   {
+    "type": "hashtag",
+    "text": "#AWS"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Использовать CloudWatch Alerts это достаточная большая боль, "
+   },
+   {
+    "type": "underline",
+    "text": "если мы говорим про IaC"
+   },
+   {
+    "type": "plain",
+    "text": ".\nНеблагодарная задача.\nНет нормальной поддержки циклов, автодискавери и фильтрации.\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "* все примеры ниже без модулей, без костылей, без новой графаны, чистый терраформ и ямлописаки\n"
+   },
+   {
+    "type": "plain",
+    "text": "\nНапример у вас есть AWS Redis.\nБанально с одним шардом для двух нод вам надо сделать буквально следующее:\n\n"
+   },
+   {
+    "type": "pre",
+    "text": "# Alarm for Primary Node\nresource \"aws_cloudwatch_metric_alarm\" \"redis_cpu_primary\" {\n  alarm_name          = \"${var.project_prefix}-${var.environment}-redis-cpu-primary\"\n  comparison_operator = \"GreaterThanThreshold\"\n  evaluation_periods  = \"300\"\n  metric_name         = \"CPUUtilization\"\n  namespace          = \"AWS/ElastiCache\"\n  period             = \"60\"\n  statistic          = \"Average\"\n  threshold          = \"80\"\n  alarm_description  = \"Redis CPU utilization is too high on primary node\"\n  alarm_actions      = [\"arn:aws:sns:us-east-1:${data.aws_caller_identity.this.account_id}:aws-health-notification\"]\n  ok_actions         = [\"arn:aws:sns:us-east-1:${data.aws_caller_identity.this.account_id}:aws-health-notification\"]\n  dimensions = {\n    CacheClusterId = \"${aws_elasticache_replication_group.******.id}-001\"\n  }\n}\n\n# Alarm for Replica Node\nresource \"aws_cloudwatch_metric_alarm\" \"redis_cpu_replica\" {\n  alarm_name          = \"${var.project_prefix}-${var.environment}-redis-cpu-replica\"\n  comparison_operator = \"GreaterThanThreshold\"\n  evaluation_periods  = \"300\"\n  metric_name         = \"CPUUtilization\"\n  namespace          = \"AWS/ElastiCache\"\n  period             = \"60\"\n  statistic          = \"Average\"\n  threshold          = \"80\"\n  alarm_description  = \"Redis CPU utilization is too high on replica node\"\n  alarm_actions      = [\"arn:aws:sns:us-east-1:${data.aws_caller_identity.this.account_id}:aws-health-notification\"]\n  ok_actions         = [\"arn:aws:sns:us-east-1:${data.aws_caller_identity.this.account_id}:aws-health-notification\"]\n  dimensions = {\n    CacheClusterId = \"${aws_elasticache_replication_group.******.id}-002\"\n  }\n}",
+    "language": "hcl"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЭто лишь один шард, всего две ноды.\nПомножить на существующие 4 кластера + 3 окружения итого у нас сотни строчек.\nПотом это улетает в SNS, там, скорее всего на Lambda, оттуда скрипты питона на ваш Slack.\nПрямо скажем неудобно.\n\nМогу предложить решение лучше:\nесли у вас используется Alertmanager и AWS EKS(Kubernetes), то заметно удобнее держать его там.\n\nУстановка клаудвоч экспортера(разово):\n"
+   },
+   {
+    "type": "pre",
+    "text": "helm repo add prometheus-community https://prometheus-community.github.io/helm-charts\n\nhelm upgrade cloudwatch-exporter prometheus-community/prometheus-cloudwatch-exporter \\\n  --install \\\n  --version 0.25.0 \\\n  --namespace monitoring \\\n  --set aws.aws_access_key_id=\"${{ secrets.AWS_ACCESS_KEY_ID }}\" \\\n  --set aws.aws_secret_access_key=\"${{ secrets.AWS_SECRET_ACCESS_KEY }}\" \\\n  --values=EKS/cloudwatch-values.yaml",
+    "language": "bash"
+   },
+   {
+    "type": "plain",
+    "text": "\nКонфиг клаудвоч экспортёра:\n"
+   },
+   {
+    "type": "pre",
+    "text": "config: |-\n  region: us-east-1\n  period_seconds: 30\n  delay_seconds: 30\n  metrics:\n  - aws_namespace: AWS/RDS\n    aws_metric_name: CPUUtilization\n    aws_dimensions: [DBInstanceIdentifier]\n    aws_dimension_select_regex:\n      DBInstanceIdentifier: [\".*production.*\"]\n    aws_statistics: [Average]\n  - aws_namespace: AWS/SQS\n    aws_metric_name: ApproximateNumberOfMessagesVisible\n    aws_dimensions: [QueueName]\n    aws_dimension_select_regex:\n      QueueName: [\".*production.*\"]\n    aws_statistics: [Sum]\n  - aws_namespace: AWS/ES\n    aws_metric_name: FreeStorageSpace\n    period_seconds: 60\n    aws_dimensions: [DomainName, ClientId, NodeId]\n    aws_statistics: [Minimum]\n  - aws_namespace: AWS/ElastiCache\n    aws_metric_name: CPUUtilization\n    period_seconds: 60\n    aws_dimensions: [CacheClusterId]\n    aws_statistics: [Average]",
+    "language": "yaml"
+   },
+   {
+    "type": "plain",
+    "text": "\nВ данном примере показаны различные вариации использования.\n\nТак же научите(разово) собирать метрики от вашего прометиуса/виктории метрикс\n"
+   },
+   {
+    "type": "pre",
+    "text": "- job_name: 'cloudwatch-exporter'\n  scrape_interval: 30s\n  static_configs:\n    - targets: ['cloudwatch-exporter-prometheus-cloudwatch-exporter.monitoring.svc.cluster.local:9106']",
+    "language": "yaml"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "hashtag",
+    "text": "#AWS"
+   }
+  ]
+ }
+]

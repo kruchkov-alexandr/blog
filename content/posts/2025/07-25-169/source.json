@@ -1,0 +1,146 @@
+[
+ {
+  "id": 169,
+  "type": "message",
+  "date": "2025-07-25T11:29:16",
+  "date_unixtime": "1753435756",
+  "edited": "2025-07-25T11:56:59",
+  "edited_unixtime": "1753437419",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#docker"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#opersource"
+   },
+   "\n\nВ последствии оказалось, что это было на 100% верное решение, потому что у библиотек выходило ещё пару багов и были проблемы другие, а так менеджить свой докерфайл это удобнее, потому что можно добавлять свои библиотеки.\nНапример штатно ни в одной из версий SuperSet не хватает ",
+   {
+    "type": "code",
+    "text": "psycopg2"
+   },
+   " ",
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   "\nДа, это можно добавить в ",
+   {
+    "type": "code",
+    "text": "bootstrap"
+   },
+   ", но потом мы захотели включить алертинг, а это подтянуло ещё и ",
+   {
+    "type": "code",
+    "text": "selenium"
+   },
+   " ",
+   {
+    "type": "code",
+    "text": "webdriver"
+   },
+   " и многое многое другое. \n",
+   {
+    "type": "link",
+    "text": "https://superset.apache.org/docs/configuration/alerts-reports/"
+   },
+   "\nУдобнее в форке держать и это ок.\n\n\n",
+   {
+    "type": "underline",
+    "text": "Итог:"
+   },
+   "\nа как обычно, мог бы поиском в гугле выйти сразу на репу с кривой либой, но нет, мамкин инженер хочет во всём разобраться пошагово и это просто трата времени. \nНу главное жалоб больше нет, как и рисков latest."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#docker"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#opersource"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nВ последствии оказалось, что это было на 100% верное решение, потому что у библиотек выходило ещё пару багов и были проблемы другие, а так менеджить свой докерфайл это удобнее, потому что можно добавлять свои библиотеки.\nНапример штатно ни в одной из версий SuperSet не хватает "
+   },
+   {
+    "type": "code",
+    "text": "psycopg2"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\nДа, это можно добавить в "
+   },
+   {
+    "type": "code",
+    "text": "bootstrap"
+   },
+   {
+    "type": "plain",
+    "text": ", но потом мы захотели включить алертинг, а это подтянуло ещё и "
+   },
+   {
+    "type": "code",
+    "text": "selenium"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "code",
+    "text": "webdriver"
+   },
+   {
+    "type": "plain",
+    "text": " и многое многое другое. \n"
+   },
+   {
+    "type": "link",
+    "text": "https://superset.apache.org/docs/configuration/alerts-reports/"
+   },
+   {
+    "type": "plain",
+    "text": "\nУдобнее в форке держать и это ок.\n\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Итог:"
+   },
+   {
+    "type": "plain",
+    "text": "\nа как обычно, мог бы поиском в гугле выйти сразу на репу с кривой либой, но нет, мамкин инженер хочет во всём разобраться пошагово и это просто трата времени. \nНу главное жалоб больше нет, как и рисков latest."
+   }
+  ]
+ }
+]

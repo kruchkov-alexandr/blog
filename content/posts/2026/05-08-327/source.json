@@ -1,0 +1,33 @@
+[
+ {
+  "id": 327,
+  "type": "message",
+  "date": "2026-05-08T17:01:38",
+  "date_unixtime": "1778252498",
+  "edited": "2026-05-08T17:10:00",
+  "edited_unixtime": "1778253000",
+  "photo": "photos/photo_136@08-05-2026_17-01-38.jpg",
+  "photo_file_size": 15758,
+  "width": 250,
+  "height": 250,
+  "text": [
+   "Применять это в пятницу вечером на продакшне, я конечно же, не буду ",
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "document_id": "video_files/sticker (31).webm"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Применять это в пятницу вечером на продакшне, я конечно же, не буду "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "document_id": "video_files/sticker (31).webm"
+   }
+  ]
+ }
+]

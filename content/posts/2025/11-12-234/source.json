@@ -1,0 +1,86 @@
+[
+ {
+  "id": 234,
+  "type": "message",
+  "date": "2025-11-12T14:35:17",
+  "date_unixtime": "1762954517",
+  "edited": "2025-11-12T14:41:28",
+  "edited_unixtime": "1762954888",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#terragrunt"
+   },
+   "\n\nИнтересную штуку подглядел у коллеги.\n",
+   {
+    "type": "pre",
+    "text": "provider \"aws\" {\n...\n  default_tags {\n    tags = {\n      environment     = \"${local.environment}\"\n      managed_by      = \"terragrunt\"\n      terragrunt_path = \"${path_relative_to_include()}\"  <<<<<< this one\n    }\n  }\n}\n",
+    "language": ""
+   },
+   "\nНу с тегами окружения и менеджед бай террагрант меня не удивить.\nНо путь до модуля! Это гениально!\nГениально и ",
+   {
+    "type": "underline",
+    "text": "просто"
+   },
+   ".\n\nПочему я раньше об этом не знал? Это ведь так удобно, сразу видно откуда чего куда и как.\nВ эпоху модулей из модулей, внутри которых модули из модулей, со ",
+   {
+    "type": "text_link",
+    "text": "стаками",
+    "href": "https://terragrunt.gruntwork.io/docs/features/stacks/"
+   },
+   ", с композитными модулями - это чрезвычайно удобное мелкое дополнение.\n\n",
+   {
+    "type": "italic",
+    "text": "Наверняка это придумали в мезозое и уже успели заменить на что-то другое, а я узнал только сегодня, ну да и ладно "
+   },
+   {
+    "type": "italic",
+    "text": "🤡"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#terragrunt"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nИнтересную штуку подглядел у коллеги.\n"
+   },
+   {
+    "type": "pre",
+    "text": "provider \"aws\" {\n...\n  default_tags {\n    tags = {\n      environment     = \"${local.environment}\"\n      managed_by      = \"terragrunt\"\n      terragrunt_path = \"${path_relative_to_include()}\"  <<<<<< this one\n    }\n  }\n}\n",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nНу с тегами окружения и менеджед бай террагрант меня не удивить.\nНо путь до модуля! Это гениально!\nГениально и "
+   },
+   {
+    "type": "underline",
+    "text": "просто"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nПочему я раньше об этом не знал? Это ведь так удобно, сразу видно откуда чего куда и как.\nВ эпоху модулей из модулей, внутри которых модули из модулей, со "
+   },
+   {
+    "type": "text_link",
+    "text": "стаками",
+    "href": "https://terragrunt.gruntwork.io/docs/features/stacks/"
+   },
+   {
+    "type": "plain",
+    "text": ", с композитными модулями - это чрезвычайно удобное мелкое дополнение.\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "Наверняка это придумали в мезозое и уже успели заменить на что-то другое, а я узнал только сегодня, ну да и ладно "
+   },
+   {
+    "type": "italic",
+    "text": "🤡"
+   }
+  ]
+ }
+]

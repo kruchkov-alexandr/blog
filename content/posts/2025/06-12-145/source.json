@@ -1,0 +1,156 @@
+[
+ {
+  "id": 145,
+  "type": "message",
+  "date": "2025-06-12T12:49:27",
+  "date_unixtime": "1749725367",
+  "edited": "2025-06-12T12:54:00",
+  "edited_unixtime": "1749725640",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#git"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "Часть 2 из 2."
+   },
+   "\n\n- теперь мы выдыхаем, принимаем решение и чистим\n",
+   {
+    "type": "pre",
+    "text": "git reflog expire --expire=now --all && git gc --prune=now --aggressive",
+    "language": "shell"
+   },
+   "\nЭто мы почистили ЛОКАЛЬНО гит, пока на ремоут сервер не заливали.\n- проверяем, что локально всё чисто\n",
+   {
+    "type": "pre",
+    "text": "cd ..\n>gitleaks detect --source qlib --log-opts=\"--all\" --report-path findings.json\n\n    ○\n    │╲\n    │ ○\n    ○ ░\n    ░    gitleaks\n\n12:29PM INF 1790 commits scanned.\n12:29PM INF scan completed in 722ms\n12:29PM INF no leaks found",
+    "language": "shell"
+   },
+   "\nТо есть проверка показала, что все токены и пароли были удалены.\n- крестимся и пушим в ремоут\n",
+   {
+    "type": "pre",
+    "text": "cd qlib\ngit push origin --force",
+    "language": "shell"
+   },
+   "\nВсё, история в нашем форке почищена.\nМожно ещё раз проверить всё\n- удаляем локальный репозиторий\n",
+   {
+    "type": "pre",
+    "text": "cd ..\nsudo rm -r qlib",
+    "language": "shell"
+   },
+   "\n- клонируем с ремоута\n",
+   {
+    "type": "pre",
+    "text": "git clone git@github.com:kruchkov-alexandr/qlib.git",
+    "language": "shell"
+   },
+   "\n- проверяем на утечки\n",
+   {
+    "type": "pre",
+    "text": "gitleaks detect --source qlib --log-opts=\"--all\" --report-path findings.json\n\n    ○\n    │╲\n    │ ○\n    ○ ░\n    ░    gitleaks\n\n12:33PM INF 1790 commits scanned.\n12:33PM INF scan completed in 731ms\n12:33PM INF no leaks found",
+    "language": "shell"
+   },
+   "\n- радуемся, что даже в истории гита нет утечек\n\nИнструкция написана максимально подробно, чтобы те, кто подобного раньше никогда не делали, не допустили бы глупых ошибок. Сперва потренируйтесь на паблик репозиториях, отточите все действия до полного понимания и только потом надо чистить реальные репозитории на работе.\nНа реальных боевых репозиториях в идеале сделать бекап, прям gzip файлом, до всех изменений, если опыта мало и только потом приступать.\n\nИнструкция длинная, кажется сложно, но на самом деле это лишь 5 команд и всё. \nНе бойтесь. Вы - инженер."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#git"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Часть 2 из 2."
+   },
+   {
+    "type": "plain",
+    "text": "\n\n- теперь мы выдыхаем, принимаем решение и чистим\n"
+   },
+   {
+    "type": "pre",
+    "text": "git reflog expire --expire=now --all && git gc --prune=now --aggressive",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nЭто мы почистили ЛОКАЛЬНО гит, пока на ремоут сервер не заливали.\n- проверяем, что локально всё чисто\n"
+   },
+   {
+    "type": "pre",
+    "text": "cd ..\n>gitleaks detect --source qlib --log-opts=\"--all\" --report-path findings.json\n\n    ○\n    │╲\n    │ ○\n    ○ ░\n    ░    gitleaks\n\n12:29PM INF 1790 commits scanned.\n12:29PM INF scan completed in 722ms\n12:29PM INF no leaks found",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nТо есть проверка показала, что все токены и пароли были удалены.\n- крестимся и пушим в ремоут\n"
+   },
+   {
+    "type": "pre",
+    "text": "cd qlib\ngit push origin --force",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nВсё, история в нашем форке почищена.\nМожно ещё раз проверить всё\n- удаляем локальный репозиторий\n"
+   },
+   {
+    "type": "pre",
+    "text": "cd ..\nsudo rm -r qlib",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- клонируем с ремоута\n"
+   },
+   {
+    "type": "pre",
+    "text": "git clone git@github.com:kruchkov-alexandr/qlib.git",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- проверяем на утечки\n"
+   },
+   {
+    "type": "pre",
+    "text": "gitleaks detect --source qlib --log-opts=\"--all\" --report-path findings.json\n\n    ○\n    │╲\n    │ ○\n    ○ ░\n    ░    gitleaks\n\n12:33PM INF 1790 commits scanned.\n12:33PM INF scan completed in 731ms\n12:33PM INF no leaks found",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- радуемся, что даже в истории гита нет утечек\n\nИнструкция написана максимально подробно, чтобы те, кто подобного раньше никогда не делали, не допустили бы глупых ошибок. Сперва потренируйтесь на паблик репозиториях, отточите все действия до полного понимания и только потом надо чистить реальные репозитории на работе.\nНа реальных боевых репозиториях в идеале сделать бекап, прям gzip файлом, до всех изменений, если опыта мало и только потом приступать.\n\nИнструкция длинная, кажется сложно, но на самом деле это лишь 5 команд и всё. \nНе бойтесь. Вы - инженер."
+   }
+  ]
+ }
+]

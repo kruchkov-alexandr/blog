@@ -1,0 +1,92 @@
+[
+ {
+  "id": 19,
+  "type": "message",
+  "date": "2025-01-07T14:01:43",
+  "date_unixtime": "1736254903",
+  "edited": "2025-01-07T14:58:20",
+  "edited_unixtime": "1736258300",
+  "text": [
+   "На всём времени моего опыта и пути для меня самым сложным оказалось работать с несколькими вещам, один из них это ",
+   {
+    "type": "code",
+    "text": "AWS Velocity mapping template"
+   },
+   ".\nПока знания не обесценились, накидал простенькую статью на медиуме.\nВдруг кто тоже страдает этими болями.\n\n",
+   {
+    "type": "link",
+    "text": "https://medium.com/@kruchkov.alexandr/a-deep-dive-into-aws-api-gateway-velocity-mapping-templates-9a6c9f4ed742"
+   },
+   "\n\n",
+   {
+    "type": "hashtag",
+    "text": "#AWS"
+   },
+   "  ",
+   {
+    "type": "hashtag",
+    "text": "#CostOptimization"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#SQS"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#Velocity"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "На всём времени моего опыта и пути для меня самым сложным оказалось работать с несколькими вещам, один из них это "
+   },
+   {
+    "type": "code",
+    "text": "AWS Velocity mapping template"
+   },
+   {
+    "type": "plain",
+    "text": ".\nПока знания не обесценились, накидал простенькую статью на медиуме.\nВдруг кто тоже страдает этими болями.\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://medium.com/@kruchkov.alexandr/a-deep-dive-into-aws-api-gateway-velocity-mapping-templates-9a6c9f4ed742"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "hashtag",
+    "text": "#AWS"
+   },
+   {
+    "type": "plain",
+    "text": "  "
+   },
+   {
+    "type": "hashtag",
+    "text": "#CostOptimization"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#SQS"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#Velocity"
+   }
+  ]
+ }
+]

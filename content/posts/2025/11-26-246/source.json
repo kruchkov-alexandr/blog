@@ -1,0 +1,367 @@
+[
+ {
+  "id": 246,
+  "type": "message",
+  "date": "2025-11-26T19:10:01",
+  "date_unixtime": "1764180601",
+  "edited": "2025-11-26T19:15:50",
+  "edited_unixtime": "1764180950",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#eks"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#argocd"
+   },
+   "\n\n",
+   {
+    "type": "italic",
+    "text": "\"Алекс, у нас что-то приложение не раскатывается, деплой завис. Кластер новый, вроде ты деплоил, посмотри плиз\"."
+   },
+   "\n\nНу раз я, значит мне и смотреть.\nСмотрю в арго что там зависло, перехожу в аппликейшнсет - вижу процессинг.\nProcessing, что же ты за зверь такой?\nЭто означает, что ArgoCD обнаружил разницу между желаемым состоянием (в гите) и текущим состоянием (в кластере) и активно пытается синхронизировать ресурсы.\nЕсть проблема, которая мешает завершить развертывание (например, нехватка ресурсов, неправильная конфигурация, ожидание завершения работы пода или борьба между контроллерами).\n\nНа самом деле самый дебильный статус, потому что в практике это может быть что угодно ",
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   ".\nЛадно, надо чинить.\n\nСмотрю сперва \"",
+   {
+    "type": "italic",
+    "text": "а не может ли кто сражаться за ресурсы?"
+   },
+   "\"\nВдруг опять арго и оператор  вцепились как два деда.\nЯ как-то выше писал старый пример про ",
+   {
+    "type": "hashtag",
+    "text": "#dapr"
+   },
+   ".\n\nСмотрю:\n",
+   {
+    "type": "pre",
+    "text": "kubectl get applicationsets APPSET1 \\\n  -n NAMESPACE \\\n  -o jsonpath='{.metadata.managedFields[*].manager}' \\\n  | tr ' ' '\\n' | sort | uniq -c\n\n      1 argocd-applicationset-controller\n      1 helm",
+    "language": "shell"
+   },
+   "\nА тут всё нормально:\n- helm один раз создал/обновил сам ApplicationSet\n- argocd-applicationset-controller дальше управляет этим ApplicationSet и генерит Application(ы)\nЗначит дело не в конфликте.\n\nИду дальше, что с самим аппликейшн\n",
+   {
+    "type": "pre",
+    "text": "kubectl get applications -n NAMESPACE \\\n  -o wide | grep APP1\n\nAPP1             Synced        Progressing",
+    "language": "shell"
+   },
+   "\nИ нет ли там конфликтов\n",
+   {
+    "type": "pre",
+    "text": "kubectl get applications APP1 -n NAMESPACE \\\n  -o jsonpath='{.metadata.managedFields[*].manager}' \\\n  | tr ' ' '\\n' | sort | uniq -c\n\n      1 argocd-application-controller\n      1 argocd-applicationset-controller",
+    "language": "shell"
+   },
+   "\nКонфликтов нет, ведь:\n- argocd-applicationset-controller следит за соответствием шаблону ApplicationSet.\nОн не ходит в кластерные ресурсы (Deployment, Service и т.д.), только создаёт/обновляет/удаляет сами Application CR.​\n- argocd-application-controller следит за тем, чтобы ресурсы в кластере совпадали с Git, и считает health (",
+   {
+    "type": "underline",
+    "text": "если хоть один дочерний ресурс не равен Healthy, приложение остаётся Progressing"
+   },
+   ").\n\nИдём дальше. Так какие же ресурсы генерируются и какой у них статус?\n",
+   {
+    "type": "pre",
+    "text": "kubectl get applications APP1 -n NAMESPACE -o json \\\n  | jq '.status.resources[] | select(.health.status != \"Healthy\")'\n\n...\n{\n  \"kind\": \"ConfigMap\",\n  \"name\": \"CM1\",\n  \"namespace\": \"NAMESPACE\",\n  \"status\": \"Synced\",\n  \"version\": \"v1\"\n}\n...\n{\n  \"health\": {\n    \"status\": \"Progressing\"\n  },\n  \"kind\": \"Service\",\n  \"name\": \"SVC1\",\n  \"namespace\": \"NAMESPACE\",\n  \"status\": \"Synced\",\n  \"version\": \"v1\"\n}\n...",
+    "language": "shell"
+   },
+   "\nАга! Попался!\nКакой-то ",
+   {
+    "type": "code",
+    "text": "service"
+   },
+   " в процессинге.\n\nЧто там с тобой:\n",
+   {
+    "type": "pre",
+    "text": "kubectl get service SVC1 -o yaml -n NAMESPACE\n...\n  type: LoadBalancer\nstatus:\n  loadBalancer: {}",
+    "language": ""
+   },
+   "\nВизуально вроде ок,\nСтоп, нет,не ок.\nВедь это означает, что контроллер, отвечающий за provision (создание) AWS Load Balancer, не смог выполнить свою работу, и поэтому поле status.loadBalancer.ingress не заполнено IP-адресом или Hostname.\n* У нас LoadBalancer создаётся контроллером AWS.\n\nЕщё раз проверяю в дескрайб:\n",
+   {
+    "type": "pre",
+    "text": "kubectl describe service SVC1 -n NAMESPACE\n...\nEvents:\n  Type    Reason                Age   From                Message\n  ----    ------                ----  ----                -------\n  Normal  EnsuringLoadBalancer  55m   *****               Ensuring load balancer",
+    "language": ""
+   },
+   "\n\nЛадно, иду в неймспейс, где обычно лежит AWS Load Balancer, логи смотреть.\nА там нет ничего! Удивляюсь, смотрю\n",
+   {
+    "type": "pre",
+    "text": "kubectl get pods -A | grep -i load",
+    "language": "shell"
+   },
+   "\nНет ничего!\nСпрашиваю коллег, а мне ехидно говорят \"",
+   {
+    "type": "italic",
+    "text": "да ты же сам не задеплоил лоадбалансер в этом новом кластере"
+   },
+   "\".\n",
+   {
+    "type": "link",
+    "text": "https://github.com/kubernetes-sigs/aws-load-balancer-controller"
+   },
+   "\n\nСмотрю свои коммиты, MR - и правда, именно в этом кластере я забыл добавить AWS LB.",
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   "\nПилю новый MR, добавляю LB, жду, когда всё поднимется - всё, проблема решена!\nУ проблемного ",
+   {
+    "type": "code",
+    "text": "applicationsset"
+   },
+   " статус стал ",
+   {
+    "type": "code",
+    "text": "Healthy"
+   },
+   ".\n\nДобавляю в документацию по кластеру, что \"",
+   {
+    "type": "italic",
+    "text": "не забыть про LB и иду работать дальше"
+   },
+   "\".\nНу хорошо, хоть это не продуктовый кластер, без клиентского ворклоада ",
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#eks"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#argocd"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "\"Алекс, у нас что-то приложение не раскатывается, деплой завис. Кластер новый, вроде ты деплоил, посмотри плиз\"."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНу раз я, значит мне и смотреть.\nСмотрю в арго что там зависло, перехожу в аппликейшнсет - вижу процессинг.\nProcessing, что же ты за зверь такой?\nЭто означает, что ArgoCD обнаружил разницу между желаемым состоянием (в гите) и текущим состоянием (в кластере) и активно пытается синхронизировать ресурсы.\nЕсть проблема, которая мешает завершить развертывание (например, нехватка ресурсов, неправильная конфигурация, ожидание завершения работы пода или борьба между контроллерами).\n\nНа самом деле самый дебильный статус, потому что в практике это может быть что угодно "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   {
+    "type": "plain",
+    "text": ".\nЛадно, надо чинить.\n\nСмотрю сперва \""
+   },
+   {
+    "type": "italic",
+    "text": "а не может ли кто сражаться за ресурсы?"
+   },
+   {
+    "type": "plain",
+    "text": "\"\nВдруг опять арго и оператор  вцепились как два деда.\nЯ как-то выше писал старый пример про "
+   },
+   {
+    "type": "hashtag",
+    "text": "#dapr"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nСмотрю:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get applicationsets APPSET1 \\\n  -n NAMESPACE \\\n  -o jsonpath='{.metadata.managedFields[*].manager}' \\\n  | tr ' ' '\\n' | sort | uniq -c\n\n      1 argocd-applicationset-controller\n      1 helm",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nА тут всё нормально:\n- helm один раз создал/обновил сам ApplicationSet\n- argocd-applicationset-controller дальше управляет этим ApplicationSet и генерит Application(ы)\nЗначит дело не в конфликте.\n\nИду дальше, что с самим аппликейшн\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get applications -n NAMESPACE \\\n  -o wide | grep APP1\n\nAPP1             Synced        Progressing",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nИ нет ли там конфликтов\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get applications APP1 -n NAMESPACE \\\n  -o jsonpath='{.metadata.managedFields[*].manager}' \\\n  | tr ' ' '\\n' | sort | uniq -c\n\n      1 argocd-application-controller\n      1 argocd-applicationset-controller",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nКонфликтов нет, ведь:\n- argocd-applicationset-controller следит за соответствием шаблону ApplicationSet.\nОн не ходит в кластерные ресурсы (Deployment, Service и т.д.), только создаёт/обновляет/удаляет сами Application CR.​\n- argocd-application-controller следит за тем, чтобы ресурсы в кластере совпадали с Git, и считает health ("
+   },
+   {
+    "type": "underline",
+    "text": "если хоть один дочерний ресурс не равен Healthy, приложение остаётся Progressing"
+   },
+   {
+    "type": "plain",
+    "text": ").\n\nИдём дальше. Так какие же ресурсы генерируются и какой у них статус?\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get applications APP1 -n NAMESPACE -o json \\\n  | jq '.status.resources[] | select(.health.status != \"Healthy\")'\n\n...\n{\n  \"kind\": \"ConfigMap\",\n  \"name\": \"CM1\",\n  \"namespace\": \"NAMESPACE\",\n  \"status\": \"Synced\",\n  \"version\": \"v1\"\n}\n...\n{\n  \"health\": {\n    \"status\": \"Progressing\"\n  },\n  \"kind\": \"Service\",\n  \"name\": \"SVC1\",\n  \"namespace\": \"NAMESPACE\",\n  \"status\": \"Synced\",\n  \"version\": \"v1\"\n}\n...",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nАга! Попался!\nКакой-то "
+   },
+   {
+    "type": "code",
+    "text": "service"
+   },
+   {
+    "type": "plain",
+    "text": " в процессинге.\n\nЧто там с тобой:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get service SVC1 -o yaml -n NAMESPACE\n...\n  type: LoadBalancer\nstatus:\n  loadBalancer: {}",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nВизуально вроде ок,\nСтоп, нет,не ок.\nВедь это означает, что контроллер, отвечающий за provision (создание) AWS Load Balancer, не смог выполнить свою работу, и поэтому поле status.loadBalancer.ingress не заполнено IP-адресом или Hostname.\n* У нас LoadBalancer создаётся контроллером AWS.\n\nЕщё раз проверяю в дескрайб:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl describe service SVC1 -n NAMESPACE\n...\nEvents:\n  Type    Reason                Age   From                Message\n  ----    ------                ----  ----                -------\n  Normal  EnsuringLoadBalancer  55m   *****               Ensuring load balancer",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЛадно, иду в неймспейс, где обычно лежит AWS Load Balancer, логи смотреть.\nА там нет ничего! Удивляюсь, смотрю\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get pods -A | grep -i load",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nНет ничего!\nСпрашиваю коллег, а мне ехидно говорят \""
+   },
+   {
+    "type": "italic",
+    "text": "да ты же сам не задеплоил лоадбалансер в этом новом кластере"
+   },
+   {
+    "type": "plain",
+    "text": "\".\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/kubernetes-sigs/aws-load-balancer-controller"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nСмотрю свои коммиты, MR - и правда, именно в этом кластере я забыл добавить AWS LB."
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\nПилю новый MR, добавляю LB, жду, когда всё поднимется - всё, проблема решена!\nУ проблемного "
+   },
+   {
+    "type": "code",
+    "text": "applicationsset"
+   },
+   {
+    "type": "plain",
+    "text": " статус стал "
+   },
+   {
+    "type": "code",
+    "text": "Healthy"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nДобавляю в документацию по кластеру, что \""
+   },
+   {
+    "type": "italic",
+    "text": "не забыть про LB и иду работать дальше"
+   },
+   {
+    "type": "plain",
+    "text": "\".\nНу хорошо, хоть это не продуктовый кластер, без клиентского ворклоада "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   }
+  ]
+ }
+]

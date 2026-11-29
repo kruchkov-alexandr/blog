@@ -1,0 +1,174 @@
+[
+ {
+  "id": 132,
+  "type": "message",
+  "date": "2025-05-28T01:12:18",
+  "date_unixtime": "1748387538",
+  "edited": "2025-11-10T18:48:26",
+  "edited_unixtime": "1762796906",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#docker"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#devsecops"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#paranoia"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   "\n\nЧто у нас есть в пайплайнах?\nЛинтер питон скриптов, валидация YAML, tflint для терраформа, checkov для безопасности, git-leaks, sonarqube,  скоринг кода, sast, dast и многое другое. Миллионы всего.\nВсем и всё это знакомо.\n\nА что по ",
+   {
+    "type": "code",
+    "text": "Dockerfile"
+   },
+   "?\nЕсть великолепный проект для простых проверок:\n",
+   {
+    "type": "link",
+    "text": "https://github.com/hadolint/hadolint"
+   },
+   "\n\nЕго можно добавить в pre-commit hook\n",
+   {
+    "type": "link",
+    "text": "https://github.com/hadolint/hadolint/blob/master/.pre-commit-hooks.yaml"
+   },
+   "\nМожно добавить в pipeline.\nЧто он умеет? \n- проверка и анализ Docker на соответствие лучшим практикам\n- интеграция с ShellCheck (моя любовь ❤️), но нужно не для всех\n- гибкий конфиг через .hadolint.yaml\n- поддержка игнора\n- интеграция с CICD\n\nВсё-всё, хватит пустых слов, что он умеет можно почитать и в документации, давайте к практике и примеру.\n\nДобавляем его в наш основной канико(да когда ж ты умрёшь?!) имадж, используемый для сборок:\n",
+   {
+    "type": "pre",
+    "text": "FROM gcr.io/kaniko-project/executor:v1.23.1-debug\n\nENV TRIVY_VERSION=0.61.0 \\\n  CRANE_VERSION=0.19.0 \\\n  HADOLINT=v2.12.0\n\nRUN wget --no-verbose https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz && \\\n  tar -zxvf trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz -C /kaniko && \\\n  rm -f trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz\n\nRUN wget --no-verbose https://github.com/google/go-containerregistry/releases/download/v${CRANE_VERSION}/go-containerregistry_Linux_x86_64.tar.gz && \\\n  tar -zxvf go-containerregistry_Linux_x86_64.tar.gz -C /kaniko && \\\n  rm -f go-containerregistry_Linux_x86_64.tar.gz && \\\n  rm -f /kaniko/LICENSE /kaniko/README.md\n\nRUN wget --no-verbose https://github.com/hadolint/hadolint/releases/download/${HADOLINT}/hadolint-Linux-x86_64 && \\\n  mv hadolint-Linux-x86_64 /kaniko/hadolint && \\\n  chmod +x /kaniko/hadolint",
+    "language": "dockerfile"
+   },
+   "\n\nОк, базовый имадж есть.\nТеперь добавляем его в основной общий пайплайн. \nНапример запускать можно так на этапе сборки имаджа.\n",
+   {
+    "type": "pre",
+    "text": "# Lint the Dockerfile\necho \"Executing hadolint check on $dockerfilePath\"\n/kaniko/hadolint $dockerfilePath --error DL3006 --error DL3007 --failure-threshold error",
+    "language": "yaml"
+   },
+   "\nЧто тут проверяем?\n- чтобы ",
+   {
+    "type": "underline",
+    "text": "всегда"
+   },
+   " стоял тег бейз имаджа\n",
+   {
+    "type": "link",
+    "text": "https://github.com/hadolint/hadolint/wiki/DL3006"
+   },
+   "\n- чтобы тег бейз имаджа был НЕ latest\n",
+   {
+    "type": "link",
+    "text": "https://github.com/hadolint/hadolint/wiki/DL3007"
+   },
+   "\n\nВыше пример лишь для двух проверок(полный список есть на гитхабе).\nМожно использовать всё и игнорировать что-то(в комментах докерфайла например).\nКак вам надо, так и делайте. Конкретно для себя мне нравятся лишь эти две проверки.\n\nЕщё один инструмент в нашем бесконечном списке бесконечных инструментов."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#docker"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#devsecops"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#paranoia"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЧто у нас есть в пайплайнах?\nЛинтер питон скриптов, валидация YAML, tflint для терраформа, checkov для безопасности, git-leaks, sonarqube,  скоринг кода, sast, dast и многое другое. Миллионы всего.\nВсем и всё это знакомо.\n\nА что по "
+   },
+   {
+    "type": "code",
+    "text": "Dockerfile"
+   },
+   {
+    "type": "plain",
+    "text": "?\nЕсть великолепный проект для простых проверок:\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/hadolint/hadolint"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЕго можно добавить в pre-commit hook\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/hadolint/hadolint/blob/master/.pre-commit-hooks.yaml"
+   },
+   {
+    "type": "plain",
+    "text": "\nМожно добавить в pipeline.\nЧто он умеет? \n- проверка и анализ Docker на соответствие лучшим практикам\n- интеграция с ShellCheck (моя любовь ❤️), но нужно не для всех\n- гибкий конфиг через .hadolint.yaml\n- поддержка игнора\n- интеграция с CICD\n\nВсё-всё, хватит пустых слов, что он умеет можно почитать и в документации, давайте к практике и примеру.\n\nДобавляем его в наш основной канико(да когда ж ты умрёшь?!) имадж, используемый для сборок:\n"
+   },
+   {
+    "type": "pre",
+    "text": "FROM gcr.io/kaniko-project/executor:v1.23.1-debug\n\nENV TRIVY_VERSION=0.61.0 \\\n  CRANE_VERSION=0.19.0 \\\n  HADOLINT=v2.12.0\n\nRUN wget --no-verbose https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz && \\\n  tar -zxvf trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz -C /kaniko && \\\n  rm -f trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz\n\nRUN wget --no-verbose https://github.com/google/go-containerregistry/releases/download/v${CRANE_VERSION}/go-containerregistry_Linux_x86_64.tar.gz && \\\n  tar -zxvf go-containerregistry_Linux_x86_64.tar.gz -C /kaniko && \\\n  rm -f go-containerregistry_Linux_x86_64.tar.gz && \\\n  rm -f /kaniko/LICENSE /kaniko/README.md\n\nRUN wget --no-verbose https://github.com/hadolint/hadolint/releases/download/${HADOLINT}/hadolint-Linux-x86_64 && \\\n  mv hadolint-Linux-x86_64 /kaniko/hadolint && \\\n  chmod +x /kaniko/hadolint",
+    "language": "dockerfile"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nОк, базовый имадж есть.\nТеперь добавляем его в основной общий пайплайн. \nНапример запускать можно так на этапе сборки имаджа.\n"
+   },
+   {
+    "type": "pre",
+    "text": "# Lint the Dockerfile\necho \"Executing hadolint check on $dockerfilePath\"\n/kaniko/hadolint $dockerfilePath --error DL3006 --error DL3007 --failure-threshold error",
+    "language": "yaml"
+   },
+   {
+    "type": "plain",
+    "text": "\nЧто тут проверяем?\n- чтобы "
+   },
+   {
+    "type": "underline",
+    "text": "всегда"
+   },
+   {
+    "type": "plain",
+    "text": " стоял тег бейз имаджа\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/hadolint/hadolint/wiki/DL3006"
+   },
+   {
+    "type": "plain",
+    "text": "\n- чтобы тег бейз имаджа был НЕ latest\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/hadolint/hadolint/wiki/DL3007"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nВыше пример лишь для двух проверок(полный список есть на гитхабе).\nМожно использовать всё и игнорировать что-то(в комментах докерфайла например).\nКак вам надо, так и делайте. Конкретно для себя мне нравятся лишь эти две проверки.\n\nЕщё один инструмент в нашем бесконечном списке бесконечных инструментов."
+   }
+  ]
+ }
+]

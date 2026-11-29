@@ -1,0 +1,259 @@
+[
+ {
+  "id": 147,
+  "type": "message",
+  "date": "2025-06-16T18:45:34",
+  "date_unixtime": "1750092334",
+  "edited": "2025-06-16T18:51:55",
+  "edited_unixtime": "1750092715",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#docker"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   "\n\nИногда нам всем нужна ",
+   {
+    "type": "underline",
+    "text": "Лицензия на Убийство Костыль"
+   },
+   ".\nКак в одном из ",
+   {
+    "type": "text_link",
+    "text": "фильмов",
+    "href": "https://en.wikipedia.org/wiki/Licence_to_Kill"
+   },
+   " про Бонда.\n\n",
+   {
+    "type": "underline",
+    "text": "Ситуация"
+   },
+   ": резко к вам прибегают и говорят \"У НАС ПРОБЛЕЕЕМА\".\nНырнув внутрь \"проблемы\", понимаю, что 19 из 20 ",
+   {
+    "type": "underline",
+    "text": "разных"
+   },
+   " микросервисов на ",
+   {
+    "type": "underline",
+    "text": "разных"
+   },
+   " стеках начали ругаться на один из веб-сайтов партнёров. Что-то не так с сертификатом.\nПроверяем изнутри пода\n",
+   {
+    "type": "pre",
+    "text": "> curl https://*******.com/\ncurl: (60) SSL certificate problem: unable to get local issuer certificate\nMore details here: https://curl.haxx.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the web page mentioned above.",
+    "language": ""
+   },
+   "\nПроверяю локально - всё ок с сайтом(он не наш).\nЛадно.\n",
+   {
+    "type": "strikethrough",
+    "text": "Лезем в гугл"
+   },
+   " спрашиваем в чате девопс_ру чего есть ныне для анализа SSL.\nДали рекомендацию - ",
+   {
+    "type": "link",
+    "text": "https://www.ssllabs.com/"
+   },
+   "\nПроверяю сайт - ранг B, в целом всё ок, но есть вопросики.\nОни обновили новый серт, у нового серта новый УЦ(я так понял).\n\nСозвон с коллегами, говорю так и так, сайт чужой, проблема с ним, у нас вроде всё ок.\nОднако бизнес ",
+   {
+    "type": "underline",
+    "text": "не согласен со мной"
+   },
+   "(и, наверное, прав на 100%).\nГоворят \"",
+   {
+    "type": "italic",
+    "text": "да, мы знаем, что проблема скорее всего не у нас. Да, мы поняли, что это надо им писать. Но у нас бизнес и денежки, Пока они(владельцы сайта-партнёра) отреагируют, у нас не ок работает НАШ бизнес.\nА где НАШ бизнес - там проблема у нас. Возможно ли быстро решить нашими средствами эту проблему?"
+   },
+   "\"\nЧуток поэкспериментировал локально, за пять минут нашёл пару очевидных решений.\nСпрашиваю лицензию на костыль, мне дают карт-бланш.\n\nНу ок, лицензия получена, пилим фиксы.\nВ одном имадже (где старые from имаджи)\n",
+   {
+    "type": "pre",
+    "text": "FROM node:*****\n...\n# temporary fix for https://*****.com/\nRUN wget https://sectigo.tbs-certificats.com/SectigoPublicServerAuthenticationRootR46.crt -O /usr/local/share/ca-certificates/sectigo-root.crt && update-ca-certificates\n...",
+    "language": "docker"
+   },
+   "\nВ другом имадже залепить, если ещё нет, и пересобрать \n",
+   {
+    "type": "pre",
+    "text": "...\nRUN update-ca-certificates\n... ",
+    "language": "docker"
+   },
+   "\n(показываю одним слоём, но вообще он был добавлен к один длинный run).\n",
+   {
+    "type": "spoiler",
+    "text": "Да, было добавление ca-certificates, но не было команды на апдейт "
+   },
+   {
+    "type": "spoiler",
+    "text": "🐒"
+   },
+   {
+    "type": "spoiler",
+    "text": "\n"
+   },
+   "\nИ так далее.\n\nПересобираем, деплоим, проблема ушла.\nУра, бизнес ликует.\n\n",
+   {
+    "type": "underline",
+    "text": "Выводы:"
+   },
+   "\nА кто тут виноват? Я не знаю.\nВладелец сайта и новый УЦ?\nНаши \"устаревшие сервисы\" со старым списком со старыми сертами?\nОтсутствие регулярных пересборок имаджей и скачивание всех новых сертов?\nЧёрт его знает."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#docker"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nИногда нам всем нужна "
+   },
+   {
+    "type": "underline",
+    "text": "Лицензия на Убийство Костыль"
+   },
+   {
+    "type": "plain",
+    "text": ".\nКак в одном из "
+   },
+   {
+    "type": "text_link",
+    "text": "фильмов",
+    "href": "https://en.wikipedia.org/wiki/Licence_to_Kill"
+   },
+   {
+    "type": "plain",
+    "text": " про Бонда.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Ситуация"
+   },
+   {
+    "type": "plain",
+    "text": ": резко к вам прибегают и говорят \"У НАС ПРОБЛЕЕЕМА\".\nНырнув внутрь \"проблемы\", понимаю, что 19 из 20 "
+   },
+   {
+    "type": "underline",
+    "text": "разных"
+   },
+   {
+    "type": "plain",
+    "text": " микросервисов на "
+   },
+   {
+    "type": "underline",
+    "text": "разных"
+   },
+   {
+    "type": "plain",
+    "text": " стеках начали ругаться на один из веб-сайтов партнёров. Что-то не так с сертификатом.\nПроверяем изнутри пода\n"
+   },
+   {
+    "type": "pre",
+    "text": "> curl https://*******.com/\ncurl: (60) SSL certificate problem: unable to get local issuer certificate\nMore details here: https://curl.haxx.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the web page mentioned above.",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nПроверяю локально - всё ок с сайтом(он не наш).\nЛадно.\n"
+   },
+   {
+    "type": "strikethrough",
+    "text": "Лезем в гугл"
+   },
+   {
+    "type": "plain",
+    "text": " спрашиваем в чате девопс_ру чего есть ныне для анализа SSL.\nДали рекомендацию - "
+   },
+   {
+    "type": "link",
+    "text": "https://www.ssllabs.com/"
+   },
+   {
+    "type": "plain",
+    "text": "\nПроверяю сайт - ранг B, в целом всё ок, но есть вопросики.\nОни обновили новый серт, у нового серта новый УЦ(я так понял).\n\nСозвон с коллегами, говорю так и так, сайт чужой, проблема с ним, у нас вроде всё ок.\nОднако бизнес "
+   },
+   {
+    "type": "underline",
+    "text": "не согласен со мной"
+   },
+   {
+    "type": "plain",
+    "text": "(и, наверное, прав на 100%).\nГоворят \""
+   },
+   {
+    "type": "italic",
+    "text": "да, мы знаем, что проблема скорее всего не у нас. Да, мы поняли, что это надо им писать. Но у нас бизнес и денежки, Пока они(владельцы сайта-партнёра) отреагируют, у нас не ок работает НАШ бизнес.\nА где НАШ бизнес - там проблема у нас. Возможно ли быстро решить нашими средствами эту проблему?"
+   },
+   {
+    "type": "plain",
+    "text": "\"\nЧуток поэкспериментировал локально, за пять минут нашёл пару очевидных решений.\nСпрашиваю лицензию на костыль, мне дают карт-бланш.\n\nНу ок, лицензия получена, пилим фиксы.\nВ одном имадже (где старые from имаджи)\n"
+   },
+   {
+    "type": "pre",
+    "text": "FROM node:*****\n...\n# temporary fix for https://*****.com/\nRUN wget https://sectigo.tbs-certificats.com/SectigoPublicServerAuthenticationRootR46.crt -O /usr/local/share/ca-certificates/sectigo-root.crt && update-ca-certificates\n...",
+    "language": "docker"
+   },
+   {
+    "type": "plain",
+    "text": "\nВ другом имадже залепить, если ещё нет, и пересобрать \n"
+   },
+   {
+    "type": "pre",
+    "text": "...\nRUN update-ca-certificates\n... ",
+    "language": "docker"
+   },
+   {
+    "type": "plain",
+    "text": "\n(показываю одним слоём, но вообще он был добавлен к один длинный run).\n"
+   },
+   {
+    "type": "spoiler",
+    "text": "Да, было добавление ca-certificates, но не было команды на апдейт "
+   },
+   {
+    "type": "spoiler",
+    "text": "🐒"
+   },
+   {
+    "type": "spoiler",
+    "text": "\n"
+   },
+   {
+    "type": "plain",
+    "text": "\nИ так далее.\n\nПересобираем, деплоим, проблема ушла.\nУра, бизнес ликует.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Выводы:"
+   },
+   {
+    "type": "plain",
+    "text": "\nА кто тут виноват? Я не знаю.\nВладелец сайта и новый УЦ?\nНаши \"устаревшие сервисы\" со старым списком со старыми сертами?\nОтсутствие регулярных пересборок имаджей и скачивание всех новых сертов?\nЧёрт его знает."
+   }
+  ]
+ }
+]

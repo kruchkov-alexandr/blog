@@ -1,0 +1,152 @@
+[
+ {
+  "id": 271,
+  "type": "message",
+  "date": "2026-01-05T15:02:21",
+  "date_unixtime": "1767621741",
+  "edited": "2026-01-05T15:13:11",
+  "edited_unixtime": "1767622391",
+  "text": [
+   {
+    "type": "underline",
+    "text": "Для продакшена предполагаю будет так:"
+   },
+   "\n- подождать OpenSSL 4.0 (ориентировочно апрель 2026)\n- дождаться стабильного релиза NGINX с ECH (сейчас, как я понял, это не стейбл, а мейнлайн)\n- подготовить скрипты ротации ключей\n- протестировать с реальными клиентами (A/B)\n- мониторить логи через ",
+   {
+    "type": "code",
+    "text": "$ssl_ech_status"
+   },
+   " для выявления проблем\n\n",
+   {
+    "type": "underline",
+    "text": "Вывод (для меня):"
+   },
+   "\nECH в NGINX - это важный первый шаг, но не готовое решение для продакшена. \nПока это инструмент для пионеров, которые готовы собирать из сорсов и тестировать в лабораторных условиях.\n\n",
+   {
+    "type": "underline",
+    "text": "Рекомендация (для остальных): "
+   },
+   "\nНачинайте изучать технологию, готовьте тестовые стенды, но не спешите в прод. \nКогда выйдет OpenSSL 4.0 и основные клиенты добавят поддержку - ECH станет ",
+   {
+    "type": "bold",
+    "text": "must-have"
+   },
+   " для privacy-conscious инфраструктуры. \n\nА сейчас это хорошая возможность изучить что-то новое.\n\n",
+   {
+    "type": "underline",
+    "text": "* Дополнительный материал:"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://blog.nginx.org/blog/nginx-open-source-1-29-3-and-1-29-4"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://nginx.org/en/docs/http/ngx_http_ssl_module.html"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://developers.cloudflare.com/ssl/edge-certificates/ech/"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://blog.cloudflare.com/encrypted-client-hello/"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://datatracker.ietf.org/doc/draft-ietf-tls-esni/25/"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "underline",
+    "text": "Для продакшена предполагаю будет так:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- подождать OpenSSL 4.0 (ориентировочно апрель 2026)\n- дождаться стабильного релиза NGINX с ECH (сейчас, как я понял, это не стейбл, а мейнлайн)\n- подготовить скрипты ротации ключей\n- протестировать с реальными клиентами (A/B)\n- мониторить логи через "
+   },
+   {
+    "type": "code",
+    "text": "$ssl_ech_status"
+   },
+   {
+    "type": "plain",
+    "text": " для выявления проблем\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Вывод (для меня):"
+   },
+   {
+    "type": "plain",
+    "text": "\nECH в NGINX - это важный первый шаг, но не готовое решение для продакшена. \nПока это инструмент для пионеров, которые готовы собирать из сорсов и тестировать в лабораторных условиях.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Рекомендация (для остальных): "
+   },
+   {
+    "type": "plain",
+    "text": "\nНачинайте изучать технологию, готовьте тестовые стенды, но не спешите в прод. \nКогда выйдет OpenSSL 4.0 и основные клиенты добавят поддержку - ECH станет "
+   },
+   {
+    "type": "bold",
+    "text": "must-have"
+   },
+   {
+    "type": "plain",
+    "text": " для privacy-conscious инфраструктуры. \n\nА сейчас это хорошая возможность изучить что-то новое.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "* Дополнительный материал:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://blog.nginx.org/blog/nginx-open-source-1-29-3-and-1-29-4"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://nginx.org/en/docs/http/ngx_http_ssl_module.html"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://developers.cloudflare.com/ssl/edge-certificates/ech/"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://blog.cloudflare.com/encrypted-client-hello/"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://datatracker.ietf.org/doc/draft-ietf-tls-esni/25/"
+   }
+  ]
+ }
+]

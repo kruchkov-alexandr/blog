@@ -1,0 +1,404 @@
+[
+ {
+  "id": 144,
+  "type": "message",
+  "date": "2025-06-12T12:48:33",
+  "date_unixtime": "1749725313",
+  "edited": "2025-06-12T13:35:16",
+  "edited_unixtime": "1749728116",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#git"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "Часть 1 из 2."
+   },
+   "\n\nРано или поздно все инженеры начинают расти профессионально.\nМы узнаем лучшие практики, оптимизируем существующий стек или инфру, внедряем новые технологии.\nВ какой-то момент мы даже следуем бест практис по security.\nДобавление сканеров, проверки на бесящие всех CVE, пайплайны, pre-commit hooks  и selinux/securitycontext.\nПеречислять всё не буду, это невероятно огромная область.\n\nНо ",
+   {
+    "type": "strikethrough",
+    "text": "интернет"
+   },
+   " git всё помнит. \n",
+   {
+    "type": "italic",
+    "text": "Git is the source of truth"
+   },
+   ", как говорит мой коллега.\nЭто сейчас мы внедрили все практики и больше нет утечек паролей и токенов в гит, а храним всё в vault/aws sm/azure sa.\nА что же в истории git?\nВ гите у нас могут остаться:\n- токены\n- private keys\n- пароли\n\nДавайте проверим и почистим за собой в репозитории.\n\nЭкспериментировать мы будем на публичных репах, чтобы вы сперва потренировались, ДО того, как будете ломать свои реальные репозитории",
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   ".\n\nПредварительная подготовка\n- установить ",
+   {
+    "type": "code",
+    "text": "gitleaks"
+   },
+   " ",
+   {
+    "type": "link",
+    "text": "https://github.com/gitleaks/gitleaks"
+   },
+   "\nЭта штука позволяет ",
+   {
+    "type": "underline",
+    "text": "найти"
+   },
+   " секреты во всех ветках всех файлах всей гит истории.\nОписание есть в ридми.\n- устанавливаем ",
+   {
+    "type": "code",
+    "text": "java"
+   },
+   "\n- устанавливаем ",
+   {
+    "type": "code",
+    "text": "bfg"
+   },
+   " ",
+   {
+    "type": "link",
+    "text": "https://rtyley.github.io/bfg-repo-cleaner/"
+   },
+   "\nя просто сделал так \n",
+   {
+    "type": "pre",
+    "text": "wget https://repo1.maven.org/maven2/com/madgag/bfg/1.14.0/bfg-1.14.0.jar",
+    "language": "shell"
+   },
+   "\nЭта штука помогает ",
+   {
+    "type": "underline",
+    "text": "удалить"
+   },
+   " лишнее найденное из гита.\n- устанавливаем ",
+   {
+    "type": "code",
+    "text": "jq"
+   },
+   " ",
+   {
+    "type": "link",
+    "text": "https://github.com/jqlang/jq"
+   },
+   "\nэта штука нам нужна для разового парсинга\n- ну и ",
+   {
+    "type": "code",
+    "text": "git"
+   },
+   "\n\nПриступаем к поиску и очистке.\n- форкаем себе рандом популярный проект, а почему бы и да\nИщём тут ",
+   {
+    "type": "link",
+    "text": "https://github.com/trending?since=monthly"
+   },
+   "\nесть какой-то ",
+   {
+    "type": "code",
+    "text": "microsoft/qlib"
+   },
+   "\n- клонируем себе форкнутый проект (у вас путь другой будет само собой)\n",
+   {
+    "type": "pre",
+    "text": "git clone git@github.com:kruchkov-alexandr/qlib.git",
+    "language": "shell"
+   },
+   "\n- запускаем сканер утечки чувствительных данных не меняя директорию\n",
+   {
+    "type": "pre",
+    "text": ">gitleaks detect --source qlib --log-opts=\"--all\" --report-path findings.json\n\n    ○\n    │╲\n    │ ○\n    ○ ░\n    ░    gitleaks\n\n12:23PM INF 1790 commits scanned.\n12:23PM INF scan completed in 696ms\n12:23PM WRN leaks found: 1",
+    "language": "shell"
+   },
+   "\nРезультатом будет джейсон файл с детальным описанием кто, когда, что и за тип секретов.\nМожете открыть и посмотреть, что там утек 1 токен от разработчика(он может быть и реальным и фейком).\n- Для удобства очищаем его от всего лишнего\n",
+   {
+    "type": "pre",
+    "text": "cat findings.json | jq -r '.[].Secret' > passwords.txt",
+    "language": "shell"
+   },
+   "\nДля чего мы это делаем? \nЧтобы сгенерить и проверить содержимое файла passwords.txt и ЕСЛИ в нём есть то, чего НЕ НАДО удалять из гита и оно бы осталось в гите, надо убрать из этого файла. \nВ этом файле то, что будет в последствии удалено из гита.\n- заходим в гит репозиторий\n",
+   {
+    "type": "pre",
+    "text": "cd qlib",
+    "language": "shell"
+   },
+   "\n- запускам ",
+   {
+    "type": "code",
+    "text": "bfg"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": ">java -jar ../bfg-1.14.0.jar --replace-text ../passwords.txt",
+    "language": "shell"
+   },
+   "\nВидим длинную простыню текста, типа \n",
+   {
+    "type": "pre",
+    "text": "Commit Tree-Dirt History\n------------------------\n        Earliest                                              Latest\n        |                                                          |\n        .........................................................DDm\n        D = dirty commits (file tree fixed)\n        m = modified commits (commit message or parents changed)\n        . = clean commits (no changes to file tree)\n\n                                Before     After\n        -------------------------------------------\n        First modified commit | 21f0b394 | b3d34764\n        Last dirty commit     | 63021018 | abf5a1bf\nChanged files\n-------------\n        Filename   Before & After\n        ---------------------------------------------------\n        data.py  | 8de32f3f ⇒ 82298fe3, f6bd7809 ⇒ 8bd16038\nIn total, 159 object ids were changed. Full details are logged here:\n        /home/***/GIT/INTERNET/qlib.bfg-report/2025-06-12/12-24-52",
+    "language": ""
+   },
+   "\n- ещё раз смотрим чего же мы там меняем(если есть хоть ",
+   {
+    "type": "underline",
+    "text": "любые"
+   },
+   " сомнения, прерывайте процесс! операция без бекапов не поддаётся восстановлению!!!)\n",
+   {
+    "type": "pre",
+    "text": "cat /home/***/GIT/INTERNET/qlib.bfg-report/202*-0*-**/12-24-52/changed-files.txt\n8de32f3f6c0373ca1b41fe6d3f4dbd4c23685d71 82298fe3811f0c36aa982a1ff23ee92289cc9346 data.py\nf6bd780905649d8d004c13bd98a91044958b9573 8bd160386147b2007172e618dbe049b02cd4bcc3 data.py",
+    "language": "shell"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#git"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Часть 1 из 2."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nРано или поздно все инженеры начинают расти профессионально.\nМы узнаем лучшие практики, оптимизируем существующий стек или инфру, внедряем новые технологии.\nВ какой-то момент мы даже следуем бест практис по security.\nДобавление сканеров, проверки на бесящие всех CVE, пайплайны, pre-commit hooks  и selinux/securitycontext.\nПеречислять всё не буду, это невероятно огромная область.\n\nНо "
+   },
+   {
+    "type": "strikethrough",
+    "text": "интернет"
+   },
+   {
+    "type": "plain",
+    "text": " git всё помнит. \n"
+   },
+   {
+    "type": "italic",
+    "text": "Git is the source of truth"
+   },
+   {
+    "type": "plain",
+    "text": ", как говорит мой коллега.\nЭто сейчас мы внедрили все практики и больше нет утечек паролей и токенов в гит, а храним всё в vault/aws sm/azure sa.\nА что же в истории git?\nВ гите у нас могут остаться:\n- токены\n- private keys\n- пароли\n\nДавайте проверим и почистим за собой в репозитории.\n\nЭкспериментировать мы будем на публичных репах, чтобы вы сперва потренировались, ДО того, как будете ломать свои реальные репозитории"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nПредварительная подготовка\n- установить "
+   },
+   {
+    "type": "code",
+    "text": "gitleaks"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/gitleaks/gitleaks"
+   },
+   {
+    "type": "plain",
+    "text": "\nЭта штука позволяет "
+   },
+   {
+    "type": "underline",
+    "text": "найти"
+   },
+   {
+    "type": "plain",
+    "text": " секреты во всех ветках всех файлах всей гит истории.\nОписание есть в ридми.\n- устанавливаем "
+   },
+   {
+    "type": "code",
+    "text": "java"
+   },
+   {
+    "type": "plain",
+    "text": "\n- устанавливаем "
+   },
+   {
+    "type": "code",
+    "text": "bfg"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "link",
+    "text": "https://rtyley.github.io/bfg-repo-cleaner/"
+   },
+   {
+    "type": "plain",
+    "text": "\nя просто сделал так \n"
+   },
+   {
+    "type": "pre",
+    "text": "wget https://repo1.maven.org/maven2/com/madgag/bfg/1.14.0/bfg-1.14.0.jar",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nЭта штука помогает "
+   },
+   {
+    "type": "underline",
+    "text": "удалить"
+   },
+   {
+    "type": "plain",
+    "text": " лишнее найденное из гита.\n- устанавливаем "
+   },
+   {
+    "type": "code",
+    "text": "jq"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/jqlang/jq"
+   },
+   {
+    "type": "plain",
+    "text": "\nэта штука нам нужна для разового парсинга\n- ну и "
+   },
+   {
+    "type": "code",
+    "text": "git"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПриступаем к поиску и очистке.\n- форкаем себе рандом популярный проект, а почему бы и да\nИщём тут "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/trending?since=monthly"
+   },
+   {
+    "type": "plain",
+    "text": "\nесть какой-то "
+   },
+   {
+    "type": "code",
+    "text": "microsoft/qlib"
+   },
+   {
+    "type": "plain",
+    "text": "\n- клонируем себе форкнутый проект (у вас путь другой будет само собой)\n"
+   },
+   {
+    "type": "pre",
+    "text": "git clone git@github.com:kruchkov-alexandr/qlib.git",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- запускаем сканер утечки чувствительных данных не меняя директорию\n"
+   },
+   {
+    "type": "pre",
+    "text": ">gitleaks detect --source qlib --log-opts=\"--all\" --report-path findings.json\n\n    ○\n    │╲\n    │ ○\n    ○ ░\n    ░    gitleaks\n\n12:23PM INF 1790 commits scanned.\n12:23PM INF scan completed in 696ms\n12:23PM WRN leaks found: 1",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nРезультатом будет джейсон файл с детальным описанием кто, когда, что и за тип секретов.\nМожете открыть и посмотреть, что там утек 1 токен от разработчика(он может быть и реальным и фейком).\n- Для удобства очищаем его от всего лишнего\n"
+   },
+   {
+    "type": "pre",
+    "text": "cat findings.json | jq -r '.[].Secret' > passwords.txt",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nДля чего мы это делаем? \nЧтобы сгенерить и проверить содержимое файла passwords.txt и ЕСЛИ в нём есть то, чего НЕ НАДО удалять из гита и оно бы осталось в гите, надо убрать из этого файла. \nВ этом файле то, что будет в последствии удалено из гита.\n- заходим в гит репозиторий\n"
+   },
+   {
+    "type": "pre",
+    "text": "cd qlib",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- запускам "
+   },
+   {
+    "type": "code",
+    "text": "bfg"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": ">java -jar ../bfg-1.14.0.jar --replace-text ../passwords.txt",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nВидим длинную простыню текста, типа \n"
+   },
+   {
+    "type": "pre",
+    "text": "Commit Tree-Dirt History\n------------------------\n        Earliest                                              Latest\n        |                                                          |\n        .........................................................DDm\n        D = dirty commits (file tree fixed)\n        m = modified commits (commit message or parents changed)\n        . = clean commits (no changes to file tree)\n\n                                Before     After\n        -------------------------------------------\n        First modified commit | 21f0b394 | b3d34764\n        Last dirty commit     | 63021018 | abf5a1bf\nChanged files\n-------------\n        Filename   Before & After\n        ---------------------------------------------------\n        data.py  | 8de32f3f ⇒ 82298fe3, f6bd7809 ⇒ 8bd16038\nIn total, 159 object ids were changed. Full details are logged here:\n        /home/***/GIT/INTERNET/qlib.bfg-report/2025-06-12/12-24-52",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n- ещё раз смотрим чего же мы там меняем(если есть хоть "
+   },
+   {
+    "type": "underline",
+    "text": "любые"
+   },
+   {
+    "type": "plain",
+    "text": " сомнения, прерывайте процесс! операция без бекапов не поддаётся восстановлению!!!)\n"
+   },
+   {
+    "type": "pre",
+    "text": "cat /home/***/GIT/INTERNET/qlib.bfg-report/202*-0*-**/12-24-52/changed-files.txt\n8de32f3f6c0373ca1b41fe6d3f4dbd4c23685d71 82298fe3811f0c36aa982a1ff23ee92289cc9346 data.py\nf6bd780905649d8d004c13bd98a91044958b9573 8bd160386147b2007172e618dbe049b02cd4bcc3 data.py",
+    "language": "shell"
+   }
+  ]
+ }
+]

@@ -1,0 +1,115 @@
+[
+ {
+  "id": 338,
+  "type": "message",
+  "date": "2026-05-29T15:20:15",
+  "date_unixtime": "1780060815",
+  "edited": "2026-05-29T15:21:05",
+  "edited_unixtime": "1780060865",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   " \n\nНеплохо бизнес день в штатах начинается.",
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "document_id": "video_files/sticker (31).webm"
+   },
+   "\n\nAWS:\n- ",
+   {
+    "type": "italic",
+    "text": "We are investigating increased 503 service unavailable errors for some Claude models in the us-east-1 Region."
+   },
+   "\n\nAzure:\n",
+   {
+    "type": "italic",
+    "text": "- App Service, Azure Functions, Azure Virtual Machines, Azure Virtual Machine Scale Sets, Azure Backup, Azure Container Registry, Azure Cosmos DB, Azure Database for MySQL flexible servers, Azure Database PostgreSQL Flexible Server, Azure IoT Hub, Azure Kubernetes Service (AKS), Azure Monitor, Application Insights, Log Analytics, Azure NetApp Files, Azure Site Recovery, Azure Synapse Analytics, Microsoft Defender for Cloud, Azure Databricks and Azure Storage, Redis, Azure SQL, Azure Managed Grafana"
+   },
+   "\n\n- ",
+   {
+    "type": "link",
+    "text": "https://health.aws.amazon.com/health/status"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://azure.status.microsoft/en-us/status"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nНеплохо бизнес день в штатах начинается."
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "document_id": "video_files/sticker (31).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nAWS:\n- "
+   },
+   {
+    "type": "italic",
+    "text": "We are investigating increased 503 service unavailable errors for some Claude models in the us-east-1 Region."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nAzure:\n"
+   },
+   {
+    "type": "italic",
+    "text": "- App Service, Azure Functions, Azure Virtual Machines, Azure Virtual Machine Scale Sets, Azure Backup, Azure Container Registry, Azure Cosmos DB, Azure Database for MySQL flexible servers, Azure Database PostgreSQL Flexible Server, Azure IoT Hub, Azure Kubernetes Service (AKS), Azure Monitor, Application Insights, Log Analytics, Azure NetApp Files, Azure Site Recovery, Azure Synapse Analytics, Microsoft Defender for Cloud, Azure Databricks and Azure Storage, Redis, Azure SQL, Azure Managed Grafana"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://health.aws.amazon.com/health/status"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://azure.status.microsoft/en-us/status"
+   }
+  ]
+ }
+]

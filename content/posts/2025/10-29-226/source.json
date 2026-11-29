@@ -1,0 +1,31 @@
+[
+ {
+  "id": 226,
+  "type": "message",
+  "date": "2025-10-29T17:42:43",
+  "date_unixtime": "1761756163",
+  "edited": "2025-10-29T17:43:15",
+  "edited_unixtime": "1761756195",
+  "photo": "photos/photo_100@29-10-2025_17-42-43.jpg",
+  "photo_file_size": 70091,
+  "width": 979,
+  "height": 736,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   "\n\nКак неожиданно"
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nКак неожиданно"
+   }
+  ]
+ }
+]

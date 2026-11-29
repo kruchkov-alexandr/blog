@@ -1,0 +1,313 @@
+[
+ {
+  "id": 166,
+  "type": "message",
+  "date": "2025-07-23T13:12:38",
+  "date_unixtime": "1753269158",
+  "edited": "2025-11-10T18:50:57",
+  "edited_unixtime": "1762797057",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#github"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   "\n\n",
+   {
+    "type": "italic",
+    "text": "Заметка капитана очевидности."
+   },
+   "\n\nКогда мне надо что-то найти для задачи/работы, но ",
+   {
+    "type": "italic",
+    "text": "\"я пока не знаю что\""
+   },
+   ", то я начинаю запрос с ",
+   {
+    "type": "code",
+    "text": "awesome"
+   },
+   ".\nИногда ищу в Google, иногда сразу на GitHub.\n99.9% результата поиска в Google всё равно ведёт в GitHub. \n\nЭто может быть ",
+   {
+    "type": "underline",
+    "text": "что угодно"
+   },
+   ":\n- алёрты alertmanager\n",
+   {
+    "type": "link",
+    "text": "https://samber.github.io/awesome-prometheus-alerts/"
+   },
+   "\n- хуки гита\n",
+   {
+    "type": "link",
+    "text": "https://github.com/compscilauren/awesome-git-hooks#readme"
+   },
+   "\n- cheat sheets гита\n",
+   {
+    "type": "link",
+    "text": "https://github.com/arslanbilal/git-cheat-sheet#readme"
+   },
+   "\n- утилиты Kubernetes \n",
+   {
+    "type": "link",
+    "text": "https://github.com/vilaca/awesome-k8s-tools"
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "https://github.com/ksoclabs/awesome-kubernetes-security"
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "https://github.com/magnologan/awesome-k8s-security"
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "https://github.com/calvin-puram/awesome-kubernetes-operator-resources"
+   },
+   "\n- системные утилиты\n",
+   {
+    "type": "link",
+    "text": "https://github.com/luong-komorebi/Awesome-Linux-Software"
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "https://github.com/cuongndc9/awesome-linux-apps"
+   },
+   "\n- чего-то для баша\n",
+   {
+    "type": "link",
+    "text": "https://github.com/awesome-lists/awesome-bash"
+   },
+   "\n- фреймворки go\n",
+   {
+    "type": "link",
+    "text": "https://github.com/avelino/awesome-go"
+   },
+   "\n- правила для Cursor IDE\n",
+   {
+    "type": "link",
+    "text": "https://github.com/PatrickJS/awesome-cursorrules"
+   },
+   "\n- либы питона\n",
+   {
+    "type": "link",
+    "text": "https://github.com/uhub/awesome-python"
+   },
+   "\n- платные и бесплатные статуспейджи, селдфхостед и менеджед\n",
+   {
+    "type": "link",
+    "text": "https://github.com/ivbeg/awesome-status-pages"
+   },
+   "\n- MSP\n",
+   {
+    "type": "link",
+    "text": "https://github.com/guardzcom/awesome-msp"
+   },
+   "\n- для Helm\n",
+   {
+    "type": "link",
+    "text": "https://github.com/cdwv/awesome-helm"
+   },
+   "\n- MCP сервера\n",
+   {
+    "type": "link",
+    "text": "https://github.com/punkpeye/awesome-mcp-servers"
+   },
+   "\n\nСписок почти бесконечный. \nУтилиты, книги, плагины, tips&tricks, темплейты."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#github"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "Заметка капитана очевидности."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nКогда мне надо что-то найти для задачи/работы, но "
+   },
+   {
+    "type": "italic",
+    "text": "\"я пока не знаю что\""
+   },
+   {
+    "type": "plain",
+    "text": ", то я начинаю запрос с "
+   },
+   {
+    "type": "code",
+    "text": "awesome"
+   },
+   {
+    "type": "plain",
+    "text": ".\nИногда ищу в Google, иногда сразу на GitHub.\n99.9% результата поиска в Google всё равно ведёт в GitHub. \n\nЭто может быть "
+   },
+   {
+    "type": "underline",
+    "text": "что угодно"
+   },
+   {
+    "type": "plain",
+    "text": ":\n- алёрты alertmanager\n"
+   },
+   {
+    "type": "link",
+    "text": "https://samber.github.io/awesome-prometheus-alerts/"
+   },
+   {
+    "type": "plain",
+    "text": "\n- хуки гита\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/compscilauren/awesome-git-hooks#readme"
+   },
+   {
+    "type": "plain",
+    "text": "\n- cheat sheets гита\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/arslanbilal/git-cheat-sheet#readme"
+   },
+   {
+    "type": "plain",
+    "text": "\n- утилиты Kubernetes \n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/vilaca/awesome-k8s-tools"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/ksoclabs/awesome-kubernetes-security"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/magnologan/awesome-k8s-security"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/calvin-puram/awesome-kubernetes-operator-resources"
+   },
+   {
+    "type": "plain",
+    "text": "\n- системные утилиты\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/luong-komorebi/Awesome-Linux-Software"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/cuongndc9/awesome-linux-apps"
+   },
+   {
+    "type": "plain",
+    "text": "\n- чего-то для баша\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/awesome-lists/awesome-bash"
+   },
+   {
+    "type": "plain",
+    "text": "\n- фреймворки go\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/avelino/awesome-go"
+   },
+   {
+    "type": "plain",
+    "text": "\n- правила для Cursor IDE\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/PatrickJS/awesome-cursorrules"
+   },
+   {
+    "type": "plain",
+    "text": "\n- либы питона\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/uhub/awesome-python"
+   },
+   {
+    "type": "plain",
+    "text": "\n- платные и бесплатные статуспейджи, селдфхостед и менеджед\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/ivbeg/awesome-status-pages"
+   },
+   {
+    "type": "plain",
+    "text": "\n- MSP\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/guardzcom/awesome-msp"
+   },
+   {
+    "type": "plain",
+    "text": "\n- для Helm\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/cdwv/awesome-helm"
+   },
+   {
+    "type": "plain",
+    "text": "\n- MCP сервера\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/punkpeye/awesome-mcp-servers"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nСписок почти бесконечный. \nУтилиты, книги, плагины, tips&tricks, темплейты."
+   }
+  ]
+ }
+]

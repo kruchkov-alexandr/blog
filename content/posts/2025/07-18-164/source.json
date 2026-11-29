@@ -1,0 +1,39 @@
+[
+ {
+  "id": 164,
+  "type": "message",
+  "date": "2025-07-18T15:38:37",
+  "date_unixtime": "1752845917",
+  "edited": "2025-07-18T15:41:00",
+  "edited_unixtime": "1752846060",
+  "photo": "photos/photo_79@18-07-2025_15-38-37.jpg",
+  "photo_file_size": 65143,
+  "width": 1152,
+  "height": 620,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   "\n\n",
+   {
+    "type": "link",
+    "text": "https://github.com/kruchkov-alexandr/ai-will-replace-us-all"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/kruchkov-alexandr/ai-will-replace-us-all"
+   }
+  ]
+ }
+]

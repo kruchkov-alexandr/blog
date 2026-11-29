@@ -1,0 +1,385 @@
+[
+ {
+  "id": 193,
+  "type": "message",
+  "date": "2025-08-29T10:41:59",
+  "date_unixtime": "1756456919",
+  "edited": "2025-08-29T13:50:17",
+  "edited_unixtime": "1756468217",
+  "photo": "photos/photo_91@29-08-2025_10-41-59.jpg",
+  "photo_file_size": 98493,
+  "width": 800,
+  "height": 600,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#aks"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#argo"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#dapr"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#api"
+   },
+   "\n\n",
+   {
+    "type": "bold",
+    "text": "Ныряем в Azure AKS API."
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "Часть 1 из 2."
+   },
+   "\n\nУ нас болел кубернетис апи.\nБолел долго, со вкусом. \nСловно мужчина 30+ лет с температурой 37.2, с опекой рядом кудахтающей супруги.\n\nМы честно хотели его вылечить, но у меня лично никогда не было глубокого опыта дебага апи, часть команды было просто пофиг. Вроде работает? Хорошо. Бизнес, само собой, такими вещами и не интересуется. \nЭто вызывало массу сайд эффектов: 4 или 5 из моих историй это следствие загрузки K8S API.\nРабота операторов, работа кеды и dcs демоушн.\n\nОднажды мне ",
+   {
+    "type": "strikethrough",
+    "text": "надо было списать много времени по трекеру"
+   },
+   " интересно разобраться с причиной.\n\n",
+   {
+    "type": "underline",
+    "text": "Путь первый. Невежественность."
+   },
+   "\n\nВ кластере много компонентов, которые работают с кубернетес апи.\nArgoCD, Kyverno, десятки операторов. Много всего.\nПервый мой шаг - поэтапно вырубать контроллеры\nТо есть я тупо один за одним вырубал какие-то компоненты. \n",
+   {
+    "type": "pre",
+    "text": "kubectl scale --replicas 0 sts/name\nkubectl scale --replicas 0 deploy/name",
+    "language": "shell"
+   },
+   "\nи ждал. 30-60 минут, есть ли эффект.\nКонечно же предупреждая коллег, и в случае необходимости тут же скейлил вверх.\n\nЭта идея была тупая, я убил несколько часов/дней.\nНикакого результата.\n\n",
+   {
+    "type": "underline",
+    "text": "Путь второй. Наивность."
+   },
+   "\n\nДальше я выбрал путь наивности - ходил по приложениям, операторам и где мог, подкручивал параметры, чтобы обращения к АПИ был реже. Всякие реконсилейшн у арго, демоушн патрони, частота запросов кеда оператора и так далее.\nПомогло ли это? Нет. Стало ли лучше? Глобально - да, ведь я просто оттюнил к лучшему.\n\nК пункту наивности я бы добавил все мои попытки разобраться \"что не так с апи по метрикам\".\nМетрики никак и никогда не дают информации кто же даёт основную нагрузку.\n\n",
+   {
+    "type": "underline",
+    "text": "Путь третий. Просветление."
+   },
+   "\n\nОчевидно предыдущие попытки были унылы и тупы.\nПочитал интернет, нейронки, документацию.\nПервым делом включаю аудит-лог.\n",
+   {
+    "type": "italic",
+    "text": "Azure-Kubernetes-Monitoring-Diagnostic settings."
+   },
+   "\nДальше включаю для Kubernetes API и сохранение в Log Analytics workspace.\nСохраняю, иду в ",
+   {
+    "type": "code",
+    "text": "Log Analytics workspace"
+   },
+   ".\nТам выбираю Logs и ищу сперва все ошибки.\n",
+   {
+    "type": "pre",
+    "text": "AKSControlPlane\n| where Category == \"kube-apiserver\" and Level == \"ERROR\"\n| limit 40\n| project TimeGenerated, Level, Message",
+    "language": ""
+   },
+   "\nВижу кучу ошибок.\nОк, начнем с рандом частой ошибки:\n",
+   {
+    "type": "pre",
+    "text": "cacher (subscriptions.dapr.io): unexpected ListAndWatch error: failed to list dapr.io/v1alpha1, Kind=Subscription: conversion webhook for dapr.io/v2alpha1, Kind=Subscription failed: Post \"https://dapr-webhook.replaceme.svc:443/convert?timeout=30s\": service \"dapr-webhook\" not found; reinitializing...",
+    "language": ""
+   },
+   "\nНе заостряю внимание на продукте, мне он знаком (можно почитать на ",
+   {
+    "type": "link",
+    "text": "https://github.com/dapr/dapr/"
+   },
+   ").\nПо ошибке проблема сервиса(хоть и странный адрес), а есть ли он?\n",
+   {
+    "type": "pre",
+    "text": "kubectl get svc -n dapr-system | grep webhook\ndapr-webhook            ClusterIP   10.0.12.141   <none>        443/TCP                                ",
+    "language": "shell"
+   },
+   "\nОн есть.\nПочему возникает эта ошибка?Сперва смотрю валуес\n",
+   {
+    "type": "pre",
+    "text": "helm show values dapr/dapr --version 1.14.2",
+    "language": "shell"
+   },
+   "\nНет ничего интересно, как и в нашем values файле.\nИду в чарт и качаю его к себе ",
+   {
+    "type": "link",
+    "text": "https://github.com/dapr/helm-charts/blob/master/dapr-1.14.2.tgz"
+   },
+   "\nВижу кучу темплейтов, хелперсов, CRD.\nВ CRD указано, что сам оператор реплейсит CRD.\n",
+   {
+    "type": "pre",
+    "text": "---\napiVersion: apiextensions.k8s.io/v1\nkind: CustomResourceDefinition\n...\nspec:\n  group: dapr.io\n  conversion:\n    strategy: Webhook\n    webhook:\n      clientConfig:\n        service:\n          namespace: replaceme # Patched by post-install webhook",
+    "language": ""
+   },
+   "\nТо есть оператор время от времени должен реплейсить неймспейс внутри CRD с ",
+   {
+    "type": "code",
+    "text": "replaceme"
+   },
+   " на реальный ",
+   {
+    "type": "code",
+    "text": "dapr-system"
+   },
+   ".\nА он не реплейсит. Хорошо, меняю сам руками, смотрю результат.\n",
+   {
+    "type": "pre",
+    "text": "kubectl edit crd subscriptions.dapr.io\ncustomresourcedefinition.apiextensions.k8s.io/subscriptions.dapr.io edited\n\nkubectl get crd subscriptions.dapr.io -o yaml | grep namespace\n          namespace: dapr-system",
+    "language": "shell"
+   },
+   "\nРадуюсь, иду в логи - а там снова ошибка.\nНепонятно. Возвращаюсь обратно а там\n",
+   {
+    "type": "pre",
+    "text": "kubectl get crd subscriptions.dapr.io -o yaml | grep namespace\n          namespace: replaceme",
+    "language": "shell"
+   },
+   "\nДа камон."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#aks"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#argo"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#dapr"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#api"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "bold",
+    "text": "Ныряем в Azure AKS API."
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Часть 1 из 2."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nУ нас болел кубернетис апи.\nБолел долго, со вкусом. \nСловно мужчина 30+ лет с температурой 37.2, с опекой рядом кудахтающей супруги.\n\nМы честно хотели его вылечить, но у меня лично никогда не было глубокого опыта дебага апи, часть команды было просто пофиг. Вроде работает? Хорошо. Бизнес, само собой, такими вещами и не интересуется. \nЭто вызывало массу сайд эффектов: 4 или 5 из моих историй это следствие загрузки K8S API.\nРабота операторов, работа кеды и dcs демоушн.\n\nОднажды мне "
+   },
+   {
+    "type": "strikethrough",
+    "text": "надо было списать много времени по трекеру"
+   },
+   {
+    "type": "plain",
+    "text": " интересно разобраться с причиной.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Путь первый. Невежественность."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nВ кластере много компонентов, которые работают с кубернетес апи.\nArgoCD, Kyverno, десятки операторов. Много всего.\nПервый мой шаг - поэтапно вырубать контроллеры\nТо есть я тупо один за одним вырубал какие-то компоненты. \n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl scale --replicas 0 sts/name\nkubectl scale --replicas 0 deploy/name",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nи ждал. 30-60 минут, есть ли эффект.\nКонечно же предупреждая коллег, и в случае необходимости тут же скейлил вверх.\n\nЭта идея была тупая, я убил несколько часов/дней.\nНикакого результата.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Путь второй. Наивность."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nДальше я выбрал путь наивности - ходил по приложениям, операторам и где мог, подкручивал параметры, чтобы обращения к АПИ был реже. Всякие реконсилейшн у арго, демоушн патрони, частота запросов кеда оператора и так далее.\nПомогло ли это? Нет. Стало ли лучше? Глобально - да, ведь я просто оттюнил к лучшему.\n\nК пункту наивности я бы добавил все мои попытки разобраться \"что не так с апи по метрикам\".\nМетрики никак и никогда не дают информации кто же даёт основную нагрузку.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Путь третий. Просветление."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nОчевидно предыдущие попытки были унылы и тупы.\nПочитал интернет, нейронки, документацию.\nПервым делом включаю аудит-лог.\n"
+   },
+   {
+    "type": "italic",
+    "text": "Azure-Kubernetes-Monitoring-Diagnostic settings."
+   },
+   {
+    "type": "plain",
+    "text": "\nДальше включаю для Kubernetes API и сохранение в Log Analytics workspace.\nСохраняю, иду в "
+   },
+   {
+    "type": "code",
+    "text": "Log Analytics workspace"
+   },
+   {
+    "type": "plain",
+    "text": ".\nТам выбираю Logs и ищу сперва все ошибки.\n"
+   },
+   {
+    "type": "pre",
+    "text": "AKSControlPlane\n| where Category == \"kube-apiserver\" and Level == \"ERROR\"\n| limit 40\n| project TimeGenerated, Level, Message",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nВижу кучу ошибок.\nОк, начнем с рандом частой ошибки:\n"
+   },
+   {
+    "type": "pre",
+    "text": "cacher (subscriptions.dapr.io): unexpected ListAndWatch error: failed to list dapr.io/v1alpha1, Kind=Subscription: conversion webhook for dapr.io/v2alpha1, Kind=Subscription failed: Post \"https://dapr-webhook.replaceme.svc:443/convert?timeout=30s\": service \"dapr-webhook\" not found; reinitializing...",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nНе заостряю внимание на продукте, мне он знаком (можно почитать на "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/dapr/dapr/"
+   },
+   {
+    "type": "plain",
+    "text": ").\nПо ошибке проблема сервиса(хоть и странный адрес), а есть ли он?\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get svc -n dapr-system | grep webhook\ndapr-webhook            ClusterIP   10.0.12.141   <none>        443/TCP                                ",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nОн есть.\nПочему возникает эта ошибка?Сперва смотрю валуес\n"
+   },
+   {
+    "type": "pre",
+    "text": "helm show values dapr/dapr --version 1.14.2",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nНет ничего интересно, как и в нашем values файле.\nИду в чарт и качаю его к себе "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/dapr/helm-charts/blob/master/dapr-1.14.2.tgz"
+   },
+   {
+    "type": "plain",
+    "text": "\nВижу кучу темплейтов, хелперсов, CRD.\nВ CRD указано, что сам оператор реплейсит CRD.\n"
+   },
+   {
+    "type": "pre",
+    "text": "---\napiVersion: apiextensions.k8s.io/v1\nkind: CustomResourceDefinition\n...\nspec:\n  group: dapr.io\n  conversion:\n    strategy: Webhook\n    webhook:\n      clientConfig:\n        service:\n          namespace: replaceme # Patched by post-install webhook",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nТо есть оператор время от времени должен реплейсить неймспейс внутри CRD с "
+   },
+   {
+    "type": "code",
+    "text": "replaceme"
+   },
+   {
+    "type": "plain",
+    "text": " на реальный "
+   },
+   {
+    "type": "code",
+    "text": "dapr-system"
+   },
+   {
+    "type": "plain",
+    "text": ".\nА он не реплейсит. Хорошо, меняю сам руками, смотрю результат.\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl edit crd subscriptions.dapr.io\ncustomresourcedefinition.apiextensions.k8s.io/subscriptions.dapr.io edited\n\nkubectl get crd subscriptions.dapr.io -o yaml | grep namespace\n          namespace: dapr-system",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nРадуюсь, иду в логи - а там снова ошибка.\nНепонятно. Возвращаюсь обратно а там\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get crd subscriptions.dapr.io -o yaml | grep namespace\n          namespace: replaceme",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nДа камон."
+   }
+  ]
+ }
+]

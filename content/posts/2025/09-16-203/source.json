@@ -1,0 +1,61 @@
+[
+ {
+  "id": 203,
+  "type": "message",
+  "date": "2025-09-16T16:55:12",
+  "date_unixtime": "1758034512",
+  "edited": "2025-09-16T16:59:46",
+  "edited_unixtime": "1758034786",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#victoriametrics"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#traces"
+   },
+   "\n\nЯ ждал-ждал и наконец-то дождался.\nHelm чарт трейсов в VM и саппорт в операторе.\nСкорее всего с багами, ибо первый релиз, но всё равно в dev домой накачу вечером.\n\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/VictoriaMetrics/helm-charts/pull/2400"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/VictoriaMetrics/operator/pull/1499"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#victoriametrics"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#traces"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЯ ждал-ждал и наконец-то дождался.\nHelm чарт трейсов в VM и саппорт в операторе.\nСкорее всего с багами, ибо первый релиз, но всё равно в dev домой накачу вечером.\n\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/VictoriaMetrics/helm-charts/pull/2400"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/VictoriaMetrics/operator/pull/1499"
+   }
+  ]
+ }
+]

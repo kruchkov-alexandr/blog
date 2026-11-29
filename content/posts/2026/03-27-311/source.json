@@ -1,0 +1,315 @@
+[
+ {
+  "id": 311,
+  "type": "message",
+  "date": "2026-03-27T15:06:31",
+  "date_unixtime": "1774620391",
+  "edited": "2026-03-27T15:10:16",
+  "edited_unixtime": "1774620616",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#tools"
+   },
+   " \n\nЯ не фанат UI интерфейсов для работы с кубами, мне привычнее сношения с ",
+   {
+    "type": "code",
+    "text": "kubectl"
+   },
+   " и алиасами баша.\nБыстро, четко и по делу, но понимаю, что многим ближе визуальные инструменты.\nКогда-то сделал подборку UI для коллег - решил поделиться и здесь. \nВдруг кому пригодится.\n\n",
+   {
+    "type": "blockquote",
+    "text": "Инструменты для работы с Kubernetes (UI и терминальные клиенты):",
+    "collapsed": false
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "Терминал-UI:"
+   },
+   "\n- k9s - ",
+   {
+    "type": "link",
+    "text": "https://github.com/derailed/k9s"
+   },
+   " ❤️ (мой фаворит)\n- kdash-rs - ",
+   {
+    "type": "link",
+    "text": "https://github.com/kdash-rs/kdash"
+   },
+   "\n- lazyk8s - ",
+   {
+    "type": "link",
+    "text": "https://github.com/berge472/lazyk8s"
+   },
+   " (не понял в чем его прикол)\n- kubetui - ",
+   {
+    "type": "link",
+    "text": "https://github.com/sarub0b0/kubetui"
+   },
+   "\n- kubeterm - ",
+   {
+    "type": "link",
+    "text": "https://github.com/kbterm/kubeterm"
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "Desktop GUI:"
+   },
+   "\n- Seabird - ",
+   {
+    "type": "link",
+    "text": "https://github.com/getseabird/seabird"
+   },
+   " ❤️(отличное UX и активное развитие)\n- Freelens - ",
+   {
+    "type": "link",
+    "text": "https://github.com/freelensapp/freelens"
+   },
+   "\n- Jet-Pilot - ",
+   {
+    "type": "link",
+    "text": "https://github.com/unxsist/jet-pilot"
+   },
+   "\n- Aptakube - ",
+   {
+    "type": "link",
+    "text": "https://github.com/aptakube/aptakube"
+   },
+   " (многие разработчики пересели в тот раз именно на него)\n- Lens - ",
+   {
+    "type": "link",
+    "text": "https://github.com/lensapp/lens"
+   },
+   "\n- Headlamp - ",
+   {
+    "type": "link",
+    "text": "https://github.com/kubernetes-sigs/headlamp"
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "Веб-UI и панели управления:"
+   },
+   "\n- kite - ",
+   {
+    "type": "link",
+    "text": "https://github.com/zxh326/kite"
+   },
+   "\n- Devtron - ",
+   {
+    "type": "link",
+    "text": "https://github.com/devtron-labs/devtron"
+   },
+   "\n- KubeClipper - ",
+   {
+    "type": "link",
+    "text": "https://github.com/kubeclipper/kubeclipper"
+   },
+   " (не проверял лично)\n- Karpor - ",
+   {
+    "type": "link",
+    "text": "https://github.com/KusionStack/karpor"
+   },
+   " (не проверял лично)\n- Cyclops - ",
+   {
+    "type": "link",
+    "text": "https://github.com/cyclops-ui/cyclops"
+   },
+   " (не проверял лично)\n\nНе гарантирую, что что-то из этого не стало платным или наоборот бесплатным - лицензии и платформенная поддержка MacOS/Win постоянно меняются, так что лучше проверять актуально на момент задачи."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#tools"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nЯ не фанат UI интерфейсов для работы с кубами, мне привычнее сношения с "
+   },
+   {
+    "type": "code",
+    "text": "kubectl"
+   },
+   {
+    "type": "plain",
+    "text": " и алиасами баша.\nБыстро, четко и по делу, но понимаю, что многим ближе визуальные инструменты.\nКогда-то сделал подборку UI для коллег - решил поделиться и здесь. \nВдруг кому пригодится.\n\n"
+   },
+   {
+    "type": "blockquote",
+    "text": "Инструменты для работы с Kubernetes (UI и терминальные клиенты):",
+    "collapsed": false
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Терминал-UI:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- k9s - "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/derailed/k9s"
+   },
+   {
+    "type": "plain",
+    "text": " ❤️ (мой фаворит)\n- kdash-rs - "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/kdash-rs/kdash"
+   },
+   {
+    "type": "plain",
+    "text": "\n- lazyk8s - "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/berge472/lazyk8s"
+   },
+   {
+    "type": "plain",
+    "text": " (не понял в чем его прикол)\n- kubetui - "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/sarub0b0/kubetui"
+   },
+   {
+    "type": "plain",
+    "text": "\n- kubeterm - "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/kbterm/kubeterm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Desktop GUI:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- Seabird - "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/getseabird/seabird"
+   },
+   {
+    "type": "plain",
+    "text": " ❤️(отличное UX и активное развитие)\n- Freelens - "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/freelensapp/freelens"
+   },
+   {
+    "type": "plain",
+    "text": "\n- Jet-Pilot - "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/unxsist/jet-pilot"
+   },
+   {
+    "type": "plain",
+    "text": "\n- Aptakube - "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/aptakube/aptakube"
+   },
+   {
+    "type": "plain",
+    "text": " (многие разработчики пересели в тот раз именно на него)\n- Lens - "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/lensapp/lens"
+   },
+   {
+    "type": "plain",
+    "text": "\n- Headlamp - "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/kubernetes-sigs/headlamp"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Веб-UI и панели управления:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- kite - "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/zxh326/kite"
+   },
+   {
+    "type": "plain",
+    "text": "\n- Devtron - "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/devtron-labs/devtron"
+   },
+   {
+    "type": "plain",
+    "text": "\n- KubeClipper - "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/kubeclipper/kubeclipper"
+   },
+   {
+    "type": "plain",
+    "text": " (не проверял лично)\n- Karpor - "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/KusionStack/karpor"
+   },
+   {
+    "type": "plain",
+    "text": " (не проверял лично)\n- Cyclops - "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/cyclops-ui/cyclops"
+   },
+   {
+    "type": "plain",
+    "text": " (не проверял лично)\n\nНе гарантирую, что что-то из этого не стало платным или наоборот бесплатным - лицензии и платформенная поддержка MacOS/Win постоянно меняются, так что лучше проверять актуально на момент задачи."
+   }
+  ]
+ }
+]

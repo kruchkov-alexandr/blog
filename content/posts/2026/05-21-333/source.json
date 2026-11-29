@@ -1,0 +1,777 @@
+[
+ {
+  "id": 333,
+  "type": "message",
+  "date": "2026-05-21T12:00:26",
+  "date_unixtime": "1779357626",
+  "edited": "2026-05-21T12:02:47",
+  "edited_unixtime": "1779357767",
+  "photo": "photos/photo_141@21-05-2026_12-00-26.jpg",
+  "photo_file_size": 49590,
+  "width": 639,
+  "height": 448,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#terragrunt"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   "\n\nОчередная всратая история",
+   {
+    "type": "spoiler",
+    "text": " про Tailscale"
+   },
+   ".\n\nБыла задача: заменить один легаси Tailscale узел нормальной HA парой.\nДва EC2 в Auto Scaling Group, два AZ, автоматическая ротация auth-key через Lambda + Vault. \nКрасиво, надёжно, как в книжках и доке написано.\n\nЗадеплоили, новые ноды поднялись, анонсируют маршруты, всё выглядит отлично.\nУбрали легаси (просто потушили).\n\nЧерез некоторое время в слаке: \n- ",
+   {
+    "type": "italic",
+    "text": "\"а почему внутренний адрес ArgoCD отдаёт 403? э!\""
+   },
+   "\n\nНачинаем смотреть чо там: ДНС не резолвит внутренние имена, весь туннель работает, TCP через ",
+   {
+    "type": "code",
+    "text": "/16"
+   },
+   " ходит нормально, но стоит обратиться по FQDN к любому внутреннему сервису - тишина.\n",
+   {
+    "type": "pre",
+    "text": "dig +short internal-service.company.example.com\n;; connection timed out; no servers could be reached",
+    "language": ""
+   },
+   "\nНу окей, DNS сломался, а почему.\n\nВ AWS VPC есть такая штука - ",
+   {
+    "type": "code",
+    "text": "AmazonProvidedDNS"
+   },
+   ". Это встроенный резолвер, который живёт по адресу ",
+   {
+    "type": "code",
+    "text": "<CIDR_VPC_BASE>+2"
+   },
+   ". \nЕсли мой VPC это ",
+   {
+    "type": "code",
+    "text": "10.72.0.0/20"
+   },
+   ", то резолвер сидит на ",
+   {
+    "type": "code",
+    "text": "10.72.0.2"
+   },
+   ".\nЧерез него работает сплит-днс: внутренние имена идут в приватные Route53 зоны, всё остальное - наружу.\n\nЧтобы это работало через Tailscale-туннель, клиенты должны уметь достучаться до ",
+   {
+    "type": "code",
+    "text": "10.72.0.2"
+   },
+   ".\n\n",
+   {
+    "type": "underline",
+    "text": "Легаси"
+   },
+   "-нода анонсировала ",
+   {
+    "type": "underline",
+    "text": "два маршрута"
+   },
+   ": ",
+   {
+    "type": "code",
+    "text": "10.72.0.0/16"
+   },
+   " (широкая подсеть) и ",
+   {
+    "type": "code",
+    "text": "10.72.0.2/32"
+   },
+   " (конкретно этот адрес резолвера).\n",
+   {
+    "type": "underline",
+    "text": "Новые"
+   },
+   " ноды анонсировали только ",
+   {
+    "type": "underline",
+    "text": "один маршрут"
+   },
+   " ",
+   {
+    "type": "code",
+    "text": "10.72.0.0/16"
+   },
+   ".\n\nКак оказалось (спасибо нейронкам, документации и коллегам) tailscale работает по принципу ",
+   {
+    "type": "code",
+    "text": "Longest Prefix Match"
+   },
+   " (LPM): при выборе маршрута побеждает самый специфичный: \n- запрос к ",
+   {
+    "type": "code",
+    "text": "10.72.0.2"
+   },
+   " шёл через легаси, потому что у неё был ",
+   {
+    "type": "code",
+    "text": "/32"
+   },
+   " - он длиннее ",
+   {
+    "type": "code",
+    "text": "/16"
+   },
+   ".\nА потом легаси потушили. И tailscale не переключился на",
+   {
+    "type": "code",
+    "text": " /16"
+   },
+   " новых нод.\n\nЭто не баг, кстати, а документированное поведение, написанное прямо в KB-1019:\n",
+   {
+    "type": "blockquote",
+    "text": "\"Tailscale does not fall back to a less-specific route when the subnet router for a more-specific route goes offline. \nTailscale drops traffic to 10.0.0.1 rather than falling back to subnet router A's 10.0.0.0/16 route.\"",
+    "collapsed": false
+   },
+   "\nЯ, конечно, как и коллеги, прочитали это уже после. Ну всё как обычно.\n\nДля работы HA failover у tailscale вообще требуется, чтобы обе ноды анонсировали идентичные префиксы - широкий ",
+   {
+    "type": "code",
+    "text": "/16"
+   },
+   " ",
+   {
+    "type": "underline",
+    "text": "не является фолбэком"
+   },
+   " для ",
+   {
+    "type": "code",
+    "text": "/32"
+   },
+   " - ",
+   {
+    "type": "underline",
+    "text": "это просто другой маршрут."
+   },
+   "\n\nИтого: DNS-резолвер ",
+   {
+    "type": "link",
+    "text": "10.72.0.2"
+   },
+   " видел только легаси через ",
+   {
+    "type": "code",
+    "text": "/32"
+   },
+   ", новые ноды с ",
+   {
+    "type": "code",
+    "text": "10.72.0.0/16"
+   },
+   " для tailscale были вообще не кандидатами на трафик к этому конкретному адресу. Убрали легаси - адрес пропал из таблицы маршрутов. DNS умер и всё, издец.\n\nTCP до других адресов в ",
+   {
+    "type": "code",
+    "text": "10.72/16"
+   },
+   " работало нормально - там ",
+   {
+    "type": "code",
+    "text": "/32"
+   },
+   "-специфики не было, оба маршрута от новых нод были равнозначными, failover сработал.\n\nФикс простой: ",
+   {
+    "type": "underline",
+    "text": "каждая"
+   },
+   " нода должна ",
+   {
+    "type": "underline",
+    "text": "явно"
+   },
+   " анонсировать ",
+   {
+    "type": "code",
+    "text": "<VPC_CIDR_BASE>+2/32"
+   },
+   ".\n\nВ terra модуле добавили вычисление адреса резолвера через ",
+   {
+    "type": "code",
+    "text": "cidrhost(var.vpc_cidr, 2)"
+   },
+   " и автоматически подклеиваем его как ",
+   {
+    "type": "code",
+    "text": "/32"
+   },
+   " к списку ",
+   {
+    "type": "code",
+    "text": "advertised_routes"
+   },
+   ". \nПлюс в tailscale ACL нужна отдельная запись в ",
+   {
+    "type": "code",
+    "text": "autoApprovers.routes"
+   },
+   " под этот ",
+   {
+    "type": "code",
+    "text": "/32"
+   },
+   " - общий ",
+   {
+    "type": "code",
+    "text": "/16"
+   },
+   " его не покрывает, там тоже exact match ",
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "document_id": "video_files/sticker (31).webm"
+   },
+   ".\n\n",
+   {
+    "type": "pre",
+    "text": "locals {\n  vpc_dns_resolver  = cidrhost(var.vpc_cidr, 2)\n  advertised_routes = distinct(\n    concat(var.advertised_routes, [\"${local.vpc_dns_resolver}/32\"])\n  )\n}",
+    "language": "hcl"
+   },
+   "\n\nТеперь при любой замене ноды все HA-пиры анонсируют и ",
+   {
+    "type": "code",
+    "text": "/16"
+   },
+   ", и ",
+   {
+    "type": "code",
+    "text": "/32"
+   },
+   " резолвера - файловер работает корректно, ДНС не падает.\n\nМораль тут банальная, но всё равно немного обидная: читай документацию до деплоя, а не после инцидента.\n\nМы ",
+   {
+    "type": "bold",
+    "text": "предполагали"
+   },
+   ", что Tailscale при отсутствии ",
+   {
+    "type": "code",
+    "text": "/32"
+   },
+   " анонсера переключится на покрывающий ",
+   {
+    "type": "code",
+    "text": "/16"
+   },
+   ". \nВроде логично же - подсеть включает адрес, значит маршрут есть, но у tailscale другая логика: ",
+   {
+    "type": "code",
+    "text": "/32"
+   },
+   " и ",
+   {
+    "type": "code",
+    "text": "/16"
+   },
+   " - это ",
+   {
+    "type": "underline",
+    "text": "разные"
+   },
+   " маршруты, ",
+   {
+    "type": "underline",
+    "text": "не уточнение одного другим"
+   },
+   ", фоллбек намеренно не делается, потому что иначе можно случайно отправить трафик не туда.\n\nОдин 32-битный префикс, пропущенный при проектировании нового модуля - и несколько часов дебага всей командой*.\n\n",
+   {
+    "type": "italic",
+    "text": " * я только коммиты смотрел, читал доки тейлскейла, AWS по VPC и слушал на митосе как ребята траблшутят."
+   },
+   "\n\n- - -\nВ следующий раз, когда мне захочется поныть про \"тупые\" вопросы о сетях и подсетях на собесе, просто вспомню, как один ",
+   {
+    "type": "bot_command",
+    "text": "/32"
+   },
+   " положил нам DNS ",
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "document_id": "video_files/sticker (31).webm"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#terragrunt"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nОчередная всратая история"
+   },
+   {
+    "type": "spoiler",
+    "text": " про Tailscale"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nБыла задача: заменить один легаси Tailscale узел нормальной HA парой.\nДва EC2 в Auto Scaling Group, два AZ, автоматическая ротация auth-key через Lambda + Vault. \nКрасиво, надёжно, как в книжках и доке написано.\n\nЗадеплоили, новые ноды поднялись, анонсируют маршруты, всё выглядит отлично.\nУбрали легаси (просто потушили).\n\nЧерез некоторое время в слаке: \n- "
+   },
+   {
+    "type": "italic",
+    "text": "\"а почему внутренний адрес ArgoCD отдаёт 403? э!\""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНачинаем смотреть чо там: ДНС не резолвит внутренние имена, весь туннель работает, TCP через "
+   },
+   {
+    "type": "code",
+    "text": "/16"
+   },
+   {
+    "type": "plain",
+    "text": " ходит нормально, но стоит обратиться по FQDN к любому внутреннему сервису - тишина.\n"
+   },
+   {
+    "type": "pre",
+    "text": "dig +short internal-service.company.example.com\n;; connection timed out; no servers could be reached",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nНу окей, DNS сломался, а почему.\n\nВ AWS VPC есть такая штука - "
+   },
+   {
+    "type": "code",
+    "text": "AmazonProvidedDNS"
+   },
+   {
+    "type": "plain",
+    "text": ". Это встроенный резолвер, который живёт по адресу "
+   },
+   {
+    "type": "code",
+    "text": "<CIDR_VPC_BASE>+2"
+   },
+   {
+    "type": "plain",
+    "text": ". \nЕсли мой VPC это "
+   },
+   {
+    "type": "code",
+    "text": "10.72.0.0/20"
+   },
+   {
+    "type": "plain",
+    "text": ", то резолвер сидит на "
+   },
+   {
+    "type": "code",
+    "text": "10.72.0.2"
+   },
+   {
+    "type": "plain",
+    "text": ".\nЧерез него работает сплит-днс: внутренние имена идут в приватные Route53 зоны, всё остальное - наружу.\n\nЧтобы это работало через Tailscale-туннель, клиенты должны уметь достучаться до "
+   },
+   {
+    "type": "code",
+    "text": "10.72.0.2"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Легаси"
+   },
+   {
+    "type": "plain",
+    "text": "-нода анонсировала "
+   },
+   {
+    "type": "underline",
+    "text": "два маршрута"
+   },
+   {
+    "type": "plain",
+    "text": ": "
+   },
+   {
+    "type": "code",
+    "text": "10.72.0.0/16"
+   },
+   {
+    "type": "plain",
+    "text": " (широкая подсеть) и "
+   },
+   {
+    "type": "code",
+    "text": "10.72.0.2/32"
+   },
+   {
+    "type": "plain",
+    "text": " (конкретно этот адрес резолвера).\n"
+   },
+   {
+    "type": "underline",
+    "text": "Новые"
+   },
+   {
+    "type": "plain",
+    "text": " ноды анонсировали только "
+   },
+   {
+    "type": "underline",
+    "text": "один маршрут"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "code",
+    "text": "10.72.0.0/16"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nКак оказалось (спасибо нейронкам, документации и коллегам) tailscale работает по принципу "
+   },
+   {
+    "type": "code",
+    "text": "Longest Prefix Match"
+   },
+   {
+    "type": "plain",
+    "text": " (LPM): при выборе маршрута побеждает самый специфичный: \n- запрос к "
+   },
+   {
+    "type": "code",
+    "text": "10.72.0.2"
+   },
+   {
+    "type": "plain",
+    "text": " шёл через легаси, потому что у неё был "
+   },
+   {
+    "type": "code",
+    "text": "/32"
+   },
+   {
+    "type": "plain",
+    "text": " - он длиннее "
+   },
+   {
+    "type": "code",
+    "text": "/16"
+   },
+   {
+    "type": "plain",
+    "text": ".\nА потом легаси потушили. И tailscale не переключился на"
+   },
+   {
+    "type": "code",
+    "text": " /16"
+   },
+   {
+    "type": "plain",
+    "text": " новых нод.\n\nЭто не баг, кстати, а документированное поведение, написанное прямо в KB-1019:\n"
+   },
+   {
+    "type": "blockquote",
+    "text": "\"Tailscale does not fall back to a less-specific route when the subnet router for a more-specific route goes offline. \nTailscale drops traffic to 10.0.0.1 rather than falling back to subnet router A's 10.0.0.0/16 route.\"",
+    "collapsed": false
+   },
+   {
+    "type": "plain",
+    "text": "\nЯ, конечно, как и коллеги, прочитали это уже после. Ну всё как обычно.\n\nДля работы HA failover у tailscale вообще требуется, чтобы обе ноды анонсировали идентичные префиксы - широкий "
+   },
+   {
+    "type": "code",
+    "text": "/16"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "underline",
+    "text": "не является фолбэком"
+   },
+   {
+    "type": "plain",
+    "text": " для "
+   },
+   {
+    "type": "code",
+    "text": "/32"
+   },
+   {
+    "type": "plain",
+    "text": " - "
+   },
+   {
+    "type": "underline",
+    "text": "это просто другой маршрут."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nИтого: DNS-резолвер "
+   },
+   {
+    "type": "link",
+    "text": "10.72.0.2"
+   },
+   {
+    "type": "plain",
+    "text": " видел только легаси через "
+   },
+   {
+    "type": "code",
+    "text": "/32"
+   },
+   {
+    "type": "plain",
+    "text": ", новые ноды с "
+   },
+   {
+    "type": "code",
+    "text": "10.72.0.0/16"
+   },
+   {
+    "type": "plain",
+    "text": " для tailscale были вообще не кандидатами на трафик к этому конкретному адресу. Убрали легаси - адрес пропал из таблицы маршрутов. DNS умер и всё, издец.\n\nTCP до других адресов в "
+   },
+   {
+    "type": "code",
+    "text": "10.72/16"
+   },
+   {
+    "type": "plain",
+    "text": " работало нормально - там "
+   },
+   {
+    "type": "code",
+    "text": "/32"
+   },
+   {
+    "type": "plain",
+    "text": "-специфики не было, оба маршрута от новых нод были равнозначными, failover сработал.\n\nФикс простой: "
+   },
+   {
+    "type": "underline",
+    "text": "каждая"
+   },
+   {
+    "type": "plain",
+    "text": " нода должна "
+   },
+   {
+    "type": "underline",
+    "text": "явно"
+   },
+   {
+    "type": "plain",
+    "text": " анонсировать "
+   },
+   {
+    "type": "code",
+    "text": "<VPC_CIDR_BASE>+2/32"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nВ terra модуле добавили вычисление адреса резолвера через "
+   },
+   {
+    "type": "code",
+    "text": "cidrhost(var.vpc_cidr, 2)"
+   },
+   {
+    "type": "plain",
+    "text": " и автоматически подклеиваем его как "
+   },
+   {
+    "type": "code",
+    "text": "/32"
+   },
+   {
+    "type": "plain",
+    "text": " к списку "
+   },
+   {
+    "type": "code",
+    "text": "advertised_routes"
+   },
+   {
+    "type": "plain",
+    "text": ". \nПлюс в tailscale ACL нужна отдельная запись в "
+   },
+   {
+    "type": "code",
+    "text": "autoApprovers.routes"
+   },
+   {
+    "type": "plain",
+    "text": " под этот "
+   },
+   {
+    "type": "code",
+    "text": "/32"
+   },
+   {
+    "type": "plain",
+    "text": " - общий "
+   },
+   {
+    "type": "code",
+    "text": "/16"
+   },
+   {
+    "type": "plain",
+    "text": " его не покрывает, там тоже exact match "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "document_id": "video_files/sticker (31).webm"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\n"
+   },
+   {
+    "type": "pre",
+    "text": "locals {\n  vpc_dns_resolver  = cidrhost(var.vpc_cidr, 2)\n  advertised_routes = distinct(\n    concat(var.advertised_routes, [\"${local.vpc_dns_resolver}/32\"])\n  )\n}",
+    "language": "hcl"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nТеперь при любой замене ноды все HA-пиры анонсируют и "
+   },
+   {
+    "type": "code",
+    "text": "/16"
+   },
+   {
+    "type": "plain",
+    "text": ", и "
+   },
+   {
+    "type": "code",
+    "text": "/32"
+   },
+   {
+    "type": "plain",
+    "text": " резолвера - файловер работает корректно, ДНС не падает.\n\nМораль тут банальная, но всё равно немного обидная: читай документацию до деплоя, а не после инцидента.\n\nМы "
+   },
+   {
+    "type": "bold",
+    "text": "предполагали"
+   },
+   {
+    "type": "plain",
+    "text": ", что Tailscale при отсутствии "
+   },
+   {
+    "type": "code",
+    "text": "/32"
+   },
+   {
+    "type": "plain",
+    "text": " анонсера переключится на покрывающий "
+   },
+   {
+    "type": "code",
+    "text": "/16"
+   },
+   {
+    "type": "plain",
+    "text": ". \nВроде логично же - подсеть включает адрес, значит маршрут есть, но у tailscale другая логика: "
+   },
+   {
+    "type": "code",
+    "text": "/32"
+   },
+   {
+    "type": "plain",
+    "text": " и "
+   },
+   {
+    "type": "code",
+    "text": "/16"
+   },
+   {
+    "type": "plain",
+    "text": " - это "
+   },
+   {
+    "type": "underline",
+    "text": "разные"
+   },
+   {
+    "type": "plain",
+    "text": " маршруты, "
+   },
+   {
+    "type": "underline",
+    "text": "не уточнение одного другим"
+   },
+   {
+    "type": "plain",
+    "text": ", фоллбек намеренно не делается, потому что иначе можно случайно отправить трафик не туда.\n\nОдин 32-битный префикс, пропущенный при проектировании нового модуля - и несколько часов дебага всей командой*.\n\n"
+   },
+   {
+    "type": "italic",
+    "text": " * я только коммиты смотрел, читал доки тейлскейла, AWS по VPC и слушал на митосе как ребята траблшутят."
+   },
+   {
+    "type": "plain",
+    "text": "\n\n- - -\nВ следующий раз, когда мне захочется поныть про \"тупые\" вопросы о сетях и подсетях на собесе, просто вспомню, как один "
+   },
+   {
+    "type": "bot_command",
+    "text": "/32"
+   },
+   {
+    "type": "plain",
+    "text": " положил нам DNS "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "document_id": "video_files/sticker (31).webm"
+   }
+  ]
+ }
+]

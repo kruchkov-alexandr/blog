@@ -1,0 +1,326 @@
+[
+ {
+  "id": 399,
+  "type": "message",
+  "date": "2026-10-19T09:00:14",
+  "date_unixtime": "1792393214",
+  "edited": "2026-10-19T09:00:43",
+  "edited_unixtime": "1792393243",
+  "rich_message": {
+   "rtl": false,
+   "part": false,
+   "blocks": [
+    {
+     "type": "photo",
+     "photo_id": "5368697721616801532",
+     "photo": "photos/photo_175@19-10-2026_09-00-14.jpg",
+     "photo_file_size": 96112,
+     "width": 1024,
+     "height": 559,
+     "spoiler": false,
+     "caption": {
+      "text": {
+       "type": "empty"
+      },
+      "credit": {
+       "type": "empty"
+      }
+     }
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "concat",
+      "text": [
+       {
+        "type": "plain",
+        "text": "\n"
+       },
+       {
+        "type": "hashtag",
+        "text": {
+         "type": "plain",
+         "text": "#всратость"
+        }
+       },
+       {
+        "type": "plain",
+        "text": " "
+       },
+       {
+        "type": "hashtag",
+        "text": {
+         "type": "plain",
+         "text": "#kubernetes"
+        }
+       },
+       {
+        "type": "plain",
+        "text": "\n\n"
+       },
+       {
+        "type": "bold",
+        "text": {
+         "type": "italic",
+         "text": {
+          "type": "plain",
+          "text": "Кубер - это просто!"
+         }
+        }
+       },
+       {
+        "type": "plain",
+        "text": "\n\nКубернетис настолько заебись удобный оркестратор, что"
+       },
+       {
+        "type": "underline",
+        "text": {
+         "type": "plain",
+         "text": " в нём всё есть из коробки"
+        }
+       },
+       {
+        "type": "plain",
+        "text": "!🦄"
+       },
+       {
+        "type": "custom_emoji",
+        "text": "❤️",
+        "document_id": "stickers/sticker (20).webp"
+       },
+       {
+        "type": "plain",
+        "text": "❤️\n\nНу так, по мелочам надо доустановить парочку компонентов.\nБуквально совсем ничего."
+       }
+      ]
+     }
+    },
+    {
+     "type": "list",
+     "kind": "bullet",
+     "items": [
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "CNI, без которого ничего из нижеперечисленного всё равно не взлетит, но это мелочи"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "CoreDNS"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "NodeLocal DNSCache, чтобы CoreDNS не плакал под нагрузкой"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "metrics-server"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "Karpenter/CAS"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "KEDA"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "VPA, а то HPA одному скучно"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "Descheduler, потому что шедулер в комплекте есть, а расшедулер ставь сам"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "cert-manager"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "ESO, а к нему Vault, ему же надо куда-то ходить за секретами"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "Kyverno"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "Reloader"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "external-dns"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "Velero"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "CSI-драйвер, а к нему snapshot-controller, иначе снапшотов не будет"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "Gateway API CRD и контроллер к ним, ingress-nginx же всё, на пенсии уже"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "парочку-тройку экспортёров, ну там для Кафки/БД/Редиса/КлаудВоча"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "VictoriaMetrics/Prometheus stack (ну или каждый из его семи компонентов по отдельности, если есть желание)"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "лог-коллектор, лог-сторадж и трейсинг, предварительно выбрав из двадцати вариантов"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "сервис-меш, например Истио, чтобы было что дебажить по выходным"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "Trivy Operator и Falco, а то вдруг безопасники спросят"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "OpenCost, чтобы понять, сколько стоит вся эта бесплатная коробка"
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "Argo CD или Flux, чтобы всё это установить и потом обновлять. Чем ставить сам Argo CD, тоже вопрос интересный."
+       }
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "concat",
+      "text": [
+       {
+        "type": "plain",
+        "text": "\n       \n\n\nСущая ерунда. Тикет на три сторипойнта👌\nОсталось только каждый из них настроить: values.yaml на сотни строк, NetworkPolicy, политики Kyverno.\nДефолты чартов, как известно, писали для какого-то другого кластера\n\nА через 4 месяца выйдет новая минорка, и всё это надо будет обновить.\nИногда вместе с CRD, которые Helm обновлять не умеет.\nСовместимость версий, разумеется, проверяешь сам "
+       },
+       {
+        "type": "custom_emoji",
+        "text": "👍",
+        "document_id": "video_files/sticker (56).webm"
+       },
+       {
+        "type": "plain",
+        "text": "\n\nНу и только потом можно своё бизнес-приложение задеплоить. \nКак раз к этому моменту выйдет следующая минорка.\n\n"
+       },
+       {
+        "type": "bold",
+        "text": {
+         "type": "italic",
+         "text": {
+          "type": "plain",
+          "text": "Кубер - это просто!"
+         }
+        }
+       },
+       {
+        "type": "plain",
+        "text": " 🦄"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+]

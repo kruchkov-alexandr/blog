@@ -1,0 +1,174 @@
+[
+ {
+  "id": 251,
+  "type": "message",
+  "date": "2025-12-05T13:00:04",
+  "date_unixtime": "1764936004",
+  "edited": "2025-12-10T21:44:38",
+  "edited_unixtime": "1765399478",
+  "photo": "photos/photo_108@05-12-2025_13-00-04.jpg",
+  "photo_file_size": 131048,
+  "width": 1024,
+  "height": 1024,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#eks"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#aks"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " \n\nАпгрейд кластера кубернетис.\nС чего начинать?\n\nНачать сперва с проверки совместимости.\nВремя от времени некоторые ресурсы меняют версию API.\n- что-то становится deprecated, например PSP\n- что-то меняет версию с alpha, вырастая до v1\n- что-то несёт с собой breaking changes\n\nУ AWS EKS есть собственные механизмы EKS Upgrade Insights/preflight‑checks, которые дают подсказки по deprecated API и аддонам прямо перед апгрейдом.\n",
+   {
+    "type": "link",
+    "text": "https://aws.amazon.com/blogs/containers/accelerate-the-testing-and-verification-of-amazon-eks-upgrades-with-upgrade-insights/"
+   },
+   "\n\nВ OpenShift есть свои \"pre‑update\" проверки и рекомендации, но они более завязаны на платформу.\nЗначительная часть логики проверки касается операторов, etcd, сети и прочих специфичных для OpenShift компонентов.\n",
+   {
+    "type": "link",
+    "text": "https://docs.redhat.com/en/documentation/openshift_container_platform/4.14/html/updating_clusters/preparing-to-update-a-cluster"
+   },
+   "\n\nУ Azure есть AKS Upgrade Readiness Check. AKS автоматически блокирует апгрейд, если обнаружены deprecated API. Так же проверяет не только deprecated API, но и всякие PDB, квоты, серты, IP адреса в сабнете​ и так далее.\n",
+   {
+    "type": "link",
+    "text": "https://learn.microsoft.com/en-us/azure/aks/upgrade-cluster"
+   },
+   "\n\nЭто всё облачные куберы и их вендорлок решения.\n\nДля bare-metal кластеров и для клауд куберов есть более универсальные решения:\n- консольные утилиты для проверки всех сущностей куба (локально или в CICD):\n- - ",
+   {
+    "type": "link",
+    "text": "https://github.com/doitintl/kube-no-trouble"
+   },
+   "\n- - ",
+   {
+    "type": "link",
+    "text": "https://github.com/kubepug/kubepug"
+   },
+   "\n- github action для CI/CD\n- - ",
+   {
+    "type": "link",
+    "text": "https://github.com/FairwindsOps/pluto"
+   },
+   "\n- проверки аутдейт/депрекейтед helm чартов (",
+   {
+    "type": "underline",
+    "text": "НЕ связана с API/апгрейд, опциональная проверка"
+   },
+   ")\n- - ",
+   {
+    "type": "link",
+    "text": "https://github.com/FairwindsOps/Nova"
+   },
+   "\n\nКрайне важно понимать, что AKS проверяет deprecated API в течение 12 часов перед апгрейдом, а EKS использует 30-дневное окно, что важно для планирования процесса upgrade. То есть даже если вы исправили deprecated API, ошибка может оставаться в течении указанного времени. Планируйте заранее.\n\nВсё эти проверки необходимо сделать ",
+   {
+    "type": "bold",
+    "text": "ДО"
+   },
+   " обновления кластера, иначе у вас будут весёлые часы после апгрейда."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#eks"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#aks"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nАпгрейд кластера кубернетис.\nС чего начинать?\n\nНачать сперва с проверки совместимости.\nВремя от времени некоторые ресурсы меняют версию API.\n- что-то становится deprecated, например PSP\n- что-то меняет версию с alpha, вырастая до v1\n- что-то несёт с собой breaking changes\n\nУ AWS EKS есть собственные механизмы EKS Upgrade Insights/preflight‑checks, которые дают подсказки по deprecated API и аддонам прямо перед апгрейдом.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://aws.amazon.com/blogs/containers/accelerate-the-testing-and-verification-of-amazon-eks-upgrades-with-upgrade-insights/"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nВ OpenShift есть свои \"pre‑update\" проверки и рекомендации, но они более завязаны на платформу.\nЗначительная часть логики проверки касается операторов, etcd, сети и прочих специфичных для OpenShift компонентов.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://docs.redhat.com/en/documentation/openshift_container_platform/4.14/html/updating_clusters/preparing-to-update-a-cluster"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nУ Azure есть AKS Upgrade Readiness Check. AKS автоматически блокирует апгрейд, если обнаружены deprecated API. Так же проверяет не только deprecated API, но и всякие PDB, квоты, серты, IP адреса в сабнете​ и так далее.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://learn.microsoft.com/en-us/azure/aks/upgrade-cluster"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЭто всё облачные куберы и их вендорлок решения.\n\nДля bare-metal кластеров и для клауд куберов есть более универсальные решения:\n- консольные утилиты для проверки всех сущностей куба (локально или в CICD):\n- - "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/doitintl/kube-no-trouble"
+   },
+   {
+    "type": "plain",
+    "text": "\n- - "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/kubepug/kubepug"
+   },
+   {
+    "type": "plain",
+    "text": "\n- github action для CI/CD\n- - "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/FairwindsOps/pluto"
+   },
+   {
+    "type": "plain",
+    "text": "\n- проверки аутдейт/депрекейтед helm чартов ("
+   },
+   {
+    "type": "underline",
+    "text": "НЕ связана с API/апгрейд, опциональная проверка"
+   },
+   {
+    "type": "plain",
+    "text": ")\n- - "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/FairwindsOps/Nova"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nКрайне важно понимать, что AKS проверяет deprecated API в течение 12 часов перед апгрейдом, а EKS использует 30-дневное окно, что важно для планирования процесса upgrade. То есть даже если вы исправили deprecated API, ошибка может оставаться в течении указанного времени. Планируйте заранее.\n\nВсё эти проверки необходимо сделать "
+   },
+   {
+    "type": "bold",
+    "text": "ДО"
+   },
+   {
+    "type": "plain",
+    "text": " обновления кластера, иначе у вас будут весёлые часы после апгрейда."
+   }
+  ]
+ }
+]

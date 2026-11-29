@@ -1,0 +1,176 @@
+[
+ {
+  "id": 354,
+  "type": "message",
+  "date": "2026-07-13T14:29:56",
+  "date_unixtime": "1783945796",
+  "edited": "2026-07-13T14:33:29",
+  "edited_unixtime": "1783946009",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   "\n\nСинергия близко.    \n",
+   {
+    "type": "custom_emoji",
+    "text": "☑️",
+    "document_id": "stickers/sticker (8).webp"
+   },
+   "»",
+   {
+    "type": "custom_emoji",
+    "text": "☁️",
+    "document_id": "stickers/sticker (9).webp"
+   },
+   "\n\n",
+   {
+    "type": "link",
+    "text": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-security-hub-supports-monitoring-microsoft-azure/"
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "AWS Security Hub теперь мониторит Azure. "
+   },
+   "\nНе шутка, судя по всему.\n\nКак я понял оно пока мониторит: Azure VMs, ACR-образы, Function Apps и Azure identities. \n\nSH сам находит эти ресурсы, гоняет их по CIS Benchmark, складывает в единый инвентори и подключает к существующим EventBridge-автоматизациям. \nТо есть findings по AWS и Azure - ",
+   {
+    "type": "underline",
+    "text": "в одной консоли"
+   },
+   ", ",
+   {
+    "type": "underline",
+    "text": "в одном формате"
+   },
+   "!\nНечто невероятное как по мне.\n\nИз минусов - не работает в ОАЭ ",
+   {
+    "type": "custom_emoji",
+    "text": "❔",
+    "document_id": "stickers/sticker (10).webp"
+   },
+   ", Бахрейне и Новой Зеландии, ну да не в первый раз с региональными огрызками сталкиваемся.\n\nТак же у них появился новый функционал.\n",
+   {
+    "type": "link",
+    "text": "https://aws.amazon.com/about-aws/whats-new/2026/07/aws-security-hub-network-scanning/"
+   },
+   "\n\n\nСамое забавное тут не факт фичи, а то, что Амазон в принципе полез мониторить чужое облако. Обычно multi-cloud security продают Wiz, Orca и другие - потому что у самих вендоров конфликт интересов \"з",
+   {
+    "type": "italic",
+    "text": "ачем нам следить за конкурентом"
+   },
+   "\". \nА тут AWS такой: ",
+   {
+    "type": "italic",
+    "text": "\"сейчас наведём порядок и в вашем Ажуре всё будет в ажуре\""
+   },
+   "\n\nПерекраивание рынка идёт уже сейчас. \nПрямо вот уже сейчас идёт. Выстоят только самые крепкие.\n\nЖдём радости пользователей и горькие слёзки нескольких компаний в этой нише индустрии, куда лезет Амазон."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nСинергия близко.    \n"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "☑️",
+    "document_id": "stickers/sticker (8).webp"
+   },
+   {
+    "type": "plain",
+    "text": "»"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "☁️",
+    "document_id": "stickers/sticker (9).webp"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-security-hub-supports-monitoring-microsoft-azure/"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "AWS Security Hub теперь мониторит Azure. "
+   },
+   {
+    "type": "plain",
+    "text": "\nНе шутка, судя по всему.\n\nКак я понял оно пока мониторит: Azure VMs, ACR-образы, Function Apps и Azure identities. \n\nSH сам находит эти ресурсы, гоняет их по CIS Benchmark, складывает в единый инвентори и подключает к существующим EventBridge-автоматизациям. \nТо есть findings по AWS и Azure - "
+   },
+   {
+    "type": "underline",
+    "text": "в одной консоли"
+   },
+   {
+    "type": "plain",
+    "text": ", "
+   },
+   {
+    "type": "underline",
+    "text": "в одном формате"
+   },
+   {
+    "type": "plain",
+    "text": "!\nНечто невероятное как по мне.\n\nИз минусов - не работает в ОАЭ "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "❔",
+    "document_id": "stickers/sticker (10).webp"
+   },
+   {
+    "type": "plain",
+    "text": ", Бахрейне и Новой Зеландии, ну да не в первый раз с региональными огрызками сталкиваемся.\n\nТак же у них появился новый функционал.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://aws.amazon.com/about-aws/whats-new/2026/07/aws-security-hub-network-scanning/"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n\nСамое забавное тут не факт фичи, а то, что Амазон в принципе полез мониторить чужое облако. Обычно multi-cloud security продают Wiz, Orca и другие - потому что у самих вендоров конфликт интересов \"з"
+   },
+   {
+    "type": "italic",
+    "text": "ачем нам следить за конкурентом"
+   },
+   {
+    "type": "plain",
+    "text": "\". \nА тут AWS такой: "
+   },
+   {
+    "type": "italic",
+    "text": "\"сейчас наведём порядок и в вашем Ажуре всё будет в ажуре\""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПерекраивание рынка идёт уже сейчас. \nПрямо вот уже сейчас идёт. Выстоят только самые крепкие.\n\nЖдём радости пользователей и горькие слёзки нескольких компаний в этой нише индустрии, куда лезет Амазон."
+   }
+  ]
+ }
+]

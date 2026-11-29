@@ -1,0 +1,67 @@
+[
+ {
+  "id": 184,
+  "type": "message",
+  "date": "2025-08-15T11:29:02",
+  "date_unixtime": "1755250142",
+  "edited": "2025-08-22T23:13:26",
+  "edited_unixtime": "1755897206",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   "\n\nРепозитории в 2018\n",
+   {
+    "type": "pre",
+    "text": "projectdir\nprojectfiles",
+    "language": ""
+   },
+   "\n\nРепозитории в 2022\n",
+   {
+    "type": "pre",
+    "text": "projectdir\nprojectfiles\nIDEA\n.gitignore\n.dockeringnore\n.helmignore\n.gitattributes\n.pre-commit-config.yaml\n.yamllint\n.editorconfig",
+    "language": "shell"
+   },
+   "\n\nРепозитории в 2026\n",
+   {
+    "type": "pre",
+    "text": "projectdir...\nprojectfiles...\nCLAUDE.md\n.kiro/steering/product.md\n.kiro/steering/structure.md\n.kiro/steering/tech.md\n.cursor/rules/general_rules.mdc\nPERPLEXITY_AI.md\n.perplexity/settings.yml\n.perplexity/guides/how_to_talk_to_ai.md\nREADME_PYTHON_CHATBOT.md\nAI_instructions/do_not_argue_with_robot.txt\n.grok_instructions.md\nnotion_ai_policy.md\nconsensus/verification.md\nmidjourney/picture_rules.mdc\nkill_all_humans.bender\nmintlify_update_all_the_documentation_cause_im_lazy_ass.yml",
+    "language": "shell"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nРепозитории в 2018\n"
+   },
+   {
+    "type": "pre",
+    "text": "projectdir\nprojectfiles",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nРепозитории в 2022\n"
+   },
+   {
+    "type": "pre",
+    "text": "projectdir\nprojectfiles\nIDEA\n.gitignore\n.dockeringnore\n.helmignore\n.gitattributes\n.pre-commit-config.yaml\n.yamllint\n.editorconfig",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nРепозитории в 2026\n"
+   },
+   {
+    "type": "pre",
+    "text": "projectdir...\nprojectfiles...\nCLAUDE.md\n.kiro/steering/product.md\n.kiro/steering/structure.md\n.kiro/steering/tech.md\n.cursor/rules/general_rules.mdc\nPERPLEXITY_AI.md\n.perplexity/settings.yml\n.perplexity/guides/how_to_talk_to_ai.md\nREADME_PYTHON_CHATBOT.md\nAI_instructions/do_not_argue_with_robot.txt\n.grok_instructions.md\nnotion_ai_policy.md\nconsensus/verification.md\nmidjourney/picture_rules.mdc\nkill_all_humans.bender\nmintlify_update_all_the_documentation_cause_im_lazy_ass.yml",
+    "language": "shell"
+   }
+  ]
+ }
+]

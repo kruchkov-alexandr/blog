@@ -1,0 +1,382 @@
+[
+ {
+  "id": 68,
+  "type": "message",
+  "date": "2025-02-16T16:14:02",
+  "date_unixtime": "1739718842",
+  "edited": "2025-02-16T18:00:57",
+  "edited_unixtime": "1739725257",
+  "photo": "photos/photo_27@16-02-2025_16-14-02.jpg",
+  "photo_file_size": 102017,
+  "width": 1280,
+  "height": 874,
+  "text": [
+   {
+    "type": "italic",
+    "text": "\"хей, у нас что-то с сервисом на проде, сможешь потраблшутить? Потом обсудим бюджет и оплату часов, сейчас надо понять что не так у нас. Что-то с SQS, очереди растут\""
+   },
+   "\n\nНу пока супруга не видит, что работаю в выходные, пойду гляну",
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   " \n\nПервым делом вижу, что всё так, очередь растёт и никто не читает.\n",
+   {
+    "type": "link",
+    "text": "https://1drv.ms/i/s!AhrWCTJApEtgjL9P66anxphCc0XgYA?e=Ie8O1F"
+   },
+   "\nИдём по конфигам смотреть кто должен читать очередь.\nАга, POD с именем ",
+   {
+    "type": "code",
+    "text": "webhook-*"
+   },
+   ".\nСмотрим сколько их\n",
+   {
+    "type": "pre",
+    "text": ">k get pods | grep webhook | wc -l\n50",
+    "language": "shell"
+   },
+   "\nОк, а сколько у нас в HPA/KEDA\n",
+   {
+    "type": "pre",
+    "text": ">ky hpa webhook |grep -A1 -i maxre\n  maxReplicas: 50",
+    "language": ""
+   },
+   "\nАга, упёрлись в максимум. А чо у нас  триггер? Раз тут HPA, а не KEDA, то значит ресурсы, а не количество мессаджей.\n",
+   {
+    "type": "pre",
+    "text": ">ky hpawebhook | grep -A6 -i metrics\n  metrics:\n  - resource:\n      name: cpu\n      target:\n        averageUtilization: 85\n        type: Utilization",
+    "language": ""
+   },
+   "\nВ любом случае не важно что триггер - реплик итак уже 50. Всё, максимум.\n\nОк, что делает данный сервис, смотрим по коду:\n- поллит sqs очередь, процессит и отправляет в RDS какие-то апдейты\nСудя по значению в переменной ендпойнта - подключение идёт через RDS proxy (фу, опять он), это видно по названию.\nСмотрим настройки RDS max connection - default по типу инстанс тайпу.\nСмотрит настройки прокси, ничего необычного.\n",
+   {
+    "type": "pre",
+    "text": "resource \"aws_db_proxy_default_target_group\" \"this\" {\n  db_proxy_name = aws_db_proxy.rds_proxy.name\n  connection_pool_config {\n    connection_borrow_timeout    = 120\n    max_connections_percent      = 80\n    max_idle_connections_percent = 20\n  }\n}",
+    "language": ""
+   },
+   "\nХм. смотрим нагрузку БД - всё ок. \n",
+   {
+    "type": "link",
+    "text": "https://1drv.ms/i/s!AhrWCTJApEtgjL9RXf8WRAW5oWUVyA?e=imAk16"
+   },
+   "\nНичего сверхъестественного.\n\nПервая мысль - а давай лупану hpa max replicas 100 вместо 50!! ",
+   {
+    "type": "custom_emoji",
+    "text": "🦍",
+    "document_id": "video_files/sticker (6).webm"
+   },
+   "\nНу конечно же эту мысль сразу отбросил, так как х2 увеличение клиентов может банально положить базу. Там же какие инсёрты есть.\nДа и странно это вообще выглядит - 50 подов не могу обработать какое-то вшивое количество сообщений(на момент траблутинга ",
+   {
+    "type": "underline",
+    "text": "всего"
+   },
+   " 151.000)?\nТам не рокетсайнс, просто процессинг мессаджа и всё, алё.\n\nОк, давайте смотреть что на прокси.\n",
+   {
+    "type": "link",
+    "text": "https://1drv.ms/i/s!AhrWCTJApEtgjL9TS18jflKYNPp8_w?e=58iUjv"
+   },
+   "\nА там чётко всё.\n\nТак давай пойдём считать настройки laravel horizon:\n- тайауты айдл\n- количество воркеров\n- количество подов\n- какой поллинг тайм\nи так далее, в коде и настройках самого сервиса и гите.\n\nТут крик супруги ",
+   {
+    "type": "code",
+    "text": "ТЫ ТАМ ЧО ОПЯТЬ РАБОТАЕШЬ ЧТО-ЛИ????"
+   },
+   "\n\nТактически перекатываюсь в другой экран windows ",
+   {
+    "type": "code",
+    "text": "ДА Я ТУТ ПАШКОВСКОГО СМОТРЮ, У НЕГО ВТОРОЙ ВЫПУСК ИЗ КУБЫ)))НУ ТЫ ЧО))"
+   },
+   "\nи начинаю думать судорожнее, да что не так то, давай без арифметики.\nА может быть такое, что 50 подов со своими воркерами тупо заняли весь пул(на них выделенный) и им просто не хватает?\nНу тогда быстро решений несколько:\n- увеличить количество ",
+   {
+    "type": "code",
+    "text": "max_connections_percent"
+   },
+   "\n- уменьшить ",
+   {
+    "type": "code",
+    "text": "connection_borrow_timeout"
+   },
+   "\n- увеличить количество maxreplicas HPA (но это теоретически может положить базу)\n- семь бед один ресет\n\nПерекатываюсь обратно и быстро грохаю все поды,",
+   {
+    "type": "spoiler",
+    "text": " а чо вы мне сделаете"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": ">k delete pod -l=app=webhook",
+    "language": ""
+   },
+   "\nИ та-дам!\nВидим, что сбросив пулл на прокси мы практически мгновенно начинаем вычитывать очередь.\n",
+   {
+    "type": "link",
+    "text": "https://1drv.ms/i/s!AhrWCTJApEtgjL9Vyy6q2lsEK_AQwA?e=65qTxE"
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "https://1drv.ms/i/s!AhrWCTJApEtgjL9X7WSdHh45PrU2-g?e=DGjEHi"
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "Итог:"
+   },
+   "\n- а чего было не знаю, надо в арифметику в будние дни смотреть, наверняка в воркерах ошибка и там на условные 10 читки идёт 5 коннекшнов и оно просто херово сконфигурено\n- иногда рестарт ок, если не персистент дата\n- меня так и не спалили, что работал ",
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   "\n- вообще надо бы проверить сколько max k8s clusters - чтобы не упёрлись в пределы\n- вообще все sqs-related PODs надо перетащить на KEDA + trigger\nО примерном конфиге я писал в другом чате ",
+   {
+    "type": "link",
+    "text": "https://t.me/kubernetes_ru/875330"
+   },
+   "\n\nТрекаешь 2 часа",
+   {
+    "type": "custom_emoji",
+    "text": "😂",
+    "document_id": "video_files/sticker (7).webm"
+   },
+   "\nМожно идти дальше Пашковского смотреть.\n\n",
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "italic",
+    "text": "\"хей, у нас что-то с сервисом на проде, сможешь потраблшутить? Потом обсудим бюджет и оплату часов, сейчас надо понять что не так у нас. Что-то с SQS, очереди растут\""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНу пока супруга не видит, что работаю в выходные, пойду гляну"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nПервым делом вижу, что всё так, очередь растёт и никто не читает.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://1drv.ms/i/s!AhrWCTJApEtgjL9P66anxphCc0XgYA?e=Ie8O1F"
+   },
+   {
+    "type": "plain",
+    "text": "\nИдём по конфигам смотреть кто должен читать очередь.\nАга, POD с именем "
+   },
+   {
+    "type": "code",
+    "text": "webhook-*"
+   },
+   {
+    "type": "plain",
+    "text": ".\nСмотрим сколько их\n"
+   },
+   {
+    "type": "pre",
+    "text": ">k get pods | grep webhook | wc -l\n50",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nОк, а сколько у нас в HPA/KEDA\n"
+   },
+   {
+    "type": "pre",
+    "text": ">ky hpa webhook |grep -A1 -i maxre\n  maxReplicas: 50",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nАга, упёрлись в максимум. А чо у нас  триггер? Раз тут HPA, а не KEDA, то значит ресурсы, а не количество мессаджей.\n"
+   },
+   {
+    "type": "pre",
+    "text": ">ky hpawebhook | grep -A6 -i metrics\n  metrics:\n  - resource:\n      name: cpu\n      target:\n        averageUtilization: 85\n        type: Utilization",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nВ любом случае не важно что триггер - реплик итак уже 50. Всё, максимум.\n\nОк, что делает данный сервис, смотрим по коду:\n- поллит sqs очередь, процессит и отправляет в RDS какие-то апдейты\nСудя по значению в переменной ендпойнта - подключение идёт через RDS proxy (фу, опять он), это видно по названию.\nСмотрим настройки RDS max connection - default по типу инстанс тайпу.\nСмотрит настройки прокси, ничего необычного.\n"
+   },
+   {
+    "type": "pre",
+    "text": "resource \"aws_db_proxy_default_target_group\" \"this\" {\n  db_proxy_name = aws_db_proxy.rds_proxy.name\n  connection_pool_config {\n    connection_borrow_timeout    = 120\n    max_connections_percent      = 80\n    max_idle_connections_percent = 20\n  }\n}",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nХм. смотрим нагрузку БД - всё ок. \n"
+   },
+   {
+    "type": "link",
+    "text": "https://1drv.ms/i/s!AhrWCTJApEtgjL9RXf8WRAW5oWUVyA?e=imAk16"
+   },
+   {
+    "type": "plain",
+    "text": "\nНичего сверхъестественного.\n\nПервая мысль - а давай лупану hpa max replicas 100 вместо 50!! "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🦍",
+    "document_id": "video_files/sticker (6).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\nНу конечно же эту мысль сразу отбросил, так как х2 увеличение клиентов может банально положить базу. Там же какие инсёрты есть.\nДа и странно это вообще выглядит - 50 подов не могу обработать какое-то вшивое количество сообщений(на момент траблутинга "
+   },
+   {
+    "type": "underline",
+    "text": "всего"
+   },
+   {
+    "type": "plain",
+    "text": " 151.000)?\nТам не рокетсайнс, просто процессинг мессаджа и всё, алё.\n\nОк, давайте смотреть что на прокси.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://1drv.ms/i/s!AhrWCTJApEtgjL9TS18jflKYNPp8_w?e=58iUjv"
+   },
+   {
+    "type": "plain",
+    "text": "\nА там чётко всё.\n\nТак давай пойдём считать настройки laravel horizon:\n- тайауты айдл\n- количество воркеров\n- количество подов\n- какой поллинг тайм\nи так далее, в коде и настройках самого сервиса и гите.\n\nТут крик супруги "
+   },
+   {
+    "type": "code",
+    "text": "ТЫ ТАМ ЧО ОПЯТЬ РАБОТАЕШЬ ЧТО-ЛИ????"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nТактически перекатываюсь в другой экран windows "
+   },
+   {
+    "type": "code",
+    "text": "ДА Я ТУТ ПАШКОВСКОГО СМОТРЮ, У НЕГО ВТОРОЙ ВЫПУСК ИЗ КУБЫ)))НУ ТЫ ЧО))"
+   },
+   {
+    "type": "plain",
+    "text": "\nи начинаю думать судорожнее, да что не так то, давай без арифметики.\nА может быть такое, что 50 подов со своими воркерами тупо заняли весь пул(на них выделенный) и им просто не хватает?\nНу тогда быстро решений несколько:\n- увеличить количество "
+   },
+   {
+    "type": "code",
+    "text": "max_connections_percent"
+   },
+   {
+    "type": "plain",
+    "text": "\n- уменьшить "
+   },
+   {
+    "type": "code",
+    "text": "connection_borrow_timeout"
+   },
+   {
+    "type": "plain",
+    "text": "\n- увеличить количество maxreplicas HPA (но это теоретически может положить базу)\n- семь бед один ресет\n\nПерекатываюсь обратно и быстро грохаю все поды,"
+   },
+   {
+    "type": "spoiler",
+    "text": " а чо вы мне сделаете"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": ">k delete pod -l=app=webhook",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nИ та-дам!\nВидим, что сбросив пулл на прокси мы практически мгновенно начинаем вычитывать очередь.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://1drv.ms/i/s!AhrWCTJApEtgjL9Vyy6q2lsEK_AQwA?e=65qTxE"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://1drv.ms/i/s!AhrWCTJApEtgjL9X7WSdHh45PrU2-g?e=DGjEHi"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Итог:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- а чего было не знаю, надо в арифметику в будние дни смотреть, наверняка в воркерах ошибка и там на условные 10 читки идёт 5 коннекшнов и оно просто херово сконфигурено\n- иногда рестарт ок, если не персистент дата\n- меня так и не спалили, что работал "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n- вообще надо бы проверить сколько max k8s clusters - чтобы не упёрлись в пределы\n- вообще все sqs-related PODs надо перетащить на KEDA + trigger\nО примерном конфиге я писал в другом чате "
+   },
+   {
+    "type": "link",
+    "text": "https://t.me/kubernetes_ru/875330"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nТрекаешь 2 часа"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😂",
+    "document_id": "video_files/sticker (7).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\nМожно идти дальше Пашковского смотреть.\n\n"
+   },
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   }
+  ]
+ }
+]

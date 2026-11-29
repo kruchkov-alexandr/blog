@@ -1,0 +1,350 @@
+[
+ {
+  "id": 165,
+  "type": "message",
+  "date": "2025-07-20T12:45:54",
+  "date_unixtime": "1753008354",
+  "edited": "2025-07-20T12:48:44",
+  "edited_unixtime": "1753008524",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#EKS"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#IRSA"
+   },
+   "\n\nНа одном проекте пришла задача избавиться от IAM-кредов в подах и перейти на роли.\n\nЕсть три давно созданных EKS-кластера. Я написал Terraform-код: полиси, роль, policy attachment, service account, OIDC и всё остальное. Поправил Helm-чарт, добавив service account. Прокатил изменения по всем кластерам - всё ок.\n\nНа DEV я убрал IAM-креды из секретов, чтобы CDK перешёл на роль - всё ок. Сто раз всё проверил: секреты почистил, аппликейшены передеплоил, в AWS-консоли видно, что роль используется, IAM-креды - нет. Удалил IAM для DEV - всё работает. Повторил на STAGE - тоже всё ок.\n\nИ тут прод. Удалил креды - и всё рухнуло к чертям. Поды начали использовать роль ноды 🤡, у которой, естественно, нет доступа ко всем ресурсам AWS. Вернул креды, откатил, прод поднял, получил по щщам и начал дебажить.\n\nСто раз перепроверил Terraform-код - всё идентично. Проверил OIDC, IRSA, роли - всё совпадает, проблем нет. Но почему-то на проде поды не берут нужную роль.\n\nНырнул в документацию и пошёл шаг за шагом. Это был скучный этап, просто читал, как всё это работает в кишках. Через пару часов упёрся в мутейшн хуки.\n\nПроверил ",
+   {
+    "type": "code",
+    "text": "mutatingwebhookconfigurations"
+   },
+   ":\ndev\n",
+   {
+    "type": "pre",
+    "text": "kubectl get mutatingwebhookconfigurations | grep pod-identity-webhook\npod-identity-webhook                   ",
+    "language": "shell"
+   },
+   "\nstage\n",
+   {
+    "type": "pre",
+    "text": "kubectl get mutatingwebhookconfigurations | grep pod-identity-webhook\npod-identity-webhook                   ",
+    "language": "shell"
+   },
+   "\nprod\n",
+   {
+    "type": "pre",
+    "text": "kubectl get mutatingwebhookconfigurations | grep pod-identity-webhook\nhui",
+    "language": "shell"
+   },
+   "\nКто-то (или что-то) когда-то как-то удалил pod-identity-webhook на проде. Как так вышло - история умалчивает, это останется тайной. Жаль только часов дебага, когда я матчил код, роли, OIDC и IRSA, не подозревая, что мутейшн хука просто нет. ",
+   {
+    "type": "custom_emoji",
+    "text": "🚶‍♀",
+    "document_id": "stickers/AnimatedSticker (2).tgs"
+   },
+   "\nЧто делает этот вебхук? (текст украден из чата кубера):\n- Добавляет переменные среды:\n",
+   {
+    "type": "pre",
+    "text": "AWS_WEB_IDENTITY_TOKEN_FILE=/var/run/secrets/eks.amazonaws.com/serviceaccount\nAWS_ROLE_ARN (значение берётся из аннотации к SA)",
+    "language": ""
+   },
+   "\nДобавляет в волумы:\n",
+   {
+    "type": "pre",
+    "text": "- name: aws-iam-token\n  projected:\n    defaultMode: 420\n    sources:\n    - serviceAccountToken:\n        audience: sts.amazonaws.com\n        expirationSeconds: 86400\n        path: token\n...\n- mountPath: /var/run/secrets/eks.amazonaws.com/serviceaccount\n  name: aws-iam-token\n  readOnly: true",
+    "language": ""
+   },
+   "\nИ всё. Дальше куб сам выписывает SA-токен с aud: ",
+   {
+    "type": "link",
+    "text": "sts.amazonaws.com"
+   },
+   ".\n\nПринял быстрый фикс:\nУстановил cert-manager (если его не было):\n",
+   {
+    "type": "pre",
+    "text": "kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.18.2/cert-manager.yaml",
+    "language": "shell"
+   },
+   "\nСклонировал и развернул:\n",
+   {
+    "type": "pre",
+    "text": "git clone https://github.com/aws/amazon-eks-pod-identity-webhook\ncd amazon-eks-pod-identity-webhook\nmake cluster-up IMAGE=amazon/amazon-eks-pod-identity-webhook:latest",
+    "language": "shell"
+   },
+   "\nПроверил логи:\n",
+   {
+    "type": "pre",
+    "text": "kubectl logs -n default -l app=pod-identity-webhook",
+    "language": "shell"
+   },
+   "\nЗапустил тест:\n",
+   {
+    "type": "pre",
+    "text": "kubectl run irsa-test --image=amazon/aws-cli -n production --overrides='{\"spec\":{\"serviceAccountName\":\"new-sa\"}}' --command -- sh -c \"aws sts get-caller-identity && sleep 3600\"",
+    "language": "shell"
+   },
+   "\nПолучил:\n",
+   {
+    "type": "pre",
+    "text": "{\n    \"UserId\": \"54252523:botocore-session-2345452354\",\n    \"Account\": \"2345452345\",\n    \"Arn\": \"arn:aws:sts::234534524:assumed-role/expected-new-role/botocore-session-345235\"\n}",
+    "language": "json"
+   },
+   "\nУра, теперь поды используют новую роль. Убил тестовый под. Удалил IAM-креды, накатил снова - всё ок. \nЗадача решена.🎉\n\n.....\n",
+   {
+    "type": "italic",
+    "text": "Прошло пару дней."
+   },
+   "\n.....\n\nСижу, значит, пишу этот текст-заметку, пока не забыл, и задумался: неужели такое возможно в 2025? Зачем? Зачем, мистер Андерсон, вообще руками что-то ставить в кластер, ",
+   {
+    "type": "code",
+    "text": "kubectl apply -f"
+   },
+   "??\n\nЧитаю за утренним кофе документацию, пока жена не видит:\n- ",
+   {
+    "type": "link",
+    "text": "https://docs.aws.amazon.com/eks/latest/userguide/eks-add-ons.html"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://docs.aws.amazon.com/eks/latest/userguide/pod-id-agent-setup.html"
+   },
+   "\nДошёл до:\n- ",
+   {
+    "type": "link",
+    "text": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eks_pod_identity_association"
+   },
+   "\n.\n..\n...\nПрочитал, промолчал, набычился, посмотрел на пол, закатил глаза, надел ",
+   {
+    "type": "spoiler",
+    "text": "kubectl apply -f"
+   },
+   " клоунский нос ",
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "video_files/sticker (15).webm"
+   },
+   " и отправил пост в телеграм."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#EKS"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#IRSA"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНа одном проекте пришла задача избавиться от IAM-кредов в подах и перейти на роли.\n\nЕсть три давно созданных EKS-кластера. Я написал Terraform-код: полиси, роль, policy attachment, service account, OIDC и всё остальное. Поправил Helm-чарт, добавив service account. Прокатил изменения по всем кластерам - всё ок.\n\nНа DEV я убрал IAM-креды из секретов, чтобы CDK перешёл на роль - всё ок. Сто раз всё проверил: секреты почистил, аппликейшены передеплоил, в AWS-консоли видно, что роль используется, IAM-креды - нет. Удалил IAM для DEV - всё работает. Повторил на STAGE - тоже всё ок.\n\nИ тут прод. Удалил креды - и всё рухнуло к чертям. Поды начали использовать роль ноды 🤡, у которой, естественно, нет доступа ко всем ресурсам AWS. Вернул креды, откатил, прод поднял, получил по щщам и начал дебажить.\n\nСто раз перепроверил Terraform-код - всё идентично. Проверил OIDC, IRSA, роли - всё совпадает, проблем нет. Но почему-то на проде поды не берут нужную роль.\n\nНырнул в документацию и пошёл шаг за шагом. Это был скучный этап, просто читал, как всё это работает в кишках. Через пару часов упёрся в мутейшн хуки.\n\nПроверил "
+   },
+   {
+    "type": "code",
+    "text": "mutatingwebhookconfigurations"
+   },
+   {
+    "type": "plain",
+    "text": ":\ndev\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get mutatingwebhookconfigurations | grep pod-identity-webhook\npod-identity-webhook                   ",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nstage\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get mutatingwebhookconfigurations | grep pod-identity-webhook\npod-identity-webhook                   ",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nprod\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get mutatingwebhookconfigurations | grep pod-identity-webhook\nhui",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nКто-то (или что-то) когда-то как-то удалил pod-identity-webhook на проде. Как так вышло - история умалчивает, это останется тайной. Жаль только часов дебага, когда я матчил код, роли, OIDC и IRSA, не подозревая, что мутейшн хука просто нет. "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🚶‍♀",
+    "document_id": "stickers/AnimatedSticker (2).tgs"
+   },
+   {
+    "type": "plain",
+    "text": "\nЧто делает этот вебхук? (текст украден из чата кубера):\n- Добавляет переменные среды:\n"
+   },
+   {
+    "type": "pre",
+    "text": "AWS_WEB_IDENTITY_TOKEN_FILE=/var/run/secrets/eks.amazonaws.com/serviceaccount\nAWS_ROLE_ARN (значение берётся из аннотации к SA)",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nДобавляет в волумы:\n"
+   },
+   {
+    "type": "pre",
+    "text": "- name: aws-iam-token\n  projected:\n    defaultMode: 420\n    sources:\n    - serviceAccountToken:\n        audience: sts.amazonaws.com\n        expirationSeconds: 86400\n        path: token\n...\n- mountPath: /var/run/secrets/eks.amazonaws.com/serviceaccount\n  name: aws-iam-token\n  readOnly: true",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nИ всё. Дальше куб сам выписывает SA-токен с aud: "
+   },
+   {
+    "type": "link",
+    "text": "sts.amazonaws.com"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nПринял быстрый фикс:\nУстановил cert-manager (если его не было):\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.18.2/cert-manager.yaml",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nСклонировал и развернул:\n"
+   },
+   {
+    "type": "pre",
+    "text": "git clone https://github.com/aws/amazon-eks-pod-identity-webhook\ncd amazon-eks-pod-identity-webhook\nmake cluster-up IMAGE=amazon/amazon-eks-pod-identity-webhook:latest",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nПроверил логи:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl logs -n default -l app=pod-identity-webhook",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nЗапустил тест:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl run irsa-test --image=amazon/aws-cli -n production --overrides='{\"spec\":{\"serviceAccountName\":\"new-sa\"}}' --command -- sh -c \"aws sts get-caller-identity && sleep 3600\"",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nПолучил:\n"
+   },
+   {
+    "type": "pre",
+    "text": "{\n    \"UserId\": \"54252523:botocore-session-2345452354\",\n    \"Account\": \"2345452345\",\n    \"Arn\": \"arn:aws:sts::234534524:assumed-role/expected-new-role/botocore-session-345235\"\n}",
+    "language": "json"
+   },
+   {
+    "type": "plain",
+    "text": "\nУра, теперь поды используют новую роль. Убил тестовый под. Удалил IAM-креды, накатил снова - всё ок. \nЗадача решена.🎉\n\n.....\n"
+   },
+   {
+    "type": "italic",
+    "text": "Прошло пару дней."
+   },
+   {
+    "type": "plain",
+    "text": "\n.....\n\nСижу, значит, пишу этот текст-заметку, пока не забыл, и задумался: неужели такое возможно в 2025? Зачем? Зачем, мистер Андерсон, вообще руками что-то ставить в кластер, "
+   },
+   {
+    "type": "code",
+    "text": "kubectl apply -f"
+   },
+   {
+    "type": "plain",
+    "text": "??\n\nЧитаю за утренним кофе документацию, пока жена не видит:\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://docs.aws.amazon.com/eks/latest/userguide/eks-add-ons.html"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://docs.aws.amazon.com/eks/latest/userguide/pod-id-agent-setup.html"
+   },
+   {
+    "type": "plain",
+    "text": "\nДошёл до:\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eks_pod_identity_association"
+   },
+   {
+    "type": "plain",
+    "text": "\n.\n..\n...\nПрочитал, промолчал, набычился, посмотрел на пол, закатил глаза, надел "
+   },
+   {
+    "type": "spoiler",
+    "text": "kubectl apply -f"
+   },
+   {
+    "type": "plain",
+    "text": " клоунский нос "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "video_files/sticker (15).webm"
+   },
+   {
+    "type": "plain",
+    "text": " и отправил пост в телеграм."
+   }
+  ]
+ }
+]

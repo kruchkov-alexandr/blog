@@ -1,0 +1,48 @@
+[
+ {
+  "id": 419,
+  "type": "message",
+  "date": "2026-11-18T17:19:01",
+  "date_unixtime": "1795018741",
+  "edited": "2026-11-18T17:28:33",
+  "edited_unixtime": "1795019313",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   " \n\nПриехали. Конечная. Выходим.\n\n",
+   {
+    "type": "link",
+    "text": "https://nginx2root.com/"
+   },
+   "\n\nДаже Wiz подтвердили.\n",
+   {
+    "type": "link",
+    "text": "https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nПриехали. Конечная. Выходим.\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://nginx2root.com/"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nДаже Wiz подтвердили.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities"
+   }
+  ]
+ }
+]

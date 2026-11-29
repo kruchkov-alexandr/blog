@@ -1,0 +1,271 @@
+[
+ {
+  "id": 266,
+  "type": "message",
+  "date": "2025-12-23T14:33:33",
+  "date_unixtime": "1766496813",
+  "edited": "2025-12-23T14:35:09",
+  "edited_unixtime": "1766496909",
+  "photo": "photos/photo_113@23-12-2025_14-33-33.jpg",
+  "photo_file_size": 54712,
+  "width": 681,
+  "height": 508,
+  "text": [
+   "Заметка ненависти.\n\nБесят три типа переменных:\n1) ",
+   {
+    "type": "code",
+    "text": "double negative"
+   },
+   " (Двойное/обратное отрицание).\nПримеры:\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/VictoriaMetrics/helm-charts/blob/master/charts/victoria-metrics-k8s-stack/values.yaml#L39"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "operator:\n  disable_prometheus_converter: false",
+    "language": "yaml"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/VictoriaMetrics/helm-charts/blob/master/charts/victoria-metrics-operator/values.yaml#L224"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "operator:\n  enable_converter_ownership: true",
+    "language": "yaml"
+   },
+   "\nТак сказать лучи негодования команде VM ",
+   {
+    "type": "mention",
+    "text": "@VictoriaMetrics_ru1"
+   },
+   ".\n\n2) ",
+   {
+    "type": "code",
+    "text": "unintuitive"
+   },
+   " / ",
+   {
+    "type": "code",
+    "text": "non-descriptive names"
+   },
+   " (Неочевидные имена)\nПример:\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/Terraform-VMWare-Modules/terraform-vsphere-vm/blob/master/examples/example-vmname.tf#L65"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "module \"example-server-fqdnvmname\" {\n...\n  fqdnvmname   = true",
+    "language": ""
+   },
+   "\nПо имени ожидаешь строку с FQDN, а это флаг \"создавать имя как FQDN\" ",
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "https://github.com/Terraform-VMWare-Modules/terraform-vsphere-vm/blob/master/variables.tf#L144-L148"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "variable \"fqdnvmname\" {\n  description = \"If true, the vm will be created using domain variable appended\"\n  type        = bool\n  default     = false\n}",
+    "language": "hcl"
+   },
+   "\n\n3)",
+   {
+    "type": "code",
+    "text": " cryptic names"
+   },
+   " (Криптические имена)\nПримеры:\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/krateoplatformops/eventrouter/blob/main/main.go#L60-L66"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "var cfg *rest.Config\nvar err error\nif len(*kubeconfig) > 0 {\n  cfg, err = clientcmd.BuildConfigFromFlags(\"\", *kubeconfig)\n} else {\n  cfg, err = rest.InClusterConfig()\n}",
+    "language": "go"
+   },
+   "\ncfg без какого‑либо намёка, что это именно Kubernetes REST‑конфиг, а не, скажем, конфиг логгера или чего‑нибудь ещё.\nПока не откроешь импорты и десяток файлов вокруг ни черта не понять.\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/vmware-tanzu/vm-operator/blob/main/main.go"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "func initRateLimiting() {\n  if rateLimiterQPS == 0 && rateLimiterBurst == 0 {\n    return\n  }\n  cfg := ctrl.GetConfigOrDie()\n  ...\n  managerOpts.KubeConfig = cfg\n}",
+    "language": "go"
+   },
+   "\ncfg тут - это kubernetes REST конфиг, через который оператор лезет ко всему API кластера, но по имени это просто \"какой‑то конфиг\" без намёка, что именно kubeconfig, а не, например, конфиг логгера или самого приложения. Чтобы это понять, нужно либо знать паттерн ctrl.GetConfigOrDie, либо докручивать в голове по managerOpts.KubeConfig = cfg и типам. Бред.\n\nГоланг комьюнити допускает короткие имена вроде cfg для переменных узкой области видимости, но здесь это используется на уровне файла! Алё! Тут сокращение несёт неочевидный смысл.\n\nБесит короч иногда."
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Заметка ненависти.\n\nБесят три типа переменных:\n1) "
+   },
+   {
+    "type": "code",
+    "text": "double negative"
+   },
+   {
+    "type": "plain",
+    "text": " (Двойное/обратное отрицание).\nПримеры:\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/VictoriaMetrics/helm-charts/blob/master/charts/victoria-metrics-k8s-stack/values.yaml#L39"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "operator:\n  disable_prometheus_converter: false",
+    "language": "yaml"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/VictoriaMetrics/helm-charts/blob/master/charts/victoria-metrics-operator/values.yaml#L224"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "operator:\n  enable_converter_ownership: true",
+    "language": "yaml"
+   },
+   {
+    "type": "plain",
+    "text": "\nТак сказать лучи негодования команде VM "
+   },
+   {
+    "type": "mention",
+    "text": "@VictoriaMetrics_ru1"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\n2) "
+   },
+   {
+    "type": "code",
+    "text": "unintuitive"
+   },
+   {
+    "type": "plain",
+    "text": " / "
+   },
+   {
+    "type": "code",
+    "text": "non-descriptive names"
+   },
+   {
+    "type": "plain",
+    "text": " (Неочевидные имена)\nПример:\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/Terraform-VMWare-Modules/terraform-vsphere-vm/blob/master/examples/example-vmname.tf#L65"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "module \"example-server-fqdnvmname\" {\n...\n  fqdnvmname   = true",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nПо имени ожидаешь строку с FQDN, а это флаг \"создавать имя как FQDN\" "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/Terraform-VMWare-Modules/terraform-vsphere-vm/blob/master/variables.tf#L144-L148"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "variable \"fqdnvmname\" {\n  description = \"If true, the vm will be created using domain variable appended\"\n  type        = bool\n  default     = false\n}",
+    "language": "hcl"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n3)"
+   },
+   {
+    "type": "code",
+    "text": " cryptic names"
+   },
+   {
+    "type": "plain",
+    "text": " (Криптические имена)\nПримеры:\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/krateoplatformops/eventrouter/blob/main/main.go#L60-L66"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "var cfg *rest.Config\nvar err error\nif len(*kubeconfig) > 0 {\n  cfg, err = clientcmd.BuildConfigFromFlags(\"\", *kubeconfig)\n} else {\n  cfg, err = rest.InClusterConfig()\n}",
+    "language": "go"
+   },
+   {
+    "type": "plain",
+    "text": "\ncfg без какого‑либо намёка, что это именно Kubernetes REST‑конфиг, а не, скажем, конфиг логгера или чего‑нибудь ещё.\nПока не откроешь импорты и десяток файлов вокруг ни черта не понять.\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/vmware-tanzu/vm-operator/blob/main/main.go"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "func initRateLimiting() {\n  if rateLimiterQPS == 0 && rateLimiterBurst == 0 {\n    return\n  }\n  cfg := ctrl.GetConfigOrDie()\n  ...\n  managerOpts.KubeConfig = cfg\n}",
+    "language": "go"
+   },
+   {
+    "type": "plain",
+    "text": "\ncfg тут - это kubernetes REST конфиг, через который оператор лезет ко всему API кластера, но по имени это просто \"какой‑то конфиг\" без намёка, что именно kubeconfig, а не, например, конфиг логгера или самого приложения. Чтобы это понять, нужно либо знать паттерн ctrl.GetConfigOrDie, либо докручивать в голове по managerOpts.KubeConfig = cfg и типам. Бред.\n\nГоланг комьюнити допускает короткие имена вроде cfg для переменных узкой области видимости, но здесь это используется на уровне файла! Алё! Тут сокращение несёт неочевидный смысл.\n\nБесит короч иногда."
+   }
+  ]
+ }
+]

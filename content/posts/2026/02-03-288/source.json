@@ -1,0 +1,137 @@
+[
+ {
+  "id": 288,
+  "type": "message",
+  "date": "2026-02-03T06:04:52",
+  "date_unixtime": "1770095092",
+  "edited": "2026-02-03T08:23:21",
+  "edited_unixtime": "1770103401",
+  "photo": "photos/photo_120@03-02-2026_06-04-52.jpg",
+  "photo_file_size": 62988,
+  "width": 768,
+  "height": 512,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#eks"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#helm"
+   },
+   "\n\nТихо и незаметно вышла мажорная версия AWS Load Balancer Controller - 3.0.0.\n",
+   {
+    "type": "link",
+    "text": "https://github.com/kubernetes-sigs/aws-load-balancer-controller"
+   },
+   "\nВместе с ней и Helm-чарт тоже прыгнул на 3.x.\n",
+   {
+    "type": "link",
+    "text": "https://github.com/aws/eks-charts/tree/master/stable/aws-load-balancer-controller"
+   },
+   "\n\nКак я понял по заявлению мейнтейнеров, breaking changes в пользовательском API (Ingress, Service, Gateway) они не предполагают. \nНо issue на GitHub уже висят, так что посмотрим.\n​\n",
+   {
+    "type": "underline",
+    "text": "Что важного и интересного (для меня):"
+   },
+   "\n- Gateway API объявлен GA (production ready) - теперь можно смело использовать в бою, а не в тестовых проектах 🔥\n​- Версия Helm-чарта выровнена с версией контроллера - раньше было 2.x контроллер с чартом 1.x, теперь 3.0.0 = 3.0.0. Наконец-то! ❤️\n​- Новые фиксы NLB target groups, порядка сабнетов, AZ mismatch и webhook-сертификатов\n​- CRD ListenerRuleConfiguration добавлен, но пока экспериментальный - не использовать в проде\n- Минимальная версия Kubernetes - теперь официально требуется 1.24+ (интересно, кто ещё на таком старье сидит ",
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "document_id": "video_files/sticker (5).webm"
+   },
+   ")\n​- IPv6 для internet-facing ALB/NLB - теперь нативно поддерживается без костылей, раньше были ограничения 🎉\n\n",
+   {
+    "type": "underline",
+    "text": "Нюансы с апгрейдом:"
+   },
+   "\n- перед helm upgrade до 3.0.0 нужно вручную обновить CRD'ы. Issue #4555 прямо про это - люди натыкаются на проблемы, потому что в release notes это не очень явно прописано.\nНо как по мне так это и очевидно, так как мы все знаем, что при хелм апгрейде​ CRD не обновляется никогда и ни у кого, архитектурная особенность самого хелма.\n- для Gateway API нужны не только CRD самого контроллера, но и базовые Gateway API CRD (HTTPRoute, GatewayClass и т.д.), если их ещё нет в кластере\n\nСам, конечно же, я пока обновляться не буду.\nПочитаю issues ещё недельку, потом с командой решим - стоит ли сразу или подождать патч-релиз.\n\nBetter safe than sorry, особенно с ингресс-контроллерами, которые держат весь трафик."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#eks"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#helm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nТихо и незаметно вышла мажорная версия AWS Load Balancer Controller - 3.0.0.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/kubernetes-sigs/aws-load-balancer-controller"
+   },
+   {
+    "type": "plain",
+    "text": "\nВместе с ней и Helm-чарт тоже прыгнул на 3.x.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/aws/eks-charts/tree/master/stable/aws-load-balancer-controller"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nКак я понял по заявлению мейнтейнеров, breaking changes в пользовательском API (Ingress, Service, Gateway) они не предполагают. \nНо issue на GitHub уже висят, так что посмотрим.\n​\n"
+   },
+   {
+    "type": "underline",
+    "text": "Что важного и интересного (для меня):"
+   },
+   {
+    "type": "plain",
+    "text": "\n- Gateway API объявлен GA (production ready) - теперь можно смело использовать в бою, а не в тестовых проектах 🔥\n​- Версия Helm-чарта выровнена с версией контроллера - раньше было 2.x контроллер с чартом 1.x, теперь 3.0.0 = 3.0.0. Наконец-то! ❤️\n​- Новые фиксы NLB target groups, порядка сабнетов, AZ mismatch и webhook-сертификатов\n​- CRD ListenerRuleConfiguration добавлен, но пока экспериментальный - не использовать в проде\n- Минимальная версия Kubernetes - теперь официально требуется 1.24+ (интересно, кто ещё на таком старье сидит "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "document_id": "video_files/sticker (5).webm"
+   },
+   {
+    "type": "plain",
+    "text": ")\n​- IPv6 для internet-facing ALB/NLB - теперь нативно поддерживается без костылей, раньше были ограничения 🎉\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Нюансы с апгрейдом:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- перед helm upgrade до 3.0.0 нужно вручную обновить CRD'ы. Issue #4555 прямо про это - люди натыкаются на проблемы, потому что в release notes это не очень явно прописано.\nНо как по мне так это и очевидно, так как мы все знаем, что при хелм апгрейде​ CRD не обновляется никогда и ни у кого, архитектурная особенность самого хелма.\n- для Gateway API нужны не только CRD самого контроллера, но и базовые Gateway API CRD (HTTPRoute, GatewayClass и т.д.), если их ещё нет в кластере\n\nСам, конечно же, я пока обновляться не буду.\nПочитаю issues ещё недельку, потом с командой решим - стоит ли сразу или подождать патч-релиз.\n\nBetter safe than sorry, особенно с ингресс-контроллерами, которые держат весь трафик."
+   }
+  ]
+ }
+]

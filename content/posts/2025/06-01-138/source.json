@@ -1,0 +1,186 @@
+[
+ {
+  "id": 138,
+  "type": "message",
+  "date": "2025-06-01T12:54:26",
+  "date_unixtime": "1748775266",
+  "edited": "2025-06-01T12:56:24",
+  "edited_unixtime": "1748775384",
+  "photo": "photos/photo_66@01-06-2025_12-54-26.jpg",
+  "photo_file_size": 29206,
+  "width": 651,
+  "height": 348,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#curl"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   "\n",
+   {
+    "type": "italic",
+    "text": "\nИстория из жизни."
+   },
+   "\n\nКак-то переводили с одного домена на другой проект.\nДоменов много, рулсов много, в одном из пунктов плана перехода была организация редиректов.\nНу типа запилили новый домен, а со старого домена прямо в CloudFlare сделали редирект (+ rules).\nСильно застрял при проверке старого домена с редиректом на новый.\nНу не проходят POST запросы с пейлоад до конечного бекэнда при помощи curl.\nПризнаюсь честно - долго просидел и тогда не было нейронок, чтобы попробовала бы помочь при дебагинге.\nСейчас бы я сам себя тогда ",
+   {
+    "type": "strikethrough",
+    "text": "уволил"
+   },
+   " дал леща за тупость и бессмысленную трату времени.\nКопал в редиректы, новый домен, неверную архитектуру, терраформ, DNS клауд провайдера и многое другое.\n\nОказалось дело было не в самом редиректе или домене, а в curl.\nТо есть всё итак работало, но сами тесты при помощи curl были неправильными.\nВедь обидно, всё облазил, все интернеты, а ответ, как всегда, был на видном месте - в документации\nВ моем случае надо было добавить два флага:\n",
+   {
+    "type": "pre",
+    "text": "- --location (чтобы курл последовал за редиректом)\n- --post302  (not convert POST requests into GET requests when following a 302 redirection)",
+    "language": ""
+   },
+   "\n",
+   {
+    "type": "underline",
+    "text": "Source:"
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "https://curl.se/docs/manpage.html#--post301"
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "https://curl.se/docs/manpage.html#--post302"
+   },
+   "\n\nПочему так?\nСогласно RFC 7231, при 302 редиректе клиент (например, curl) может по умолчанию изменить метод с POST на GET.\nИ ваш пейлоад просто аннигилируется, тесты не проходят.",
+   {
+    "type": "custom_emoji",
+    "text": "🚶‍♀",
+    "document_id": "stickers/AnimatedSticker (2).tgs"
+   },
+   "\nЧтобы избежать этого, нужно явно указывать --post302 или же использовать 307 редирект* , который сохраняет метод запроса.\n",
+   {
+    "type": "underline",
+    "text": "Source:"
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "https://www.ietf.org/rfc/rfc7231.txt"
+   },
+   "\n",
+   {
+    "type": "italic",
+    "text": "      Note: For historical reasons, a user agent MAY change the request\n      method from POST to GET for the subsequent request.  If this\n      behavior is undesired, the 307 (Temporary Redirect) status code\n      can be used instead."
+   },
+   "\n\nВывод: Перед переключением доменов читайте документацию и проверяйте, как редиректы влияют на запросы и разные методы.\n\n",
+   {
+    "type": "italic",
+    "text": "* Некоторые DNS/CDN провайдеры имеют лишь ограниченный список поддерживаемых кодов редиректа."
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#curl"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "italic",
+    "text": "\nИстория из жизни."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nКак-то переводили с одного домена на другой проект.\nДоменов много, рулсов много, в одном из пунктов плана перехода была организация редиректов.\nНу типа запилили новый домен, а со старого домена прямо в CloudFlare сделали редирект (+ rules).\nСильно застрял при проверке старого домена с редиректом на новый.\nНу не проходят POST запросы с пейлоад до конечного бекэнда при помощи curl.\nПризнаюсь честно - долго просидел и тогда не было нейронок, чтобы попробовала бы помочь при дебагинге.\nСейчас бы я сам себя тогда "
+   },
+   {
+    "type": "strikethrough",
+    "text": "уволил"
+   },
+   {
+    "type": "plain",
+    "text": " дал леща за тупость и бессмысленную трату времени.\nКопал в редиректы, новый домен, неверную архитектуру, терраформ, DNS клауд провайдера и многое другое.\n\nОказалось дело было не в самом редиректе или домене, а в curl.\nТо есть всё итак работало, но сами тесты при помощи curl были неправильными.\nВедь обидно, всё облазил, все интернеты, а ответ, как всегда, был на видном месте - в документации\nВ моем случае надо было добавить два флага:\n"
+   },
+   {
+    "type": "pre",
+    "text": "- --location (чтобы курл последовал за редиректом)\n- --post302  (not convert POST requests into GET requests when following a 302 redirection)",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "underline",
+    "text": "Source:"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://curl.se/docs/manpage.html#--post301"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://curl.se/docs/manpage.html#--post302"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПочему так?\nСогласно RFC 7231, при 302 редиректе клиент (например, curl) может по умолчанию изменить метод с POST на GET.\nИ ваш пейлоад просто аннигилируется, тесты не проходят."
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🚶‍♀",
+    "document_id": "stickers/AnimatedSticker (2).tgs"
+   },
+   {
+    "type": "plain",
+    "text": "\nЧтобы избежать этого, нужно явно указывать --post302 или же использовать 307 редирект* , который сохраняет метод запроса.\n"
+   },
+   {
+    "type": "underline",
+    "text": "Source:"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://www.ietf.org/rfc/rfc7231.txt"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "italic",
+    "text": "      Note: For historical reasons, a user agent MAY change the request\n      method from POST to GET for the subsequent request.  If this\n      behavior is undesired, the 307 (Temporary Redirect) status code\n      can be used instead."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nВывод: Перед переключением доменов читайте документацию и проверяйте, как редиректы влияют на запросы и разные методы.\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "* Некоторые DNS/CDN провайдеры имеют лишь ограниченный список поддерживаемых кодов редиректа."
+   }
+  ]
+ }
+]

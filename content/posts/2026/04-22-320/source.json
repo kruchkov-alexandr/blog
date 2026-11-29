@@ -1,0 +1,63 @@
+[
+ {
+  "id": 320,
+  "type": "message",
+  "date": "2026-04-22T10:49:45",
+  "date_unixtime": "1776847785",
+  "edited": "2026-04-22T10:51:28",
+  "edited_unixtime": "1776847888",
+  "file": "video_files/2.mp4",
+  "file_name": "2.mp4",
+  "file_size": 36794296,
+  "thumbnail": "video_files/2.mp4_thumb.jpg",
+  "thumbnail_file_size": 4283,
+  "media_type": "video_file",
+  "mime_type": "video/mp4",
+  "duration_seconds": 14,
+  "width": 1320,
+  "height": 478,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   "\n\nСпасибо тебе, ",
+   {
+    "type": "spoiler",
+    "text": "маленькая инди компания"
+   },
+   " Амазон!\n\nСлучайная сортировка аккаунтов при каждом входе на страницу SSO это очень удобно!"
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nСпасибо тебе, "
+   },
+   {
+    "type": "spoiler",
+    "text": "маленькая инди компания"
+   },
+   {
+    "type": "plain",
+    "text": " Амазон!\n\nСлучайная сортировка аккаунтов при каждом входе на страницу SSO это очень удобно!"
+   }
+  ]
+ }
+]

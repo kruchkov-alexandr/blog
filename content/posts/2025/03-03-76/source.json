@@ -1,0 +1,73 @@
+[
+ {
+  "id": 76,
+  "type": "message",
+  "date": "2025-03-03T19:22:13",
+  "date_unixtime": "1741026133",
+  "edited": "2025-03-05T12:47:04",
+  "edited_unixtime": "1741175224",
+  "photo": "photos/photo_31@03-03-2025_19-22-13.jpg",
+  "photo_file_size": 67911,
+  "width": 318,
+  "height": 928,
+  "text": [
+   "Иногда я сам горю от своей тупости детских ошибок.\n\nНу как вообще так можно было сделать?\nПилил дашборд графаны, в котором помимо привычных данных(CPU usage, memory, workers, queries etc) отображается ещё и данные напрямую из trino.\nПрям внутри графаны SQL запрос.\n",
+   {
+    "type": "pre",
+    "text": "SELECT\n  date_format(started, '%H:%i:%s') as time,\n  date_diff('second', started, last_heartbeat) as duration_seconds,\n  state,\n  query\nFROM system.runtime.queries\nWHERE (state = 'RUNNING' AND date_diff('second', started, last_heartbeat) > 10)\n  OR (state = 'FINISHED' AND date_diff('second', started, last_heartbeat) > 10)\nORDER BY duration_seconds DESC\nLIMIT 15",
+    "language": "sql"
+   },
+   "\nИ он строит таблицу с временем, длительности запросов, статусом и квери(обрезано на скрине).\nТаким образом можно отслеживать подвисшие запросы или неоптимизированные (например join 1000*1000*1000 от мастеров fatality-гениалити).\nПотом это трансформирую графаной и вывожу.\nПолучил алерт - побежал в графану - увидел детальную инфу.\n\nКак можно допускать такие ошибки?\nЧто такое 1.83 минуты?  Что такое 2.95 минут?\nКак это интерпретировать?\nСтыдоба, инженер-олень🤦‍♂️.\n\n",
+   {
+    "type": "hashtag",
+    "text": "#trino"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#grafana"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Иногда я сам горю от своей тупости детских ошибок.\n\nНу как вообще так можно было сделать?\nПилил дашборд графаны, в котором помимо привычных данных(CPU usage, memory, workers, queries etc) отображается ещё и данные напрямую из trino.\nПрям внутри графаны SQL запрос.\n"
+   },
+   {
+    "type": "pre",
+    "text": "SELECT\n  date_format(started, '%H:%i:%s') as time,\n  date_diff('second', started, last_heartbeat) as duration_seconds,\n  state,\n  query\nFROM system.runtime.queries\nWHERE (state = 'RUNNING' AND date_diff('second', started, last_heartbeat) > 10)\n  OR (state = 'FINISHED' AND date_diff('second', started, last_heartbeat) > 10)\nORDER BY duration_seconds DESC\nLIMIT 15",
+    "language": "sql"
+   },
+   {
+    "type": "plain",
+    "text": "\nИ он строит таблицу с временем, длительности запросов, статусом и квери(обрезано на скрине).\nТаким образом можно отслеживать подвисшие запросы или неоптимизированные (например join 1000*1000*1000 от мастеров fatality-гениалити).\nПотом это трансформирую графаной и вывожу.\nПолучил алерт - побежал в графану - увидел детальную инфу.\n\nКак можно допускать такие ошибки?\nЧто такое 1.83 минуты?  Что такое 2.95 минут?\nКак это интерпретировать?\nСтыдоба, инженер-олень🤦‍♂️.\n\n"
+   },
+   {
+    "type": "hashtag",
+    "text": "#trino"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#grafana"
+   }
+  ]
+ },
+ {
+  "id": 77,
+  "type": "message",
+  "date": "2025-03-03T19:22:13",
+  "date_unixtime": "1741026133",
+  "edited": "2025-03-03T19:22:16",
+  "edited_unixtime": "1741026136",
+  "photo": "photos/photo_32@03-03-2025_19-22-13.jpg",
+  "photo_file_size": 19431,
+  "width": 652,
+  "height": 313,
+  "text": "",
+  "text_entities": []
+ }
+]

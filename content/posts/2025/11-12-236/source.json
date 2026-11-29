@@ -1,0 +1,85 @@
+[
+ {
+  "id": 236,
+  "type": "message",
+  "date": "2025-11-12T20:21:44",
+  "date_unixtime": "1762975304",
+  "edited": "2025-11-12T20:27:34",
+  "edited_unixtime": "1762975654",
+  "text": [
+   "Прям день интересных событий.\n- то релиз helm 4 ",
+   {
+    "type": "link",
+    "text": "https://helm.sh/docs/overview/"
+   },
+   "\n- то nginx retirement  ",
+   {
+    "type": "link",
+    "text": "https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/"
+   },
+   "\n",
+   {
+    "type": "blockquote",
+    "text": "To prioritize the safety and security of the ecosystem, Kubernetes SIG Network and the Security Response Committee are announcing the upcoming retirement of Ingress NGINX",
+    "collapsed": false
+   },
+   "\nВсё же придётся ехать на k8s ",
+   {
+    "type": "text_link",
+    "text": "Gateway",
+    "href": "https://gateway-api.sigs.k8s.io/"
+   },
+   " API? ",
+   {
+    "type": "custom_emoji",
+    "text": "😭",
+    "document_id": "video_files/sticker (10).webm"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Прям день интересных событий.\n- то релиз helm 4 "
+   },
+   {
+    "type": "link",
+    "text": "https://helm.sh/docs/overview/"
+   },
+   {
+    "type": "plain",
+    "text": "\n- то nginx retirement  "
+   },
+   {
+    "type": "link",
+    "text": "https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "blockquote",
+    "text": "To prioritize the safety and security of the ecosystem, Kubernetes SIG Network and the Security Response Committee are announcing the upcoming retirement of Ingress NGINX",
+    "collapsed": false
+   },
+   {
+    "type": "plain",
+    "text": "\nВсё же придётся ехать на k8s "
+   },
+   {
+    "type": "text_link",
+    "text": "Gateway",
+    "href": "https://gateway-api.sigs.k8s.io/"
+   },
+   {
+    "type": "plain",
+    "text": " API? "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😭",
+    "document_id": "video_files/sticker (10).webm"
+   }
+  ]
+ }
+]

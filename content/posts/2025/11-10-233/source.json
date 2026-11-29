@@ -1,0 +1,210 @@
+[
+ {
+  "id": 233,
+  "type": "message",
+  "date": "2025-11-10T10:54:05",
+  "date_unixtime": "1762768445",
+  "edited": "2025-11-10T11:02:04",
+  "edited_unixtime": "1762768924",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#terragrunt"
+   },
+   "\n\nВолею случая и нового проекта надо было обновить террагрант.\nНу типа была версия старая, по привычке используемая везде - 0.54.15.\nА тут и терраформ новее, и синтаксис подсвечивает модуль, что ошибка, и форматтера нет, и пре-коммит поставил, чтобы форматировал при коммитах.\n",
+   {
+    "type": "pre",
+    "text": "---\nrepos:\n  - repo: https://github.com/gruntwork-io/pre-commit\n    rev: v0.1.30\n    hooks:\n      - id: terragrunt-hcl-fmt",
+    "language": ""
+   },
+   "\nА пре-коммит в свою очередь хочет минимум версию 0.77.22.\nВ общем надо было обновиться и я сделал это.\n\nИ тут, блин, началось. Мусор какой-то в аутпуте при плане и апплае.\nДаже немного попсиховал.\nСловно включен инфо/дебаг левел.\n",
+   {
+    "type": "pre",
+    "text": "09:34:36.050 STDOUT terraform:       ~ default_node_pool {\n09:34:36.050 STDOUT terraform:           ~ auto_scaling_enabled          = false -> true\n09:34:36.050 STDOUT terraform:           ~ max_count                     = 0 -> 4\n09:34:36.050 STDOUT terraform:           ~ min_count                     = 0 -> 2\n09:34:36.050 STDOUT terraform:             name                          = \"general\"\n09:34:36.050 STDOUT terraform:             tags                          = {}\n09:34:36.050 STDOUT terraform:             # (28 unchanged attributes hidden)\n09:34:36.050 STDOUT terraform:             # (1 unchanged block hidden)\n09:34:36.050 STDOUT terraform:         }",
+    "language": ""
+   },
+   "\nСперва посмотрел в ",
+   {
+    "type": "code",
+    "text": "env | grep -i terra"
+   },
+   " / ",
+   {
+    "type": "code",
+    "text": "env | grep -i tf"
+   },
+   ", но не вижу ничего критичного.\nПо диагонали залез в мануал cli - ничего не нашёл.\nПопробовал классические варианты типа \n",
+   {
+    "type": "pre",
+    "text": "TF_LOG=ERROR  TERRAGRUNT_LOG_LEVEL=error terragrunt plan",
+    "language": ""
+   },
+   "\nТоже не помогает.\n\nХерня какая, полез для скорости в AI (ох, и я попался на эту удочку снова).\nНесёт хрень всякую, я гиеной заорал с советов, там и отключить это нельзя, и давай добавим local-exec с ",
+   {
+    "type": "code",
+    "text": "export TF*"
+   },
+   " ",
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "stickers/sticker (4).webp"
+   },
+   "\n\nДелать нечего - полез в документацию, там, неожиданно для меня, произошли изменения касательно аутпута.\nНачиная с версии v0.77.0 (вроде бы) террагрант вчистую выводит то, что даёт ему терраформ или другие утилиты типа opentofu.\n",
+   {
+    "type": "link",
+    "text": "https://terragrunt.gruntwork.io/docs/reference/logging/#log-levels"
+   },
+   "\n\nЧтобы \"было как раньше\" и \"как привык\" я пока нашёл одно решение -  в ",
+   {
+    "type": "code",
+    "text": "~/.bashrc"
+   },
+   " добавить\n",
+   {
+    "type": "pre",
+    "text": "export TG_LOG_FORMAT=bare",
+    "language": "shell"
+   },
+   "\nНу либо использовать флаг (мне так очевидно неудобно).\n",
+   {
+    "type": "pre",
+    "text": "terragrunt --log-format bare plan",
+    "language": ""
+   },
+   "\nТолько так он выводит \"как раньше\", без лишнего мусора.\n",
+   {
+    "type": "pre",
+    "text": "      ~ default_node_pool {\n          ~ auto_scaling_enabled          = false -> true\n          ~ max_count                     = 0 -> 4\n          ~ min_count                     = 0 -> 2\n            name                          = \"general\"\n            tags                          = {}\n            # (28 unchanged attributes hidden)\n            # (1 unchanged block hidden)\n        }",
+    "language": ""
+   },
+   "\nПредполагаю, что новые изменения удобнее всему комьюнити, кроме меня, ну либо для тех, у кого десятки, сотни модулей и при ",
+   {
+    "type": "code",
+    "text": "terragrunt run-all"
+   },
+   " становится очень сложно понять, какое именно сообщение относится к какому именно модулю или к какому инструменту (Terragrunt или Terraform). \n\nШтош, ещё одна переменная в конфигах."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#terragrunt"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nВолею случая и нового проекта надо было обновить террагрант.\nНу типа была версия старая, по привычке используемая везде - 0.54.15.\nА тут и терраформ новее, и синтаксис подсвечивает модуль, что ошибка, и форматтера нет, и пре-коммит поставил, чтобы форматировал при коммитах.\n"
+   },
+   {
+    "type": "pre",
+    "text": "---\nrepos:\n  - repo: https://github.com/gruntwork-io/pre-commit\n    rev: v0.1.30\n    hooks:\n      - id: terragrunt-hcl-fmt",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nА пре-коммит в свою очередь хочет минимум версию 0.77.22.\nВ общем надо было обновиться и я сделал это.\n\nИ тут, блин, началось. Мусор какой-то в аутпуте при плане и апплае.\nДаже немного попсиховал.\nСловно включен инфо/дебаг левел.\n"
+   },
+   {
+    "type": "pre",
+    "text": "09:34:36.050 STDOUT terraform:       ~ default_node_pool {\n09:34:36.050 STDOUT terraform:           ~ auto_scaling_enabled          = false -> true\n09:34:36.050 STDOUT terraform:           ~ max_count                     = 0 -> 4\n09:34:36.050 STDOUT terraform:           ~ min_count                     = 0 -> 2\n09:34:36.050 STDOUT terraform:             name                          = \"general\"\n09:34:36.050 STDOUT terraform:             tags                          = {}\n09:34:36.050 STDOUT terraform:             # (28 unchanged attributes hidden)\n09:34:36.050 STDOUT terraform:             # (1 unchanged block hidden)\n09:34:36.050 STDOUT terraform:         }",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nСперва посмотрел в "
+   },
+   {
+    "type": "code",
+    "text": "env | grep -i terra"
+   },
+   {
+    "type": "plain",
+    "text": " / "
+   },
+   {
+    "type": "code",
+    "text": "env | grep -i tf"
+   },
+   {
+    "type": "plain",
+    "text": ", но не вижу ничего критичного.\nПо диагонали залез в мануал cli - ничего не нашёл.\nПопробовал классические варианты типа \n"
+   },
+   {
+    "type": "pre",
+    "text": "TF_LOG=ERROR  TERRAGRUNT_LOG_LEVEL=error terragrunt plan",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nТоже не помогает.\n\nХерня какая, полез для скорости в AI (ох, и я попался на эту удочку снова).\nНесёт хрень всякую, я гиеной заорал с советов, там и отключить это нельзя, и давай добавим local-exec с "
+   },
+   {
+    "type": "code",
+    "text": "export TF*"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "stickers/sticker (4).webp"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nДелать нечего - полез в документацию, там, неожиданно для меня, произошли изменения касательно аутпута.\nНачиная с версии v0.77.0 (вроде бы) террагрант вчистую выводит то, что даёт ему терраформ или другие утилиты типа opentofu.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://terragrunt.gruntwork.io/docs/reference/logging/#log-levels"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЧтобы \"было как раньше\" и \"как привык\" я пока нашёл одно решение -  в "
+   },
+   {
+    "type": "code",
+    "text": "~/.bashrc"
+   },
+   {
+    "type": "plain",
+    "text": " добавить\n"
+   },
+   {
+    "type": "pre",
+    "text": "export TG_LOG_FORMAT=bare",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nНу либо использовать флаг (мне так очевидно неудобно).\n"
+   },
+   {
+    "type": "pre",
+    "text": "terragrunt --log-format bare plan",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nТолько так он выводит \"как раньше\", без лишнего мусора.\n"
+   },
+   {
+    "type": "pre",
+    "text": "      ~ default_node_pool {\n          ~ auto_scaling_enabled          = false -> true\n          ~ max_count                     = 0 -> 4\n          ~ min_count                     = 0 -> 2\n            name                          = \"general\"\n            tags                          = {}\n            # (28 unchanged attributes hidden)\n            # (1 unchanged block hidden)\n        }",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nПредполагаю, что новые изменения удобнее всему комьюнити, кроме меня, ну либо для тех, у кого десятки, сотни модулей и при "
+   },
+   {
+    "type": "code",
+    "text": "terragrunt run-all"
+   },
+   {
+    "type": "plain",
+    "text": " становится очень сложно понять, какое именно сообщение относится к какому именно модулю или к какому инструменту (Terragrunt или Terraform). \n\nШтош, ещё одна переменная в конфигах."
+   }
+  ]
+ }
+]

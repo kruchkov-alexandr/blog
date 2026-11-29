@@ -1,0 +1,665 @@
+[
+ {
+  "id": 287,
+  "type": "message",
+  "date": "2026-02-02T16:03:29",
+  "date_unixtime": "1770044609",
+  "edited": "2026-02-02T16:04:38",
+  "edited_unixtime": "1770044678",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#golang"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   "\n\nСнова про операторы.\n\nУ ресурса ",
+   {
+    "type": "code",
+    "text": "Secret"
+   },
+   " в Kubernetes есть два поля для данных:\n- ",
+   {
+    "type": "code",
+    "text": "Data map[string][]byte"
+   },
+   " - бинарные данные, в YAML выглядят как base64\n- ",
+   {
+    "type": "code",
+    "text": "StringData map[string]string"
+   },
+   " - строковые данные, plain text в YAML\n\nКак это работает на самом деле:\n",
+   {
+    "type": "code",
+    "text": "StringData"
+   },
+   " - write-only поле для удобства. \nКогда ты создаёшь или обновляешь секрет, API-сервер мержит ",
+   {
+    "type": "code",
+    "text": "StringData"
+   },
+   " в ",
+   {
+    "type": "code",
+    "text": "Data"
+   },
+   " (ключи из ",
+   {
+    "type": "code",
+    "text": "StringData"
+   },
+   " перезаписывают ",
+   {
+    "type": "code",
+    "text": "Data"
+   },
+   " при совпадении). \nВ etcd хранилке и в ответе API сохраняется только ",
+   {
+    "type": "code",
+    "text": "Data"
+   },
+   ". \nПри чтении секрета из кластера поле ",
+   {
+    "type": "code",
+    "text": "StringData"
+   },
+   " всегда пустое - его там просто нет.\n",
+   {
+    "type": "blockquote",
+    "text": "Поэтому StringData - для людей и YAML-манифестов, а Data - для кода операторов.",
+    "collapsed": false
+   },
+   "\n\nА теперь типичнейшая ошибка, на которую я снова попался. ",
+   {
+    "type": "custom_emoji",
+    "text": "😭",
+    "document_id": "video_files/sticker (10).webm"
+   },
+   "\n\nКод оператора с ошибкой:\n",
+   {
+    "type": "pre",
+    "text": "func BuildCredentialsSecret(instance *v1alpha1.MyApp) *corev1.Secret {\n    return &corev1.Secret{\n        ObjectMeta: metav1.ObjectMeta{\n            Name:      instance.Name + \"-credentials\",\n            Namespace: instance.Namespace,\n        },\n        Type: corev1.SecretTypeOpaque,\n        StringData: map[string]string{\n            \"API_HOST\":  instance.Spec.Config.API.Host,\n            \"API_TOKEN\": instance.Spec.Config.API.Token,\n        },\n    }\n}",
+    "language": "go"
+   },
+   "\nВ реконсайлере проверка \"",
+   {
+    "type": "bold",
+    "text": "изменился ли секрет"
+   },
+   "?\":\n",
+   {
+    "type": "pre",
+    "text": "func secretDataEqual(a, b map[string][]byte) bool {\n    if len(a) != len(b) {\n        return false\n    }\n    for k, v := range a {\n        if !bytes.Equal(v, b[k]) {\n            return false\n        }\n    }\n    return true\n}\n\n// в reconcile:\nif !secretDataEqual(found.Data, secret.Data) {\n    // обновляем секрет\n    found.Data = secret.Data  // ВОТ ТУТ ПРОБЛЕМА\n    return r.Update(ctx, found)\n}",
+    "language": "go"
+   },
+   "\nВидите проблему?\n\nПри создании desired-секрета мы используем ",
+   {
+    "type": "code",
+    "text": "StringData"
+   },
+   ". \n",
+   {
+    "type": "underline",
+    "text": "Но в Go-структуре этого объекта поле "
+   },
+   {
+    "type": "code",
+    "text": "Data"
+   },
+   {
+    "type": "underline",
+    "text": " равно nil, потому что мы его не заполняли!"
+   },
+   "!!\n\n",
+   {
+    "type": "underline",
+    "text": "Что происходит:"
+   },
+   "\n- оператор создаёт секрет с ",
+   {
+    "type": "code",
+    "text": "StringData"
+   },
+   " > API сервер конвертирует в ",
+   {
+    "type": "code",
+    "text": "Data"
+   },
+   ", в кластере всё ок\n- при следующем reconcile оператор читает секрет - там ",
+   {
+    "type": "code",
+    "text": "Data"
+   },
+   " заполнен\n- оператор строит desired-секрет - там ",
+   {
+    "type": "code",
+    "text": "Data = nil"
+   },
+   ", ",
+   {
+    "type": "code",
+    "text": "StringData"
+   },
+   " заполнен\n- сравнение видит разницу: \n",
+   {
+    "type": "pre",
+    "text": "len(found.Data) != 0, а len(secret.Data) == 0 ",
+    "language": ""
+   },
+   "\n(потому что nil)\n- оператор решает обновить секрет и делает \n",
+   {
+    "type": "pre",
+    "text": "found.Data = secret.Data",
+    "language": ""
+   },
+   "\n",
+   {
+    "type": "underline",
+    "text": "записывая nil в поле данных!"
+   },
+   "\n- теперь в кластере секрет с \n",
+   {
+    "type": "pre",
+    "text": "data: {}",
+    "language": ""
+   },
+   "\n(0 ключей)\n- в следующем reconcile сравнение \n",
+   {
+    "type": "pre",
+    "text": "secretDataEqual(found.Data, nil)",
+    "language": ""
+   },
+   "\nоба пустые? Да! \n",
+   {
+    "type": "pre",
+    "text": "(len(nil) == 0, len(map{}) == 0)",
+    "language": ""
+   },
+   "\n- оператор думает: \"секрет актуален\", и никогда не восстанавливает данные ",
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   "\n\nРезультат: секрет живёт, ",
+   {
+    "type": "code",
+    "text": "ownerReference"
+   },
+   " на месте, лейблы есть, а данных - ноль. \nПоды падают с:\n",
+   {
+    "type": "pre",
+    "text": "MountVolume.SetUp failed for volume \"credentials\": \nreferences non-existent secret key: API_TOKEN",
+    "language": ""
+   },
+   "\nФикс очевиден: использовать ",
+   {
+    "type": "code",
+    "text": "Data"
+   },
+   " в коде оператора:\n",
+   {
+    "type": "pre",
+    "text": "func BuildCredentialsSecret(instance *v1alpha1.MyApp) *corev1.Secret {\n    return &corev1.Secret{\n        ObjectMeta: metav1.ObjectMeta{\n            Name:      instance.Name + \"-credentials\",\n            Namespace: instance.Namespace,\n        },\n        Type: corev1.SecretTypeOpaque,\n        Data: map[string][]byte{\n            \"API_HOST\":  []byte(instance.Spec.Config.API.Host),\n            \"API_TOKEN\": []byte(instance.Spec.Config.API.Token),\n        },\n    }\n}",
+    "language": "go"
+   },
+   "\n\nТеперь ",
+   {
+    "type": "code",
+    "text": "secret.Data"
+   },
+   " заполнен, сравнение работает корректно, и ты случайно не затираешь данные nil-ом.\n🎉🎉🎉\n\n",
+   {
+    "type": "underline",
+    "text": "Мораль:"
+   },
+   "\n- ",
+   {
+    "type": "code",
+    "text": "stringData"
+   },
+   " - для YAML и kubectl, где удобно писать plain text\n- ",
+   {
+    "type": "code",
+    "text": "data"
+   },
+   " - для кода операторов на Go\n- в client-go структуре ",
+   {
+    "type": "code",
+    "text": "StringData"
+   },
+   " и ",
+   {
+    "type": "code",
+    "text": "Data"
+   },
+   " - ",
+   {
+    "type": "underline",
+    "text": "разные"
+   },
+   " поля; API сервер не синхронизирует их при чтении\n- если используешь ",
+   {
+    "type": "code",
+    "text": "StringData"
+   },
+   " в коде, помни: ",
+   {
+    "type": "code",
+    "text": "secret.Data == nil"
+   },
+   " в этой структуре\n- сравнивай и применяй то, что реально используешь\n\nПотерял на этом баге часа два, пока не дошло. Сука.\nСекрет создавался, лейблы были, ",
+   {
+    "type": "code",
+    "text": "ownerReference"
+   },
+   " был, а данных - ноль. \n\nКлассика - симптомы в одном месте (падающие поды), причина в другом (nil вместо мапы в билдере)."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#golang"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nСнова про операторы.\n\nУ ресурса "
+   },
+   {
+    "type": "code",
+    "text": "Secret"
+   },
+   {
+    "type": "plain",
+    "text": " в Kubernetes есть два поля для данных:\n- "
+   },
+   {
+    "type": "code",
+    "text": "Data map[string][]byte"
+   },
+   {
+    "type": "plain",
+    "text": " - бинарные данные, в YAML выглядят как base64\n- "
+   },
+   {
+    "type": "code",
+    "text": "StringData map[string]string"
+   },
+   {
+    "type": "plain",
+    "text": " - строковые данные, plain text в YAML\n\nКак это работает на самом деле:\n"
+   },
+   {
+    "type": "code",
+    "text": "StringData"
+   },
+   {
+    "type": "plain",
+    "text": " - write-only поле для удобства. \nКогда ты создаёшь или обновляешь секрет, API-сервер мержит "
+   },
+   {
+    "type": "code",
+    "text": "StringData"
+   },
+   {
+    "type": "plain",
+    "text": " в "
+   },
+   {
+    "type": "code",
+    "text": "Data"
+   },
+   {
+    "type": "plain",
+    "text": " (ключи из "
+   },
+   {
+    "type": "code",
+    "text": "StringData"
+   },
+   {
+    "type": "plain",
+    "text": " перезаписывают "
+   },
+   {
+    "type": "code",
+    "text": "Data"
+   },
+   {
+    "type": "plain",
+    "text": " при совпадении). \nВ etcd хранилке и в ответе API сохраняется только "
+   },
+   {
+    "type": "code",
+    "text": "Data"
+   },
+   {
+    "type": "plain",
+    "text": ". \nПри чтении секрета из кластера поле "
+   },
+   {
+    "type": "code",
+    "text": "StringData"
+   },
+   {
+    "type": "plain",
+    "text": " всегда пустое - его там просто нет.\n"
+   },
+   {
+    "type": "blockquote",
+    "text": "Поэтому StringData - для людей и YAML-манифестов, а Data - для кода операторов.",
+    "collapsed": false
+   },
+   {
+    "type": "plain",
+    "text": "\n\nА теперь типичнейшая ошибка, на которую я снова попался. "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😭",
+    "document_id": "video_files/sticker (10).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nКод оператора с ошибкой:\n"
+   },
+   {
+    "type": "pre",
+    "text": "func BuildCredentialsSecret(instance *v1alpha1.MyApp) *corev1.Secret {\n    return &corev1.Secret{\n        ObjectMeta: metav1.ObjectMeta{\n            Name:      instance.Name + \"-credentials\",\n            Namespace: instance.Namespace,\n        },\n        Type: corev1.SecretTypeOpaque,\n        StringData: map[string]string{\n            \"API_HOST\":  instance.Spec.Config.API.Host,\n            \"API_TOKEN\": instance.Spec.Config.API.Token,\n        },\n    }\n}",
+    "language": "go"
+   },
+   {
+    "type": "plain",
+    "text": "\nВ реконсайлере проверка \""
+   },
+   {
+    "type": "bold",
+    "text": "изменился ли секрет"
+   },
+   {
+    "type": "plain",
+    "text": "?\":\n"
+   },
+   {
+    "type": "pre",
+    "text": "func secretDataEqual(a, b map[string][]byte) bool {\n    if len(a) != len(b) {\n        return false\n    }\n    for k, v := range a {\n        if !bytes.Equal(v, b[k]) {\n            return false\n        }\n    }\n    return true\n}\n\n// в reconcile:\nif !secretDataEqual(found.Data, secret.Data) {\n    // обновляем секрет\n    found.Data = secret.Data  // ВОТ ТУТ ПРОБЛЕМА\n    return r.Update(ctx, found)\n}",
+    "language": "go"
+   },
+   {
+    "type": "plain",
+    "text": "\nВидите проблему?\n\nПри создании desired-секрета мы используем "
+   },
+   {
+    "type": "code",
+    "text": "StringData"
+   },
+   {
+    "type": "plain",
+    "text": ". \n"
+   },
+   {
+    "type": "underline",
+    "text": "Но в Go-структуре этого объекта поле "
+   },
+   {
+    "type": "code",
+    "text": "Data"
+   },
+   {
+    "type": "underline",
+    "text": " равно nil, потому что мы его не заполняли!"
+   },
+   {
+    "type": "plain",
+    "text": "!!\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Что происходит:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- оператор создаёт секрет с "
+   },
+   {
+    "type": "code",
+    "text": "StringData"
+   },
+   {
+    "type": "plain",
+    "text": " > API сервер конвертирует в "
+   },
+   {
+    "type": "code",
+    "text": "Data"
+   },
+   {
+    "type": "plain",
+    "text": ", в кластере всё ок\n- при следующем reconcile оператор читает секрет - там "
+   },
+   {
+    "type": "code",
+    "text": "Data"
+   },
+   {
+    "type": "plain",
+    "text": " заполнен\n- оператор строит desired-секрет - там "
+   },
+   {
+    "type": "code",
+    "text": "Data = nil"
+   },
+   {
+    "type": "plain",
+    "text": ", "
+   },
+   {
+    "type": "code",
+    "text": "StringData"
+   },
+   {
+    "type": "plain",
+    "text": " заполнен\n- сравнение видит разницу: \n"
+   },
+   {
+    "type": "pre",
+    "text": "len(found.Data) != 0, а len(secret.Data) == 0 ",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n(потому что nil)\n- оператор решает обновить секрет и делает \n"
+   },
+   {
+    "type": "pre",
+    "text": "found.Data = secret.Data",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "underline",
+    "text": "записывая nil в поле данных!"
+   },
+   {
+    "type": "plain",
+    "text": "\n- теперь в кластере секрет с \n"
+   },
+   {
+    "type": "pre",
+    "text": "data: {}",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n(0 ключей)\n- в следующем reconcile сравнение \n"
+   },
+   {
+    "type": "pre",
+    "text": "secretDataEqual(found.Data, nil)",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nоба пустые? Да! \n"
+   },
+   {
+    "type": "pre",
+    "text": "(len(nil) == 0, len(map{}) == 0)",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n- оператор думает: \"секрет актуален\", и никогда не восстанавливает данные "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nРезультат: секрет живёт, "
+   },
+   {
+    "type": "code",
+    "text": "ownerReference"
+   },
+   {
+    "type": "plain",
+    "text": " на месте, лейблы есть, а данных - ноль. \nПоды падают с:\n"
+   },
+   {
+    "type": "pre",
+    "text": "MountVolume.SetUp failed for volume \"credentials\": \nreferences non-existent secret key: API_TOKEN",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nФикс очевиден: использовать "
+   },
+   {
+    "type": "code",
+    "text": "Data"
+   },
+   {
+    "type": "plain",
+    "text": " в коде оператора:\n"
+   },
+   {
+    "type": "pre",
+    "text": "func BuildCredentialsSecret(instance *v1alpha1.MyApp) *corev1.Secret {\n    return &corev1.Secret{\n        ObjectMeta: metav1.ObjectMeta{\n            Name:      instance.Name + \"-credentials\",\n            Namespace: instance.Namespace,\n        },\n        Type: corev1.SecretTypeOpaque,\n        Data: map[string][]byte{\n            \"API_HOST\":  []byte(instance.Spec.Config.API.Host),\n            \"API_TOKEN\": []byte(instance.Spec.Config.API.Token),\n        },\n    }\n}",
+    "language": "go"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nТеперь "
+   },
+   {
+    "type": "code",
+    "text": "secret.Data"
+   },
+   {
+    "type": "plain",
+    "text": " заполнен, сравнение работает корректно, и ты случайно не затираешь данные nil-ом.\n🎉🎉🎉\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Мораль:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "code",
+    "text": "stringData"
+   },
+   {
+    "type": "plain",
+    "text": " - для YAML и kubectl, где удобно писать plain text\n- "
+   },
+   {
+    "type": "code",
+    "text": "data"
+   },
+   {
+    "type": "plain",
+    "text": " - для кода операторов на Go\n- в client-go структуре "
+   },
+   {
+    "type": "code",
+    "text": "StringData"
+   },
+   {
+    "type": "plain",
+    "text": " и "
+   },
+   {
+    "type": "code",
+    "text": "Data"
+   },
+   {
+    "type": "plain",
+    "text": " - "
+   },
+   {
+    "type": "underline",
+    "text": "разные"
+   },
+   {
+    "type": "plain",
+    "text": " поля; API сервер не синхронизирует их при чтении\n- если используешь "
+   },
+   {
+    "type": "code",
+    "text": "StringData"
+   },
+   {
+    "type": "plain",
+    "text": " в коде, помни: "
+   },
+   {
+    "type": "code",
+    "text": "secret.Data == nil"
+   },
+   {
+    "type": "plain",
+    "text": " в этой структуре\n- сравнивай и применяй то, что реально используешь\n\nПотерял на этом баге часа два, пока не дошло. Сука.\nСекрет создавался, лейблы были, "
+   },
+   {
+    "type": "code",
+    "text": "ownerReference"
+   },
+   {
+    "type": "plain",
+    "text": " был, а данных - ноль. \n\nКлассика - симптомы в одном месте (падающие поды), причина в другом (nil вместо мапы в билдере)."
+   }
+  ]
+ }
+]

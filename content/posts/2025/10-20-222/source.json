@@ -1,0 +1,44 @@
+[
+ {
+  "id": 222,
+  "type": "message",
+  "date": "2025-10-20T11:18:56",
+  "date_unixtime": "1760951936",
+  "edited": "2025-10-20T11:22:21",
+  "edited_unixtime": "1760952141",
+  "photo": "photos/photo_98@20-10-2025_11-18-56.jpg",
+  "photo_file_size": 137440,
+  "width": 1280,
+  "height": 972,
+  "text": [
+   "17 октября 2025 года человек уходит из AWS.\n",
+   {
+    "type": "link",
+    "text": "https://nekrolm.github.io/blog.html"
+   },
+   "\n\n20 октября 2025 года сразу же крупнейший инцидент.\n",
+   {
+    "type": "link",
+    "text": "https://health.aws.amazon.com/health/status"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "17 октября 2025 года человек уходит из AWS.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://nekrolm.github.io/blog.html"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n20 октября 2025 года сразу же крупнейший инцидент.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://health.aws.amazon.com/health/status"
+   }
+  ]
+ }
+]

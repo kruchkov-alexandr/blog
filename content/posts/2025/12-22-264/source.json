@@ -1,0 +1,247 @@
+[
+ {
+  "id": 264,
+  "type": "message",
+  "date": "2025-12-22T17:35:33",
+  "date_unixtime": "1766421333",
+  "edited": "2025-12-22T17:43:27",
+  "edited_unixtime": "1766421807",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#aurora"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#rds"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " \n\n",
+   {
+    "type": "blockquote",
+    "text": "Не уверен, что материал будет простым, но публикую как есть, как всё знал на момент этой стори.",
+    "collapsed": false
+   },
+   "\n\nКо мне снова обратились с привычной проблемой: AWS, есть Aurora MySQL 3.*, большая нагрузка по кверям, увеличили инстанс, добавили CPU и памяти, даже меняли IOPS - но тормоза не ушли.\nОсобенно заметно на пиковых нагрузках, когда в систему летят десятки тысяч инсертов в секунду.\n\nЗнакомая история, которая всегда начинается с \"мы уже всё перепробовали\" и заканчивается у моего терминала.\nТаска говно - впарить лоху (мне).\nНе, ну ладно, зарплата сама себя не отработает, поехали разбираться.\n\nДелаю привычное ",
+   {
+    "type": "code",
+    "text": "SHOW PROCESSLIST"
+   },
+   " - вижу волну wait/io/redo_log_flush.\nКоммиты висят по 50-100 мс, хотя дисковая подсистема вроде бы не жалуется.\nПервое, что приходит в голову: а чо там, а чо, давайте смотреть на sync_binlog.\n",
+   {
+    "type": "pre",
+    "text": "SHOW VARIABLES LIKE 'log_bin';\n+---------------+-------+\n| Variable_name | Value |\n+---------------+-------+\n| log_bin       | ON    |\n+---------------+-------+\n\nSHOW VARIABLES LIKE 'sync_binlog';\n+---------------+-------+\n| Variable_name | Value |\n+---------------+-------+\n| sync_binlog   | 1     |\n+---------------+-------+",
+    "language": ""
+   },
+   "\nСука.\n\nБинлог ",
+   {
+    "type": "underline",
+    "text": "включен"
+   },
+   ". ",
+   {
+    "type": "underline",
+    "text": "Синхронный"
+   },
+   ".\nКаждый коммит ждёт фсинка на диск.\nНа Aurora MySQL 3.x, где кто-то раньше включил Enhanced Binlog (по дефолту он выключен, но у нас был исторически включён).\n\nВспоминаю, что на этом проекте был Дебезиум. Вроде бы.\nЛадно, зацепка, иду в поиск.\nПоднимаю историю по слаку, страницам RFC/PoC в Confluence.\n\nГода три назад у нас был активный конвейер CDC на Debezium - реплицировали данные в Snowflake для аналитики.\nПотом проект закрылся, команда разошлась, а инфраструктура осталась.\nКто-то выключил Debezium, кто-то отключил коннекторы, но binlog почему-то остался включённым.\n",
+   {
+    "type": "italic",
+    "text": "\"На всякий случай\", \"вдруг понадобится\", \"не трогай, оно работает\"."
+   },
+   "\nНу или девопс забыл ",
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   " (а девопс там был я, ",
+   {
+    "type": "italic",
+    "text": "фить-ха!"
+   },
+   " )\n\nТолько вот работает оно медленно. ",
+   {
+    "type": "underline",
+    "text": "Каждый INSERT ... VALUES (...), (...), (...) из условных 5000 строк теперь не просто пишет в таблицу, а ещё и в binlog, синхронно, с фсинком."
+   },
+   "\nНа пике нагрузки это добавляет 20-30 мс к каждому батчу.\nА когда таких батчей 100 в секунду - получаем как раз наш bottleneck.\n\nПеред тем как вырубать, нужно убедиться, что никто не читает этот binlog.\nВдруг там не только дебезум был.\nСперва в консоли нечто типа:\n",
+   {
+    "type": "pre",
+    "text": "aws dms describe-replication-tasks --region us-east-1 --query \"ReplicationTasks[?Status!='stopped'].ReplicationTaskIdentifier\"\n\naws iam list-roles --region us-east-1 --query \"Roles[?contains(RoleName, 'DMS')].RoleName\"\n\naws rds describe-db-parameters --db-parameter-group-name aurora-mysql3-params --query \"Parameters[?ParameterName=='binlog_format'].ParameterValue\"",
+    "language": "shell"
+   },
+   "\n\nЗатем аудит самой MySQL:\n",
+   {
+    "type": "pre",
+    "text": "SHOW BINARY LOGS;\n+---------------+-----------+-----------+\n| Log_name      | File_size | Encrypted |\n+---------------+-----------+-----------+\n| binlog.000123 | 1073741824 | No        |\n| binlog.000124 | 1073741824 | No        |\n| binlog.000125 |  536870912 | No        |\n+---------------+-----------+-----------+",
+    "language": "sql"
+   },
+   "\nЛоги растут, но кто их читает?\nБегу проверять:\n",
+   {
+    "type": "pre",
+    "text": "SHOW REPLICAS;\nEmpty set (0.00 sec)\n\nSELECT * FROM mysql.ro_replica_status;\nEmpty set (0.00 sec)",
+    "language": "sql"
+   },
+   "\nНикаких реплик.\n\nПроверяю в AWS Console - DMS tasks нет.\nПроверяю во всех Kubernetes - нет подов с Debezium, нет коннекторов.\nПроверяем в IAM - нет ролей для DMS.\nПроверяем в CloudWatch - нет метрик от коннекторов.\n\nТеперь самое главное: спрашиваем бизнес. 😁\nСобираем три команды: дата-инженеров, аналитиков, девопсов.\nВопрос простой: \"Кто-нибудь реплицирует данные из Aurora куда-то ещё?\"\n\nОтветы:\n",
+   {
+    "type": "italic",
+    "text": "- \"Нет, мы теперь всё через Kinesis делаем\"\n- \"Нет, мы используем S3 snapshots\"\n- \"Нет, у нас только internal реплики на Aurora\""
+   },
+   "\nСука.\n\nОк, Убедился, что binlog никому не нужен.\nТеперь можно всё кильнуть."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#aurora"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#rds"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " \n\n"
+   },
+   {
+    "type": "blockquote",
+    "text": "Не уверен, что материал будет простым, но публикую как есть, как всё знал на момент этой стори.",
+    "collapsed": false
+   },
+   {
+    "type": "plain",
+    "text": "\n\nКо мне снова обратились с привычной проблемой: AWS, есть Aurora MySQL 3.*, большая нагрузка по кверям, увеличили инстанс, добавили CPU и памяти, даже меняли IOPS - но тормоза не ушли.\nОсобенно заметно на пиковых нагрузках, когда в систему летят десятки тысяч инсертов в секунду.\n\nЗнакомая история, которая всегда начинается с \"мы уже всё перепробовали\" и заканчивается у моего терминала.\nТаска говно - впарить лоху (мне).\nНе, ну ладно, зарплата сама себя не отработает, поехали разбираться.\n\nДелаю привычное "
+   },
+   {
+    "type": "code",
+    "text": "SHOW PROCESSLIST"
+   },
+   {
+    "type": "plain",
+    "text": " - вижу волну wait/io/redo_log_flush.\nКоммиты висят по 50-100 мс, хотя дисковая подсистема вроде бы не жалуется.\nПервое, что приходит в голову: а чо там, а чо, давайте смотреть на sync_binlog.\n"
+   },
+   {
+    "type": "pre",
+    "text": "SHOW VARIABLES LIKE 'log_bin';\n+---------------+-------+\n| Variable_name | Value |\n+---------------+-------+\n| log_bin       | ON    |\n+---------------+-------+\n\nSHOW VARIABLES LIKE 'sync_binlog';\n+---------------+-------+\n| Variable_name | Value |\n+---------------+-------+\n| sync_binlog   | 1     |\n+---------------+-------+",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nСука.\n\nБинлог "
+   },
+   {
+    "type": "underline",
+    "text": "включен"
+   },
+   {
+    "type": "plain",
+    "text": ". "
+   },
+   {
+    "type": "underline",
+    "text": "Синхронный"
+   },
+   {
+    "type": "plain",
+    "text": ".\nКаждый коммит ждёт фсинка на диск.\nНа Aurora MySQL 3.x, где кто-то раньше включил Enhanced Binlog (по дефолту он выключен, но у нас был исторически включён).\n\nВспоминаю, что на этом проекте был Дебезиум. Вроде бы.\nЛадно, зацепка, иду в поиск.\nПоднимаю историю по слаку, страницам RFC/PoC в Confluence.\n\nГода три назад у нас был активный конвейер CDC на Debezium - реплицировали данные в Snowflake для аналитики.\nПотом проект закрылся, команда разошлась, а инфраструктура осталась.\nКто-то выключил Debezium, кто-то отключил коннекторы, но binlog почему-то остался включённым.\n"
+   },
+   {
+    "type": "italic",
+    "text": "\"На всякий случай\", \"вдруг понадобится\", \"не трогай, оно работает\"."
+   },
+   {
+    "type": "plain",
+    "text": "\nНу или девопс забыл "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   {
+    "type": "plain",
+    "text": " (а девопс там был я, "
+   },
+   {
+    "type": "italic",
+    "text": "фить-ха!"
+   },
+   {
+    "type": "plain",
+    "text": " )\n\nТолько вот работает оно медленно. "
+   },
+   {
+    "type": "underline",
+    "text": "Каждый INSERT ... VALUES (...), (...), (...) из условных 5000 строк теперь не просто пишет в таблицу, а ещё и в binlog, синхронно, с фсинком."
+   },
+   {
+    "type": "plain",
+    "text": "\nНа пике нагрузки это добавляет 20-30 мс к каждому батчу.\nА когда таких батчей 100 в секунду - получаем как раз наш bottleneck.\n\nПеред тем как вырубать, нужно убедиться, что никто не читает этот binlog.\nВдруг там не только дебезум был.\nСперва в консоли нечто типа:\n"
+   },
+   {
+    "type": "pre",
+    "text": "aws dms describe-replication-tasks --region us-east-1 --query \"ReplicationTasks[?Status!='stopped'].ReplicationTaskIdentifier\"\n\naws iam list-roles --region us-east-1 --query \"Roles[?contains(RoleName, 'DMS')].RoleName\"\n\naws rds describe-db-parameters --db-parameter-group-name aurora-mysql3-params --query \"Parameters[?ParameterName=='binlog_format'].ParameterValue\"",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЗатем аудит самой MySQL:\n"
+   },
+   {
+    "type": "pre",
+    "text": "SHOW BINARY LOGS;\n+---------------+-----------+-----------+\n| Log_name      | File_size | Encrypted |\n+---------------+-----------+-----------+\n| binlog.000123 | 1073741824 | No        |\n| binlog.000124 | 1073741824 | No        |\n| binlog.000125 |  536870912 | No        |\n+---------------+-----------+-----------+",
+    "language": "sql"
+   },
+   {
+    "type": "plain",
+    "text": "\nЛоги растут, но кто их читает?\nБегу проверять:\n"
+   },
+   {
+    "type": "pre",
+    "text": "SHOW REPLICAS;\nEmpty set (0.00 sec)\n\nSELECT * FROM mysql.ro_replica_status;\nEmpty set (0.00 sec)",
+    "language": "sql"
+   },
+   {
+    "type": "plain",
+    "text": "\nНикаких реплик.\n\nПроверяю в AWS Console - DMS tasks нет.\nПроверяю во всех Kubernetes - нет подов с Debezium, нет коннекторов.\nПроверяем в IAM - нет ролей для DMS.\nПроверяем в CloudWatch - нет метрик от коннекторов.\n\nТеперь самое главное: спрашиваем бизнес. 😁\nСобираем три команды: дата-инженеров, аналитиков, девопсов.\nВопрос простой: \"Кто-нибудь реплицирует данные из Aurora куда-то ещё?\"\n\nОтветы:\n"
+   },
+   {
+    "type": "italic",
+    "text": "- \"Нет, мы теперь всё через Kinesis делаем\"\n- \"Нет, мы используем S3 snapshots\"\n- \"Нет, у нас только internal реплики на Aurora\""
+   },
+   {
+    "type": "plain",
+    "text": "\nСука.\n\nОк, Убедился, что binlog никому не нужен.\nТеперь можно всё кильнуть."
+   }
+  ]
+ }
+]

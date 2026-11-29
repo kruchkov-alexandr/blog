@@ -1,0 +1,124 @@
+[
+ {
+  "id": 387,
+  "type": "message",
+  "date": "2026-09-25T09:25:01",
+  "date_unixtime": "1790321101",
+  "edited": "2026-09-25T09:30:51",
+  "edited_unixtime": "1790321451",
+  "photo": "photos/photo_166@25-09-2026_09-25-01.jpg",
+  "photo_file_size": 73137,
+  "width": 1280,
+  "height": 640,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " \n\n- ",
+   {
+    "type": "link",
+    "text": "https://laravel-news.com/laravel-health-kubernetes-prometheus"
+   },
+   "\n\nЖаль, что такого пакета не было, когда я работал с ",
+   {
+    "type": "code",
+    "text": "Laravel"
+   },
+   ".\n\nРаньше приходилось городить костыли: самописные эндпоинты, несколько разрозненных пакетов, ручная настройка liveness/readiness-проб и прометиус-метрик.\n\nБыл ",
+   {
+    "type": "code",
+    "text": "spatie/laravel-health"
+   },
+   " с хорошим набором проверок, но отдельных эндпоинтов под кубер и прометиус из коробки в нём (раньше) не было.\n\nТеперь есть новый пакет (по ссылке от cboxdk):\n- много проверок: БД, кэш, очереди, редис, storage, диск, расписание (через heartbeat шедулера), окружение, CPU и память\n- отдельные эндпоинты под кубер: ",
+   {
+    "type": "bot_command",
+    "text": "/health"
+   },
+   " (liveness), /health/ready (readiness), /health/startup (startup)\n- встроенные прометиус-метрики на /health/metrics: статус и длительность каждой проверки плюс системные метрики\n- container-aware метрики из cgroups v1/v2: лимиты и потребление памяти, CPU quota, CPU throttling и OOM kills\n\nПакет совсем молодой, звёзд ",
+   {
+    "type": "strikethrough",
+    "text": "с неба не хватает"
+   },
+   " на гитхабе пока мало, так что в прод я бы тащил его после внимательного взгляда на код. И сначала стоит проверить, что именно попадает в liveness: если туда входит проверка БД, то при падении базы кублет начнёт перезапускать все поды разом",
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "document_id": "video_files/sticker (5).webm"
+   },
+   ". \nОднако авторы, если не ошибаюсь, это ",
+   {
+    "type": "link",
+    "text": "https://cbox.dk/"
+   },
+   ", у них точно есть опыт с PHP/Laravel и я уверен, что пакет будет весьма успешным.\n\nВ целом хорошая новость для владельцев Laravel стека, кто в кубере живёт.\n\nТребования: \n- PHP 8.3+\n- Laravel 11-13"
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " \n\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://laravel-news.com/laravel-health-kubernetes-prometheus"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЖаль, что такого пакета не было, когда я работал с "
+   },
+   {
+    "type": "code",
+    "text": "Laravel"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nРаньше приходилось городить костыли: самописные эндпоинты, несколько разрозненных пакетов, ручная настройка liveness/readiness-проб и прометиус-метрик.\n\nБыл "
+   },
+   {
+    "type": "code",
+    "text": "spatie/laravel-health"
+   },
+   {
+    "type": "plain",
+    "text": " с хорошим набором проверок, но отдельных эндпоинтов под кубер и прометиус из коробки в нём (раньше) не было.\n\nТеперь есть новый пакет (по ссылке от cboxdk):\n- много проверок: БД, кэш, очереди, редис, storage, диск, расписание (через heartbeat шедулера), окружение, CPU и память\n- отдельные эндпоинты под кубер: "
+   },
+   {
+    "type": "bot_command",
+    "text": "/health"
+   },
+   {
+    "type": "plain",
+    "text": " (liveness), /health/ready (readiness), /health/startup (startup)\n- встроенные прометиус-метрики на /health/metrics: статус и длительность каждой проверки плюс системные метрики\n- container-aware метрики из cgroups v1/v2: лимиты и потребление памяти, CPU quota, CPU throttling и OOM kills\n\nПакет совсем молодой, звёзд "
+   },
+   {
+    "type": "strikethrough",
+    "text": "с неба не хватает"
+   },
+   {
+    "type": "plain",
+    "text": " на гитхабе пока мало, так что в прод я бы тащил его после внимательного взгляда на код. И сначала стоит проверить, что именно попадает в liveness: если туда входит проверка БД, то при падении базы кублет начнёт перезапускать все поды разом"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "document_id": "video_files/sticker (5).webm"
+   },
+   {
+    "type": "plain",
+    "text": ". \nОднако авторы, если не ошибаюсь, это "
+   },
+   {
+    "type": "link",
+    "text": "https://cbox.dk/"
+   },
+   {
+    "type": "plain",
+    "text": ", у них точно есть опыт с PHP/Laravel и я уверен, что пакет будет весьма успешным.\n\nВ целом хорошая новость для владельцев Laravel стека, кто в кубере живёт.\n\nТребования: \n- PHP 8.3+\n- Laravel 11-13"
+   }
+  ]
+ }
+]

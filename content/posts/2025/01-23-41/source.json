@@ -1,0 +1,165 @@
+[
+ {
+  "id": 41,
+  "type": "message",
+  "date": "2025-01-23T11:00:42",
+  "date_unixtime": "1737626442",
+  "edited": "2025-11-10T18:40:14",
+  "edited_unixtime": "1762796414",
+  "text": [
+   {
+    "type": "italic",
+    "text": "\"Вернись обратно\""
+   },
+   "\nИменно такую фразу я сказал на стриме своему интерну и он, само собой, её ни черта не понял.\nДа чего я выделываюсь, я бы и сам её не понял без контекста😅\n\nПереключиться в ",
+   {
+    "type": "italic",
+    "text": "предыдущую"
+   },
+   " рабочую директорию\n",
+   {
+    "type": "code",
+    "text": "cd -"
+   },
+   " \nПереключиться на ",
+   {
+    "type": "italic",
+    "text": "предыдущий"
+   },
+   " контекст Kubernetes\n",
+   {
+    "type": "code",
+    "text": "kubectx -"
+   },
+   " \nПереключиться на ",
+   {
+    "type": "italic",
+    "text": "предыдущий"
+   },
+   " namespace в Kubernetes\n",
+   {
+    "type": "code",
+    "text": "kubens -"
+   },
+   "\nПереключиться на ",
+   {
+    "type": "italic",
+    "text": "предыдущую"
+   },
+   " ветку в git\n",
+   {
+    "type": "code",
+    "text": "git checkout -"
+   },
+   "\n\nВозможно есть что-то ещё c похожим поведением, но я, в основном, использую только это в работе.\n\n",
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#очевидное"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#вероятное"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "italic",
+    "text": "\"Вернись обратно\""
+   },
+   {
+    "type": "plain",
+    "text": "\nИменно такую фразу я сказал на стриме своему интерну и он, само собой, её ни черта не понял.\nДа чего я выделываюсь, я бы и сам её не понял без контекста😅\n\nПереключиться в "
+   },
+   {
+    "type": "italic",
+    "text": "предыдущую"
+   },
+   {
+    "type": "plain",
+    "text": " рабочую директорию\n"
+   },
+   {
+    "type": "code",
+    "text": "cd -"
+   },
+   {
+    "type": "plain",
+    "text": " \nПереключиться на "
+   },
+   {
+    "type": "italic",
+    "text": "предыдущий"
+   },
+   {
+    "type": "plain",
+    "text": " контекст Kubernetes\n"
+   },
+   {
+    "type": "code",
+    "text": "kubectx -"
+   },
+   {
+    "type": "plain",
+    "text": " \nПереключиться на "
+   },
+   {
+    "type": "italic",
+    "text": "предыдущий"
+   },
+   {
+    "type": "plain",
+    "text": " namespace в Kubernetes\n"
+   },
+   {
+    "type": "code",
+    "text": "kubens -"
+   },
+   {
+    "type": "plain",
+    "text": "\nПереключиться на "
+   },
+   {
+    "type": "italic",
+    "text": "предыдущую"
+   },
+   {
+    "type": "plain",
+    "text": " ветку в git\n"
+   },
+   {
+    "type": "code",
+    "text": "git checkout -"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nВозможно есть что-то ещё c похожим поведением, но я, в основном, использую только это в работе.\n\n"
+   },
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#очевидное"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#вероятное"
+   }
+  ]
+ }
+]

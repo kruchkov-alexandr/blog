@@ -1,0 +1,31 @@
+[
+ {
+  "id": 381,
+  "type": "message",
+  "date": "2026-09-15T11:54:45",
+  "date_unixtime": "1789466085",
+  "edited": "2026-09-15T11:55:11",
+  "edited_unixtime": "1789466111",
+  "photo": "photos/photo_162@15-09-2026_11-54-45.jpg",
+  "photo_file_size": 59837,
+  "width": 713,
+  "height": 800,
+  "text": [
+   "Apple наконец слила beta и release в один продукт и избавились от лишнего шага в релизном цикле.  🎉🎉🎉\n\n",
+   {
+    "type": "link",
+    "text": "https://www.reddit.com/r/MacOS/comments/1wgek2q/macos_27_golden_gate_bugs_and_issues_megathread/"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Apple наконец слила beta и release в один продукт и избавились от лишнего шага в релизном цикле.  🎉🎉🎉\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://www.reddit.com/r/MacOS/comments/1wgek2q/macos_27_golden_gate_bugs_and_issues_megathread/"
+   }
+  ]
+ }
+]

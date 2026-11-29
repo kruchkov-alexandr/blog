@@ -1,0 +1,113 @@
+[
+ {
+  "id": 307,
+  "type": "message",
+  "date": "2026-03-17T11:02:49",
+  "date_unixtime": "1773741769",
+  "edited": "2026-03-17T11:10:01",
+  "edited_unixtime": "1773742201",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#argocd"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#keda"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#longread"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   "\n\nПрилетает однажды алерт.\nПростой и в целом понятный.\n\"",
+   {
+    "type": "italic",
+    "text": "Сейчас за пять минут я решу это дело"
+   },
+   "\" подумал я.\n\nТак появился этот лонгрид.\n\n",
+   {
+    "type": "link",
+    "text": "https://teletype.in/@kruchkov_alexandr/mwVCBuS1y6T"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#argocd"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#keda"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#longread"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПрилетает однажды алерт.\nПростой и в целом понятный.\n\""
+   },
+   {
+    "type": "italic",
+    "text": "Сейчас за пять минут я решу это дело"
+   },
+   {
+    "type": "plain",
+    "text": "\" подумал я.\n\nТак появился этот лонгрид.\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://teletype.in/@kruchkov_alexandr/mwVCBuS1y6T"
+   }
+  ]
+ }
+]

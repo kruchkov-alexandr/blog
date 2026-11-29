@@ -1,0 +1,194 @@
+[
+ {
+  "id": 179,
+  "type": "message",
+  "date": "2025-08-07T19:37:46",
+  "date_unixtime": "1754588266",
+  "edited": "2025-08-07T19:40:52",
+  "edited_unixtime": "1754588452",
+  "photo": "photos/photo_87@07-08-2025_19-37-46.jpg",
+  "photo_file_size": 73669,
+  "width": 535,
+  "height": 671,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   " \n\nПриходят ко мне недавно \n",
+   {
+    "type": "blockquote",
+    "text": "\"мы тут придумали на коленке в метро и за два дня внедрили AI!AI!AI!AI!AI!-voice сервис, всё уже продали клиентам, уже даже заработали с него, а ты нет(лох),  и поняли, что твой кубервсратос всё ломает при деплое/редеплое и связь рвётся, это всё твой кубер виноват, чини скорее, ЕТА на завтра, а то мы клиентов теряем\".",
+    "collapsed": false
+   },
+   "\n\nГрубо говоря ситуация такая:\n2 Пода в кубере.\nОни/через них организуют 1 голосовой звонок.\n2 пода - просто реплика. Можно сделать и 1, не принципиально.\nЗвонок идёт - всё ок.\n\nРазработчики запилили релиз.\nВо время релиза в кубер у нас rolling update strategy.\nКогда новый под поднялся, старый завершился.\nИ звонок прервался.\nЗвонок не должен прерываться.\nЭто и есть проблема.\n\nУ меня очень плохо с многими областями в айти.\nЧуток почитал про фреймворки, воип, сип и многое другое с голосом\nНу как почитал - спросил нейронку \"",
+   {
+    "type": "italic",
+    "text": "все про войс за 7 абзацев"
+   },
+   "\". ",
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "document_id": "video_files/sticker (5).webm"
+   },
+   "\nДа не, вру, я многое про войс и так знал.\n\nЛадно, спрашиваю у чатике кубера, набрасывая этой дичью.\nВдруг есть готовое решение, паттерн или фреймворк.\nОтветы разные, от смешных до очень смешных.\nВ общем и целом мне посоветовали глянуть в стек, а что в кишках.\n\nКишки привели меня к \n- ",
+   {
+    "type": "link",
+    "text": "https://docs.livekit.io/"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/livekit/python-sdks"
+   },
+   "\n\nДальнейший совместный поиск привел к такому ",
+   {
+    "type": "bold",
+    "text": "ОФИЦИАЛЬНОМУ"
+   },
+   " решению\n",
+   {
+    "type": "link",
+    "text": "https://docs.livekit.io/home/self-hosting/kubernetes/#graceful-restarts"
+   },
+   "\n",
+   {
+    "type": "blockquote",
+    "text": "During an upgrade deployment, older pods will need to be terminated. This could be extremely disruptive if there are active sessions running on those pods. LiveKit handles this by allowing that instance to drain prior to shutting down.",
+    "collapsed": false
+   },
+   "\nИ самое сладкое ",
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "document_id": "video_files/sticker (16).webm"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "We also set terminationGracePeriodSeconds to 5 hours in the helm chart, ensuring Kubernetes gives sufficient time for the pod to gracefully shut down.",
+    "language": ""
+   },
+   "\n\nСтавим таску на on-hold, отписываем это как ",
+   {
+    "type": "italic",
+    "text": "временное"
+   },
+   " решение и трекаем время за траблшутинг.\n\nКакие времена, такой софт и такие решения... ",
+   {
+    "type": "custom_emoji",
+    "text": "😀",
+    "document_id": "stickers/sticker (5).webp"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nПриходят ко мне недавно \n"
+   },
+   {
+    "type": "blockquote",
+    "text": "\"мы тут придумали на коленке в метро и за два дня внедрили AI!AI!AI!AI!AI!-voice сервис, всё уже продали клиентам, уже даже заработали с него, а ты нет(лох),  и поняли, что твой кубервсратос всё ломает при деплое/редеплое и связь рвётся, это всё твой кубер виноват, чини скорее, ЕТА на завтра, а то мы клиентов теряем\".",
+    "collapsed": false
+   },
+   {
+    "type": "plain",
+    "text": "\n\nГрубо говоря ситуация такая:\n2 Пода в кубере.\nОни/через них организуют 1 голосовой звонок.\n2 пода - просто реплика. Можно сделать и 1, не принципиально.\nЗвонок идёт - всё ок.\n\nРазработчики запилили релиз.\nВо время релиза в кубер у нас rolling update strategy.\nКогда новый под поднялся, старый завершился.\nИ звонок прервался.\nЗвонок не должен прерываться.\nЭто и есть проблема.\n\nУ меня очень плохо с многими областями в айти.\nЧуток почитал про фреймворки, воип, сип и многое другое с голосом\nНу как почитал - спросил нейронку \""
+   },
+   {
+    "type": "italic",
+    "text": "все про войс за 7 абзацев"
+   },
+   {
+    "type": "plain",
+    "text": "\". "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "document_id": "video_files/sticker (5).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\nДа не, вру, я многое про войс и так знал.\n\nЛадно, спрашиваю у чатике кубера, набрасывая этой дичью.\nВдруг есть готовое решение, паттерн или фреймворк.\nОтветы разные, от смешных до очень смешных.\nВ общем и целом мне посоветовали глянуть в стек, а что в кишках.\n\nКишки привели меня к \n- "
+   },
+   {
+    "type": "link",
+    "text": "https://docs.livekit.io/"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/livekit/python-sdks"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nДальнейший совместный поиск привел к такому "
+   },
+   {
+    "type": "bold",
+    "text": "ОФИЦИАЛЬНОМУ"
+   },
+   {
+    "type": "plain",
+    "text": " решению\n"
+   },
+   {
+    "type": "link",
+    "text": "https://docs.livekit.io/home/self-hosting/kubernetes/#graceful-restarts"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "blockquote",
+    "text": "During an upgrade deployment, older pods will need to be terminated. This could be extremely disruptive if there are active sessions running on those pods. LiveKit handles this by allowing that instance to drain prior to shutting down.",
+    "collapsed": false
+   },
+   {
+    "type": "plain",
+    "text": "\nИ самое сладкое "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "document_id": "video_files/sticker (16).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "We also set terminationGracePeriodSeconds to 5 hours in the helm chart, ensuring Kubernetes gives sufficient time for the pod to gracefully shut down.",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nСтавим таску на on-hold, отписываем это как "
+   },
+   {
+    "type": "italic",
+    "text": "временное"
+   },
+   {
+    "type": "plain",
+    "text": " решение и трекаем время за траблшутинг.\n\nКакие времена, такой софт и такие решения... "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😀",
+    "document_id": "stickers/sticker (5).webp"
+   }
+  ]
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "id": 403,
+  "type": "message",
+  "date": "2026-10-22T14:41:51",
+  "date_unixtime": "1792672911",
+  "edited": "2026-10-22T14:42:10",
+  "edited_unixtime": "1792672930",
+  "photo": "photos/photo_177@22-10-2026_14-41-51.jpg",
+  "photo_file_size": 230911,
+  "width": 1024,
+  "height": 1024,
+  "text": [
+   {
+    "type": "italic",
+    "text": "У самурая нет цели, есть только patch. И ещё patch. И ещё один. И ещё.."
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "italic",
+    "text": "У самурая нет цели, есть только patch. И ещё patch. И ещё один. И ещё.."
+   }
+  ]
+ }
+]

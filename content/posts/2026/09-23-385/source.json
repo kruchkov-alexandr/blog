@@ -1,0 +1,174 @@
+[
+ {
+  "id": 385,
+  "type": "message",
+  "date": "2026-09-23T12:31:37",
+  "date_unixtime": "1790159497",
+  "edited": "2026-09-23T13:02:18",
+  "edited_unixtime": "1790161338",
+  "text": [
+   "В удивительнейшее время живём.\n\n- ",
+   {
+    "type": "link",
+    "text": "https://typesafe.ai/blog/introducing-system-one-models-and-jev"
+   },
+   " \nTypeSafe анонсировали ",
+   {
+    "type": "code",
+    "text": "Jev"
+   },
+   ", свою первую \"System One\" модель - быстрые типизированные решения вместо генерации текста.\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/mizorewww/laya-mlx"
+   },
+   " (",
+   {
+    "type": "underline",
+    "text": "на минуточку это уже опенсорс!"
+   },
+   ") \nа это похожая по духу модель, но от другой компании (Convai Innovations), уже в опенсорсе и с портом под Apple Silicon (eto ya со своим макбуком).\nИ она меньше гигабайта!\n\nТо есть Jev сам по себе проприетарный и закрытый, но ",
+   {
+    "type": "underline",
+    "text": "концепция"
+   },
+   " уже доступна в опенсорсе - я погонял именно Laya. \n\nПоигрался - весьма интересно.\n\nПример использования (первым пришло в голову для тестов):\n",
+   {
+    "type": "code",
+    "text": "\n"
+   },
+   "- установить этот опенсорс decision-модель \n",
+   {
+    "type": "code",
+    "text": "pip install laya-mlx"
+   },
+   "\n- залогиниться в hugging face\n- запилить скрипт ",
+   {
+    "type": "code",
+    "text": "laya_triage.py"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "\"\"\"Local Laya (MLX) triage of a SQL query; escalate to a Hugging Face LLM only if needed.\n\nUsage:\n    HF_TOKEN=hf_xxx python ~/laya_triage.py            # uses the built-in sample query\n    HF_TOKEN=hf_xxx python ~/laya_triage.py query.sql  # or a query from a file\nOptional env: HF_MODEL (default below), LAYA_THRESHOLD (default 0.5).\n\"\"\"\n\nimport os\nimport sys\n\nimport laya_mlx\nfrom huggingface_hub import InferenceClient\n\nHF_MODEL = os.environ.get(\"HF_MODEL\", \"Qwen/Qwen2.5-Coder-32B-Instruct\")\nTHRESHOLD = float(os.environ.get(\"LAYA_THRESHOLD\", \"0.5\"))\n\nSAMPLE_SQL = \"\"\"\nSELECT u.id, u.name, COUNT(o.id)\nFROM users u\nLEFT JOIN orders o ON u.id = o.user_id\nWHERE u.created_at >= '2026-01-01'\nGROUP BY u.id, u.name;\n\"\"\"\n\n\nQUESTIONS = {\n    \"needs_optimization\": {\n        \"type\": \"noul\",\n        \"instructions\": \"Does this SQL query contain potential performance bottlenecks \"\n        \"(full table scans, inefficient joins, missing filters on large tables)?\",\n    },\n    \"issue\": {\n        \"type\": \"choice\",\n        \"instructions\": \"What is the most likely performance problem in this SQL query?\",\n        \"criteria\": {\n            \"missing_index\": \"The query filters or joins on columns that likely need an index\",\n            \"heavy_aggregation\": \"The query uses GROUP BY / COUNT over very large tables\",\n            \"fine\": \"The query looks optimal\",\n        },\n    },\n}\n\n\ndef triage(agent, sql):\n    answers = agent.predict(sql, QUESTIONS)[\"answers\"]\n    p_slow = answers[\"needs_optimization\"][\"noul\"]\n    issue = answers[\"issue\"][\"choice\"]\n    print(f\"[laya] needs_optimization p={p_slow:.2f}\")\n    print(f\"[laya] issue={issue} probs={answers['issue']['probabilities']}\")\n    return p_slow >= THRESHOLD and issue != \"fine\", issue\n\n\ndef optimize(sql, issue):\n    token = os.environ.get(\"HF_TOKEN\")\n    if not token:\n        sys.exit(\"HF_TOKEN is not set; cannot escalate to Hugging Face\")\n    client = InferenceClient(api_key=token)\n    resp = client.chat_completion(\n        model=HF_MODEL,\n        messages=[\n            {\"role\": \"system\", \"content\": \"You are a senior database performance engineer.\"},\n            {\n                \"role\": \"user\",\n                \"content\": f\"A classifier flagged this query as likely '{issue}'. \"\n                \"Explain the bottleneck briefly, suggest indexes, and give an optimized \"\n                f\"query if one exists.\\n\\n```sql\\n{sql.strip()}\\n```\",\n            },\n        ],\n        max_tokens=800,\n    )\n    return resp.choices[0].message.content\n\n\ndef main():\n    sql = open(sys.argv[1]).read() if len(sys.argv) > 1 else SAMPLE_SQL\n    agent = laya_mlx.load()  # convaiinnovations/laya, downloaded once to the HF cache\n    needs_llm, issue = triage(agent, sql)\n    if not needs_llm:\n        print(\"[laya] query looks fine, no LLM call\")\n        return\n    print(f\"[hf] escalating to {HF_MODEL} ...\\n\")\n    print(optimize(sql, issue))\n\n\nif __name__ == \"__main__\":\n    main()",
+    "language": "python"
+   },
+   "\n- запускаем\n",
+   {
+    "type": "code",
+    "text": "HF_TOKEN=hf_Tgar5555555jlOS python ~/laya_triage.py                                                                                    "
+   },
+   "\n- и практически мгновенно получаем результат\n",
+   {
+    "type": "pre",
+    "text": "[laya] needs_optimization p=0.19\n[laya] issue=heavy_aggregation probs={'missing_index': 0.0781, 'heavy_aggregation': 0.6264, 'fine': 0.2955}\n[laya] query looks fine, no LLM call",
+    "language": ""
+   },
+   "\nМагия магией.\n\n\n",
+   {
+    "type": "bold",
+    "text": "Важно: это триаж локальной моделью (Laya), а не замена ревью!!!\nНи она, ни HF-модель при эскалации не трогают базу, они только советуют. Финальное решение (индекс добавлять или нет) всё равно за человеком!"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "В удивительнейшее время живём.\n\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://typesafe.ai/blog/introducing-system-one-models-and-jev"
+   },
+   {
+    "type": "plain",
+    "text": " \nTypeSafe анонсировали "
+   },
+   {
+    "type": "code",
+    "text": "Jev"
+   },
+   {
+    "type": "plain",
+    "text": ", свою первую \"System One\" модель - быстрые типизированные решения вместо генерации текста.\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/mizorewww/laya-mlx"
+   },
+   {
+    "type": "plain",
+    "text": " ("
+   },
+   {
+    "type": "underline",
+    "text": "на минуточку это уже опенсорс!"
+   },
+   {
+    "type": "plain",
+    "text": ") \nа это похожая по духу модель, но от другой компании (Convai Innovations), уже в опенсорсе и с портом под Apple Silicon (eto ya со своим макбуком).\nИ она меньше гигабайта!\n\nТо есть Jev сам по себе проприетарный и закрытый, но "
+   },
+   {
+    "type": "underline",
+    "text": "концепция"
+   },
+   {
+    "type": "plain",
+    "text": " уже доступна в опенсорсе - я погонял именно Laya. \n\nПоигрался - весьма интересно.\n\nПример использования (первым пришло в голову для тестов):\n"
+   },
+   {
+    "type": "code",
+    "text": "\n"
+   },
+   {
+    "type": "plain",
+    "text": "- установить этот опенсорс decision-модель \n"
+   },
+   {
+    "type": "code",
+    "text": "pip install laya-mlx"
+   },
+   {
+    "type": "plain",
+    "text": "\n- залогиниться в hugging face\n- запилить скрипт "
+   },
+   {
+    "type": "code",
+    "text": "laya_triage.py"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "\"\"\"Local Laya (MLX) triage of a SQL query; escalate to a Hugging Face LLM only if needed.\n\nUsage:\n    HF_TOKEN=hf_xxx python ~/laya_triage.py            # uses the built-in sample query\n    HF_TOKEN=hf_xxx python ~/laya_triage.py query.sql  # or a query from a file\nOptional env: HF_MODEL (default below), LAYA_THRESHOLD (default 0.5).\n\"\"\"\n\nimport os\nimport sys\n\nimport laya_mlx\nfrom huggingface_hub import InferenceClient\n\nHF_MODEL = os.environ.get(\"HF_MODEL\", \"Qwen/Qwen2.5-Coder-32B-Instruct\")\nTHRESHOLD = float(os.environ.get(\"LAYA_THRESHOLD\", \"0.5\"))\n\nSAMPLE_SQL = \"\"\"\nSELECT u.id, u.name, COUNT(o.id)\nFROM users u\nLEFT JOIN orders o ON u.id = o.user_id\nWHERE u.created_at >= '2026-01-01'\nGROUP BY u.id, u.name;\n\"\"\"\n\n\nQUESTIONS = {\n    \"needs_optimization\": {\n        \"type\": \"noul\",\n        \"instructions\": \"Does this SQL query contain potential performance bottlenecks \"\n        \"(full table scans, inefficient joins, missing filters on large tables)?\",\n    },\n    \"issue\": {\n        \"type\": \"choice\",\n        \"instructions\": \"What is the most likely performance problem in this SQL query?\",\n        \"criteria\": {\n            \"missing_index\": \"The query filters or joins on columns that likely need an index\",\n            \"heavy_aggregation\": \"The query uses GROUP BY / COUNT over very large tables\",\n            \"fine\": \"The query looks optimal\",\n        },\n    },\n}\n\n\ndef triage(agent, sql):\n    answers = agent.predict(sql, QUESTIONS)[\"answers\"]\n    p_slow = answers[\"needs_optimization\"][\"noul\"]\n    issue = answers[\"issue\"][\"choice\"]\n    print(f\"[laya] needs_optimization p={p_slow:.2f}\")\n    print(f\"[laya] issue={issue} probs={answers['issue']['probabilities']}\")\n    return p_slow >= THRESHOLD and issue != \"fine\", issue\n\n\ndef optimize(sql, issue):\n    token = os.environ.get(\"HF_TOKEN\")\n    if not token:\n        sys.exit(\"HF_TOKEN is not set; cannot escalate to Hugging Face\")\n    client = InferenceClient(api_key=token)\n    resp = client.chat_completion(\n        model=HF_MODEL,\n        messages=[\n            {\"role\": \"system\", \"content\": \"You are a senior database performance engineer.\"},\n            {\n                \"role\": \"user\",\n                \"content\": f\"A classifier flagged this query as likely '{issue}'. \"\n                \"Explain the bottleneck briefly, suggest indexes, and give an optimized \"\n                f\"query if one exists.\\n\\n```sql\\n{sql.strip()}\\n```\",\n            },\n        ],\n        max_tokens=800,\n    )\n    return resp.choices[0].message.content\n\n\ndef main():\n    sql = open(sys.argv[1]).read() if len(sys.argv) > 1 else SAMPLE_SQL\n    agent = laya_mlx.load()  # convaiinnovations/laya, downloaded once to the HF cache\n    needs_llm, issue = triage(agent, sql)\n    if not needs_llm:\n        print(\"[laya] query looks fine, no LLM call\")\n        return\n    print(f\"[hf] escalating to {HF_MODEL} ...\\n\")\n    print(optimize(sql, issue))\n\n\nif __name__ == \"__main__\":\n    main()",
+    "language": "python"
+   },
+   {
+    "type": "plain",
+    "text": "\n- запускаем\n"
+   },
+   {
+    "type": "code",
+    "text": "HF_TOKEN=hf_Tgar5555555jlOS python ~/laya_triage.py                                                                                    "
+   },
+   {
+    "type": "plain",
+    "text": "\n- и практически мгновенно получаем результат\n"
+   },
+   {
+    "type": "pre",
+    "text": "[laya] needs_optimization p=0.19\n[laya] issue=heavy_aggregation probs={'missing_index': 0.0781, 'heavy_aggregation': 0.6264, 'fine': 0.2955}\n[laya] query looks fine, no LLM call",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nМагия магией.\n\n\n"
+   },
+   {
+    "type": "bold",
+    "text": "Важно: это триаж локальной моделью (Laya), а не замена ревью!!!\nНи она, ни HF-модель при эскалации не трогают базу, они только советуют. Финальное решение (индекс добавлять или нет) всё равно за человеком!"
+   }
+  ]
+ }
+]

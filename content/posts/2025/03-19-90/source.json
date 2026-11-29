@@ -1,0 +1,259 @@
+[
+ {
+  "id": 90,
+  "type": "message",
+  "date": "2025-03-19T15:19:12",
+  "date_unixtime": "1742393952",
+  "edited": "2025-03-19T15:35:01",
+  "edited_unixtime": "1742394901",
+  "photo": "photos/photo_37@19-03-2025_15-19-12.jpg",
+  "photo_file_size": 116116,
+  "width": 1280,
+  "height": 795,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#aurora"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#terraform"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#finops"
+   },
+   "\n",
+   {
+    "type": "italic",
+    "text": "Материал уровня senior"
+   },
+   "\n\nМы умеем определять тип инстанса - по нагрузке на CPU/Memory и другим факторам.\nНо насколько эффективно мы выбрали  ",
+   {
+    "type": "code",
+    "text": "Cluster storage configuration"
+   },
+   " Авроры вашего проекта?\nЭффективно ли это спустя год или два?\nА никто не знает, давайте разбираться.\n\n- сперва пилим Dashboard к нашему существующему кластеру\n",
+   {
+    "type": "link",
+    "text": "https://gist.github.com/kruchkov-alexandr/d9335d7927e58d06557b994dc9f194de"
+   },
+   "\n- применяем, видим панель в CloudWatch\nСверху у нас панель чтения/записи хранилища, снизу размер базы данных (+снепшоты?).\nРазделение нужно из-за разницы масштабов и удобства экспорта.\n- выбираем период три месяца и кликаем на трех точках у обоих панелей и выбираем ",
+   {
+    "type": "code",
+    "text": "Download as .csv"
+   },
+   " и качаем оба файла\n- заходим в cost explorer и экспортируем дату за три месяца по кластеру\n- заходим в вашу любимую AI(я спрашивал у клаудии, перплексити и грок3, все платные) и пилим промт нечто типа(",
+   {
+    "type": "italic",
+    "text": "можете писать свой, если мой вам кажется тупым"
+   },
+   "):\n\"",
+   {
+    "type": "italic",
+    "text": "Help me decide if we should switch to Amazon Aurora I/O-Optimized. Use the attached billing screenshot/csv, three-month IOPS data from the CSV, and the IOPS/storage graphs to analyze our costs. Calculate our current I/O expenses, compare them to I/O-Optimized costs and check if our I/O costs exceed AWS’s 25% threshold for switching. Look at IOPS and storage trends, then recommend whether to switch, including specific cost figures. I’ve attached all files (billing, CSV, graphs).\nbased on this article\n"
+   },
+   {
+    "type": "link",
+    "text": "https://aws.amazon.com/blogs/database/estimate-cost-savings-for-the-amazon-aurora-i-o-optimized-feature-using-amazon-cloudwatch/"
+   },
+   "\"\n\n- ждём ответа и все 4 нейронки мне выдали на 95% одинаковый подробнейший расчёт ответ. Вкратце \"",
+   {
+    "type": "code",
+    "text": "Переходить пока рано"
+   },
+   "\".\n- пишем менеджеру/боссу\n",
+   {
+    "type": "italic",
+    "text": "I've analyzed our infrastructure costs over the last three months billing and IOPS data, to see if switching to Amazon Aurora I/O-Optimized makes sense. Right now, it's not cost-effective. Our I/O costs an average of $******* monthly (************ I/Os at $**** per million). Moving to I/O-Optimized would increase instance costs by ***%, from $******* to $******* - a $******* jump, which is $415.21 more than our current I/O expenses.\nOur IOPS trends show peaks up to *** but no major growth, averaging ~** Write and ~**** Read IOPS hourly in February. Storage usage is growing at *** GB/month, but that doesn't impact the I/O-Optimized cost comparison. AWS suggests I/O-Optimized when I/O costs exceed **% of total Aurora spend, but ours ($******) are only **% of the $******* total, so we're below that threshold.\nI recommend sticking with our standard configuration for now. We should keep monitoring I/O activity -if it exceeds **** I/Os monthly or I/O costs reach **% of our Aurora spend, we can revisit I/O-Optimized. "
+   },
+   "\nПрикладываем все файлы,скрины,расчёты.\n- закрываем таску и трекаем время\n\nВсё вышеописанное заняло у меня минут 15, а вот подготовительные работы(чтение про фичу, особенности, лимиты, как считать, написание борды, особенности биллинга и тп) почти половину дня. \n* Если не верите ИИ, можете пересчитать вручную",
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   "\n\nДополнительные полезные ссылки(а вдруг вы мне не верите): \n- анонс фичи\n",
+   {
+    "type": "link",
+    "text": "https://aws.amazon.com/about-aws/whats-new/2023/05/amazon-aurora-i-o-optimized/"
+   },
+   "\n- обзор менеджер уровня\n",
+   {
+    "type": "link",
+    "text": "https://aws.amazon.com/awstv/watch/b9bfc040ac5/"
+   },
+   "\n- пример расчётов (там руками считают, без ИИ)\n",
+   {
+    "type": "link",
+    "text": "https://aws.amazon.com/blogs/database/estimate-cost-savings-for-the-amazon-aurora-i-o-optimized-feature-using-amazon-cloudwatch/"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#aurora"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#terraform"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#finops"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "italic",
+    "text": "Материал уровня senior"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nМы умеем определять тип инстанса - по нагрузке на CPU/Memory и другим факторам.\nНо насколько эффективно мы выбрали  "
+   },
+   {
+    "type": "code",
+    "text": "Cluster storage configuration"
+   },
+   {
+    "type": "plain",
+    "text": " Авроры вашего проекта?\nЭффективно ли это спустя год или два?\nА никто не знает, давайте разбираться.\n\n- сперва пилим Dashboard к нашему существующему кластеру\n"
+   },
+   {
+    "type": "link",
+    "text": "https://gist.github.com/kruchkov-alexandr/d9335d7927e58d06557b994dc9f194de"
+   },
+   {
+    "type": "plain",
+    "text": "\n- применяем, видим панель в CloudWatch\nСверху у нас панель чтения/записи хранилища, снизу размер базы данных (+снепшоты?).\nРазделение нужно из-за разницы масштабов и удобства экспорта.\n- выбираем период три месяца и кликаем на трех точках у обоих панелей и выбираем "
+   },
+   {
+    "type": "code",
+    "text": "Download as .csv"
+   },
+   {
+    "type": "plain",
+    "text": " и качаем оба файла\n- заходим в cost explorer и экспортируем дату за три месяца по кластеру\n- заходим в вашу любимую AI(я спрашивал у клаудии, перплексити и грок3, все платные) и пилим промт нечто типа("
+   },
+   {
+    "type": "italic",
+    "text": "можете писать свой, если мой вам кажется тупым"
+   },
+   {
+    "type": "plain",
+    "text": "):\n\""
+   },
+   {
+    "type": "italic",
+    "text": "Help me decide if we should switch to Amazon Aurora I/O-Optimized. Use the attached billing screenshot/csv, three-month IOPS data from the CSV, and the IOPS/storage graphs to analyze our costs. Calculate our current I/O expenses, compare them to I/O-Optimized costs and check if our I/O costs exceed AWS’s 25% threshold for switching. Look at IOPS and storage trends, then recommend whether to switch, including specific cost figures. I’ve attached all files (billing, CSV, graphs).\nbased on this article\n"
+   },
+   {
+    "type": "link",
+    "text": "https://aws.amazon.com/blogs/database/estimate-cost-savings-for-the-amazon-aurora-i-o-optimized-feature-using-amazon-cloudwatch/"
+   },
+   {
+    "type": "plain",
+    "text": "\"\n\n- ждём ответа и все 4 нейронки мне выдали на 95% одинаковый подробнейший расчёт ответ. Вкратце \""
+   },
+   {
+    "type": "code",
+    "text": "Переходить пока рано"
+   },
+   {
+    "type": "plain",
+    "text": "\".\n- пишем менеджеру/боссу\n"
+   },
+   {
+    "type": "italic",
+    "text": "I've analyzed our infrastructure costs over the last three months billing and IOPS data, to see if switching to Amazon Aurora I/O-Optimized makes sense. Right now, it's not cost-effective. Our I/O costs an average of $******* monthly (************ I/Os at $**** per million). Moving to I/O-Optimized would increase instance costs by ***%, from $******* to $******* - a $******* jump, which is $415.21 more than our current I/O expenses.\nOur IOPS trends show peaks up to *** but no major growth, averaging ~** Write and ~**** Read IOPS hourly in February. Storage usage is growing at *** GB/month, but that doesn't impact the I/O-Optimized cost comparison. AWS suggests I/O-Optimized when I/O costs exceed **% of total Aurora spend, but ours ($******) are only **% of the $******* total, so we're below that threshold.\nI recommend sticking with our standard configuration for now. We should keep monitoring I/O activity -if it exceeds **** I/Os monthly or I/O costs reach **% of our Aurora spend, we can revisit I/O-Optimized. "
+   },
+   {
+    "type": "plain",
+    "text": "\nПрикладываем все файлы,скрины,расчёты.\n- закрываем таску и трекаем время\n\nВсё вышеописанное заняло у меня минут 15, а вот подготовительные работы(чтение про фичу, особенности, лимиты, как считать, написание борды, особенности биллинга и тп) почти половину дня. \n* Если не верите ИИ, можете пересчитать вручную"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nДополнительные полезные ссылки(а вдруг вы мне не верите): \n- анонс фичи\n"
+   },
+   {
+    "type": "link",
+    "text": "https://aws.amazon.com/about-aws/whats-new/2023/05/amazon-aurora-i-o-optimized/"
+   },
+   {
+    "type": "plain",
+    "text": "\n- обзор менеджер уровня\n"
+   },
+   {
+    "type": "link",
+    "text": "https://aws.amazon.com/awstv/watch/b9bfc040ac5/"
+   },
+   {
+    "type": "plain",
+    "text": "\n- пример расчётов (там руками считают, без ИИ)\n"
+   },
+   {
+    "type": "link",
+    "text": "https://aws.amazon.com/blogs/database/estimate-cost-savings-for-the-amazon-aurora-i-o-optimized-feature-using-amazon-cloudwatch/"
+   }
+  ]
+ },
+ {
+  "id": 91,
+  "type": "message",
+  "date": "2025-03-19T15:19:13",
+  "date_unixtime": "1742393953",
+  "edited": "2025-03-19T15:19:16",
+  "edited_unixtime": "1742393956",
+  "photo": "photos/photo_38@19-03-2025_15-19-13.jpg",
+  "photo_file_size": 99007,
+  "width": 1280,
+  "height": 676,
+  "text": "",
+  "text_entities": []
+ },
+ {
+  "id": 92,
+  "type": "message",
+  "date": "2025-03-19T15:19:13",
+  "date_unixtime": "1742393953",
+  "edited": "2025-03-19T15:19:16",
+  "edited_unixtime": "1742393956",
+  "photo": "photos/photo_39@19-03-2025_15-19-13.jpg",
+  "photo_file_size": 170806,
+  "width": 554,
+  "height": 1144,
+  "text": "",
+  "text_entities": []
+ }
+]

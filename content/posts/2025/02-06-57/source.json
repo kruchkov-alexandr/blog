@@ -1,0 +1,269 @@
+[
+ {
+  "id": 57,
+  "type": "message",
+  "date": "2025-02-06T13:16:44",
+  "date_unixtime": "1738844204",
+  "edited": "2025-02-06T13:21:51",
+  "edited_unixtime": "1738844511",
+  "text": [
+   "Мониторинг. Алёртинг. Трейсинг.\n\nМы любим всё мониторить и алёртить.\nСмотрим на показатели ",
+   {
+    "type": "code",
+    "text": "kube-state-metrics"
+   },
+   " и его метриками, чтобы узнать как часто поды рестартились ",
+   {
+    "type": "code",
+    "text": "kube_pod_container_status_restarts_total"
+   },
+   ".\nСмотрим в ",
+   {
+    "type": "code",
+    "text": "node-exporter"
+   },
+   ", чтобы оценить нагрузку ЦПу на нодах ",
+   {
+    "type": "code",
+    "text": "node_cpu_seconds_total"
+   },
+   ".\nИногда выбираемся из своих сетей и смотрим на ",
+   {
+    "type": "code",
+    "text": "blackbox exporter"
+   },
+   " чтобы прочекать доступностьт внешних сайтов через ",
+   {
+    "type": "code",
+    "text": "probe_success"
+   },
+   ".\n\nКогда базовые вещи покрыты и ",
+   {
+    "type": "strikethrough",
+    "text": "делать нечего"
+   },
+   " мы растём дальше, у каждого из нас наступает момент развития.\nДобавляются всякие шутки типа:\n- ",
+   {
+    "type": "text_link",
+    "text": "кросс мониторинг алертинг",
+    "href": "https://t.me/makebreakreflect/46"
+   },
+   "\n- срок действия кредов для ",
+   {
+    "type": "text_link",
+    "text": "azure service principle",
+    "href": "https://t.me/makebreakreflect/14"
+   },
+   " для разных тенантов\n- мониторинг срока действия ",
+   {
+    "type": "text_link",
+    "text": "сертификатов",
+    "href": "https://t.me/makebreakreflect/54"
+   },
+   " SSL\nи так далее.\n\nСегодня встала задача следить за токенами(PAT) в GitLab.\nНе секрет, что, что эти токены могут использоваться везде, да хотя бы даже в sidecar контейнерах для gitsync, например, у airflow с DAGs. Когда токены протухают становится больно и мы страдаем.\n\nЯ потратил некоторое время на изучение как мне лучше их мониторить:\n- собирать метрики напрямую из ",
+   {
+    "type": "text_link",
+    "text": "гитлаба",
+    "href": "https://docs.gitlab.com/ee/administration/monitoring/prometheus/gitlab_metrics.html"
+   },
+   ". не подошло, он не отдаёт ничего по expired/revoke токенам\n- обратиться к API гитлаба, удалить все старые/expired/неактивные токены. не прошло - гитлаб НЕ удаляет токены, он их ревоукает, если метод delete использовать. то есть нельзя вот так просто удалить токены, а потом написать свой собственный инструмент для мониторинга новых токенов, кто протухает.\nКстати можете глянуть сколько старых токенов у вас в гитлабе\n",
+   {
+    "type": "pre",
+    "text": "token=\"glpat-***\"\ngitlab_url=\"https://gitlab***\"\n\npage=1\nwhile true; do\n    response=$(curl -s --header \"PRIVATE-TOKEN: $token\" \"$gitlab_url/api/v4/personal_access_tokens?page=$page&per_page=50\")\n    if [[ -z \"$response\" || \"$response\" == \"[]\" ]]; then\n        break\n    fi\n    echo \"$response\" | jq -r '.[] | select(.expires_at < \"2025-01-01\") | .id' >> expired_token_ids.txt\n    ((page++))\ndone",
+    "language": "bash"
+   },
+   "\nВ общем много изучал и читал, в итоге отказался от идеи работать с метриками.\nРешил просто написать скрипт.\nКак это работает:\n- создаём новый репозиторий в гитлабе\n- пилим пайплайн\n",
+   {
+    "type": "pre",
+    "text": "# .gitlab-ci.yml\ncheck-tokens:\n  image: python:3.11-slim\n  rules:\n    - if: $CI_PIPELINE_SOURCE == \"schedule\"\n      when: always\n    - if: $CI_PIPELINE_SOURCE == \"web\"\n      when: always\n  before_script:\n    - pip install --no-cache-dir -r requirements.txt\n  script:\n    - python3 check_tokens.py\n  variables:\n    GITLAB_TOKEN: ${GITLAB_API_TOKEN}\n    GITLAB_URL: \"https://gitlab.****\" #на самом деле тут есть CI дефолт переменная, надо переделать после написания заметки\n    SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL}\n  tags:\n    - docker",
+    "language": "yaml"
+   },
+   "\n- пилим requirements.txt\n",
+   {
+    "type": "pre",
+    "text": "python-gitlab>=3.15.0\nrequests>=2.31.0\npython-dateutil>=2.8.2",
+    "language": "txt"
+   },
+   "\n- ну и сам скрипт check_tokens.py\n",
+   {
+    "type": "link",
+    "text": "https://gist.github.com/kruchkov-alexandr/354cf4500f0471d10717c2f9197d08e2"
+   },
+   "\n",
+   {
+    "type": "italic",
+    "text": "* скрипт писла нейронка, мне было лень, все претензии к моей лени"
+   },
+   "\n\n- затем добавляем две переменные в гитлаб CICD, masked, protected\n",
+   {
+    "type": "pre",
+    "text": "GITLAB_API_TOKEN\nSLACK_WEBHOOK_URL",
+    "language": ""
+   },
+   "\n- не забывает включить крон для пайплайна ",
+   {
+    "type": "code",
+    "text": "0 10 * * *"
+   },
+   "\n\nЧто же всё это делает:\n- раз в сутки запускается пайплайн в самом же гитлабе\n- скрипт использует креды для подключения к апи гитлаба\n- при помощи пагинации собирает инфу по всем токенам всех пользователей\n- проверяет дифф между \"текущая дата\" и \"срок действия токенов\"\n- если в течении ближайших 10 дней будет протухание - отправляет в слак уведомление"
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Мониторинг. Алёртинг. Трейсинг.\n\nМы любим всё мониторить и алёртить.\nСмотрим на показатели "
+   },
+   {
+    "type": "code",
+    "text": "kube-state-metrics"
+   },
+   {
+    "type": "plain",
+    "text": " и его метриками, чтобы узнать как часто поды рестартились "
+   },
+   {
+    "type": "code",
+    "text": "kube_pod_container_status_restarts_total"
+   },
+   {
+    "type": "plain",
+    "text": ".\nСмотрим в "
+   },
+   {
+    "type": "code",
+    "text": "node-exporter"
+   },
+   {
+    "type": "plain",
+    "text": ", чтобы оценить нагрузку ЦПу на нодах "
+   },
+   {
+    "type": "code",
+    "text": "node_cpu_seconds_total"
+   },
+   {
+    "type": "plain",
+    "text": ".\nИногда выбираемся из своих сетей и смотрим на "
+   },
+   {
+    "type": "code",
+    "text": "blackbox exporter"
+   },
+   {
+    "type": "plain",
+    "text": " чтобы прочекать доступностьт внешних сайтов через "
+   },
+   {
+    "type": "code",
+    "text": "probe_success"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nКогда базовые вещи покрыты и "
+   },
+   {
+    "type": "strikethrough",
+    "text": "делать нечего"
+   },
+   {
+    "type": "plain",
+    "text": " мы растём дальше, у каждого из нас наступает момент развития.\nДобавляются всякие шутки типа:\n- "
+   },
+   {
+    "type": "text_link",
+    "text": "кросс мониторинг алертинг",
+    "href": "https://t.me/makebreakreflect/46"
+   },
+   {
+    "type": "plain",
+    "text": "\n- срок действия кредов для "
+   },
+   {
+    "type": "text_link",
+    "text": "azure service principle",
+    "href": "https://t.me/makebreakreflect/14"
+   },
+   {
+    "type": "plain",
+    "text": " для разных тенантов\n- мониторинг срока действия "
+   },
+   {
+    "type": "text_link",
+    "text": "сертификатов",
+    "href": "https://t.me/makebreakreflect/54"
+   },
+   {
+    "type": "plain",
+    "text": " SSL\nи так далее.\n\nСегодня встала задача следить за токенами(PAT) в GitLab.\nНе секрет, что, что эти токены могут использоваться везде, да хотя бы даже в sidecar контейнерах для gitsync, например, у airflow с DAGs. Когда токены протухают становится больно и мы страдаем.\n\nЯ потратил некоторое время на изучение как мне лучше их мониторить:\n- собирать метрики напрямую из "
+   },
+   {
+    "type": "text_link",
+    "text": "гитлаба",
+    "href": "https://docs.gitlab.com/ee/administration/monitoring/prometheus/gitlab_metrics.html"
+   },
+   {
+    "type": "plain",
+    "text": ". не подошло, он не отдаёт ничего по expired/revoke токенам\n- обратиться к API гитлаба, удалить все старые/expired/неактивные токены. не прошло - гитлаб НЕ удаляет токены, он их ревоукает, если метод delete использовать. то есть нельзя вот так просто удалить токены, а потом написать свой собственный инструмент для мониторинга новых токенов, кто протухает.\nКстати можете глянуть сколько старых токенов у вас в гитлабе\n"
+   },
+   {
+    "type": "pre",
+    "text": "token=\"glpat-***\"\ngitlab_url=\"https://gitlab***\"\n\npage=1\nwhile true; do\n    response=$(curl -s --header \"PRIVATE-TOKEN: $token\" \"$gitlab_url/api/v4/personal_access_tokens?page=$page&per_page=50\")\n    if [[ -z \"$response\" || \"$response\" == \"[]\" ]]; then\n        break\n    fi\n    echo \"$response\" | jq -r '.[] | select(.expires_at < \"2025-01-01\") | .id' >> expired_token_ids.txt\n    ((page++))\ndone",
+    "language": "bash"
+   },
+   {
+    "type": "plain",
+    "text": "\nВ общем много изучал и читал, в итоге отказался от идеи работать с метриками.\nРешил просто написать скрипт.\nКак это работает:\n- создаём новый репозиторий в гитлабе\n- пилим пайплайн\n"
+   },
+   {
+    "type": "pre",
+    "text": "# .gitlab-ci.yml\ncheck-tokens:\n  image: python:3.11-slim\n  rules:\n    - if: $CI_PIPELINE_SOURCE == \"schedule\"\n      when: always\n    - if: $CI_PIPELINE_SOURCE == \"web\"\n      when: always\n  before_script:\n    - pip install --no-cache-dir -r requirements.txt\n  script:\n    - python3 check_tokens.py\n  variables:\n    GITLAB_TOKEN: ${GITLAB_API_TOKEN}\n    GITLAB_URL: \"https://gitlab.****\" #на самом деле тут есть CI дефолт переменная, надо переделать после написания заметки\n    SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL}\n  tags:\n    - docker",
+    "language": "yaml"
+   },
+   {
+    "type": "plain",
+    "text": "\n- пилим requirements.txt\n"
+   },
+   {
+    "type": "pre",
+    "text": "python-gitlab>=3.15.0\nrequests>=2.31.0\npython-dateutil>=2.8.2",
+    "language": "txt"
+   },
+   {
+    "type": "plain",
+    "text": "\n- ну и сам скрипт check_tokens.py\n"
+   },
+   {
+    "type": "link",
+    "text": "https://gist.github.com/kruchkov-alexandr/354cf4500f0471d10717c2f9197d08e2"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "italic",
+    "text": "* скрипт писла нейронка, мне было лень, все претензии к моей лени"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n- затем добавляем две переменные в гитлаб CICD, masked, protected\n"
+   },
+   {
+    "type": "pre",
+    "text": "GITLAB_API_TOKEN\nSLACK_WEBHOOK_URL",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n- не забывает включить крон для пайплайна "
+   },
+   {
+    "type": "code",
+    "text": "0 10 * * *"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЧто же всё это делает:\n- раз в сутки запускается пайплайн в самом же гитлабе\n- скрипт использует креды для подключения к апи гитлаба\n- при помощи пагинации собирает инфу по всем токенам всех пользователей\n- проверяет дифф между \"текущая дата\" и \"срок действия токенов\"\n- если в течении ближайших 10 дней будет протухание - отправляет в слак уведомление"
+   }
+  ]
+ }
+]

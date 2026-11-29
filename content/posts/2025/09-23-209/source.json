@@ -1,0 +1,264 @@
+[
+ {
+  "id": 209,
+  "type": "message",
+  "date": "2025-09-23T18:44:51",
+  "date_unixtime": "1758645891",
+  "edited": "2025-09-23T23:04:49",
+  "edited_unixtime": "1758661489",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#ssh"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#retool"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#paranoia"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#linux"
+   },
+   "\n\nОк, что же говорит ошибка. Текст типа\n",
+   {
+    "type": "pre",
+    "text": "Test connection failed (120.327s):(SSH) Channel open failure: open failed\n{query: \"Connect Request\", error: Object}\nquery: \"Connect Request\"\nerror: Object\nmessage: \"(SSH) Channel open failure: open failed\"\ndata: Object\nreason: 1\nname: \"Error\"\nmessage: \"(SSH) Channel open failure: open failed\"",
+    "language": ""
+   },
+   "\nи дальше огромная простыня трейса.\nА ничего она не говорит, и так понятно, ясно понятно, нет подключения.\nПрохожу снова по инструкции - всё ок.\nПроверяю не менялся ли паблик ключ? Не менялся.\nНе менялся ли пул публичных адресов? Не менялся.\nБлин, ну я же не дурак.\nДобавляю руками свой IP на секьюрити группу, подключаюсь на бастион хост и оттуда делаю телнет и подключение через cli к PostgreSQL.\nСетевая связность есть, коннект.\nПроверяю ещё раз все секьюрити группы, поиск по коммитам, всё отлично.\nТак, стоп, а предыдущие то ресурсы работают?\nЗахожу в ",
+   {
+    "type": "code",
+    "text": "retool"
+   },
+   ", в давно созданные ресурсы - тест проходит ок.\n \nЧешу репу, гуглю решения, закидываю в 3 нейронки - решения нет.\nОбщие предположения, да и только.\nВ общем в траблшутинге и логах я просидел долго. \nЧтобы не было стыдно, не буду говорить сколько, но много.\n\nВ итоге я просто начал смотреть все журналы, все конфиги и даже трейсы, мне было очень интересно.\nОчевидно же, что у меня что-то не так, иначе бы ранее добавленные ресурсы не работали.\n\nСпустя время дошёл до конца файла ",
+   {
+    "type": "code",
+    "text": "/etc/ssh/sshd_config"
+   },
+   " перебирая по одному все включённые параметры, а там.... а там парам-пам-пам!\nА там ",
+   {
+    "type": "bold",
+    "text": "паранойя"
+   },
+   ", ну прям рили ",
+   {
+    "type": "bold",
+    "text": "паранойя"
+   },
+   ".\n",
+   {
+    "type": "pre",
+    "text": "# bastion host 1.2.3.4\n\ncat /etc/ssh/sshd_config |grep -v \"^#\"\n...\nMatch User retool\n  PermitTTY no\n  AllowTcpForwarding yes\n  PermitOpen mysql.amazonaws.com:3306 docdb.amazonaws.com:27017\n  ForceCommand /bin/echo \"Shell disabled!\"",
+    "language": "shell"
+   },
+   "\nЯ даже сам забыл про эту паранойю!\n\nВ общем добавляю очевидное\n",
+   {
+    "type": "pre",
+    "text": "...\nPermitOpen mysql.amazonaws.com:3306 docdb.amazonaws.com:27017 postgresql.amazonaws.com:5432\n...",
+    "language": ""
+   },
+   "\nПерезапускаю \n",
+   {
+    "type": "pre",
+    "text": "sudo systemctl restart ssh",
+    "language": "shell"
+   },
+   "\nи ",
+   {
+    "type": "italic",
+    "text": "Voilà"
+   },
+   "! - коннект от ",
+   {
+    "type": "code",
+    "text": "retool"
+   },
+   " есть.\n\nОписываюсь ребятам, они подтверждают, закрываю задачу.\n\n",
+   {
+    "type": "underline",
+    "text": "Какая же мораль? Как обычно:"
+   },
+   "\n- не думай, что остальные глупее тебя, если пишут ошибка есть - значит она есть!\n- вспоминай о своих параноидальных привычках, прежде, чем тратить время\n- держи конфиг sshd в IaC (",
+   {
+    "type": "code",
+    "text": "ansible"
+   },
+   " например), а не руками заполняй, баран. Поиском по iac я быстро увидел бы причину\n\n",
+   {
+    "type": "italic",
+    "text": "* адреса endpoints к БД само собой должны быть полными и длинными, короткие URL лишь для примера"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#ssh"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#retool"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#paranoia"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#linux"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nОк, что же говорит ошибка. Текст типа\n"
+   },
+   {
+    "type": "pre",
+    "text": "Test connection failed (120.327s):(SSH) Channel open failure: open failed\n{query: \"Connect Request\", error: Object}\nquery: \"Connect Request\"\nerror: Object\nmessage: \"(SSH) Channel open failure: open failed\"\ndata: Object\nreason: 1\nname: \"Error\"\nmessage: \"(SSH) Channel open failure: open failed\"",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nи дальше огромная простыня трейса.\nА ничего она не говорит, и так понятно, ясно понятно, нет подключения.\nПрохожу снова по инструкции - всё ок.\nПроверяю не менялся ли паблик ключ? Не менялся.\nНе менялся ли пул публичных адресов? Не менялся.\nБлин, ну я же не дурак.\nДобавляю руками свой IP на секьюрити группу, подключаюсь на бастион хост и оттуда делаю телнет и подключение через cli к PostgreSQL.\nСетевая связность есть, коннект.\nПроверяю ещё раз все секьюрити группы, поиск по коммитам, всё отлично.\nТак, стоп, а предыдущие то ресурсы работают?\nЗахожу в "
+   },
+   {
+    "type": "code",
+    "text": "retool"
+   },
+   {
+    "type": "plain",
+    "text": ", в давно созданные ресурсы - тест проходит ок.\n \nЧешу репу, гуглю решения, закидываю в 3 нейронки - решения нет.\nОбщие предположения, да и только.\nВ общем в траблшутинге и логах я просидел долго. \nЧтобы не было стыдно, не буду говорить сколько, но много.\n\nВ итоге я просто начал смотреть все журналы, все конфиги и даже трейсы, мне было очень интересно.\nОчевидно же, что у меня что-то не так, иначе бы ранее добавленные ресурсы не работали.\n\nСпустя время дошёл до конца файла "
+   },
+   {
+    "type": "code",
+    "text": "/etc/ssh/sshd_config"
+   },
+   {
+    "type": "plain",
+    "text": " перебирая по одному все включённые параметры, а там.... а там парам-пам-пам!\nА там "
+   },
+   {
+    "type": "bold",
+    "text": "паранойя"
+   },
+   {
+    "type": "plain",
+    "text": ", ну прям рили "
+   },
+   {
+    "type": "bold",
+    "text": "паранойя"
+   },
+   {
+    "type": "plain",
+    "text": ".\n"
+   },
+   {
+    "type": "pre",
+    "text": "# bastion host 1.2.3.4\n\ncat /etc/ssh/sshd_config |grep -v \"^#\"\n...\nMatch User retool\n  PermitTTY no\n  AllowTcpForwarding yes\n  PermitOpen mysql.amazonaws.com:3306 docdb.amazonaws.com:27017\n  ForceCommand /bin/echo \"Shell disabled!\"",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nЯ даже сам забыл про эту паранойю!\n\nВ общем добавляю очевидное\n"
+   },
+   {
+    "type": "pre",
+    "text": "...\nPermitOpen mysql.amazonaws.com:3306 docdb.amazonaws.com:27017 postgresql.amazonaws.com:5432\n...",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nПерезапускаю \n"
+   },
+   {
+    "type": "pre",
+    "text": "sudo systemctl restart ssh",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nи "
+   },
+   {
+    "type": "italic",
+    "text": "Voilà"
+   },
+   {
+    "type": "plain",
+    "text": "! - коннект от "
+   },
+   {
+    "type": "code",
+    "text": "retool"
+   },
+   {
+    "type": "plain",
+    "text": " есть.\n\nОписываюсь ребятам, они подтверждают, закрываю задачу.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Какая же мораль? Как обычно:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- не думай, что остальные глупее тебя, если пишут ошибка есть - значит она есть!\n- вспоминай о своих параноидальных привычках, прежде, чем тратить время\n- держи конфиг sshd в IaC ("
+   },
+   {
+    "type": "code",
+    "text": "ansible"
+   },
+   {
+    "type": "plain",
+    "text": " например), а не руками заполняй, баран. Поиском по iac я быстро увидел бы причину\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "* адреса endpoints к БД само собой должны быть полными и длинными, короткие URL лишь для примера"
+   }
+  ]
+ }
+]

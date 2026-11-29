@@ -1,0 +1,223 @@
+[
+ {
+  "id": 318,
+  "type": "message",
+  "date": "2026-04-14T16:41:18",
+  "date_unixtime": "1776177678",
+  "edited": "2026-04-14T16:49:48",
+  "edited_unixtime": "1776178188",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#ai"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   " \n\nСовершенно ожидаемо и неожиданно одновременно Nvidia выпустила ",
+   {
+    "type": "bold",
+    "text": "бесплатные"
+   },
+   " эндпойнты к популярным LLM моделям.\n",
+   {
+    "type": "link",
+    "text": "https://build.nvidia.com/models?filters=nimType%3Anim_type_preview&orderBy=weightPopular%3ADESC"
+   },
+   "\n\nА давайте-ка глянем, так ли оно.\n\n- прошел регистрацию (мой ",
+   {
+    "type": "code",
+    "text": "gmail"
+   },
+   " аккаунт) ✅\n- прошел верификацию (номер телефона ",
+   {
+    "type": "underline",
+    "text": "НЕ РФ"
+   },
+   ", другие страны не проверял само собой) ✅\n- выбрал рандомную модель \n",
+   {
+    "type": "link",
+    "text": "https://build.nvidia.com/moonshotai/kimi-k2-instruct"
+   },
+   "\n- нажал ",
+   {
+    "type": "code",
+    "text": "view code "
+   },
+   "\n- нажал в окошке ",
+   {
+    "type": "code",
+    "text": "generate API key"
+   },
+   "\n- скопировал код к себе локально в файл ",
+   {
+    "type": "code",
+    "text": "1.py"
+   },
+   " , добавил context простой вопрос про ",
+   {
+    "type": "code",
+    "text": "хокку"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "from openai import OpenAI\n\nclient = OpenAI(\n  base_url = \"https://integrate.api.nvidia.com/v1\",\n  api_key = \"nvapi-m3_bqO98rY-а-зачем-вам-мой-токен-BAMIGI-tLbz3VQ20MpwyTbU-\"\n)\n\ncompletion = client.chat.completions.create(\n  model=\"moonshotai/kimi-k2-instruct\",\n  messages=[{\"role\":\"user\",\"content\":\"Write a haiku about infrastructure as code.\"}],\n  temperature=0.6,\n  top_p=0.9,\n  max_tokens=4096,\n  stream=True\n)\n\nfor chunk in completion:\n  if not getattr(chunk, \"choices\", None):\n    continue\n  if chunk.choices and chunk.choices[0].delta.content is not None:\n    print(chunk.choices[0].delta.content, end=\"\")",
+    "language": "python"
+   },
+   "\n- установил пакет опенаи (если нет)\n",
+   {
+    "type": "pre",
+    "text": "pip3 install openai",
+    "language": "shell"
+   },
+   "\n- сохранил код и запустил его\n",
+   {
+    "type": "pre",
+    "text": "python3 1.py\n\nLines of code define  \nbridges spun from pure intent—  \ninfrastructure breathes.",
+    "language": "shell"
+   },
+   "\n\nРаботает! 🎉\n\nЗабирайте себе и тренируйтесь с разными моделями бесплатно. ❤️\n\n- - - \n",
+   {
+    "type": "underline",
+    "text": "Update"
+   },
+   " для самых быстрых и невнимательных.\n\nНе забывайте, что там:\n",
+   {
+    "type": "italic",
+    "text": "\"Privacy. Your input and output will be recorded to provide you with this trial experience and to improve NVIDIA products and services, including AI models, in accordance with our Privacy Policy. \nDo not upload any confidential information or personal data unless expressly permitted. Your use is logged for security, fraud or abuse monitoring and shared with third party service providers for this purpose. If the demo necessarily requires the input of personal data, logging for product development purposes will be turned off.\""
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#ai"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nСовершенно ожидаемо и неожиданно одновременно Nvidia выпустила "
+   },
+   {
+    "type": "bold",
+    "text": "бесплатные"
+   },
+   {
+    "type": "plain",
+    "text": " эндпойнты к популярным LLM моделям.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://build.nvidia.com/models?filters=nimType%3Anim_type_preview&orderBy=weightPopular%3ADESC"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nА давайте-ка глянем, так ли оно.\n\n- прошел регистрацию (мой "
+   },
+   {
+    "type": "code",
+    "text": "gmail"
+   },
+   {
+    "type": "plain",
+    "text": " аккаунт) ✅\n- прошел верификацию (номер телефона "
+   },
+   {
+    "type": "underline",
+    "text": "НЕ РФ"
+   },
+   {
+    "type": "plain",
+    "text": ", другие страны не проверял само собой) ✅\n- выбрал рандомную модель \n"
+   },
+   {
+    "type": "link",
+    "text": "https://build.nvidia.com/moonshotai/kimi-k2-instruct"
+   },
+   {
+    "type": "plain",
+    "text": "\n- нажал "
+   },
+   {
+    "type": "code",
+    "text": "view code "
+   },
+   {
+    "type": "plain",
+    "text": "\n- нажал в окошке "
+   },
+   {
+    "type": "code",
+    "text": "generate API key"
+   },
+   {
+    "type": "plain",
+    "text": "\n- скопировал код к себе локально в файл "
+   },
+   {
+    "type": "code",
+    "text": "1.py"
+   },
+   {
+    "type": "plain",
+    "text": " , добавил context простой вопрос про "
+   },
+   {
+    "type": "code",
+    "text": "хокку"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "from openai import OpenAI\n\nclient = OpenAI(\n  base_url = \"https://integrate.api.nvidia.com/v1\",\n  api_key = \"nvapi-m3_bqO98rY-а-зачем-вам-мой-токен-BAMIGI-tLbz3VQ20MpwyTbU-\"\n)\n\ncompletion = client.chat.completions.create(\n  model=\"moonshotai/kimi-k2-instruct\",\n  messages=[{\"role\":\"user\",\"content\":\"Write a haiku about infrastructure as code.\"}],\n  temperature=0.6,\n  top_p=0.9,\n  max_tokens=4096,\n  stream=True\n)\n\nfor chunk in completion:\n  if not getattr(chunk, \"choices\", None):\n    continue\n  if chunk.choices and chunk.choices[0].delta.content is not None:\n    print(chunk.choices[0].delta.content, end=\"\")",
+    "language": "python"
+   },
+   {
+    "type": "plain",
+    "text": "\n- установил пакет опенаи (если нет)\n"
+   },
+   {
+    "type": "pre",
+    "text": "pip3 install openai",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- сохранил код и запустил его\n"
+   },
+   {
+    "type": "pre",
+    "text": "python3 1.py\n\nLines of code define  \nbridges spun from pure intent—  \ninfrastructure breathes.",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nРаботает! 🎉\n\nЗабирайте себе и тренируйтесь с разными моделями бесплатно. ❤️\n\n- - - \n"
+   },
+   {
+    "type": "underline",
+    "text": "Update"
+   },
+   {
+    "type": "plain",
+    "text": " для самых быстрых и невнимательных.\n\nНе забывайте, что там:\n"
+   },
+   {
+    "type": "italic",
+    "text": "\"Privacy. Your input and output will be recorded to provide you with this trial experience and to improve NVIDIA products and services, including AI models, in accordance with our Privacy Policy. \nDo not upload any confidential information or personal data unless expressly permitted. Your use is logged for security, fraud or abuse monitoring and shared with third party service providers for this purpose. If the demo necessarily requires the input of personal data, logging for product development purposes will be turned off.\""
+   }
+  ]
+ }
+]

@@ -1,0 +1,156 @@
+[
+ {
+  "id": 174,
+  "type": "message",
+  "date": "2025-08-01T09:29:01",
+  "date_unixtime": "1754033341",
+  "edited": "2025-08-01T09:43:46",
+  "edited_unixtime": "1754034226",
+  "photo": "photos/photo_83@01-08-2025_09-29-01.jpg",
+  "photo_file_size": 5150,
+  "width": 264,
+  "height": 90,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   "\n\n",
+   {
+    "type": "italic",
+    "text": "Redis просто меняет свою лицензию."
+   },
+   "\n\nСотрудник AWS с тревожностью:\n",
+   {
+    "type": "italic",
+    "text": " - Срочно форкаем Redis!"
+   },
+   "\nСотрудник с ОКР:\n",
+   {
+    "type": "italic",
+    "text": "- Называем просто, чтобы все понимали, что это KeyValue продукт!"
+   },
+   "\nСотрудник с СДВГ:\n",
+   {
+    "type": "italic",
+    "text": "- Коротко, парни, KeyVal, не тянем!"
+   },
+   "\nСотрудник с дислексией:\n",
+   {
+    "type": "italic",
+    "text": "- Всё, пишу ValKey"
+   },
+   "\nСотрудник с задержкой обработки:\n",
+   {
+    "type": "italic",
+    "text": "- Погодите, а мы ничего не путаем? Мы же про редис говорили"
+   },
+   ".\nСотрудник с гиперфокусом:\n",
+   {
+    "type": "italic",
+    "text": "- А я уже сделал рассылку и лого для ValKey!"
+   },
+   "\nМенеджер AWS:\n",
+   {
+    "type": "italic",
+    "text": "- Bias for Action, guys! Действуем"
+   },
+   "!\n\n",
+   {
+    "type": "spoiler",
+    "text": "А я не знаю откуда ещё могло взяться такое название."
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "Redis просто меняет свою лицензию."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nСотрудник AWS с тревожностью:\n"
+   },
+   {
+    "type": "italic",
+    "text": " - Срочно форкаем Redis!"
+   },
+   {
+    "type": "plain",
+    "text": "\nСотрудник с ОКР:\n"
+   },
+   {
+    "type": "italic",
+    "text": "- Называем просто, чтобы все понимали, что это KeyValue продукт!"
+   },
+   {
+    "type": "plain",
+    "text": "\nСотрудник с СДВГ:\n"
+   },
+   {
+    "type": "italic",
+    "text": "- Коротко, парни, KeyVal, не тянем!"
+   },
+   {
+    "type": "plain",
+    "text": "\nСотрудник с дислексией:\n"
+   },
+   {
+    "type": "italic",
+    "text": "- Всё, пишу ValKey"
+   },
+   {
+    "type": "plain",
+    "text": "\nСотрудник с задержкой обработки:\n"
+   },
+   {
+    "type": "italic",
+    "text": "- Погодите, а мы ничего не путаем? Мы же про редис говорили"
+   },
+   {
+    "type": "plain",
+    "text": ".\nСотрудник с гиперфокусом:\n"
+   },
+   {
+    "type": "italic",
+    "text": "- А я уже сделал рассылку и лого для ValKey!"
+   },
+   {
+    "type": "plain",
+    "text": "\nМенеджер AWS:\n"
+   },
+   {
+    "type": "italic",
+    "text": "- Bias for Action, guys! Действуем"
+   },
+   {
+    "type": "plain",
+    "text": "!\n\n"
+   },
+   {
+    "type": "spoiler",
+    "text": "А я не знаю откуда ещё могло взяться такое название."
+   }
+  ]
+ }
+]

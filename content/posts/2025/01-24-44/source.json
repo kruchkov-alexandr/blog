@@ -1,0 +1,57 @@
+[
+ {
+  "id": 44,
+  "type": "message",
+  "date": "2025-01-24T11:30:30",
+  "date_unixtime": "1737714630",
+  "edited": "2025-01-24T16:19:44",
+  "edited_unixtime": "1737731984",
+  "photo": "photos/photo_15@24-01-2025_11-30-30.jpg",
+  "photo_file_size": 121358,
+  "width": 1280,
+  "height": 1172,
+  "text": [
+   "Ну вот и график в графане.\nМаксимум IOPS(из документации Ажура) и текущая нагрузка.\n\n",
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#metrics"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#victoriametrics"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Ну вот и график в графане.\nМаксимум IOPS(из документации Ажура) и текущая нагрузка.\n\n"
+   },
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#metrics"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#victoriametrics"
+   }
+  ]
+ }
+]

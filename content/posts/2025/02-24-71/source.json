@@ -1,0 +1,271 @@
+[
+ {
+  "id": 71,
+  "type": "message",
+  "date": "2025-02-24T18:18:02",
+  "date_unixtime": "1740417482",
+  "edited": "2025-02-24T18:18:40",
+  "edited_unixtime": "1740417520",
+  "text": [
+   "Снова terragrunt.\n\nРано или поздно все хотят шаблонов. \nПоявляется структура каталогов, файлов, модулей.\nПишутся свои и переипользуются чужие.\n\nИногда приходим к подобным структурам(это лишь ",
+   {
+    "type": "underline",
+    "text": "пример"
+   },
+   ", это не бест практис):\n",
+   {
+    "type": "pre",
+    "text": "infrastructure/\n├── terragrunt.hcl\n├── modules/\n│   ├── networking/\n│   ├── database/\n│   ├── kubernetes/\n│   ├── monitoring/\n│   ├── security/\n│   ├── storage/\n│   ├── compute/\n│   ├── iam/\n│   ├── logging/\n│   └── dns/\n└── environments/\n    ├── dev/\n    │   ├── terragrunt.hcl\n    │   ├── networking/\n    │   │   └── terragrunt.hcl\n    │   ├── database/\n    │   │   └── terragrunt.hcl\n    │   ├── kubernetes/\n    │   │   └── terragrunt.hcl\n    │   └── ...\n    ├── staging/\n    │   ├── terragrunt.hcl\n    │   ├── networking/\n    │   │   └── terragrunt.hcl\n    │   ├── database/\n    │   │   └── terragrunt.hcl\n    │   └── ...\n    └── prod/\n        ├── terragrunt.hcl \n        ├── networking/\n        │   └── terragrunt.hcl\n        ├── database/\n        │   └── terragrunt.hcl\n        └── ...",
+    "language": ""
+   },
+   "\nПри работе с такой структурой все красиво, удобно и замечательно происходит кроме одной вещи.\nНеиспользование кеша провайдеров.\nПри запуске ",
+   {
+    "type": "code",
+    "text": "terragrunt plan"
+   },
+   " в каждой из директорий по сути качает в эту директорию и провайдер и копию модуля.\nПри запуске ",
+   {
+    "type": "code",
+    "text": "terragrunt run-all "
+   },
+   "и вовсе может занять десятки минут и сожрать много места на вашем диске( у меня однажды было порядка 200 гигабайт).\n\nНа помощь нам приходит простая переменная.\n",
+   {
+    "type": "pre",
+    "text": "export TF_PLUGIN_CACHE_DIR=\"$HOME/.terraform.d/plugin-cache\"\nmkdir -p $HOME/.terraform.d/plugin-cache",
+    "language": "shell"
+   },
+   "\nУ меня это просто в башрс лежит\n",
+   {
+    "type": "pre",
+    "text": ">cat ~/.bashrc |grep -i terra\nexport TF_PLUGIN_CACHE_DIR=\"$HOME/.terraform.d/plugin-cache\"",
+    "language": "shell"
+   },
+   "\nВ этом случае у нас идёт пере использование бинарного файла.\n\nВ кратких тезисах это работает внутри:\n- в директории ",
+   {
+    "type": "code",
+    "text": "~/.terraform.d/plugin-cache"
+   },
+   " хранятся только ",
+   {
+    "type": "underline",
+    "text": "бинарные"
+   },
+   " файлы провайдеров\n- в ",
+   {
+    "type": "code",
+    "text": ".terragrunt-cache"
+   },
+   " хранится рабочая копия нашего кода (модулей Terraform)\n- \"",
+   {
+    "type": "italic",
+    "text": "тяжелые"
+   },
+   "\" бинари в ",
+   {
+    "type": "code",
+    "text": ".terragrunt-cache"
+   },
+   " имеют симлинк в  ",
+   {
+    "type": "code",
+    "text": "~/.terraform.d/plugin-cache"
+   },
+   "\nПример \n",
+   {
+    "type": "pre",
+    "text": "environments/dev/networking/\n├── terragrunt.hcl\n└── .terragrunt-cache/\n    └── AbCdEfGh12345/\n        └── XyZaBcDe67890/          # хеш-директория\n            ├── main.tf             # копия нашего модуля терраформа\n            ├── variables.tf\n            ├── outputs.tf\n            ├── .terraform/\n            │   └── providers/\n            │       └── registry.terraform.io/\n            │           └── hashicorp/\n            │               └── aws/\n            │                   └── 4.67.0/\n            │                       └── linux_amd64 -> ~/.terraform.d/plugin-cache/registry.terraform.io/hashicorp/aws/4.67.0/linux_amd64    # симлинк на провайдер в директории с кешем\n            └── ...",
+    "language": ""
+   },
+   "\n\nНасколько мне известно нельзя полностью перетащить файлы модуля терраформа к бинарям, так как \n- разные модули могут требовать разные версии одного и того же кода\n- при параллельном выполнении, например ",
+   {
+    "type": "code",
+    "text": "terragrunt run-all "
+   },
+   "нужны ",
+   {
+    "type": "underline",
+    "text": "изолированные"
+   },
+   " рабочие каталоги\n\nИспользование этой переменной нам дадут:\n- многократное снижение утилизации диска по размеру\n- быстрый старт при первом клонировании репозитории и запуска террагранта\n\n* Эта переменная НЕ избавит вас полностью от создания директории ",
+   {
+    "type": "code",
+    "text": ".terragrunt-cache/"
+   },
+   " ибо это невозможно насколько мне известно.\n\n** Так же рекомендую добавить эту директорию в gitignore, для работа гита она не нужна.\n",
+   {
+    "type": "pre",
+    "text": ">cat .gitignore |grep -i terra\n.terragrunt-cache/",
+    "language": "shell"
+   },
+   "\n\n",
+   {
+    "type": "hashtag",
+    "text": "#terragrunt"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#terraform"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Снова terragrunt.\n\nРано или поздно все хотят шаблонов. \nПоявляется структура каталогов, файлов, модулей.\nПишутся свои и переипользуются чужие.\n\nИногда приходим к подобным структурам(это лишь "
+   },
+   {
+    "type": "underline",
+    "text": "пример"
+   },
+   {
+    "type": "plain",
+    "text": ", это не бест практис):\n"
+   },
+   {
+    "type": "pre",
+    "text": "infrastructure/\n├── terragrunt.hcl\n├── modules/\n│   ├── networking/\n│   ├── database/\n│   ├── kubernetes/\n│   ├── monitoring/\n│   ├── security/\n│   ├── storage/\n│   ├── compute/\n│   ├── iam/\n│   ├── logging/\n│   └── dns/\n└── environments/\n    ├── dev/\n    │   ├── terragrunt.hcl\n    │   ├── networking/\n    │   │   └── terragrunt.hcl\n    │   ├── database/\n    │   │   └── terragrunt.hcl\n    │   ├── kubernetes/\n    │   │   └── terragrunt.hcl\n    │   └── ...\n    ├── staging/\n    │   ├── terragrunt.hcl\n    │   ├── networking/\n    │   │   └── terragrunt.hcl\n    │   ├── database/\n    │   │   └── terragrunt.hcl\n    │   └── ...\n    └── prod/\n        ├── terragrunt.hcl \n        ├── networking/\n        │   └── terragrunt.hcl\n        ├── database/\n        │   └── terragrunt.hcl\n        └── ...",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nПри работе с такой структурой все красиво, удобно и замечательно происходит кроме одной вещи.\nНеиспользование кеша провайдеров.\nПри запуске "
+   },
+   {
+    "type": "code",
+    "text": "terragrunt plan"
+   },
+   {
+    "type": "plain",
+    "text": " в каждой из директорий по сути качает в эту директорию и провайдер и копию модуля.\nПри запуске "
+   },
+   {
+    "type": "code",
+    "text": "terragrunt run-all "
+   },
+   {
+    "type": "plain",
+    "text": "и вовсе может занять десятки минут и сожрать много места на вашем диске( у меня однажды было порядка 200 гигабайт).\n\nНа помощь нам приходит простая переменная.\n"
+   },
+   {
+    "type": "pre",
+    "text": "export TF_PLUGIN_CACHE_DIR=\"$HOME/.terraform.d/plugin-cache\"\nmkdir -p $HOME/.terraform.d/plugin-cache",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nУ меня это просто в башрс лежит\n"
+   },
+   {
+    "type": "pre",
+    "text": ">cat ~/.bashrc |grep -i terra\nexport TF_PLUGIN_CACHE_DIR=\"$HOME/.terraform.d/plugin-cache\"",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nВ этом случае у нас идёт пере использование бинарного файла.\n\nВ кратких тезисах это работает внутри:\n- в директории "
+   },
+   {
+    "type": "code",
+    "text": "~/.terraform.d/plugin-cache"
+   },
+   {
+    "type": "plain",
+    "text": " хранятся только "
+   },
+   {
+    "type": "underline",
+    "text": "бинарные"
+   },
+   {
+    "type": "plain",
+    "text": " файлы провайдеров\n- в "
+   },
+   {
+    "type": "code",
+    "text": ".terragrunt-cache"
+   },
+   {
+    "type": "plain",
+    "text": " хранится рабочая копия нашего кода (модулей Terraform)\n- \""
+   },
+   {
+    "type": "italic",
+    "text": "тяжелые"
+   },
+   {
+    "type": "plain",
+    "text": "\" бинари в "
+   },
+   {
+    "type": "code",
+    "text": ".terragrunt-cache"
+   },
+   {
+    "type": "plain",
+    "text": " имеют симлинк в  "
+   },
+   {
+    "type": "code",
+    "text": "~/.terraform.d/plugin-cache"
+   },
+   {
+    "type": "plain",
+    "text": "\nПример \n"
+   },
+   {
+    "type": "pre",
+    "text": "environments/dev/networking/\n├── terragrunt.hcl\n└── .terragrunt-cache/\n    └── AbCdEfGh12345/\n        └── XyZaBcDe67890/          # хеш-директория\n            ├── main.tf             # копия нашего модуля терраформа\n            ├── variables.tf\n            ├── outputs.tf\n            ├── .terraform/\n            │   └── providers/\n            │       └── registry.terraform.io/\n            │           └── hashicorp/\n            │               └── aws/\n            │                   └── 4.67.0/\n            │                       └── linux_amd64 -> ~/.terraform.d/plugin-cache/registry.terraform.io/hashicorp/aws/4.67.0/linux_amd64    # симлинк на провайдер в директории с кешем\n            └── ...",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНасколько мне известно нельзя полностью перетащить файлы модуля терраформа к бинарям, так как \n- разные модули могут требовать разные версии одного и того же кода\n- при параллельном выполнении, например "
+   },
+   {
+    "type": "code",
+    "text": "terragrunt run-all "
+   },
+   {
+    "type": "plain",
+    "text": "нужны "
+   },
+   {
+    "type": "underline",
+    "text": "изолированные"
+   },
+   {
+    "type": "plain",
+    "text": " рабочие каталоги\n\nИспользование этой переменной нам дадут:\n- многократное снижение утилизации диска по размеру\n- быстрый старт при первом клонировании репозитории и запуска террагранта\n\n* Эта переменная НЕ избавит вас полностью от создания директории "
+   },
+   {
+    "type": "code",
+    "text": ".terragrunt-cache/"
+   },
+   {
+    "type": "plain",
+    "text": " ибо это невозможно насколько мне известно.\n\n** Так же рекомендую добавить эту директорию в gitignore, для работа гита она не нужна.\n"
+   },
+   {
+    "type": "pre",
+    "text": ">cat .gitignore |grep -i terra\n.terragrunt-cache/",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "hashtag",
+    "text": "#terragrunt"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#terraform"
+   }
+  ]
+ }
+]

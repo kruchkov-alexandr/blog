@@ -1,0 +1,243 @@
+[
+ {
+  "id": 297,
+  "type": "message",
+  "date": "2026-02-27T17:01:23",
+  "date_unixtime": "1772208083",
+  "edited": "2026-02-27T17:03:10",
+  "edited_unixtime": "1772208190",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#ai"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   "\n\nУдивительно, как быстро развивается мир моделек.\n\nПонадобилось, внезапно, по работе посмотреть большое количество логов.\nДа-да, есть под рукой VMui/OpenSearch/Grafana и так далее, но логов много и подов много, веб не поможет в моем дотошном осмотре. Немного специфичная задача была.\nНадо было прям в моменте глянуть чо там чо там на нескольких десятках подов, да ещё и с дебаг левелом.\n\nДумаю \"",
+   {
+    "type": "italic",
+    "text": "блин, ну я вроде сам это относительно недавно делал через node proxy, даже заметку писал, дай повторю"
+   },
+   "\".\n",
+   {
+    "type": "link",
+    "text": "https://t.me/makebreakreflect/205"
+   },
+   "\nНашёл, зашёл, а там уныло - много команд, мне лень.\nНе, ну там десяток нод, десятка 4 подов, не буду же я на каждую ноду по SSH/SSM залезать, это тупо.\nВ общем ",
+   {
+    "type": "underline",
+    "text": "скормил мой же текст поста нейронке"
+   },
+   ", говорю дай мне универсальный скрипт/команду, чтобы выкачать все файлы по фильтру неймспейса/пода, чтобы локально это исследовать.\n\nТа-да! Пару минут и у меня есть готовый скрипт.\nНа самом деле их два - выбирайте под задачу.\nМне нужен был первый вариант файлов с диска без ротации.\n\n",
+   {
+    "type": "underline",
+    "text": "Вариант 1: "
+   },
+   "через файловую систему ноды\nЭтот вариант ходит напрямую в /var/log/containers/ через Node Proxy API и выкачивает raw-файлы логов. \nПолезен, если нужно получить ",
+   {
+    "type": "underline",
+    "text": "именно файлы с диск"
+   },
+   "а (например, для анализа ротации или когда нужен ",
+   {
+    "type": "underline",
+    "text": "точный формат файла"
+   },
+   ").\n",
+   {
+    "type": "pre",
+    "text": "NAMESPACE=\"kube-system\"\nPOD_PATTERN=\"kube-proxy\"\n\nfor POD in $(kubectl get pods -n $NAMESPACE | grep $POD_PATTERN | awk '{print $1}'); do\n    NODE=$(kubectl get pod $POD -n $NAMESPACE -o jsonpath='{.spec.nodeName}')\n    CONTAINER_ID=$(kubectl get pod $POD -n $NAMESPACE -o jsonpath='{.status.containerStatuses[0].containerID}' | sed 's|containerd://||')\n    CONTAINER_NAME=$(kubectl get pod $POD -n $NAMESPACE -o jsonpath='{.spec.containers[0].name}')\n    LOG_FILE=\"${POD}_${NAMESPACE}_${CONTAINER_NAME}-${CONTAINER_ID}.log\"\n\n    echo \"⬇️ Downloading: $POD → $NODE\"\n    kubectl get --raw \"/api/v1/nodes/${NODE}/proxy/logs/containers/${LOG_FILE}\" > \"./${POD}.log\"\n    echo \"✓ Saved: ./${POD}.log\"\ndone",
+    "language": "shell"
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "Вариант 2:"
+   },
+   " Через ",
+   {
+    "type": "underline",
+    "text": "официальный"
+   },
+   " API containerLogs\nЭтот вариант использует документированный endpoint kubelet API. \nРаботает с namespace/pod/container напрямую, не требует знания внутренней структуры файловой системы ноды.\n",
+   {
+    "type": "pre",
+    "text": "NAMESPACE=\"kube-system\"\nPOD_PATTERN=\"kube-proxy\"\n\nfor POD in $(kubectl get pods -n $NAMESPACE | grep $POD_PATTERN | awk '{print $1}'); do\n    NODE=$(kubectl get pod $POD -n $NAMESPACE -o jsonpath='{.spec.nodeName}')\n\n    CONTAINERS=$(kubectl get pod $POD -n $NAMESPACE -o jsonpath='{range .spec.containers[*]}{.name}{\"\\n\"}{end}')\n    \n    for CONTAINER in $CONTAINERS; do\n        OUTPUT_FILE=\"./${POD}_${CONTAINER}.log\"\n        \n        echo \"⬇️ Downloading: $POD/$CONTAINER from $NODE\"\n        kubectl get --raw \"/api/v1/nodes/${NODE}/proxy/containerLogs/${NAMESPACE}/${POD}/${CONTAINER}\" > \"$OUTPUT_FILE\"\n        echo \"✓ Saved: $OUTPUT_FILE\"\n    done\ndone",
+    "language": "shell"
+   },
+   "\nаутпут\n",
+   {
+    "type": "pre",
+    "text": "⬇️ Downloading: kube-proxy-brpfm → aks-1\n✓ Saved: ./kube-proxy-brpfm.log\n⬇️ Downloading: kube-proxy-bt6fp → aks-2\n✓ Saved: ./kube-proxy-bt6fp.log",
+    "language": ""
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "Ограничения обоих вариантов"
+   },
+   "\nЭто ",
+   {
+    "type": "underline",
+    "text": "не стандартный"
+   },
+   " документированный способ получения логов контейнеров (хотя второй вариант использует документированный endpoint kubelet, это всё равно обходной путь через nodes/proxy).\nОба скрипта только для первого (индекс [0]) контейнера в поде, но мне ок по задаче.\n\n",
+   {
+    "type": "underline",
+    "text": "Не заработает"
+   },
+   ", если:\n- у вашего пользователя нет прав nodes/proxy\n- кластер имеет ограничения на node proxy access\n- используется нестандартный путь для логов контейнеров (для варианта 1)\n- для варианта 1, если у вас не containerd, а cri-o, поправьте sed на нечто типа:\n",
+   {
+    "type": "pre",
+    "text": "sed -E 's/^(containerd:\\/\\/|cri-o:\\/\\/)//'",
+    "language": "shell"
+   },
+   "\nУ меня крио нет, так что я хз сработает ли эта регулярка.\n\nПолучилась заметка по заметке, но зато у меня есть под рукой оба скрипта - выбираю в зависимости от задачи. \nФайловая система, когда нужно покопаться в истории логов, официальный API - когда нужно быстро выкачать актуальное состояние (скорее всего не пригодится никогда). \n\nЗабавно обучать/получать ответы от нейронки по своей же заметке. 😅"
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#ai"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nУдивительно, как быстро развивается мир моделек.\n\nПонадобилось, внезапно, по работе посмотреть большое количество логов.\nДа-да, есть под рукой VMui/OpenSearch/Grafana и так далее, но логов много и подов много, веб не поможет в моем дотошном осмотре. Немного специфичная задача была.\nНадо было прям в моменте глянуть чо там чо там на нескольких десятках подов, да ещё и с дебаг левелом.\n\nДумаю \""
+   },
+   {
+    "type": "italic",
+    "text": "блин, ну я вроде сам это относительно недавно делал через node proxy, даже заметку писал, дай повторю"
+   },
+   {
+    "type": "plain",
+    "text": "\".\n"
+   },
+   {
+    "type": "link",
+    "text": "https://t.me/makebreakreflect/205"
+   },
+   {
+    "type": "plain",
+    "text": "\nНашёл, зашёл, а там уныло - много команд, мне лень.\nНе, ну там десяток нод, десятка 4 подов, не буду же я на каждую ноду по SSH/SSM залезать, это тупо.\nВ общем "
+   },
+   {
+    "type": "underline",
+    "text": "скормил мой же текст поста нейронке"
+   },
+   {
+    "type": "plain",
+    "text": ", говорю дай мне универсальный скрипт/команду, чтобы выкачать все файлы по фильтру неймспейса/пода, чтобы локально это исследовать.\n\nТа-да! Пару минут и у меня есть готовый скрипт.\nНа самом деле их два - выбирайте под задачу.\nМне нужен был первый вариант файлов с диска без ротации.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Вариант 1: "
+   },
+   {
+    "type": "plain",
+    "text": "через файловую систему ноды\nЭтот вариант ходит напрямую в /var/log/containers/ через Node Proxy API и выкачивает raw-файлы логов. \nПолезен, если нужно получить "
+   },
+   {
+    "type": "underline",
+    "text": "именно файлы с диск"
+   },
+   {
+    "type": "plain",
+    "text": "а (например, для анализа ротации или когда нужен "
+   },
+   {
+    "type": "underline",
+    "text": "точный формат файла"
+   },
+   {
+    "type": "plain",
+    "text": ").\n"
+   },
+   {
+    "type": "pre",
+    "text": "NAMESPACE=\"kube-system\"\nPOD_PATTERN=\"kube-proxy\"\n\nfor POD in $(kubectl get pods -n $NAMESPACE | grep $POD_PATTERN | awk '{print $1}'); do\n    NODE=$(kubectl get pod $POD -n $NAMESPACE -o jsonpath='{.spec.nodeName}')\n    CONTAINER_ID=$(kubectl get pod $POD -n $NAMESPACE -o jsonpath='{.status.containerStatuses[0].containerID}' | sed 's|containerd://||')\n    CONTAINER_NAME=$(kubectl get pod $POD -n $NAMESPACE -o jsonpath='{.spec.containers[0].name}')\n    LOG_FILE=\"${POD}_${NAMESPACE}_${CONTAINER_NAME}-${CONTAINER_ID}.log\"\n\n    echo \"⬇️ Downloading: $POD → $NODE\"\n    kubectl get --raw \"/api/v1/nodes/${NODE}/proxy/logs/containers/${LOG_FILE}\" > \"./${POD}.log\"\n    echo \"✓ Saved: ./${POD}.log\"\ndone",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Вариант 2:"
+   },
+   {
+    "type": "plain",
+    "text": " Через "
+   },
+   {
+    "type": "underline",
+    "text": "официальный"
+   },
+   {
+    "type": "plain",
+    "text": " API containerLogs\nЭтот вариант использует документированный endpoint kubelet API. \nРаботает с namespace/pod/container напрямую, не требует знания внутренней структуры файловой системы ноды.\n"
+   },
+   {
+    "type": "pre",
+    "text": "NAMESPACE=\"kube-system\"\nPOD_PATTERN=\"kube-proxy\"\n\nfor POD in $(kubectl get pods -n $NAMESPACE | grep $POD_PATTERN | awk '{print $1}'); do\n    NODE=$(kubectl get pod $POD -n $NAMESPACE -o jsonpath='{.spec.nodeName}')\n\n    CONTAINERS=$(kubectl get pod $POD -n $NAMESPACE -o jsonpath='{range .spec.containers[*]}{.name}{\"\\n\"}{end}')\n    \n    for CONTAINER in $CONTAINERS; do\n        OUTPUT_FILE=\"./${POD}_${CONTAINER}.log\"\n        \n        echo \"⬇️ Downloading: $POD/$CONTAINER from $NODE\"\n        kubectl get --raw \"/api/v1/nodes/${NODE}/proxy/containerLogs/${NAMESPACE}/${POD}/${CONTAINER}\" > \"$OUTPUT_FILE\"\n        echo \"✓ Saved: $OUTPUT_FILE\"\n    done\ndone",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nаутпут\n"
+   },
+   {
+    "type": "pre",
+    "text": "⬇️ Downloading: kube-proxy-brpfm → aks-1\n✓ Saved: ./kube-proxy-brpfm.log\n⬇️ Downloading: kube-proxy-bt6fp → aks-2\n✓ Saved: ./kube-proxy-bt6fp.log",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Ограничения обоих вариантов"
+   },
+   {
+    "type": "plain",
+    "text": "\nЭто "
+   },
+   {
+    "type": "underline",
+    "text": "не стандартный"
+   },
+   {
+    "type": "plain",
+    "text": " документированный способ получения логов контейнеров (хотя второй вариант использует документированный endpoint kubelet, это всё равно обходной путь через nodes/proxy).\nОба скрипта только для первого (индекс [0]) контейнера в поде, но мне ок по задаче.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Не заработает"
+   },
+   {
+    "type": "plain",
+    "text": ", если:\n- у вашего пользователя нет прав nodes/proxy\n- кластер имеет ограничения на node proxy access\n- используется нестандартный путь для логов контейнеров (для варианта 1)\n- для варианта 1, если у вас не containerd, а cri-o, поправьте sed на нечто типа:\n"
+   },
+   {
+    "type": "pre",
+    "text": "sed -E 's/^(containerd:\\/\\/|cri-o:\\/\\/)//'",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nУ меня крио нет, так что я хз сработает ли эта регулярка.\n\nПолучилась заметка по заметке, но зато у меня есть под рукой оба скрипта - выбираю в зависимости от задачи. \nФайловая система, когда нужно покопаться в истории логов, официальный API - когда нужно быстро выкачать актуальное состояние (скорее всего не пригодится никогда). \n\nЗабавно обучать/получать ответы от нейронки по своей же заметке. 😅"
+   }
+  ]
+ }
+]

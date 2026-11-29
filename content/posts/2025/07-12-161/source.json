@@ -1,0 +1,242 @@
+[
+ {
+  "id": 161,
+  "type": "message",
+  "date": "2025-07-12T15:19:52",
+  "date_unixtime": "1752326392",
+  "edited": "2025-07-12T15:20:05",
+  "edited_unixtime": "1752326405",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#helm"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   "\n\nПоехали проверять. \n",
+   {
+    "type": "pre",
+    "text": "helm template alexk-test charts/cluster/",
+    "language": ""
+   },
+   "\nВсё ок, нет проблем, куча манифестов срендерилось.\nТеперь иду в файл ",
+   {
+    "type": "code",
+    "text": "charts/cluster/values.yaml"
+   },
+   "\nи меняю\n",
+   {
+    "type": "pre",
+    "text": "  endpointCA:\n    create: false",
+    "language": ""
+   },
+   "\nна \n",
+   {
+    "type": "pre",
+    "text": "  endpointCA:\n    create: \"false\"",
+    "language": ""
+   },
+   "\nСнова запускаю и получаю ошибку\n",
+   {
+    "type": "pre",
+    "text": "helm template alexk-test charts/cluster/\nError: values don't meet the specifications of the schema(s) in the following chart(s):\ncluster:\n- recovery.endpointCA.create: Invalid type. Expected: boolean, given: string",
+    "language": ""
+   },
+   "\n\nОтлично, у меня есть\n- мой чарт/чарты\n- автоматическая генерация схемы путем ",
+   {
+    "type": "code",
+    "text": "pre-commit"
+   },
+   " и/или CICD команды схемы для чарта до релиза чарта\nТо есть когда мы что-либо меняем в своём чарте, то у нас и автоматическая проверка идёт и автоматически генерируется и в гите обновляется схема.\n\nДальше я свой общий ",
+   {
+    "type": "code",
+    "text": "pipeline"
+   },
+   " для приложений коллег добавляю шаг ",
+   {
+    "type": "code",
+    "text": "helm template"
+   },
+   " и он до релиза проверяет values.yaml файлы пользователей и коллег.\n\nТак, а что у нас с GitOps ArgoCD подходом? \nВедь мы там не используем helm в чистом виде и нет понятия релиза.\nЧитаю документацию\n",
+   {
+    "type": "link",
+    "text": "https://argo-cd.readthedocs.io/en/stable/user-guide/helm/"
+   },
+   "\nУра, под капотом ArgoCD использует как раз helm template, а значит мы при syncing увидим не просто ошибку, а ошибку в каком конкретно месте у нас ошибка.\n\n",
+   {
+    "type": "underline",
+    "text": "Итог:"
+   },
+   "\n- в самом чарте появилась схема, к тому же она автоматически обновляется при каждом изменении чарта\n- при использовании helm для релизов в моём pipeline я добавляю ",
+   {
+    "type": "code",
+    "text": "helm template"
+   },
+   " для проверки корректности values.yaml файлов разработчиков\n- в случае работы с ArgoCD у меня так же проверяется схема, снижая количество человеческих ошибок\n- и со стороны чарта и со стороны репозиториев разработчиков есть ",
+   {
+    "type": "code",
+    "text": "pre-commit hooks"
+   },
+   " (если на них забивают",
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   ")\n\nПоздравляю - мы снова добавили какую-то очередную ",
+   {
+    "type": "strikethrough",
+    "text": "хероту"
+   },
+   " автоматизацию и валидацию ",
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#helm"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПоехали проверять. \n"
+   },
+   {
+    "type": "pre",
+    "text": "helm template alexk-test charts/cluster/",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nВсё ок, нет проблем, куча манифестов срендерилось.\nТеперь иду в файл "
+   },
+   {
+    "type": "code",
+    "text": "charts/cluster/values.yaml"
+   },
+   {
+    "type": "plain",
+    "text": "\nи меняю\n"
+   },
+   {
+    "type": "pre",
+    "text": "  endpointCA:\n    create: false",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nна \n"
+   },
+   {
+    "type": "pre",
+    "text": "  endpointCA:\n    create: \"false\"",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nСнова запускаю и получаю ошибку\n"
+   },
+   {
+    "type": "pre",
+    "text": "helm template alexk-test charts/cluster/\nError: values don't meet the specifications of the schema(s) in the following chart(s):\ncluster:\n- recovery.endpointCA.create: Invalid type. Expected: boolean, given: string",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nОтлично, у меня есть\n- мой чарт/чарты\n- автоматическая генерация схемы путем "
+   },
+   {
+    "type": "code",
+    "text": "pre-commit"
+   },
+   {
+    "type": "plain",
+    "text": " и/или CICD команды схемы для чарта до релиза чарта\nТо есть когда мы что-либо меняем в своём чарте, то у нас и автоматическая проверка идёт и автоматически генерируется и в гите обновляется схема.\n\nДальше я свой общий "
+   },
+   {
+    "type": "code",
+    "text": "pipeline"
+   },
+   {
+    "type": "plain",
+    "text": " для приложений коллег добавляю шаг "
+   },
+   {
+    "type": "code",
+    "text": "helm template"
+   },
+   {
+    "type": "plain",
+    "text": " и он до релиза проверяет values.yaml файлы пользователей и коллег.\n\nТак, а что у нас с GitOps ArgoCD подходом? \nВедь мы там не используем helm в чистом виде и нет понятия релиза.\nЧитаю документацию\n"
+   },
+   {
+    "type": "link",
+    "text": "https://argo-cd.readthedocs.io/en/stable/user-guide/helm/"
+   },
+   {
+    "type": "plain",
+    "text": "\nУра, под капотом ArgoCD использует как раз helm template, а значит мы при syncing увидим не просто ошибку, а ошибку в каком конкретно месте у нас ошибка.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Итог:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- в самом чарте появилась схема, к тому же она автоматически обновляется при каждом изменении чарта\n- при использовании helm для релизов в моём pipeline я добавляю "
+   },
+   {
+    "type": "code",
+    "text": "helm template"
+   },
+   {
+    "type": "plain",
+    "text": " для проверки корректности values.yaml файлов разработчиков\n- в случае работы с ArgoCD у меня так же проверяется схема, снижая количество человеческих ошибок\n- и со стороны чарта и со стороны репозиториев разработчиков есть "
+   },
+   {
+    "type": "code",
+    "text": "pre-commit hooks"
+   },
+   {
+    "type": "plain",
+    "text": " (если на них забивают"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   {
+    "type": "plain",
+    "text": ")\n\nПоздравляю - мы снова добавили какую-то очередную "
+   },
+   {
+    "type": "strikethrough",
+    "text": "хероту"
+   },
+   {
+    "type": "plain",
+    "text": " автоматизацию и валидацию "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   }
+  ]
+ }
+]

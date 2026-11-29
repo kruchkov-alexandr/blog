@@ -1,0 +1,131 @@
+[
+ {
+  "id": 329,
+  "type": "message",
+  "date": "2026-05-13T14:01:53",
+  "date_unixtime": "1778673713",
+  "edited": "2026-05-13T14:21:01",
+  "edited_unixtime": "1778674861",
+  "photo": "photos/photo_137@13-05-2026_14-01-53.jpg",
+  "photo_file_size": 34738,
+  "width": 1079,
+  "height": 952,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#linux"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   " \n\nТолько-только отгремели два LPE \n- ",
+   {
+    "type": "link",
+    "text": "https://copy.fail/"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/V4bel/dirtyfrag"
+   },
+   "\n\nНе успели донести ещё до продакшна изменения-фиксы, так уже третья проблема прилетела.\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/v12-security/pocs/tree/main/fragnesia"
+   },
+   "\n\nКакой ад, если честно ",
+   {
+    "type": "custom_emoji",
+    "text": "🤦‍♂️",
+    "document_id": "video_files/sticker (34).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤦‍♂️",
+    "document_id": "video_files/sticker (34).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤦‍♂️",
+    "document_id": "video_files/sticker (34).webm"
+   },
+   "\n\nЧот всё как-то проклято с этими LPE.\nВедь точно не последняя будет с такой-то волной интереса и доступностью AI агентов и ассистентов."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#linux"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nТолько-только отгремели два LPE \n- "
+   },
+   {
+    "type": "link",
+    "text": "https://copy.fail/"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/V4bel/dirtyfrag"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНе успели донести ещё до продакшна изменения-фиксы, так уже третья проблема прилетела.\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/v12-security/pocs/tree/main/fragnesia"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nКакой ад, если честно "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤦‍♂️",
+    "document_id": "video_files/sticker (34).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤦‍♂️",
+    "document_id": "video_files/sticker (34).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤦‍♂️",
+    "document_id": "video_files/sticker (34).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЧот всё как-то проклято с этими LPE.\nВедь точно не последняя будет с такой-то волной интереса и доступностью AI агентов и ассистентов."
+   }
+  ]
+ }
+]

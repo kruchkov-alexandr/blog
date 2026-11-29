@@ -1,0 +1,92 @@
+[
+ {
+  "id": 72,
+  "type": "message",
+  "date": "2025-02-26T18:00:16",
+  "date_unixtime": "1740589216",
+  "edited": "2025-02-27T11:22:38",
+  "edited_unixtime": "1740651758",
+  "photo": "photos/photo_28@26-02-2025_18-00-16.jpg",
+  "photo_file_size": 36487,
+  "width": 719,
+  "height": 374,
+  "text": [
+   {
+    "type": "code",
+    "text": "Slack"
+   },
+   " приуныл по всему миру.\nАлёрты не приходят(во всяком случае ко мне не все).\n\n",
+   {
+    "type": "code",
+    "text": "TODO"
+   },
+   ": продублировать критикал алёрты через ",
+   {
+    "type": "strikethrough",
+    "text": "почту"
+   },
+   " телеграм при недоступности слака.\n\n",
+   {
+    "type": "link",
+    "text": "https://slack-status.com/"
+   },
+   "\n\n",
+   {
+    "type": "spoiler",
+    "text": "ну так себе алёртинг я сделал"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "code",
+    "text": "Slack"
+   },
+   {
+    "type": "plain",
+    "text": " приуныл по всему миру.\nАлёрты не приходят(во всяком случае ко мне не все).\n\n"
+   },
+   {
+    "type": "code",
+    "text": "TODO"
+   },
+   {
+    "type": "plain",
+    "text": ": продублировать критикал алёрты через "
+   },
+   {
+    "type": "strikethrough",
+    "text": "почту"
+   },
+   {
+    "type": "plain",
+    "text": " телеграм при недоступности слака.\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://slack-status.com/"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "spoiler",
+    "text": "ну так себе алёртинг я сделал"
+   }
+  ]
+ },
+ {
+  "id": 73,
+  "type": "message",
+  "date": "2025-02-26T18:00:16",
+  "date_unixtime": "1740589216",
+  "edited": "2025-02-26T18:00:19",
+  "edited_unixtime": "1740589219",
+  "photo": "photos/photo_29@26-02-2025_18-00-16.jpg",
+  "photo_file_size": 63388,
+  "width": 1255,
+  "height": 855,
+  "text": "",
+  "text_entities": []
+ }
+]

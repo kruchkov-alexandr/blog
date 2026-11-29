@@ -1,0 +1,220 @@
+[
+ {
+  "id": 35,
+  "type": "message",
+  "date": "2025-01-20T10:46:36",
+  "date_unixtime": "1737366396",
+  "edited": "2025-01-20T17:47:50",
+  "edited_unixtime": "1737391670",
+  "text": [
+   "Для последнего проекта для AWS EKS использовал AMI на базе ",
+   {
+    "type": "code",
+    "text": "bottlerocket"
+   },
+   ".\n",
+   {
+    "type": "link",
+    "text": "https://aws.amazon.com/bottlerocket/"
+   },
+   "\nНазвание амишки и версию в голове и коде не держу, смелости и дурости у меня много, так что у меня идёт latest (на самом деле там почти хардкод, просто выглядит пугающе). Сбоев не было никогда из-за последнего в ssm.\nС точки зрения кода там просто:\n",
+   {
+    "type": "pre",
+    "text": "locals {\n  aws_ami_name         = \"bottlerocket\"\n  aws_ami_architecture = \"x86_64\"\n  aws_ami_type         = \"${upper(local.aws_ami_name)}_${local.aws_ami_architecture}\"\n}\n\ndata \"aws_ssm_parameter\" \"eks_ami_image_version\" {\n  name = \"/aws/service/${local.aws_ami_name}/aws-k8s-${aws_eks_cluster.eks.version}/${local.aws_ami_architecture}/latest/image_version\"\n}\n\nresource \"aws_eks_node_group\" \"blue-green-group\" {\n...\n  ami_type        = local.aws_ami_type\n  release_version = data.aws_ssm_parameter.eks_ami_image_version.value\n...",
+    "language": "lua"
+   },
+   "\nЕсли пугает такое обновление версий, то можно залепить такое и обновлять раз в месяц/квартал вручную.\n",
+   {
+    "type": "pre",
+    "text": "  lifecycle {\n    ignore_changes        = [release_version]\n...\n  }",
+    "language": ""
+   },
+   "\n\nСтратегий у меня несколько:\n- event-driven\n- load-driven\n\nНоды готовы очень быстро. При тюнинге в ",
+   {
+    "type": "underline",
+    "text": "основном"
+   },
+   " секунд 15.\nВ самых худших кейсах 2 минут 24 секунды. Такое было раз 5 по наблюдениям.\nЗависит от типа инстанса, региона и спот ли.\n\nНапример типичный сценарий. Есть сервис в десятках подов, кто читает SQS. Они разные и цели у них разные.\n- всего 2 ноды, 0 подов с без рабочей нагрузки.\n- прилетели тонны мессаджей в AWS SQS, секунд за 5-15 на бурст в 100000+ сообщений\n- KEDA через 5 секунд после threshold поднимается пару десятков подов\n- кластер-автоскейлер/карпентер (зависит от проекта) поднимает одну или несколько нод в нод группу. \n",
+   {
+    "type": "italic",
+    "text": "* Кластер автоскейлер мгновенно триггерит, если видит, что не хватает ресурсов и хоть что-то в "
+   },
+   {
+    "type": "code",
+    "text": "Pending"
+   },
+   {
+    "type": "italic",
+    "text": " статусе из POD-ов"
+   },
+   "\n- сами ноды на ботлрокете поднимаются секунд за 12-15, каждая из нод. то есть через 15 секунд в основном уже ",
+   {
+    "type": "code",
+    "text": "ready"
+   },
+   ".\n- поды на новых нодах шедулятся, проходят 2 пробы(startup, readiness), ещё 8-15 секунд.\n- приложение готово к работе и разбирает мессаджи в sqs (+20 секунд к таймингам, если на этой SQS ",
+   {
+    "type": "text_link",
+    "text": "long polling",
+    "href": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html"
+   },
+   ")\n- после разбора sqs всё тушится к нулям через KEDA, чтобы не платить\n\nРади теста повторил, лог такой:\n",
+   {
+    "type": "pre",
+    "text": "ip-10-1-33-89.ec2.internal    NotReady   <none>   0s      v1.30.5-eks-baa6d11\nip-10-1-33-89.ec2.internal    NotReady   <none>   0s      v1.30.5-eks-baa6d11\nip-10-1-33-89.ec2.internal    NotReady   <none>   0s      v1.30.5-eks-baa6d11\nip-10-1-33-89.ec2.internal    NotReady   <none>   1s      v1.30.5-eks-baa6d11\nip-10-1-33-89.ec2.internal    NotReady   <none>   1s      v1.30.5-eks-baa6d11\nip-10-1-33-89.ec2.internal    NotReady   <none>   1s      v1.30.5-eks-baa6d11\nip-10-1-33-89.ec2.internal    NotReady   <none>   1s      v1.30.5-eks-baa6d11\nip-10-1-33-89.ec2.internal    NotReady   <none>   10s     v1.30.5-eks-baa6d11\nip-10-1-33-89.ec2.internal    Ready      <none>   13s     v1.30.5-eks-baa6d11\n\nip-10-1-34-52.ec2.internal    NotReady   <none>   0s      v1.30.5-eks-baa6d11\nip-10-1-34-52.ec2.internal    NotReady   <none>   0s      v1.30.5-eks-baa6d11\nip-10-1-34-52.ec2.internal    NotReady   <none>   0s      v1.30.5-eks-baa6d11\nip-10-1-34-52.ec2.internal    NotReady   <none>   0s      v1.30.5-eks-baa6d11\nip-10-1-34-52.ec2.internal    NotReady   <none>   0s      v1.30.5-eks-baa6d11\nip-10-1-34-52.ec2.internal    NotReady   <none>   0s      v1.30.5-eks-baa6d11\nip-10-1-34-52.ec2.internal    NotReady   <none>   0s      v1.30.5-eks-baa6d11\nip-10-1-34-52.ec2.internal    NotReady   <none>   5s      v1.30.5-eks-baa6d11\nip-10-1-34-52.ec2.internal    NotReady   <none>   10s     v1.30.5-eks-baa6d11\nip-10-1-34-52.ec2.internal    Ready      <none>   14s     v1.30.5-eks-baa6d11",
+    "language": ""
+   },
+   "\nКак видно ноды очень быстро стартуют. Это самый главный плюс.\n\nПочему ",
+   {
+    "type": "code",
+    "text": "bottlerocket"
+   },
+   ":\n- крайне быстрый старт нод, основная причина\n- чуть более удобная(для меня) кастомизация kubelet, хоть там и не любимый мной TOML\n",
+   {
+    "type": "spoiler",
+    "text": "- ну а как же без пункта best-CV-project, надо и новые вещи изучать"
+   },
+   "\n",
+   {
+    "type": "hashtag",
+    "text": "#AWS"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#EKS"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#bottlerocket"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Для последнего проекта для AWS EKS использовал AMI на базе "
+   },
+   {
+    "type": "code",
+    "text": "bottlerocket"
+   },
+   {
+    "type": "plain",
+    "text": ".\n"
+   },
+   {
+    "type": "link",
+    "text": "https://aws.amazon.com/bottlerocket/"
+   },
+   {
+    "type": "plain",
+    "text": "\nНазвание амишки и версию в голове и коде не держу, смелости и дурости у меня много, так что у меня идёт latest (на самом деле там почти хардкод, просто выглядит пугающе). Сбоев не было никогда из-за последнего в ssm.\nС точки зрения кода там просто:\n"
+   },
+   {
+    "type": "pre",
+    "text": "locals {\n  aws_ami_name         = \"bottlerocket\"\n  aws_ami_architecture = \"x86_64\"\n  aws_ami_type         = \"${upper(local.aws_ami_name)}_${local.aws_ami_architecture}\"\n}\n\ndata \"aws_ssm_parameter\" \"eks_ami_image_version\" {\n  name = \"/aws/service/${local.aws_ami_name}/aws-k8s-${aws_eks_cluster.eks.version}/${local.aws_ami_architecture}/latest/image_version\"\n}\n\nresource \"aws_eks_node_group\" \"blue-green-group\" {\n...\n  ami_type        = local.aws_ami_type\n  release_version = data.aws_ssm_parameter.eks_ami_image_version.value\n...",
+    "language": "lua"
+   },
+   {
+    "type": "plain",
+    "text": "\nЕсли пугает такое обновление версий, то можно залепить такое и обновлять раз в месяц/квартал вручную.\n"
+   },
+   {
+    "type": "pre",
+    "text": "  lifecycle {\n    ignore_changes        = [release_version]\n...\n  }",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nСтратегий у меня несколько:\n- event-driven\n- load-driven\n\nНоды готовы очень быстро. При тюнинге в "
+   },
+   {
+    "type": "underline",
+    "text": "основном"
+   },
+   {
+    "type": "plain",
+    "text": " секунд 15.\nВ самых худших кейсах 2 минут 24 секунды. Такое было раз 5 по наблюдениям.\nЗависит от типа инстанса, региона и спот ли.\n\nНапример типичный сценарий. Есть сервис в десятках подов, кто читает SQS. Они разные и цели у них разные.\n- всего 2 ноды, 0 подов с без рабочей нагрузки.\n- прилетели тонны мессаджей в AWS SQS, секунд за 5-15 на бурст в 100000+ сообщений\n- KEDA через 5 секунд после threshold поднимается пару десятков подов\n- кластер-автоскейлер/карпентер (зависит от проекта) поднимает одну или несколько нод в нод группу. \n"
+   },
+   {
+    "type": "italic",
+    "text": "* Кластер автоскейлер мгновенно триггерит, если видит, что не хватает ресурсов и хоть что-то в "
+   },
+   {
+    "type": "code",
+    "text": "Pending"
+   },
+   {
+    "type": "italic",
+    "text": " статусе из POD-ов"
+   },
+   {
+    "type": "plain",
+    "text": "\n- сами ноды на ботлрокете поднимаются секунд за 12-15, каждая из нод. то есть через 15 секунд в основном уже "
+   },
+   {
+    "type": "code",
+    "text": "ready"
+   },
+   {
+    "type": "plain",
+    "text": ".\n- поды на новых нодах шедулятся, проходят 2 пробы(startup, readiness), ещё 8-15 секунд.\n- приложение готово к работе и разбирает мессаджи в sqs (+20 секунд к таймингам, если на этой SQS "
+   },
+   {
+    "type": "text_link",
+    "text": "long polling",
+    "href": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html"
+   },
+   {
+    "type": "plain",
+    "text": ")\n- после разбора sqs всё тушится к нулям через KEDA, чтобы не платить\n\nРади теста повторил, лог такой:\n"
+   },
+   {
+    "type": "pre",
+    "text": "ip-10-1-33-89.ec2.internal    NotReady   <none>   0s      v1.30.5-eks-baa6d11\nip-10-1-33-89.ec2.internal    NotReady   <none>   0s      v1.30.5-eks-baa6d11\nip-10-1-33-89.ec2.internal    NotReady   <none>   0s      v1.30.5-eks-baa6d11\nip-10-1-33-89.ec2.internal    NotReady   <none>   1s      v1.30.5-eks-baa6d11\nip-10-1-33-89.ec2.internal    NotReady   <none>   1s      v1.30.5-eks-baa6d11\nip-10-1-33-89.ec2.internal    NotReady   <none>   1s      v1.30.5-eks-baa6d11\nip-10-1-33-89.ec2.internal    NotReady   <none>   1s      v1.30.5-eks-baa6d11\nip-10-1-33-89.ec2.internal    NotReady   <none>   10s     v1.30.5-eks-baa6d11\nip-10-1-33-89.ec2.internal    Ready      <none>   13s     v1.30.5-eks-baa6d11\n\nip-10-1-34-52.ec2.internal    NotReady   <none>   0s      v1.30.5-eks-baa6d11\nip-10-1-34-52.ec2.internal    NotReady   <none>   0s      v1.30.5-eks-baa6d11\nip-10-1-34-52.ec2.internal    NotReady   <none>   0s      v1.30.5-eks-baa6d11\nip-10-1-34-52.ec2.internal    NotReady   <none>   0s      v1.30.5-eks-baa6d11\nip-10-1-34-52.ec2.internal    NotReady   <none>   0s      v1.30.5-eks-baa6d11\nip-10-1-34-52.ec2.internal    NotReady   <none>   0s      v1.30.5-eks-baa6d11\nip-10-1-34-52.ec2.internal    NotReady   <none>   0s      v1.30.5-eks-baa6d11\nip-10-1-34-52.ec2.internal    NotReady   <none>   5s      v1.30.5-eks-baa6d11\nip-10-1-34-52.ec2.internal    NotReady   <none>   10s     v1.30.5-eks-baa6d11\nip-10-1-34-52.ec2.internal    Ready      <none>   14s     v1.30.5-eks-baa6d11",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nКак видно ноды очень быстро стартуют. Это самый главный плюс.\n\nПочему "
+   },
+   {
+    "type": "code",
+    "text": "bottlerocket"
+   },
+   {
+    "type": "plain",
+    "text": ":\n- крайне быстрый старт нод, основная причина\n- чуть более удобная(для меня) кастомизация kubelet, хоть там и не любимый мной TOML\n"
+   },
+   {
+    "type": "spoiler",
+    "text": "- ну а как же без пункта best-CV-project, надо и новые вещи изучать"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "hashtag",
+    "text": "#AWS"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#EKS"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#bottlerocket"
+   }
+  ]
+ }
+]

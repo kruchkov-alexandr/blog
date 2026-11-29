@@ -1,0 +1,33 @@
+[
+ {
+  "id": 289,
+  "type": "message",
+  "date": "2026-02-04T15:08:56",
+  "date_unixtime": "1770214136",
+  "edited": "2026-02-04T15:09:20",
+  "edited_unixtime": "1770214160",
+  "photo": "photos/photo_121@04-02-2026_15-08-56.jpg",
+  "photo_file_size": 88682,
+  "width": 1005,
+  "height": 483,
+  "text": [
+   "А вариантов отказаться и нет ",
+   {
+    "type": "custom_emoji",
+    "text": "😭",
+    "document_id": "video_files/sticker (10).webm"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "А вариантов отказаться и нет "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😭",
+    "document_id": "video_files/sticker (10).webm"
+   }
+  ]
+ }
+]

@@ -1,0 +1,48 @@
+[
+ {
+  "id": 421,
+  "type": "message",
+  "date": "2026-11-19T12:09:48",
+  "date_unixtime": "1795086588",
+  "edited": "2026-11-19T12:11:27",
+  "edited_unixtime": "1795086687",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   "\n\nПоследний пост про ",
+   {
+    "type": "bold",
+    "text": "вот это вот всё"
+   },
+   " на этой неделе и больше не буду писать.\nУже лишнее, думаю вы и сами поняли тенденцию.\n\n",
+   {
+    "type": "link",
+    "text": "https://radar.cloudflare.com/zero-wire/ruby2shell"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПоследний пост про "
+   },
+   {
+    "type": "bold",
+    "text": "вот это вот всё"
+   },
+   {
+    "type": "plain",
+    "text": " на этой неделе и больше не буду писать.\nУже лишнее, думаю вы и сами поняли тенденцию.\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://radar.cloudflare.com/zero-wire/ruby2shell"
+   }
+  ]
+ }
+]

@@ -1,0 +1,707 @@
+[
+ {
+  "id": 272,
+  "type": "message",
+  "date": "2026-01-08T09:01:23",
+  "date_unixtime": "1767859283",
+  "edited": "2026-01-08T09:13:40",
+  "edited_unixtime": "1767860020",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#cloudfront"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   "\n\nОднажды меня попросили сделать перенос старого SPA (Single Page Application)-приложения на новый S3 bucket в CloudFront.\nНо не просто перенос, а хитрый: часть путей должна идти на новое приложение, а часть - оставаться на старом.\nLegacy страницы типа ",
+   {
+    "type": "bot_command",
+    "text": "/welcome"
+   },
+   ", ",
+   {
+    "type": "bot_command",
+    "text": "/login"
+   },
+   "-start, ",
+   {
+    "type": "bot_command",
+    "text": "/login"
+   },
+   "-end пока не переписаны в новом коде, их надо сохранить.\nА всё остальное - на свежий ",
+   {
+    "type": "code",
+    "text": "app-v2"
+   },
+   ".\nПо сути частичная миграция на новое приложение, не ломая старое.\n\nКазалось бы, что может пойти не так? ",
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "document_id": "video_files/sticker (5).webm"
+   },
+   "\n\nЗадача звучит просто:\n-",
+   {
+    "type": "code",
+    "text": " /* "
+   },
+   "      > новый bucket (app-v2)\n- ",
+   {
+    "type": "code",
+    "text": "/welcome*"
+   },
+   ", ",
+   {
+    "type": "code",
+    "text": "/login-start*"
+   },
+   ", ",
+   {
+    "type": "code",
+    "text": "/login-end*"
+   },
+   ", ",
+   {
+    "type": "code",
+    "text": "/help-bot*"
+   },
+   "      > старый bucket\n- ",
+   {
+    "type": "code",
+    "text": "/assets/*"
+   },
+   ", ",
+   {
+    "type": "code",
+    "text": "/sdk.js"
+   },
+   "        > старый bucket\n\nОткрываю Terraform, добавляю новый origin для app-v2 bucket.\nМеняю ",
+   {
+    "type": "code",
+    "text": "default_cache_behavior"
+   },
+   " на новый origin.\nДобавляю ",
+   {
+    "type": "code",
+    "text": "ordered_cache_behavior"
+   },
+   " для legacy путей на старый bucket.\nTerraform plan - всё как задумано.\nApply. Жду. Готово.\n\nИду проверять.\n- ",
+   {
+    "type": "link",
+    "text": "https://stage-app.example.com/"
+   },
+   " - работает, новое приложение грузится. ✅\n- ",
+   {
+    "type": "link",
+    "text": "https://stage-app.example.com/?appId=xxx"
+   },
+   " - работает, редиректит. ✅\n- ",
+   {
+    "type": "link",
+    "text": "https://stage-app.example.com/welcome"
+   },
+   " - ...\n\n",
+   {
+    "type": "pre",
+    "text": "\"Server Error. An unexpected error happened.\"",
+    "language": ""
+   },
+   "\n\nЧо. ",
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   "\n\nПервая мысль - кэш CloudFront. Делаю ",
+   {
+    "type": "italic",
+    "text": "invalidation"
+   },
+   ". Жду. Проверяю.\nТа же херня.\n\nВторая мысль - может origin неправильный? \nПроверяю напрямую S3 bucket:\n",
+   {
+    "type": "pre",
+    "text": "curl -I \"http://stage-app.example.com.s3-website-us-east-1.amazonaws.com/index.html\"\nHTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 4755",
+    "language": "shell"
+   },
+   "\nBucket работает. index.html есть. 4755 байт. Всё ок.\n\nТретья мысль - может ",
+   {
+    "type": "code",
+    "text": "custom_error_response"
+   },
+   " мешает?\nВ CloudFront есть глобальный обработчик 404 ошибок, который возвращает ",
+   {
+    "type": "code",
+    "text": "/index.html"
+   },
+   ".\nДумаю: \"",
+   {
+    "type": "italic",
+    "text": "А, наверное S3 возвращает 404, а CloudFront берёт index.html с дефолтного origin!"
+   },
+   "\"\nУбираю ",
+   {
+    "type": "code",
+    "text": "custom_error_response"
+   },
+   ". Apply. Проверяю.\nТа же херня. Даже хуже - теперь вместо \"Server Error\" просто \"Not found\".\n\nВозвращаю ",
+   {
+    "type": "code",
+    "text": "custom_error_response"
+   },
+   ". Сижу, чешу репу.\n\nЛадно, поехали курлить по-взрослому.\n",
+   {
+    "type": "pre",
+    "text": "curl -sI \"https://stage-app.example.com/welcome\"\nHTTP/2 200\ncontent-type: text/html\nx-cache: Hit from cloudfront",
+    "language": ""
+   },
+   "\nСтоп. 200? Не 404? CloudFront отдаёт 200 и HTML?\nСмотрю body:\n",
+   {
+    "type": "pre",
+    "text": "curl -s \"https://stage-app.example.com/welcome\" | head -20",
+    "language": "shell"
+   },
+   "\nДа, это HTML старого приложения. ",
+   {
+    "type": "code",
+    "text": "webpackJsonstatham@app/web"
+   },
+   ". Всё верно.\nТак почему \"Server Error\" в браузере?\n\nЕсли HTML грузится, значит проблема в JavaScript. \nПриложение падает после загрузки.\nОткрываю DevTools > Network.\n\nИ тут я вижу ЭТО:\n",
+   {
+    "type": "pre",
+    "text": "/static/js/main.a1b2c3d4.chunk.js → content-type: text/html ❌\n/static/css/main.e5f6g7h8.chunk.css → content-type: text/html ❌",
+    "language": ""
+   },
+   "\nJS файлы возвращают HTML вместо JavaScript. \nБраузер пытается выполнить HTML как JavaScript. \nПриложение падает с \"Server Error\".\nСука. ",
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "document_id": "video_files/sticker (5).webm"
+   },
+   "\n\nПроверяю напрямую S3:\n",
+   {
+    "type": "pre",
+    "text": "curl -sI \"http://stage-app.example.com.s3-website-us-east-1.amazonaws.com/static/js/main.a1b2c3d4.chunk.js\"\nHTTP/1.1 200 OK\nContent-Type: text/javascript\nContent-Length: 1080675",
+    "language": ""
+   },
+   "\nS3 отдаёт правильно! 1MB JavaScript!\n\nА через CloudFront:\n",
+   {
+    "type": "pre",
+    "text": "curl -sI \"https://stage-app.example.com/static/js/main.a1b2c3d4.chunk.js\"\nHTTP/2 200\ncontent-type: text/html\nx-cache: Error from cloudfront",
+    "language": ""
+   },
+   "\nCloudFront отдаёт HTML. И ",
+   {
+    "type": "code",
+    "text": "x-cache: Error from cloudfront."
+   },
+   " Красота.\n\nТеперь понятно что происходит.\nСажусь рисовать на планшете путь запроса (а я всегда рисую).\n\n",
+   {
+    "type": "underline",
+    "text": "Проблема:"
+   },
+   "\n1. Браузер > ",
+   {
+    "type": "code",
+    "text": "/welcome"
+   },
+   "\n2. CloudFront матчит ",
+   {
+    "type": "code",
+    "text": "/welcome*"
+   },
+   " > origin: OLD bucket\n3. S3 не находит файл ",
+   {
+    "type": "code",
+    "text": "/welcome"
+   },
+   " (это SPA route, не файл)\n4. S3 возвращает",
+   {
+    "type": "code",
+    "text": " error_document = index.html"
+   },
+   "\n5. Браузер получает HTML старого приложения ✅\n\n6. HTML содержит: ",
+   {
+    "type": "code",
+    "text": "<script src=\"./static/js/main.a1b2c3d4.chunk.js\">"
+   },
+   "\n7. Браузер резолвит",
+   {
+    "type": "code",
+    "text": " ./static/.."
+   },
+   ". относительно ",
+   {
+    "type": "code",
+    "text": "/welcome"
+   },
+   "\n8. Браузер запрашивает",
+   {
+    "type": "code",
+    "text": " /static/js/main.a1b2c3d4.chunk.js"
+   },
+   "\n\n9. CloudFront матчит",
+   {
+    "type": "code",
+    "text": " /*"
+   },
+   " (default) > ",
+   {
+    "type": "code",
+    "text": "origin: app-v2 bucket"
+   },
+   " ❌\n10. В app-v2 bucket ",
+   {
+    "type": "bold",
+    "text": "НЕТ"
+   },
+   " файла main.a1b2c3d4.chunk.js!\n11. S3 возвращает 404\n12. CloudFront custom_error_response > ",
+   {
+    "type": "bot_command",
+    "text": "/index"
+   },
+   ".html\n13. Браузер получает index.html (HTML) вместо JavaScript\n14. JavaScript парсер: \"че за херня, это не JS\"\n15. Приложение: \"Server Error\"",
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#cloudfront"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nОднажды меня попросили сделать перенос старого SPA (Single Page Application)-приложения на новый S3 bucket в CloudFront.\nНо не просто перенос, а хитрый: часть путей должна идти на новое приложение, а часть - оставаться на старом.\nLegacy страницы типа "
+   },
+   {
+    "type": "bot_command",
+    "text": "/welcome"
+   },
+   {
+    "type": "plain",
+    "text": ", "
+   },
+   {
+    "type": "bot_command",
+    "text": "/login"
+   },
+   {
+    "type": "plain",
+    "text": "-start, "
+   },
+   {
+    "type": "bot_command",
+    "text": "/login"
+   },
+   {
+    "type": "plain",
+    "text": "-end пока не переписаны в новом коде, их надо сохранить.\nА всё остальное - на свежий "
+   },
+   {
+    "type": "code",
+    "text": "app-v2"
+   },
+   {
+    "type": "plain",
+    "text": ".\nПо сути частичная миграция на новое приложение, не ломая старое.\n\nКазалось бы, что может пойти не так? "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "document_id": "video_files/sticker (5).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЗадача звучит просто:\n-"
+   },
+   {
+    "type": "code",
+    "text": " /* "
+   },
+   {
+    "type": "plain",
+    "text": "      > новый bucket (app-v2)\n- "
+   },
+   {
+    "type": "code",
+    "text": "/welcome*"
+   },
+   {
+    "type": "plain",
+    "text": ", "
+   },
+   {
+    "type": "code",
+    "text": "/login-start*"
+   },
+   {
+    "type": "plain",
+    "text": ", "
+   },
+   {
+    "type": "code",
+    "text": "/login-end*"
+   },
+   {
+    "type": "plain",
+    "text": ", "
+   },
+   {
+    "type": "code",
+    "text": "/help-bot*"
+   },
+   {
+    "type": "plain",
+    "text": "      > старый bucket\n- "
+   },
+   {
+    "type": "code",
+    "text": "/assets/*"
+   },
+   {
+    "type": "plain",
+    "text": ", "
+   },
+   {
+    "type": "code",
+    "text": "/sdk.js"
+   },
+   {
+    "type": "plain",
+    "text": "        > старый bucket\n\nОткрываю Terraform, добавляю новый origin для app-v2 bucket.\nМеняю "
+   },
+   {
+    "type": "code",
+    "text": "default_cache_behavior"
+   },
+   {
+    "type": "plain",
+    "text": " на новый origin.\nДобавляю "
+   },
+   {
+    "type": "code",
+    "text": "ordered_cache_behavior"
+   },
+   {
+    "type": "plain",
+    "text": " для legacy путей на старый bucket.\nTerraform plan - всё как задумано.\nApply. Жду. Готово.\n\nИду проверять.\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://stage-app.example.com/"
+   },
+   {
+    "type": "plain",
+    "text": " - работает, новое приложение грузится. ✅\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://stage-app.example.com/?appId=xxx"
+   },
+   {
+    "type": "plain",
+    "text": " - работает, редиректит. ✅\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://stage-app.example.com/welcome"
+   },
+   {
+    "type": "plain",
+    "text": " - ...\n\n"
+   },
+   {
+    "type": "pre",
+    "text": "\"Server Error. An unexpected error happened.\"",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЧо. "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПервая мысль - кэш CloudFront. Делаю "
+   },
+   {
+    "type": "italic",
+    "text": "invalidation"
+   },
+   {
+    "type": "plain",
+    "text": ". Жду. Проверяю.\nТа же херня.\n\nВторая мысль - может origin неправильный? \nПроверяю напрямую S3 bucket:\n"
+   },
+   {
+    "type": "pre",
+    "text": "curl -I \"http://stage-app.example.com.s3-website-us-east-1.amazonaws.com/index.html\"\nHTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 4755",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nBucket работает. index.html есть. 4755 байт. Всё ок.\n\nТретья мысль - может "
+   },
+   {
+    "type": "code",
+    "text": "custom_error_response"
+   },
+   {
+    "type": "plain",
+    "text": " мешает?\nВ CloudFront есть глобальный обработчик 404 ошибок, который возвращает "
+   },
+   {
+    "type": "code",
+    "text": "/index.html"
+   },
+   {
+    "type": "plain",
+    "text": ".\nДумаю: \""
+   },
+   {
+    "type": "italic",
+    "text": "А, наверное S3 возвращает 404, а CloudFront берёт index.html с дефолтного origin!"
+   },
+   {
+    "type": "plain",
+    "text": "\"\nУбираю "
+   },
+   {
+    "type": "code",
+    "text": "custom_error_response"
+   },
+   {
+    "type": "plain",
+    "text": ". Apply. Проверяю.\nТа же херня. Даже хуже - теперь вместо \"Server Error\" просто \"Not found\".\n\nВозвращаю "
+   },
+   {
+    "type": "code",
+    "text": "custom_error_response"
+   },
+   {
+    "type": "plain",
+    "text": ". Сижу, чешу репу.\n\nЛадно, поехали курлить по-взрослому.\n"
+   },
+   {
+    "type": "pre",
+    "text": "curl -sI \"https://stage-app.example.com/welcome\"\nHTTP/2 200\ncontent-type: text/html\nx-cache: Hit from cloudfront",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nСтоп. 200? Не 404? CloudFront отдаёт 200 и HTML?\nСмотрю body:\n"
+   },
+   {
+    "type": "pre",
+    "text": "curl -s \"https://stage-app.example.com/welcome\" | head -20",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nДа, это HTML старого приложения. "
+   },
+   {
+    "type": "code",
+    "text": "webpackJsonstatham@app/web"
+   },
+   {
+    "type": "plain",
+    "text": ". Всё верно.\nТак почему \"Server Error\" в браузере?\n\nЕсли HTML грузится, значит проблема в JavaScript. \nПриложение падает после загрузки.\nОткрываю DevTools > Network.\n\nИ тут я вижу ЭТО:\n"
+   },
+   {
+    "type": "pre",
+    "text": "/static/js/main.a1b2c3d4.chunk.js → content-type: text/html ❌\n/static/css/main.e5f6g7h8.chunk.css → content-type: text/html ❌",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nJS файлы возвращают HTML вместо JavaScript. \nБраузер пытается выполнить HTML как JavaScript. \nПриложение падает с \"Server Error\".\nСука. "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "document_id": "video_files/sticker (5).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПроверяю напрямую S3:\n"
+   },
+   {
+    "type": "pre",
+    "text": "curl -sI \"http://stage-app.example.com.s3-website-us-east-1.amazonaws.com/static/js/main.a1b2c3d4.chunk.js\"\nHTTP/1.1 200 OK\nContent-Type: text/javascript\nContent-Length: 1080675",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nS3 отдаёт правильно! 1MB JavaScript!\n\nА через CloudFront:\n"
+   },
+   {
+    "type": "pre",
+    "text": "curl -sI \"https://stage-app.example.com/static/js/main.a1b2c3d4.chunk.js\"\nHTTP/2 200\ncontent-type: text/html\nx-cache: Error from cloudfront",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nCloudFront отдаёт HTML. И "
+   },
+   {
+    "type": "code",
+    "text": "x-cache: Error from cloudfront."
+   },
+   {
+    "type": "plain",
+    "text": " Красота.\n\nТеперь понятно что происходит.\nСажусь рисовать на планшете путь запроса (а я всегда рисую).\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Проблема:"
+   },
+   {
+    "type": "plain",
+    "text": "\n1. Браузер > "
+   },
+   {
+    "type": "code",
+    "text": "/welcome"
+   },
+   {
+    "type": "plain",
+    "text": "\n2. CloudFront матчит "
+   },
+   {
+    "type": "code",
+    "text": "/welcome*"
+   },
+   {
+    "type": "plain",
+    "text": " > origin: OLD bucket\n3. S3 не находит файл "
+   },
+   {
+    "type": "code",
+    "text": "/welcome"
+   },
+   {
+    "type": "plain",
+    "text": " (это SPA route, не файл)\n4. S3 возвращает"
+   },
+   {
+    "type": "code",
+    "text": " error_document = index.html"
+   },
+   {
+    "type": "plain",
+    "text": "\n5. Браузер получает HTML старого приложения ✅\n\n6. HTML содержит: "
+   },
+   {
+    "type": "code",
+    "text": "<script src=\"./static/js/main.a1b2c3d4.chunk.js\">"
+   },
+   {
+    "type": "plain",
+    "text": "\n7. Браузер резолвит"
+   },
+   {
+    "type": "code",
+    "text": " ./static/.."
+   },
+   {
+    "type": "plain",
+    "text": ". относительно "
+   },
+   {
+    "type": "code",
+    "text": "/welcome"
+   },
+   {
+    "type": "plain",
+    "text": "\n8. Браузер запрашивает"
+   },
+   {
+    "type": "code",
+    "text": " /static/js/main.a1b2c3d4.chunk.js"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n9. CloudFront матчит"
+   },
+   {
+    "type": "code",
+    "text": " /*"
+   },
+   {
+    "type": "plain",
+    "text": " (default) > "
+   },
+   {
+    "type": "code",
+    "text": "origin: app-v2 bucket"
+   },
+   {
+    "type": "plain",
+    "text": " ❌\n10. В app-v2 bucket "
+   },
+   {
+    "type": "bold",
+    "text": "НЕТ"
+   },
+   {
+    "type": "plain",
+    "text": " файла main.a1b2c3d4.chunk.js!\n11. S3 возвращает 404\n12. CloudFront custom_error_response > "
+   },
+   {
+    "type": "bot_command",
+    "text": "/index"
+   },
+   {
+    "type": "plain",
+    "text": ".html\n13. Браузер получает index.html (HTML) вместо JavaScript\n14. JavaScript парсер: \"че за херня, это не JS\"\n15. Приложение: \"Server Error\""
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   }
+  ]
+ }
+]

@@ -1,0 +1,113 @@
+[
+ {
+  "id": 175,
+  "type": "message",
+  "date": "2025-08-02T14:32:20",
+  "date_unixtime": "1754137940",
+  "edited": "2025-08-05T21:40:40",
+  "edited_unixtime": "1754422840",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#longread"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#longstory"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#msk"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#apigateway"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#cloudfront"
+   },
+   "\n\nСуббота, отличная погода и великолепное настроение - идеальный момент для меня, чтобы написать новую историю.\n\nА читателям можно устроиться поудобнее с бокалом любимого напитка и неторопливо погрузиться в лонгрид, полный разных идей, технологий и подходов.\n\n",
+   {
+    "type": "link",
+    "text": "https://telegra.ph/My-maiden-magnum-opus-08-01"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#longread"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#longstory"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#msk"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#apigateway"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#cloudfront"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nСуббота, отличная погода и великолепное настроение - идеальный момент для меня, чтобы написать новую историю.\n\nА читателям можно устроиться поудобнее с бокалом любимого напитка и неторопливо погрузиться в лонгрид, полный разных идей, технологий и подходов.\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://telegra.ph/My-maiden-magnum-opus-08-01"
+   }
+  ]
+ }
+]

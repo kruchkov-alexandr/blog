@@ -1,0 +1,175 @@
+[
+ {
+  "id": 347,
+  "type": "message",
+  "date": "2026-06-22T18:18:01",
+  "date_unixtime": "1782145081",
+  "edited": "2026-06-22T18:19:49",
+  "edited_unixtime": "1782145189",
+  "photo": "photos/photo_150@22-06-2026_18-18-01.jpg",
+  "photo_file_size": 93660,
+  "width": 840,
+  "height": 1024,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#TIL"
+   },
+   "\n\nВек живи, век учись.\nСегодня на работе узнал об ещё одном ограничении Амазона.\nВсегда знал, что их много, но каждый раз как новый.\n\nПри попытке обновить инлайн полиси у роли \"",
+   {
+    "type": "italic",
+    "text": "всё поломалося!"
+   },
+   "\" с текстом ошибки\n",
+   {
+    "type": "pre",
+    "text": "Maximum policy size of 10240 bytes exceeded for role RoleName",
+    "language": ""
+   },
+   "\nИ старая ",
+   {
+    "type": "italic",
+    "text": "уже"
+   },
+   " не работает и новую ",
+   {
+    "type": "italic",
+    "text": "ещё"
+   },
+   " не залить.",
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   "\nВстало ракообразно.\n\nИз забавного (иначе я не могу назвать):\n- это именно ",
+   {
+    "type": "underline",
+    "text": "инлайн"
+   },
+   " полиси на IAM Role, а ",
+   {
+    "type": "underline",
+    "text": "не managed"
+   },
+   " полиси\n- лимит на ",
+   {
+    "type": "underline",
+    "text": "суммарный"
+   },
+   " размер всех инлайн политик роли, а не только одной ",
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "document_id": "video_files/sticker (31).webm"
+   },
+   "\n\nНу штош, придется оптимизировать, а как ещё.\nЛибо резать джейсон, либо выносить правила в менеджед полиси.\n\n- ",
+   {
+    "type": "link",
+    "text": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#TIL"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nВек живи, век учись.\nСегодня на работе узнал об ещё одном ограничении Амазона.\nВсегда знал, что их много, но каждый раз как новый.\n\nПри попытке обновить инлайн полиси у роли \""
+   },
+   {
+    "type": "italic",
+    "text": "всё поломалося!"
+   },
+   {
+    "type": "plain",
+    "text": "\" с текстом ошибки\n"
+   },
+   {
+    "type": "pre",
+    "text": "Maximum policy size of 10240 bytes exceeded for role RoleName",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nИ старая "
+   },
+   {
+    "type": "italic",
+    "text": "уже"
+   },
+   {
+    "type": "plain",
+    "text": " не работает и новую "
+   },
+   {
+    "type": "italic",
+    "text": "ещё"
+   },
+   {
+    "type": "plain",
+    "text": " не залить."
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   {
+    "type": "plain",
+    "text": "\nВстало ракообразно.\n\nИз забавного (иначе я не могу назвать):\n- это именно "
+   },
+   {
+    "type": "underline",
+    "text": "инлайн"
+   },
+   {
+    "type": "plain",
+    "text": " полиси на IAM Role, а "
+   },
+   {
+    "type": "underline",
+    "text": "не managed"
+   },
+   {
+    "type": "plain",
+    "text": " полиси\n- лимит на "
+   },
+   {
+    "type": "underline",
+    "text": "суммарный"
+   },
+   {
+    "type": "plain",
+    "text": " размер всех инлайн политик роли, а не только одной "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "document_id": "video_files/sticker (31).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНу штош, придется оптимизировать, а как ещё.\nЛибо резать джейсон, либо выносить правила в менеджед полиси.\n\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html"
+   }
+  ]
+ }
+]

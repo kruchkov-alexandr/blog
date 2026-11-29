@@ -1,0 +1,113 @@
+[
+ {
+  "id": 171,
+  "type": "message",
+  "date": "2025-07-30T13:02:22",
+  "date_unixtime": "1753873342",
+  "edited": "2025-07-30T13:03:49",
+  "edited_unixtime": "1753873429",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#longread"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#docker"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#debezium"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#mysql"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#kafka"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#realtime"
+   },
+   "\n\n",
+   {
+    "type": "link",
+    "text": "https://telegra.ph/Catch-the-Latest-07-30"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#longread"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#docker"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#debezium"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#mysql"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#kafka"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#realtime"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://telegra.ph/Catch-the-Latest-07-30"
+   }
+  ]
+ }
+]

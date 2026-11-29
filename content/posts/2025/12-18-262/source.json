@@ -1,0 +1,178 @@
+[
+ {
+  "id": 262,
+  "type": "message",
+  "date": "2025-12-18T08:00:56",
+  "date_unixtime": "1766041256",
+  "edited": "2025-12-18T08:03:25",
+  "edited_unixtime": "1766041405",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#costoptimization"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#cloudwatch"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   "\n\n",
+   {
+    "type": "italic",
+    "text": "\"Алекс, у нас снова траты по амазон, глянь по биллингу, чего можно скостить\"."
+   },
+   "\n\nИду в billing, выбираю последний месяц.\nДааа, много всего опять зачарджило. Чего можно убрать?\nО, в топ 10 есть клаудвоч. Начну с него. Почему так много? Почти $2000+.\nСмотрю что не так.\nВнезапно много идет за графу\n",
+   {
+    "type": "pre",
+    "text": "$0.01 per 1,000 metrics requested using GetMetricData API - US East (Northern Virginia)",
+    "language": ""
+   },
+   "\n200.000.000+ реквестов. \nЧитаю что это.\n",
+   {
+    "type": "link",
+    "text": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_GetMetricData.html"
+   },
+   "\n\nАга. Какой-то сторонний механизм/утилита, которая при помощи кредов/роли подключается к AWS API и вытягивает данные по метрикам из клаудвоч.\n\nИз известного мне есть такие два инструмента:\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/prometheus/cloudwatch_exporter"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/prometheus-community/yet-another-cloudwatch-exporter"
+   },
+   "\n \nОба эти категории инструмента подключаются к AWS API, дергают метрики, экспортируют в удобный формат, чтобы можно было в victoria metrics/prometheus/grafana видеть эти новые метрики.\nПочему новые? Они берут оригинальное название метрики, добавляют префикс и получается новая метрика в нашем хранилище.\n\nДалее поиском по всем репозиториям(гит, арго, хелм) внутри компании ищу - есть ли они у нас.\nДа, есть, у нас YACE.\n\nКак оптимизировать? Мне ничего в голову не приходит, как сделать следующее:\n- подключаюсь к service через порт форвард\n",
+   {
+    "type": "pre",
+    "text": "kubectl port-forward svc/yet-another-cloudwatch-exporter 5000:5000",
+    "language": "shell"
+   },
+   "\n- вытягиваю все метрики в файл\n",
+   {
+    "type": "pre",
+    "text": "curl localhost:5000/metrics > metrics.txt",
+    "language": "shell"
+   },
+   "\n- пишу баш скрипт, который считает количество уникальных метрик и всякое такое\n\nАга, у нас 54.000+ метрик. Это много.\nИду в конфиг в гите, там нечто типа\n",
+   {
+    "type": "pre",
+    "text": "config: |-\n    apiVersion: v1alpha1\n    discovery:\n      exportedTagsOnMetrics:\n        AWS/NetworkELB:\n          - tenant-id\n          - type\n          - cluster\n      jobs:\n        - type: AWS/NetworkELB\n          regions:\n            - us-east-1\n...\n            - eu-central-1\n            - eu-central-2\n          period: 300\n          length: 300\n          metrics:\n            - name: ActiveFlowCount\n              statistics: [Average, Minimum, Maximum]\n            - name: ActiveFlowCount_TLS\n              statistics: [Average, Minimum, Maximum]\n...\n            - name: UnHealthyHostCount\n              statistics: [Average, Minimum, Maximum]\n            - name: PortAllocationErrorCount\n              statistics: [Sum]\n...\n        - type: AWS/TransitGateway\n          regions:\n            - us-east-1\n...\n          period: 300\n          length: 300\n          metrics:\n            - name: BytesIn\n              statistics: [Average, Minimum, Maximum, Sum]\n            - name: BytesOut\n              statistics: [Average, Minimum, Maximum, Sum]\n            - name: PacketsIn\n              statistics: [Average, Minimum, Maximum, Sum]\n...\n        - type: AWS/NATGateway\n          regions:\n            - us-east-1\n...\n            - eu-central-2\n          period: 300\n          length: 300\n          metrics:\n            - name: ActiveConnectionCount\n              statistics: [Maximum, Sum]\n            - name: BytesInFromDestination\n              statistics: [Sum]\n...",
+    "language": ""
+   },
+   "\nИ такого там много.\n\nПо частоте опроса вроде ок - 300 секунд, около бест практис для клаудвоч экспортёров.\nА чего подрезать-то тогда?\nНужен ли max? Min? Avg?\nСледим ли мы за натгейтвеем?\n \nА всё просто. \n- при том же bash скрипте расписываем все уникальные метрики и их итоговое название.\n- идём все репозитории с алертингом и мониторингом (alertmanager, grafana irm, vmalert, grafana dashboards etc)\n- если метрика нигде в observability не используется - мы её просто убираем из конфига. Где-то только min, где-то max, где-то полностью всю метрику со всеми значениями\n\nДаже если удастся убрать хотя бы 50% неиспользуемых метрик - это минус 50% от биллинга, а это $1000+\nПулл реквест, ревью, аппрув, раскатываем. \nВсё, в следующем месяце ждём снижения костов на клаудвоч на 50%+"
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#costoptimization"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#cloudwatch"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "\"Алекс, у нас снова траты по амазон, глянь по биллингу, чего можно скостить\"."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nИду в billing, выбираю последний месяц.\nДааа, много всего опять зачарджило. Чего можно убрать?\nО, в топ 10 есть клаудвоч. Начну с него. Почему так много? Почти $2000+.\nСмотрю что не так.\nВнезапно много идет за графу\n"
+   },
+   {
+    "type": "pre",
+    "text": "$0.01 per 1,000 metrics requested using GetMetricData API - US East (Northern Virginia)",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n200.000.000+ реквестов. \nЧитаю что это.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_GetMetricData.html"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nАга. Какой-то сторонний механизм/утилита, которая при помощи кредов/роли подключается к AWS API и вытягивает данные по метрикам из клаудвоч.\n\nИз известного мне есть такие два инструмента:\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/prometheus/cloudwatch_exporter"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/prometheus-community/yet-another-cloudwatch-exporter"
+   },
+   {
+    "type": "plain",
+    "text": "\n \nОба эти категории инструмента подключаются к AWS API, дергают метрики, экспортируют в удобный формат, чтобы можно было в victoria metrics/prometheus/grafana видеть эти новые метрики.\nПочему новые? Они берут оригинальное название метрики, добавляют префикс и получается новая метрика в нашем хранилище.\n\nДалее поиском по всем репозиториям(гит, арго, хелм) внутри компании ищу - есть ли они у нас.\nДа, есть, у нас YACE.\n\nКак оптимизировать? Мне ничего в голову не приходит, как сделать следующее:\n- подключаюсь к service через порт форвард\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl port-forward svc/yet-another-cloudwatch-exporter 5000:5000",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- вытягиваю все метрики в файл\n"
+   },
+   {
+    "type": "pre",
+    "text": "curl localhost:5000/metrics > metrics.txt",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- пишу баш скрипт, который считает количество уникальных метрик и всякое такое\n\nАга, у нас 54.000+ метрик. Это много.\nИду в конфиг в гите, там нечто типа\n"
+   },
+   {
+    "type": "pre",
+    "text": "config: |-\n    apiVersion: v1alpha1\n    discovery:\n      exportedTagsOnMetrics:\n        AWS/NetworkELB:\n          - tenant-id\n          - type\n          - cluster\n      jobs:\n        - type: AWS/NetworkELB\n          regions:\n            - us-east-1\n...\n            - eu-central-1\n            - eu-central-2\n          period: 300\n          length: 300\n          metrics:\n            - name: ActiveFlowCount\n              statistics: [Average, Minimum, Maximum]\n            - name: ActiveFlowCount_TLS\n              statistics: [Average, Minimum, Maximum]\n...\n            - name: UnHealthyHostCount\n              statistics: [Average, Minimum, Maximum]\n            - name: PortAllocationErrorCount\n              statistics: [Sum]\n...\n        - type: AWS/TransitGateway\n          regions:\n            - us-east-1\n...\n          period: 300\n          length: 300\n          metrics:\n            - name: BytesIn\n              statistics: [Average, Minimum, Maximum, Sum]\n            - name: BytesOut\n              statistics: [Average, Minimum, Maximum, Sum]\n            - name: PacketsIn\n              statistics: [Average, Minimum, Maximum, Sum]\n...\n        - type: AWS/NATGateway\n          regions:\n            - us-east-1\n...\n            - eu-central-2\n          period: 300\n          length: 300\n          metrics:\n            - name: ActiveConnectionCount\n              statistics: [Maximum, Sum]\n            - name: BytesInFromDestination\n              statistics: [Sum]\n...",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nИ такого там много.\n\nПо частоте опроса вроде ок - 300 секунд, около бест практис для клаудвоч экспортёров.\nА чего подрезать-то тогда?\nНужен ли max? Min? Avg?\nСледим ли мы за натгейтвеем?\n \nА всё просто. \n- при том же bash скрипте расписываем все уникальные метрики и их итоговое название.\n- идём все репозитории с алертингом и мониторингом (alertmanager, grafana irm, vmalert, grafana dashboards etc)\n- если метрика нигде в observability не используется - мы её просто убираем из конфига. Где-то только min, где-то max, где-то полностью всю метрику со всеми значениями\n\nДаже если удастся убрать хотя бы 50% неиспользуемых метрик - это минус 50% от биллинга, а это $1000+\nПулл реквест, ревью, аппрув, раскатываем. \nВсё, в следующем месяце ждём снижения костов на клаудвоч на 50%+"
+   }
+  ]
+ }
+]

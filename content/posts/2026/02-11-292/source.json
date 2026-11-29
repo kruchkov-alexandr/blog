@@ -1,0 +1,113 @@
+[
+ {
+  "id": 292,
+  "type": "message",
+  "date": "2026-02-11T19:15:16",
+  "date_unixtime": "1770833716",
+  "edited": "2026-02-11T20:39:22",
+  "edited_unixtime": "1770838762",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#longread"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#operators"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#kubectl"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   " \n\nВнезапный и незапланированный лонгрид.\n\nРазбирал по работе задачу, узнал новое про фичу ",
+   {
+    "type": "code",
+    "text": "kubectl cache discovery"
+   },
+   ".\nТеперь делюсь историей и знаниями с вами.\nПриятного прочтения.\n\n",
+   {
+    "type": "link",
+    "text": "https://teletype.in/@kruchkov_alexandr/wWa-INvQvJH"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#longread"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#operators"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#kubectl"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nВнезапный и незапланированный лонгрид.\n\nРазбирал по работе задачу, узнал новое про фичу "
+   },
+   {
+    "type": "code",
+    "text": "kubectl cache discovery"
+   },
+   {
+    "type": "plain",
+    "text": ".\nТеперь делюсь историей и знаниями с вами.\nПриятного прочтения.\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://teletype.in/@kruchkov_alexandr/wWa-INvQvJH"
+   }
+  ]
+ }
+]

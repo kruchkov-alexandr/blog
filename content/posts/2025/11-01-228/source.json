@@ -1,0 +1,222 @@
+[
+ {
+  "id": 228,
+  "type": "message",
+  "date": "2025-11-01T11:59:58",
+  "date_unixtime": "1761994798",
+  "edited": "2025-11-01T12:30:38",
+  "edited_unixtime": "1761996638",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#entra"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#powershell"
+   },
+   "\n\nМелкая компания из трёх суетливых инженеров при удаче вырастает до большой организации в 150+ человек.\nЛюди уходят и приходят, а хорошего процесса оффбординга Entra ID иногда нет.\nИногда удаляют/выключают аккаунты, иногда нет. Иногда просто создают и не пользуются.\nЧистка аккаунтов это крайне важный элемент девопс процессов.\nРано или поздно приходит любой аудит и очистка аккаунтов необходима.\n\nИ вот аудит пришёл.\nИменно тогда прилетают странные задачки, типа \"",
+   {
+    "type": "italic",
+    "text": "причесать каталог юзеров"
+   },
+   "\".\nЗахожу, а там 200+ аккаунтов, 85% которых я вижу впервые.\n\nХорошо, моя идея в общих чертах такая:\n- найти всех пользователей\n- отсортировать тех, у кого аккаунт включён (accountEnabled)\n- собрать ключевые данные: Display Name, UPN/Email, дата создания и, главное, дата последнего входа\n- отфильтровать по порогу неактивности (например, более 60 дней)\n- сформировать таблицу (CSV-файл) с колонкой для решения (\"Действие\")\n- отправить файл руководству (коллегам/боссу/СТО) на согласование, чтобы избежать удаления важных служебных аккаунтов или аккаунтов инвесторов\n- удалить/выключить пользователей согласно утвержденному списку.\n\nКак же это сделать? Ведь Microsoft Entra ID не предоставляет таких данных в удобном виде ",
+   {
+    "type": "code",
+    "text": "*"
+   },
+   ".\nДа и az cli такого не предоставляет.\nНа помощь приходит PowerShell и модули.\n\nПоехали пошагово:\n- запускаю PowerShell с правами администратора\n- проверяю есть ли права на выполнение скриптов\n",
+   {
+    "type": "pre",
+    "text": "Get-ExecutionPolicy\nRestricted",
+    "language": "powershell"
+   },
+   "\n- если рестриктед, то надо включить(не забыть выключить)\n",
+   {
+    "type": "pre",
+    "text": "Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process\nY",
+    "language": "powershell"
+   },
+   "\n- теперь мне надо установить модуль\n",
+   {
+    "type": "pre",
+    "text": "Install-Module Microsoft.Graph -Scope CurrentUser",
+    "language": "powershell"
+   },
+   "\n- импортирую модуль для этой сессии\n",
+   {
+    "type": "pre",
+    "text": "Import-Module Microsoft.Graph.Authentication",
+    "language": "powershell"
+   },
+   "\n- затем надо подключиться к Microsoft Graph с такими правами\n",
+   {
+    "type": "pre",
+    "text": "Connect-MgGraph -Scopes \"User.Read.All\", \"AuditLog.Read.All\"",
+    "language": ""
+   },
+   "\nНа этом этапе откроется браузер, надо пройти авторизацию\n- пилим скрипт(можно даже построчно вводить)\n",
+   {
+    "type": "pre",
+    "text": "$InactiveDays = 60\n$DateCutoff = (Get-Date).AddDays(-$InactiveDays)\n\n$Users = Get-MgUser -All -Filter \"accountEnabled eq true\" -Property Id, DisplayName, UserPrincipalName, SignInActivity, AccountEnabled\n\n$InactiveUsers = $Users | Where-Object {\n    $_.SignInActivity -ne $null -and \n    $_.SignInActivity.LastSignInDateTime -ne $null -and \n    $_.SignInActivity.LastSignInDateTime -lt $DateCutoff\n} | Select-Object DisplayName, UserPrincipalName, @{Name=\"LastSignInDate\"; Expression={$_.SignInActivity.LastSignInDateTime}}\n\n#mock\n$InactiveUsers | Format-Table\n$NeverSignedInUsers = $Users | Where-Object {\n    $_.SignInActivity -eq $null -or \n    $_.SignInActivity.LastSignInDateTime -eq $null\n} | Select-Object DisplayName, UserPrincipalName, @{Name=\"LastSignInDate\"; Expression={\"Never Signed In (or before Apr 2020)\"}}\n\n$InactiveUsers + $NeverSignedInUsers | Format-Table -AutoSize",
+    "language": "powershell"
+   },
+   "\n- на выходе получаю\n",
+   {
+    "type": "pre",
+    "text": "DisplayName              UserPrincipalName          LastSignInDate\n-----------              -----------------          --------------\nIvan Petrov              ivan.petrov@contoso.com    2022-03-15 10:45:12\nMaria Sidorova (Guest)   m.sidorova_ext@contoso.com 2021-11-20 14:02:55\nAlexey Smirnov           a.smirnov@contoso.com      2022-04-01 08:10:30\nNew Folder(1)            test.user@contoso.com      Never Signed In (or before Apr 2020)",
+    "language": ""
+   },
+   "\n- копирую, вставляю в Excel, добавляю новую колонку delete/don't touch\n(или сразу пилить в CSV, как кому удобнее)\n",
+   {
+    "type": "pre",
+    "text": "($InactiveUsers + $NeverSignedInUsers) | Export-Csv -Path \"C:\\Users\\alexk\\InactiveUsers_Audit.csv\" -NoTypeInformation",
+    "language": "powershell"
+   },
+   "\n- отправляю руководству\n- получаю ответ, выключаю/удаляю ненужных юзеров\nЗадача закрыта, в каталоге порядок.\n\nТак. А почему именно я делаю эту задачу? \nА нечего было всем в рабочих чатах говорить, что винда лучшая операционная система. \nВот и сиди, пиши пош-скрипты  ",
+   {
+    "type": "custom_emoji",
+    "text": "😭",
+    "document_id": "video_files/sticker (10).webm"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#entra"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#powershell"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nМелкая компания из трёх суетливых инженеров при удаче вырастает до большой организации в 150+ человек.\nЛюди уходят и приходят, а хорошего процесса оффбординга Entra ID иногда нет.\nИногда удаляют/выключают аккаунты, иногда нет. Иногда просто создают и не пользуются.\nЧистка аккаунтов это крайне важный элемент девопс процессов.\nРано или поздно приходит любой аудит и очистка аккаунтов необходима.\n\nИ вот аудит пришёл.\nИменно тогда прилетают странные задачки, типа \""
+   },
+   {
+    "type": "italic",
+    "text": "причесать каталог юзеров"
+   },
+   {
+    "type": "plain",
+    "text": "\".\nЗахожу, а там 200+ аккаунтов, 85% которых я вижу впервые.\n\nХорошо, моя идея в общих чертах такая:\n- найти всех пользователей\n- отсортировать тех, у кого аккаунт включён (accountEnabled)\n- собрать ключевые данные: Display Name, UPN/Email, дата создания и, главное, дата последнего входа\n- отфильтровать по порогу неактивности (например, более 60 дней)\n- сформировать таблицу (CSV-файл) с колонкой для решения (\"Действие\")\n- отправить файл руководству (коллегам/боссу/СТО) на согласование, чтобы избежать удаления важных служебных аккаунтов или аккаунтов инвесторов\n- удалить/выключить пользователей согласно утвержденному списку.\n\nКак же это сделать? Ведь Microsoft Entra ID не предоставляет таких данных в удобном виде "
+   },
+   {
+    "type": "code",
+    "text": "*"
+   },
+   {
+    "type": "plain",
+    "text": ".\nДа и az cli такого не предоставляет.\nНа помощь приходит PowerShell и модули.\n\nПоехали пошагово:\n- запускаю PowerShell с правами администратора\n- проверяю есть ли права на выполнение скриптов\n"
+   },
+   {
+    "type": "pre",
+    "text": "Get-ExecutionPolicy\nRestricted",
+    "language": "powershell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- если рестриктед, то надо включить(не забыть выключить)\n"
+   },
+   {
+    "type": "pre",
+    "text": "Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process\nY",
+    "language": "powershell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- теперь мне надо установить модуль\n"
+   },
+   {
+    "type": "pre",
+    "text": "Install-Module Microsoft.Graph -Scope CurrentUser",
+    "language": "powershell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- импортирую модуль для этой сессии\n"
+   },
+   {
+    "type": "pre",
+    "text": "Import-Module Microsoft.Graph.Authentication",
+    "language": "powershell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- затем надо подключиться к Microsoft Graph с такими правами\n"
+   },
+   {
+    "type": "pre",
+    "text": "Connect-MgGraph -Scopes \"User.Read.All\", \"AuditLog.Read.All\"",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nНа этом этапе откроется браузер, надо пройти авторизацию\n- пилим скрипт(можно даже построчно вводить)\n"
+   },
+   {
+    "type": "pre",
+    "text": "$InactiveDays = 60\n$DateCutoff = (Get-Date).AddDays(-$InactiveDays)\n\n$Users = Get-MgUser -All -Filter \"accountEnabled eq true\" -Property Id, DisplayName, UserPrincipalName, SignInActivity, AccountEnabled\n\n$InactiveUsers = $Users | Where-Object {\n    $_.SignInActivity -ne $null -and \n    $_.SignInActivity.LastSignInDateTime -ne $null -and \n    $_.SignInActivity.LastSignInDateTime -lt $DateCutoff\n} | Select-Object DisplayName, UserPrincipalName, @{Name=\"LastSignInDate\"; Expression={$_.SignInActivity.LastSignInDateTime}}\n\n#mock\n$InactiveUsers | Format-Table\n$NeverSignedInUsers = $Users | Where-Object {\n    $_.SignInActivity -eq $null -or \n    $_.SignInActivity.LastSignInDateTime -eq $null\n} | Select-Object DisplayName, UserPrincipalName, @{Name=\"LastSignInDate\"; Expression={\"Never Signed In (or before Apr 2020)\"}}\n\n$InactiveUsers + $NeverSignedInUsers | Format-Table -AutoSize",
+    "language": "powershell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- на выходе получаю\n"
+   },
+   {
+    "type": "pre",
+    "text": "DisplayName              UserPrincipalName          LastSignInDate\n-----------              -----------------          --------------\nIvan Petrov              ivan.petrov@contoso.com    2022-03-15 10:45:12\nMaria Sidorova (Guest)   m.sidorova_ext@contoso.com 2021-11-20 14:02:55\nAlexey Smirnov           a.smirnov@contoso.com      2022-04-01 08:10:30\nNew Folder(1)            test.user@contoso.com      Never Signed In (or before Apr 2020)",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n- копирую, вставляю в Excel, добавляю новую колонку delete/don't touch\n(или сразу пилить в CSV, как кому удобнее)\n"
+   },
+   {
+    "type": "pre",
+    "text": "($InactiveUsers + $NeverSignedInUsers) | Export-Csv -Path \"C:\\Users\\alexk\\InactiveUsers_Audit.csv\" -NoTypeInformation",
+    "language": "powershell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- отправляю руководству\n- получаю ответ, выключаю/удаляю ненужных юзеров\nЗадача закрыта, в каталоге порядок.\n\nТак. А почему именно я делаю эту задачу? \nА нечего было всем в рабочих чатах говорить, что винда лучшая операционная система. \nВот и сиди, пиши пош-скрипты  "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😭",
+    "document_id": "video_files/sticker (10).webm"
+   }
+  ]
+ }
+]

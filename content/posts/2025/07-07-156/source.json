@@ -1,0 +1,65 @@
+[
+ {
+  "id": 156,
+  "type": "message",
+  "date": "2025-07-07T18:23:28",
+  "date_unixtime": "1751905408",
+  "edited": "2025-07-07T18:24:58",
+  "edited_unixtime": "1751905498",
+  "photo": "photos/photo_75@07-07-2025_18-23-28.jpg",
+  "photo_file_size": 213756,
+  "width": 1280,
+  "height": 766,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " \n\nКороткая, но важная заметка о предстоящих изменениях.\n\nAWS CDK ",
+   {
+    "type": "italic",
+    "text": "планируют"
+   },
+   " собирать телеметрию.\nВажно тем, у кого CDK и GDRP или подобное.\n\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/aws/aws-cdk-rfcs/blob/main/text/0732-cdk-cli-telemetry.md"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/aws/aws-cdk/issues/34892"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nКороткая, но важная заметка о предстоящих изменениях.\n\nAWS CDK "
+   },
+   {
+    "type": "italic",
+    "text": "планируют"
+   },
+   {
+    "type": "plain",
+    "text": " собирать телеметрию.\nВажно тем, у кого CDK и GDRP или подобное.\n\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/aws/aws-cdk-rfcs/blob/main/text/0732-cdk-cli-telemetry.md"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/aws/aws-cdk/issues/34892"
+   }
+  ]
+ }
+]

@@ -1,0 +1,45 @@
+[
+ {
+  "id": 229,
+  "type": "message",
+  "date": "2025-11-01T11:59:58",
+  "date_unixtime": "1761994798",
+  "edited": "2025-11-01T12:00:01",
+  "edited_unixtime": "1761994801",
+  "text": [
+   "- - -\n",
+   {
+    "type": "code",
+    "text": "*"
+   },
+   "Случай был 2023 году.\nВ августе 2025 появилась эта фича ",
+   {
+    "type": "link",
+    "text": "https://learn.microsoft.com/en-us/entra/identity/users/users-bulk-download"
+   },
+   ", теперь почти всё можно делать в UI. Однако доступны не все поля, нельзя сделать несколько фильтров последовательно, так что подход всё ещё актуален."
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "- - -\n"
+   },
+   {
+    "type": "code",
+    "text": "*"
+   },
+   {
+    "type": "plain",
+    "text": "Случай был 2023 году.\nВ августе 2025 появилась эта фича "
+   },
+   {
+    "type": "link",
+    "text": "https://learn.microsoft.com/en-us/entra/identity/users/users-bulk-download"
+   },
+   {
+    "type": "plain",
+    "text": ", теперь почти всё можно делать в UI. Однако доступны не все поля, нельзя сделать несколько фильтров последовательно, так что подход всё ещё актуален."
+   }
+  ]
+ }
+]

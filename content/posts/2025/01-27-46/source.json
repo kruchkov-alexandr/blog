@@ -1,0 +1,143 @@
+[
+ {
+  "id": 46,
+  "type": "message",
+  "date": "2025-01-27T11:47:56",
+  "date_unixtime": "1737974876",
+  "edited": "2025-11-10T18:40:49",
+  "edited_unixtime": "1762796449",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#victoriametrics"
+   },
+   "\n\nИтак, кросс-алёртинг.\nНазвание мною выдуманное, я не знаю как такие вещи должны называться, может давно уже другое официальное слово есть.\n\nДопустим у вас есть система мониторинга, трейсинга и алёртинга.\nЭто может быть ",
+   {
+    "type": "code",
+    "text": "kube-prometheus-stack"
+   },
+   " или ",
+   {
+    "type": "code",
+    "text": "victoria-metrics-k8s-stack"
+   },
+   " или любой другой стек или оператор.\nОна работает в кластере или нескольких.\nОповещает по алёртам ваш Slack/PagerDuty/telegram etc.\nВсё работает и всё отлично.\nА что делать, если POD с Alertmanager упал? Что делать, если у вас накрылся ",
+   {
+    "type": "underline",
+    "text": "весь"
+   },
+   " кластер? \nВы ведь даже не узнаете об этом - некому сообщить о том, что всё упало.\n\nЕсть готовые реализации, но нам не подошло большинство из-за цены, способа интеграции или недостаточного для меня функционала. А что это значит? Прааааавильно, пишем свой велосипед😅.\n\nУ ",
+   {
+    "type": "code",
+    "text": "Alertmanager"
+   },
+   " есть механизм, который называется ",
+   {
+    "type": "code",
+    "text": "Watchdog"
+   },
+   ".\nЭтот алёрт горит ВСЕГДА.\nТо есть \"если у алёртменеджера всё хорошо\" - значит горит алерт.\nЕсли \"если вочдог не горит\" - алертменеджер умер/конфиг с ошибкой/недоступен и так далее.\nЛогика наоборот.\n\nВ зависимости от вашей системы обсервабилити и способа установки он может быть включен по умолчанию, но если его нет, то вы его легко можете добавить(пример для VM стека):\n",
+   {
+    "type": "pre",
+    "text": "apiVersion: operator.victoriametrics.com/v1beta1\nkind: VMRule\n...\nspec:\n  groups:\n...\n    - name: \"alertmanager\"\n      rules:\n        - alert: Watchdog\n          expr: vector(1)\n          for: 5m\n          labels:\n            severity: info\n          annotations:\n            summary: \"This is an Watchdog alert that is always firing.\"\n...",
+    "language": "yaml"
+   },
+   "\nИтак, алёрт у нас есть.\nДальше что?\n\nА дальше идея такая:\n- мы пишем новый микросервис, пусть будет на Python, все переменные в хардкоде для удобства этого демо\n",
+   {
+    "type": "link",
+    "text": "https://github.com/kruchkov-alexandr/cross-alerting/blob/main/main.py"
+   },
+   "\n- пишем докерфайл для запуска в кубах (я вообще не заморачивался с оптимизацией тут)\n",
+   {
+    "type": "link",
+    "text": "https://github.com/kruchkov-alexandr/cross-alerting/blob/main/Dockerfile"
+   },
+   "\n- деплоим его в ДРУГОЙ/ДРУГИЕ кластера кубернетиса, можно хоть хелм чарт на него написать, если есть желание, у меня сделано через ArgoCD - путь к имаджу и переменные и всё\n- в конфиг алертменеджера добавляем новый route и receiver чтобы watchdog alert отправлялся в новый микросервис\n",
+   {
+    "type": "pre",
+    "text": "route:\n...\n  routes:\n    ##############################################################\n    #                          Watchdog                          #\n    ##############################################################\n    # DO NOT REMOVE THIS ROUTE!!!\n    # DO NOT ADD ROUTES ABOVE!!!\n    - receiver: 'webhook-receiver'\n      group_wait: 10s\n      group_interval: 30s\n      repeat_interval: 30s\n      matchers:\n        - alertname = \"Watchdog\"\n      continue: true\n...\nreceivers:\n...\n  - name: 'webhook-receiver'\n    webhook_configs:\n      - url: 'https://cross-alerting.domain.io/api/alert'\n        send_resolved: true\n....",
+    "language": "yaml"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#victoriametrics"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nИтак, кросс-алёртинг.\nНазвание мною выдуманное, я не знаю как такие вещи должны называться, может давно уже другое официальное слово есть.\n\nДопустим у вас есть система мониторинга, трейсинга и алёртинга.\nЭто может быть "
+   },
+   {
+    "type": "code",
+    "text": "kube-prometheus-stack"
+   },
+   {
+    "type": "plain",
+    "text": " или "
+   },
+   {
+    "type": "code",
+    "text": "victoria-metrics-k8s-stack"
+   },
+   {
+    "type": "plain",
+    "text": " или любой другой стек или оператор.\nОна работает в кластере или нескольких.\nОповещает по алёртам ваш Slack/PagerDuty/telegram etc.\nВсё работает и всё отлично.\nА что делать, если POD с Alertmanager упал? Что делать, если у вас накрылся "
+   },
+   {
+    "type": "underline",
+    "text": "весь"
+   },
+   {
+    "type": "plain",
+    "text": " кластер? \nВы ведь даже не узнаете об этом - некому сообщить о том, что всё упало.\n\nЕсть готовые реализации, но нам не подошло большинство из-за цены, способа интеграции или недостаточного для меня функционала. А что это значит? Прааааавильно, пишем свой велосипед😅.\n\nУ "
+   },
+   {
+    "type": "code",
+    "text": "Alertmanager"
+   },
+   {
+    "type": "plain",
+    "text": " есть механизм, который называется "
+   },
+   {
+    "type": "code",
+    "text": "Watchdog"
+   },
+   {
+    "type": "plain",
+    "text": ".\nЭтот алёрт горит ВСЕГДА.\nТо есть \"если у алёртменеджера всё хорошо\" - значит горит алерт.\nЕсли \"если вочдог не горит\" - алертменеджер умер/конфиг с ошибкой/недоступен и так далее.\nЛогика наоборот.\n\nВ зависимости от вашей системы обсервабилити и способа установки он может быть включен по умолчанию, но если его нет, то вы его легко можете добавить(пример для VM стека):\n"
+   },
+   {
+    "type": "pre",
+    "text": "apiVersion: operator.victoriametrics.com/v1beta1\nkind: VMRule\n...\nspec:\n  groups:\n...\n    - name: \"alertmanager\"\n      rules:\n        - alert: Watchdog\n          expr: vector(1)\n          for: 5m\n          labels:\n            severity: info\n          annotations:\n            summary: \"This is an Watchdog alert that is always firing.\"\n...",
+    "language": "yaml"
+   },
+   {
+    "type": "plain",
+    "text": "\nИтак, алёрт у нас есть.\nДальше что?\n\nА дальше идея такая:\n- мы пишем новый микросервис, пусть будет на Python, все переменные в хардкоде для удобства этого демо\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/kruchkov-alexandr/cross-alerting/blob/main/main.py"
+   },
+   {
+    "type": "plain",
+    "text": "\n- пишем докерфайл для запуска в кубах (я вообще не заморачивался с оптимизацией тут)\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/kruchkov-alexandr/cross-alerting/blob/main/Dockerfile"
+   },
+   {
+    "type": "plain",
+    "text": "\n- деплоим его в ДРУГОЙ/ДРУГИЕ кластера кубернетиса, можно хоть хелм чарт на него написать, если есть желание, у меня сделано через ArgoCD - путь к имаджу и переменные и всё\n- в конфиг алертменеджера добавляем новый route и receiver чтобы watchdog alert отправлялся в новый микросервис\n"
+   },
+   {
+    "type": "pre",
+    "text": "route:\n...\n  routes:\n    ##############################################################\n    #                          Watchdog                          #\n    ##############################################################\n    # DO NOT REMOVE THIS ROUTE!!!\n    # DO NOT ADD ROUTES ABOVE!!!\n    - receiver: 'webhook-receiver'\n      group_wait: 10s\n      group_interval: 30s\n      repeat_interval: 30s\n      matchers:\n        - alertname = \"Watchdog\"\n      continue: true\n...\nreceivers:\n...\n  - name: 'webhook-receiver'\n    webhook_configs:\n      - url: 'https://cross-alerting.domain.io/api/alert'\n        send_resolved: true\n....",
+    "language": "yaml"
+   }
+  ]
+ }
+]

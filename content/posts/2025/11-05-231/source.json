@@ -1,0 +1,21 @@
+[
+ {
+  "id": 231,
+  "type": "message",
+  "date": "2025-11-05T13:49:48",
+  "date_unixtime": "1762346988",
+  "edited": "2025-11-05T13:50:00",
+  "edited_unixtime": "1762347000",
+  "photo": "photos/photo_101@05-11-2025_13-49-48.jpg",
+  "photo_file_size": 54156,
+  "width": 735,
+  "height": 651,
+  "text": "Да камон, по три раза в день стали апдейты.",
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Да камон, по три раза в день стали апдейты."
+   }
+  ]
+ }
+]

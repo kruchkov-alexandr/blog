@@ -1,0 +1,202 @@
+[
+ {
+  "id": 38,
+  "type": "message",
+  "date": "2025-01-21T09:43:47",
+  "date_unixtime": "1737449027",
+  "edited": "2025-01-21T09:46:31",
+  "edited_unixtime": "1737449191",
+  "text": [
+   "У ",
+   {
+    "type": "code",
+    "text": "bottlerocket"
+   },
+   " нет дефолтных значений.\nВы это можете проверить командой на ноде\n",
+   {
+    "type": "pre",
+    "text": "apiclient -u /settings | jq",
+    "language": "shell"
+   },
+   "\nНу или же посмотреть в конфиге:\n",
+   {
+    "type": "link",
+    "text": "https://github.com/bottlerocket-os/bottlerocket/blob/1.20.x/packages/kubernetes-1.29/kubelet-kubeconfig"
+   },
+   "\nТам пусто.\n\nЧто же это значит?\nЭто значит, что по дефолту если у вас:\n- под(ы) с эфемерным хранилищем сожрёт все место на ноде\n- под(ы)  без лимитов цпу сожрёт всё процессорное время на ноде\n- под(ы) без лимитов памяти сожрёт всю память на ноде\n- диск заполнится имаджами под(а/ов) и гарбадж коллектор не успеет отработать\nВаша нода умрёт. Системные компоненты перестанут работать, кублету не хватит памяти и нода умрёт.\nНода не защищена от неконтролируемых действий со стороны подов.\n\nДавайте это исправим:\n- создадим темплейт/конфиг ",
+   {
+    "type": "code",
+    "text": "bottlerocket.tpl"
+   },
+   " в нашем репозитории\n- внутри добавим нечто типа такого\n",
+   {
+    "type": "pre",
+    "text": "[settings.kubernetes]\napi-server = \"${endpoint}\"\ncluster-certificate = \"${cluster_auth_base64}\"\ncluster-name = \"${cluster_name}\"\npod-pids-limit = 1024\nimage-gc-high-threshold-percent = 85\nimage-gc-low-threshold-percent = 80\ncontainer-log-max-files = 50\ncontainer-log-max-size = \"100Mi\"\n[settings.kubernetes.system-reserved]\ncpu = \"200m\"\nephemeral-storage = \"1Gi\"\nmemory = \"1Gi\"\n[settings.kubernetes.kube-reserved]\nmemory = \"893Mi\"\n[settings.kernel]\nlockdown = \"integrity\"\n[settings.host-containers.admin]\nenabled = ${enable_admin_container}\n[settings.host-containers.control]\nenabled = ${enable_control_container}\n[settings.kubernetes.eviction-hard]\n\"memory.available\" = \"1Gi\"\n\"nodefs.available\" = \"20%\"\n\"nodefs.inodesFree\" = \"5%\"\n\"imagefs.available\" = \"15%\"\n[settings.kubernetes.eviction-soft]\n\"memory.available\" = \"10%\"\n[settings.kubernetes.eviction-soft-grace-period]\n\"memory.available\" = \"30s\"",
+    "language": "toml"
+   },
+   "\n- добавить этот конфиг через юзердату\n",
+   {
+    "type": "pre",
+    "text": "resource \"aws_launch_template\" \"node-launch-template\" {\n...\n  user_data = base64encode(templatefile(\"${path.module}/../../templates/bottlerocket.tpl\",\n    {\n      \"cluster_name\"             = aws_eks_cluster.eks.name #обязательный параметр!!!\n      \"endpoint\"                 = aws_eks_cluster.eks.endpoint #обязательный параметр!!!\n      \"cluster_auth_base64\"      = aws_eks_cluster.eks.certificate_authority[0].data #обязательный параметр!!!\n      \"aws_region\"               = var.AWS_DEFAULT_REGION #обязательный параметр!!!\n      \"enable_admin_container\"   = false\n      \"enable_control_container\" = true\n    }\n  ))\n}",
+    "language": "hcl"
+   },
+   "\n\nНе буду описывать все параметры, они описаны тут:\n",
+   {
+    "type": "link",
+    "text": "https://bottlerocket.dev/en/os/1.20.x/api/settings/kubernetes/#eviction-hard"
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "https://github.com/bottlerocket-os/bottlerocket/blob/develop/README.md#description-of-settings"
+   },
+   "\nЦифры можете брать из ",
+   {
+    "type": "underline",
+    "text": "дефолта"
+   },
+   "(выше писал), в моём примере цифры ровно под те требования, которые есть у меня в моим кластерам и приложениям. Не обязательно использовать все параметры, что есть в моём примере, можете только 4 параметра использовать.\n\n",
+   {
+    "type": "italic",
+    "text": "* если вы хотите выдать доступ к вашим нодам, то в моем конфиге надо false поменять на true и дальше по инструкции"
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "https://github.com/bottlerocket-os/bottlerocket?tab=readme-ov-file#control-container"
+   },
+   "\n\n",
+   {
+    "type": "hashtag",
+    "text": "#AWS"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#EKS"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#bottlerocket"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "У "
+   },
+   {
+    "type": "code",
+    "text": "bottlerocket"
+   },
+   {
+    "type": "plain",
+    "text": " нет дефолтных значений.\nВы это можете проверить командой на ноде\n"
+   },
+   {
+    "type": "pre",
+    "text": "apiclient -u /settings | jq",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nНу или же посмотреть в конфиге:\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/bottlerocket-os/bottlerocket/blob/1.20.x/packages/kubernetes-1.29/kubelet-kubeconfig"
+   },
+   {
+    "type": "plain",
+    "text": "\nТам пусто.\n\nЧто же это значит?\nЭто значит, что по дефолту если у вас:\n- под(ы) с эфемерным хранилищем сожрёт все место на ноде\n- под(ы)  без лимитов цпу сожрёт всё процессорное время на ноде\n- под(ы) без лимитов памяти сожрёт всю память на ноде\n- диск заполнится имаджами под(а/ов) и гарбадж коллектор не успеет отработать\nВаша нода умрёт. Системные компоненты перестанут работать, кублету не хватит памяти и нода умрёт.\nНода не защищена от неконтролируемых действий со стороны подов.\n\nДавайте это исправим:\n- создадим темплейт/конфиг "
+   },
+   {
+    "type": "code",
+    "text": "bottlerocket.tpl"
+   },
+   {
+    "type": "plain",
+    "text": " в нашем репозитории\n- внутри добавим нечто типа такого\n"
+   },
+   {
+    "type": "pre",
+    "text": "[settings.kubernetes]\napi-server = \"${endpoint}\"\ncluster-certificate = \"${cluster_auth_base64}\"\ncluster-name = \"${cluster_name}\"\npod-pids-limit = 1024\nimage-gc-high-threshold-percent = 85\nimage-gc-low-threshold-percent = 80\ncontainer-log-max-files = 50\ncontainer-log-max-size = \"100Mi\"\n[settings.kubernetes.system-reserved]\ncpu = \"200m\"\nephemeral-storage = \"1Gi\"\nmemory = \"1Gi\"\n[settings.kubernetes.kube-reserved]\nmemory = \"893Mi\"\n[settings.kernel]\nlockdown = \"integrity\"\n[settings.host-containers.admin]\nenabled = ${enable_admin_container}\n[settings.host-containers.control]\nenabled = ${enable_control_container}\n[settings.kubernetes.eviction-hard]\n\"memory.available\" = \"1Gi\"\n\"nodefs.available\" = \"20%\"\n\"nodefs.inodesFree\" = \"5%\"\n\"imagefs.available\" = \"15%\"\n[settings.kubernetes.eviction-soft]\n\"memory.available\" = \"10%\"\n[settings.kubernetes.eviction-soft-grace-period]\n\"memory.available\" = \"30s\"",
+    "language": "toml"
+   },
+   {
+    "type": "plain",
+    "text": "\n- добавить этот конфиг через юзердату\n"
+   },
+   {
+    "type": "pre",
+    "text": "resource \"aws_launch_template\" \"node-launch-template\" {\n...\n  user_data = base64encode(templatefile(\"${path.module}/../../templates/bottlerocket.tpl\",\n    {\n      \"cluster_name\"             = aws_eks_cluster.eks.name #обязательный параметр!!!\n      \"endpoint\"                 = aws_eks_cluster.eks.endpoint #обязательный параметр!!!\n      \"cluster_auth_base64\"      = aws_eks_cluster.eks.certificate_authority[0].data #обязательный параметр!!!\n      \"aws_region\"               = var.AWS_DEFAULT_REGION #обязательный параметр!!!\n      \"enable_admin_container\"   = false\n      \"enable_control_container\" = true\n    }\n  ))\n}",
+    "language": "hcl"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНе буду описывать все параметры, они описаны тут:\n"
+   },
+   {
+    "type": "link",
+    "text": "https://bottlerocket.dev/en/os/1.20.x/api/settings/kubernetes/#eviction-hard"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/bottlerocket-os/bottlerocket/blob/develop/README.md#description-of-settings"
+   },
+   {
+    "type": "plain",
+    "text": "\nЦифры можете брать из "
+   },
+   {
+    "type": "underline",
+    "text": "дефолта"
+   },
+   {
+    "type": "plain",
+    "text": "(выше писал), в моём примере цифры ровно под те требования, которые есть у меня в моим кластерам и приложениям. Не обязательно использовать все параметры, что есть в моём примере, можете только 4 параметра использовать.\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "* если вы хотите выдать доступ к вашим нодам, то в моем конфиге надо false поменять на true и дальше по инструкции"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/bottlerocket-os/bottlerocket?tab=readme-ov-file#control-container"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "hashtag",
+    "text": "#AWS"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#EKS"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#bottlerocket"
+   }
+  ]
+ }
+]

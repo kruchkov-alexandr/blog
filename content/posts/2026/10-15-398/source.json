@@ -1,0 +1,125 @@
+[
+ {
+  "id": 398,
+  "type": "message",
+  "date": "2026-10-15T11:30:01",
+  "date_unixtime": "1792056601",
+  "edited": "2026-10-15T11:30:48",
+  "edited_unixtime": "1792056648",
+  "file": "video_files/burn-rate.gif.mp4",
+  "file_name": "burn-rate.gif.mp4",
+  "file_size": 83042,
+  "thumbnail": "video_files/burn-rate.gif.mp4_thumb.jpg",
+  "thumbnail_file_size": 647,
+  "media_type": "animation",
+  "mime_type": "video/mp4",
+  "duration_seconds": 13,
+  "width": 320,
+  "height": 180,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#tools"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#ai"
+   },
+   "\n\nОткрыл для себя ",
+   {
+    "type": "code",
+    "text": "Remotion"
+   },
+   " (им сто лет в обед).\n",
+   {
+    "type": "link",
+    "text": "https://github.com/remotion-dev/remotion"
+   },
+   "\n\nВкратце: это React для видео, ",
+   {
+    "type": "underline",
+    "text": "можно рисовать любые анимированные штуки"
+   },
+   ". \nПлан будущей миграции БД, диаграмма сети, как работают вебхуки, как работает TLS, как привлечь инвесторов, как у вас устроены кубер и облако.\nЛюбые ваши фантазии.\n\nЯ, например, долго игрался с \"как работают шедулер и кубелет\", очень круто.\n\nНа выходе получаешь гифку или видео. \nШаблонов много.\n\nClaude Code тоже свободно с этим работает.\nИз минусов - на опытах и ",
+   {
+    "type": "italic",
+    "text": "игрульках"
+   },
+   " у меня безбожно сгорали токены. \nЧто, собственно, и отражено в видео к посту ",
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "document_id": "video_files/sticker (5).webm"
+   },
+   "\n\nШуточно-злободневный промпт для этого видео:\n",
+   {
+    "type": "link",
+    "text": "https://gist.github.com/kruchkov-alexandr/ceff15f054eb05c068c0422943b35ead"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#tools"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#ai"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nОткрыл для себя "
+   },
+   {
+    "type": "code",
+    "text": "Remotion"
+   },
+   {
+    "type": "plain",
+    "text": " (им сто лет в обед).\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/remotion-dev/remotion"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nВкратце: это React для видео, "
+   },
+   {
+    "type": "underline",
+    "text": "можно рисовать любые анимированные штуки"
+   },
+   {
+    "type": "plain",
+    "text": ". \nПлан будущей миграции БД, диаграмма сети, как работают вебхуки, как работает TLS, как привлечь инвесторов, как у вас устроены кубер и облако.\nЛюбые ваши фантазии.\n\nЯ, например, долго игрался с \"как работают шедулер и кубелет\", очень круто.\n\nНа выходе получаешь гифку или видео. \nШаблонов много.\n\nClaude Code тоже свободно с этим работает.\nИз минусов - на опытах и "
+   },
+   {
+    "type": "italic",
+    "text": "игрульках"
+   },
+   {
+    "type": "plain",
+    "text": " у меня безбожно сгорали токены. \nЧто, собственно, и отражено в видео к посту "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "document_id": "video_files/sticker (5).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nШуточно-злободневный промпт для этого видео:\n"
+   },
+   {
+    "type": "link",
+    "text": "https://gist.github.com/kruchkov-alexandr/ceff15f054eb05c068c0422943b35ead"
+   }
+  ]
+ }
+]

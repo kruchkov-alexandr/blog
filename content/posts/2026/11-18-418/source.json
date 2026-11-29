@@ -1,0 +1,52 @@
+[
+ {
+  "id": 418,
+  "type": "message",
+  "date": "2026-11-18T06:58:16",
+  "date_unixtime": "1794981496",
+  "edited": "2026-11-18T07:08:12",
+  "edited_unixtime": "1794982092",
+  "photo": "photos/photo_188@18-11-2026_06-58-16.jpg",
+  "photo_file_size": 85882,
+  "width": 912,
+  "height": 1166,
+  "text": [
+   {
+    "type": "link",
+    "text": "https://calif.io/java4shell/"
+   },
+   "\n\n",
+   {
+    "type": "link",
+    "text": "https://radar.cloudflare.com/zero-wire/java4shell"
+   },
+   "\n\n",
+   {
+    "type": "spoiler",
+    "text": "Как хорошо, что у нас нет java стека. Повезло на сегодня."
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "link",
+    "text": "https://calif.io/java4shell/"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://radar.cloudflare.com/zero-wire/java4shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "spoiler",
+    "text": "Как хорошо, что у нас нет java стека. Повезло на сегодня."
+   }
+  ]
+ }
+]

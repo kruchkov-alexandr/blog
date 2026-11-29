@@ -1,0 +1,249 @@
+[
+ {
+  "id": 210,
+  "type": "message",
+  "date": "2025-09-24T17:31:24",
+  "date_unixtime": "1758727884",
+  "edited": "2025-09-26T23:48:53",
+  "edited_unixtime": "1758923333",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#billing"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#CostOptimization"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#newrelic"
+   },
+   "\n\nВнезапно вырос ценник на ",
+   {
+    "type": "code",
+    "text": "newrelic"
+   },
+   ".\nЗаметили не сразу, не было настроены алерты по биллингу.\nУвидели лишь в начале месяца, при выставлении счёта.\n\nЯ не сильно тогда был знаком с ",
+   {
+    "type": "code",
+    "text": "newrelic"
+   },
+   ", этой штукой обычно пользовались коллеги-разработчики, я больше по инфре и стеку с VM/Prometheus/Grafana, но деньги есть деньги, надо разбираться.\n\nПоковырявшись в интерфейсе и немного документации, обнаружил, что деньги начали списываться в раздел логирования.\nА ведь это странно, все логи у нас пишутся в ELK стек в самом кубе, зачем ещё и в ",
+   {
+    "type": "code",
+    "text": "newrelic"
+   },
+   " писать, а там за каждый чих деньги просят.\n\nПервым делом смотрю в ньюрелике кто именно пишет логи - ага, одно единственное приложение.\nИду в git, захожу в раздел PR, вижу там миллиард PR, закрываю, ибо даже с поиском ничего не найти.\nКлонирую репозиторий, смотрю локально.\nАга, у нас агент newrelic ставится через Dockerfile\n",
+   {
+    "type": "pre",
+    "text": "ENV NEWRELIC_VERSION 11.6.0.19\n...\nADD https://download.newrelic.com/php_agent/archive/${NEWRELIC_VERSION}/newrelic-php5-${NEWRELIC_VERSION}-linux.tar.gz /tmp/\nRUN export NR_INSTALL_USE_CP_NOT_LN=1 NR_INSTALL_SILENT=1 \\\n    && tar -xf /tmp/newrelic-php5-${NEWRELIC_VERSION}-linux.tar.gz -C /tmp \\\n    && /tmp/newrelic-php5-*/newrelic-install install \\\n    && rm -rf /tmp/*\n...",
+    "language": "docker"
+   },
+   "\nДальше ковыряюсь в конфигах самого приложения, но там ничего интересного.\nНет в явном виде \"логирование енаблед тру\" или подобного. Странно.\nЛадно, ну поехали, смотрим через git кто когда вносил изменения в докерфайлэ, всё равно другой зацепки нет.\n",
+   {
+    "type": "pre",
+    "text": "git log Dockerfile",
+    "language": "shell"
+   },
+   "\nИ буквально через несколько коммитов вижу зацепку - коллега разработчик обновил версию ",
+   {
+    "type": "code",
+    "text": "newrelic"
+   },
+   ".\nСамо собой нашёл и его PR и того, кто его аппрувил.\nНо была обновлена только версия, больше ничего не менялось.\nХерня какая.\n\nЛадно, иду в POD, смотрю конфиг, а что внутри\n",
+   {
+    "type": "pre",
+    "text": "cat /usr/local/etc/php/conf.d/newrelic.ini",
+    "language": "shell"
+   },
+   "\nи поиском вижу там нечто типа\n",
+   {
+    "type": "pre",
+    "text": "newrelic.application_logging.enabled = true",
+    "language": "ruby"
+   },
+   "\nПилю себе ветку, в этой ветке делаю даунгрейд до старой версии ",
+   {
+    "type": "code",
+    "text": "newrelic"
+   },
+   ", собираю имадж, смотрю в нём конфиг\n",
+   {
+    "type": "pre",
+    "text": "newrelic.application_logging.enabled = false",
+    "language": "ruby"
+   },
+   "\nДа бл.\n\nБегу в документацию и нахожу \n",
+   {
+    "type": "link",
+    "text": "https://docs.newrelic.com/docs/apm/agents/php-agent/configuration/php-agent-configuration/"
+   },
+   "\n",
+   {
+    "type": "blockquote",
+    "text": "PHP agent version 10.1.0 lets you forward your PHP logs with APM logs in context. As of version 10.3.0, the logging metrics and agent log forwarding features are enabled by default. The value newrelic.application_logging.enabled controls whether or not the logs in context feature is active or inactive.",
+    "collapsed": false
+   },
+   "\nОт суки, ладно, пилю быстрофикс (не удивлюсь, если он до сих пор там в докерфайле, лол).\n",
+   {
+    "type": "pre",
+    "text": "RUN sed \"s/^.*;newrelic.application_logging.enabled.*/newrelic.application_logging.enabled = false/\" \\\n    -i /usr/local/etc/php/conf.d/newrelic.ini",
+    "language": "docker"
+   },
+   "\nКачу PR, аппрув, мерж, логи перестали идти в newrelic, прайс не растёт.\n\nНу а дальше как обычно: оповещение коллегам, ата-та так не делайте плиз, читайте доки перед апдейтом(да ладно, кому я вру, я бы тоже не читал), вот рут коз, вот фикс, вот ссылки, вот пруфы.\nВсе виновато покивали и сделали вид, что запомнили и не повторят ошибок. Да.\n\nПотеря денег всего $460 за пару недель.\nИдём работать дальше."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#billing"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#CostOptimization"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#newrelic"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nВнезапно вырос ценник на "
+   },
+   {
+    "type": "code",
+    "text": "newrelic"
+   },
+   {
+    "type": "plain",
+    "text": ".\nЗаметили не сразу, не было настроены алерты по биллингу.\nУвидели лишь в начале месяца, при выставлении счёта.\n\nЯ не сильно тогда был знаком с "
+   },
+   {
+    "type": "code",
+    "text": "newrelic"
+   },
+   {
+    "type": "plain",
+    "text": ", этой штукой обычно пользовались коллеги-разработчики, я больше по инфре и стеку с VM/Prometheus/Grafana, но деньги есть деньги, надо разбираться.\n\nПоковырявшись в интерфейсе и немного документации, обнаружил, что деньги начали списываться в раздел логирования.\nА ведь это странно, все логи у нас пишутся в ELK стек в самом кубе, зачем ещё и в "
+   },
+   {
+    "type": "code",
+    "text": "newrelic"
+   },
+   {
+    "type": "plain",
+    "text": " писать, а там за каждый чих деньги просят.\n\nПервым делом смотрю в ньюрелике кто именно пишет логи - ага, одно единственное приложение.\nИду в git, захожу в раздел PR, вижу там миллиард PR, закрываю, ибо даже с поиском ничего не найти.\nКлонирую репозиторий, смотрю локально.\nАга, у нас агент newrelic ставится через Dockerfile\n"
+   },
+   {
+    "type": "pre",
+    "text": "ENV NEWRELIC_VERSION 11.6.0.19\n...\nADD https://download.newrelic.com/php_agent/archive/${NEWRELIC_VERSION}/newrelic-php5-${NEWRELIC_VERSION}-linux.tar.gz /tmp/\nRUN export NR_INSTALL_USE_CP_NOT_LN=1 NR_INSTALL_SILENT=1 \\\n    && tar -xf /tmp/newrelic-php5-${NEWRELIC_VERSION}-linux.tar.gz -C /tmp \\\n    && /tmp/newrelic-php5-*/newrelic-install install \\\n    && rm -rf /tmp/*\n...",
+    "language": "docker"
+   },
+   {
+    "type": "plain",
+    "text": "\nДальше ковыряюсь в конфигах самого приложения, но там ничего интересного.\nНет в явном виде \"логирование енаблед тру\" или подобного. Странно.\nЛадно, ну поехали, смотрим через git кто когда вносил изменения в докерфайлэ, всё равно другой зацепки нет.\n"
+   },
+   {
+    "type": "pre",
+    "text": "git log Dockerfile",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nИ буквально через несколько коммитов вижу зацепку - коллега разработчик обновил версию "
+   },
+   {
+    "type": "code",
+    "text": "newrelic"
+   },
+   {
+    "type": "plain",
+    "text": ".\nСамо собой нашёл и его PR и того, кто его аппрувил.\nНо была обновлена только версия, больше ничего не менялось.\nХерня какая.\n\nЛадно, иду в POD, смотрю конфиг, а что внутри\n"
+   },
+   {
+    "type": "pre",
+    "text": "cat /usr/local/etc/php/conf.d/newrelic.ini",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nи поиском вижу там нечто типа\n"
+   },
+   {
+    "type": "pre",
+    "text": "newrelic.application_logging.enabled = true",
+    "language": "ruby"
+   },
+   {
+    "type": "plain",
+    "text": "\nПилю себе ветку, в этой ветке делаю даунгрейд до старой версии "
+   },
+   {
+    "type": "code",
+    "text": "newrelic"
+   },
+   {
+    "type": "plain",
+    "text": ", собираю имадж, смотрю в нём конфиг\n"
+   },
+   {
+    "type": "pre",
+    "text": "newrelic.application_logging.enabled = false",
+    "language": "ruby"
+   },
+   {
+    "type": "plain",
+    "text": "\nДа бл.\n\nБегу в документацию и нахожу \n"
+   },
+   {
+    "type": "link",
+    "text": "https://docs.newrelic.com/docs/apm/agents/php-agent/configuration/php-agent-configuration/"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "blockquote",
+    "text": "PHP agent version 10.1.0 lets you forward your PHP logs with APM logs in context. As of version 10.3.0, the logging metrics and agent log forwarding features are enabled by default. The value newrelic.application_logging.enabled controls whether or not the logs in context feature is active or inactive.",
+    "collapsed": false
+   },
+   {
+    "type": "plain",
+    "text": "\nОт суки, ладно, пилю быстрофикс (не удивлюсь, если он до сих пор там в докерфайле, лол).\n"
+   },
+   {
+    "type": "pre",
+    "text": "RUN sed \"s/^.*;newrelic.application_logging.enabled.*/newrelic.application_logging.enabled = false/\" \\\n    -i /usr/local/etc/php/conf.d/newrelic.ini",
+    "language": "docker"
+   },
+   {
+    "type": "plain",
+    "text": "\nКачу PR, аппрув, мерж, логи перестали идти в newrelic, прайс не растёт.\n\nНу а дальше как обычно: оповещение коллегам, ата-та так не делайте плиз, читайте доки перед апдейтом(да ладно, кому я вру, я бы тоже не читал), вот рут коз, вот фикс, вот ссылки, вот пруфы.\nВсе виновато покивали и сделали вид, что запомнили и не повторят ошибок. Да.\n\nПотеря денег всего $460 за пару недель.\nИдём работать дальше."
+   }
+  ]
+ }
+]

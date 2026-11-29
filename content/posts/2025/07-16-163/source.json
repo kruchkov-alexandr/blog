@@ -1,0 +1,148 @@
+[
+ {
+  "id": 163,
+  "type": "message",
+  "date": "2025-07-16T18:22:20",
+  "date_unixtime": "1752682940",
+  "edited": "2025-07-16T18:36:22",
+  "edited_unixtime": "1752683782",
+  "photo": "photos/photo_78@16-07-2025_18-22-20.jpg",
+  "photo_file_size": 45514,
+  "width": 773,
+  "height": 439,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#tampermonkey"
+   },
+   "\n\nМне очень нравятся shortcuts сервисов AWS.\nОднако очень бесит, что они стали ",
+   {
+    "type": "italic",
+    "text": "длинные"
+   },
+   " и мне не очень удобно \"листать\" вправо/влево в избранном или вводить в строке поиска. \nХочется короткий текст для линков для быстрого перемещения.\nМог поправить через динамику, но у AWS очень строгий CSP.\nДавайте попробуем фиксануть без CSP.\n\nЯ уже не в первый писал про плагин для браузера ",
+   {
+    "type": "code",
+    "text": "tampermonkey"
+   },
+   ".\n- ставим, если ещё нет ",
+   {
+    "type": "link",
+    "text": "https://www.tampermonkey.net/"
+   },
+   "\n- добавляем и ",
+   {
+    "type": "italic",
+    "text": "включаем"
+   },
+   " новый скрипт\n- код крадём у меня и ",
+   {
+    "type": "underline",
+    "text": "кастомизируйте"
+   },
+   " под себя ",
+   {
+    "type": "link",
+    "text": "https://gist.github.com/kruchkov-alexandr/525a5166b7a55e2982b1015ba77a3456"
+   },
+   " (строчки 12-47)\n- ",
+   {
+    "type": "italic",
+    "text": "сохраняем"
+   },
+   " скрипт\n- обновляем страницу с AWS console\n- радуемся мелким приятностям (скрин)\n\nПереименование только в шапке и только на https://*.",
+   {
+    "type": "link",
+    "text": "console.aws.amazon.com/*"
+   },
+   ".\nВсё остальное это не аффектит."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#tampermonkey"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nМне очень нравятся shortcuts сервисов AWS.\nОднако очень бесит, что они стали "
+   },
+   {
+    "type": "italic",
+    "text": "длинные"
+   },
+   {
+    "type": "plain",
+    "text": " и мне не очень удобно \"листать\" вправо/влево в избранном или вводить в строке поиска. \nХочется короткий текст для линков для быстрого перемещения.\nМог поправить через динамику, но у AWS очень строгий CSP.\nДавайте попробуем фиксануть без CSP.\n\nЯ уже не в первый писал про плагин для браузера "
+   },
+   {
+    "type": "code",
+    "text": "tampermonkey"
+   },
+   {
+    "type": "plain",
+    "text": ".\n- ставим, если ещё нет "
+   },
+   {
+    "type": "link",
+    "text": "https://www.tampermonkey.net/"
+   },
+   {
+    "type": "plain",
+    "text": "\n- добавляем и "
+   },
+   {
+    "type": "italic",
+    "text": "включаем"
+   },
+   {
+    "type": "plain",
+    "text": " новый скрипт\n- код крадём у меня и "
+   },
+   {
+    "type": "underline",
+    "text": "кастомизируйте"
+   },
+   {
+    "type": "plain",
+    "text": " под себя "
+   },
+   {
+    "type": "link",
+    "text": "https://gist.github.com/kruchkov-alexandr/525a5166b7a55e2982b1015ba77a3456"
+   },
+   {
+    "type": "plain",
+    "text": " (строчки 12-47)\n- "
+   },
+   {
+    "type": "italic",
+    "text": "сохраняем"
+   },
+   {
+    "type": "plain",
+    "text": " скрипт\n- обновляем страницу с AWS console\n- радуемся мелким приятностям (скрин)\n\nПереименование только в шапке и только на https://*."
+   },
+   {
+    "type": "link",
+    "text": "console.aws.amazon.com/*"
+   },
+   {
+    "type": "plain",
+    "text": ".\nВсё остальное это не аффектит."
+   }
+  ]
+ }
+]

@@ -1,0 +1,285 @@
+[
+ {
+  "id": 159,
+  "type": "message",
+  "date": "2025-07-09T18:25:19",
+  "date_unixtime": "1752078319",
+  "edited": "2025-07-09T18:31:01",
+  "edited_unixtime": "1752078661",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "Часть 2 из 2."
+   },
+   "\n\nСобираемся удалять сертификаты..\n\nТак, стоп-стоп, а почему у нас был алёрт по рестартам пода, но не было по протухшести сертификата? \nЗначит мы почему-то это не мониторим.\nПока время есть давайте настроим хоть какой мониторинг/алертинг, а то через года снова траблы будут постфактум.\nГуглим, читаем про метрики, но по факту для быстроты я просто добавил 1 endpoint в blackbox exporter \n",
+   {
+    "type": "pre",
+    "text": "---\napiVersion: operator.victoriametrics.com/v1beta1\nkind: VMProbe\n...\nspec:\n...\n  targets:\n    staticConfig:\n      targets:\n......\n        - https://opensearch-cluster.NAMESPACE.svc:9200",
+    "language": ""
+   },
+   "\nСмотрим появился ли этот хост и проверяем в Grafana explore \n",
+   {
+    "type": "pre",
+    "text": "probe_ssl_earliest_cert_expiry{} < time() + 30 * 24 * 60 * 60",
+    "language": ""
+   },
+   "\nСупер. Метрика пошла, мы видим за что зацепиться, пилим алёрт (а у нас его и не было, блллл ",
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   ")\n",
+   {
+    "type": "pre",
+    "text": "- alert: SSLBlackBoxExporter\n  expr: probe_ssl_earliest_cert_expiry{} < time() + 30 * 24 * 60 * 60\n  ...\n  annotations:\n    summary: \"SSL `{{ labels.instance }}` is expiring in {{ .Value | humanizeDuration }}\"",
+    "language": ""
+   },
+   "\nАлерт прилетает, всё ок, возвращаемся к сертификатам.\nНе глядя удаляем все сертификаты, на которые была ошибка.  \n",
+   {
+    "type": "pre",
+    "text": "kubectl delete certificate  CERTNAME1 CERTNAME2 ",
+    "language": "shell"
+   },
+   "\nВидим новые пересоздались(оператором, которые прочитал про пересоздания наш конфиг кластера).\nДелаем рестарт подов мастеров\n",
+   {
+    "type": "pre",
+    "text": "kubectl delete pod -l=opensearch.role=cluster_manager",
+    "language": "shell"
+   },
+   "\nи.. и ничего - та же ошибка.\nЛадно, удаляем все серты, которые TLS и которые для опенсёрча.\nУдалили, рестарт подов мастера и.. и та же ошибка TLS.\n\nЛадно, мы же уже опытные инженеры, смотрим а что у нас с secrets?\n",
+   {
+    "type": "pre",
+    "text": "kubectl get secrets",
+    "language": "shell"
+   },
+   "\nи видим, что секрет не был пересоздан.\nНу, скорее всего баг - удаляем и ",
+   {
+    "type": "code",
+    "text": "secrets"
+   },
+   " и ",
+   {
+    "type": "code",
+    "text": "certificates"
+   },
+   "( естественно только те, что связаны с TLS, другие секреты мы не удаляем), серты пересоздаются, секреты пересоздаются, делаем рестарт подов мастера и..\nи снова та же ошибка.\nСмотрим внутри мастер пода \n",
+   {
+    "type": "pre",
+    "text": "kubectl exec -it -- bash ",
+    "language": "shell"
+   },
+   "\n- да, серт новый монтируется.\n",
+   {
+    "type": "underline",
+    "text": "\nЧего мы имеем:"
+   },
+   "\n- у нас НЕТ сертификатов со старым сертом\n- у нас НЕТ секретов со старым сертификатом\n- в под мастеров монтируется новый серт\n- у нас уже есть алерт ",
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "document_id": "video_files/sticker (14).webm"
+   },
+   "\n- НО у нас есть ошибка TLS при старте мастеров\n\nНу ведь магии не бывает, может быть эээммммээ может соседние поды - warm + cold +dashboards имеют проблемы с сертом?\nСмотрим на рестарты - рестартов у них нет. \nСмотрим в логи, блл, стактрейс, java и снова переворачиваем монитор вертикально ",
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   " - та же ошибка с сертом, но рестартов уже нет.\nСтранная фигня, но ладно, публикуем в slack канале ЩА ЛОГИ БУДУТ НЕДОСТУПНЫ ПАДАЖИТЕ\nи рестартим ВСЕ поды всего опенсёрча по общему лейблу\n",
+   {
+    "type": "pre",
+    "text": "kubectl delete pod -l opster.io/opensearch-cluster=opensearch-cluster",
+    "language": "shell"
+   },
+   "\nПроисходит рестарт всех 17 POD-ов и.. и проблема ушла.\n\n",
+   {
+    "type": "underline",
+    "text": "Итог:"
+   },
+   "\n- у нас появился алерт по протухшести на будущее (есть другие, на nginx контроллеры, но тут, внутренний ресурс по 9200 не было ",
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   ")\n- опенсёрч сволочь такая на java, у него под капотом какая-то магия, с протухшим сертом мастера делают рестарт, а остальные нет и серт нужен всем (я хз для чего, да мне и не интересно) и рестарт всем для перемонтирования\n- мы разобрались чуток и можно списать время в трекер джиры\n- научились мастерски крутить монитором как рулём авто"
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Часть 2 из 2."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nСобираемся удалять сертификаты..\n\nТак, стоп-стоп, а почему у нас был алёрт по рестартам пода, но не было по протухшести сертификата? \nЗначит мы почему-то это не мониторим.\nПока время есть давайте настроим хоть какой мониторинг/алертинг, а то через года снова траблы будут постфактум.\nГуглим, читаем про метрики, но по факту для быстроты я просто добавил 1 endpoint в blackbox exporter \n"
+   },
+   {
+    "type": "pre",
+    "text": "---\napiVersion: operator.victoriametrics.com/v1beta1\nkind: VMProbe\n...\nspec:\n...\n  targets:\n    staticConfig:\n      targets:\n......\n        - https://opensearch-cluster.NAMESPACE.svc:9200",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nСмотрим появился ли этот хост и проверяем в Grafana explore \n"
+   },
+   {
+    "type": "pre",
+    "text": "probe_ssl_earliest_cert_expiry{} < time() + 30 * 24 * 60 * 60",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nСупер. Метрика пошла, мы видим за что зацепиться, пилим алёрт (а у нас его и не было, блллл "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   {
+    "type": "plain",
+    "text": ")\n"
+   },
+   {
+    "type": "pre",
+    "text": "- alert: SSLBlackBoxExporter\n  expr: probe_ssl_earliest_cert_expiry{} < time() + 30 * 24 * 60 * 60\n  ...\n  annotations:\n    summary: \"SSL `{{ labels.instance }}` is expiring in {{ .Value | humanizeDuration }}\"",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nАлерт прилетает, всё ок, возвращаемся к сертификатам.\nНе глядя удаляем все сертификаты, на которые была ошибка.  \n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl delete certificate  CERTNAME1 CERTNAME2 ",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nВидим новые пересоздались(оператором, которые прочитал про пересоздания наш конфиг кластера).\nДелаем рестарт подов мастеров\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl delete pod -l=opensearch.role=cluster_manager",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nи.. и ничего - та же ошибка.\nЛадно, удаляем все серты, которые TLS и которые для опенсёрча.\nУдалили, рестарт подов мастера и.. и та же ошибка TLS.\n\nЛадно, мы же уже опытные инженеры, смотрим а что у нас с secrets?\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get secrets",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nи видим, что секрет не был пересоздан.\nНу, скорее всего баг - удаляем и "
+   },
+   {
+    "type": "code",
+    "text": "secrets"
+   },
+   {
+    "type": "plain",
+    "text": " и "
+   },
+   {
+    "type": "code",
+    "text": "certificates"
+   },
+   {
+    "type": "plain",
+    "text": "( естественно только те, что связаны с TLS, другие секреты мы не удаляем), серты пересоздаются, секреты пересоздаются, делаем рестарт подов мастера и..\nи снова та же ошибка.\nСмотрим внутри мастер пода \n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl exec -it -- bash ",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- да, серт новый монтируется.\n"
+   },
+   {
+    "type": "underline",
+    "text": "\nЧего мы имеем:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- у нас НЕТ сертификатов со старым сертом\n- у нас НЕТ секретов со старым сертификатом\n- в под мастеров монтируется новый серт\n- у нас уже есть алерт "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "document_id": "video_files/sticker (14).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n- НО у нас есть ошибка TLS при старте мастеров\n\nНу ведь магии не бывает, может быть эээммммээ может соседние поды - warm + cold +dashboards имеют проблемы с сертом?\nСмотрим на рестарты - рестартов у них нет. \nСмотрим в логи, блл, стактрейс, java и снова переворачиваем монитор вертикально "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   {
+    "type": "plain",
+    "text": " - та же ошибка с сертом, но рестартов уже нет.\nСтранная фигня, но ладно, публикуем в slack канале ЩА ЛОГИ БУДУТ НЕДОСТУПНЫ ПАДАЖИТЕ\nи рестартим ВСЕ поды всего опенсёрча по общему лейблу\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl delete pod -l opster.io/opensearch-cluster=opensearch-cluster",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nПроисходит рестарт всех 17 POD-ов и.. и проблема ушла.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Итог:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- у нас появился алерт по протухшести на будущее (есть другие, на nginx контроллеры, но тут, внутренний ресурс по 9200 не было "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   {
+    "type": "plain",
+    "text": ")\n- опенсёрч сволочь такая на java, у него под капотом какая-то магия, с протухшим сертом мастера делают рестарт, а остальные нет и серт нужен всем (я хз для чего, да мне и не интересно) и рестарт всем для перемонтирования\n- мы разобрались чуток и можно списать время в трекер джиры\n- научились мастерски крутить монитором как рулём авто"
+   }
+  ]
+ }
+]

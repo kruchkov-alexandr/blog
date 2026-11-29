@@ -1,0 +1,46 @@
+[
+ {
+  "id": 213,
+  "type": "message",
+  "date": "2025-10-01T16:53:39",
+  "date_unixtime": "1759330419",
+  "edited": "2025-10-03T20:12:32",
+  "edited_unixtime": "1759515152",
+  "photo": "photos/photo_97@01-10-2025_16-53-39.jpg",
+  "photo_file_size": 27388,
+  "width": 475,
+  "height": 309,
+  "text": [
+   "If you upgraded to macOS Tahoe and it feels ",
+   {
+    "type": "bold",
+    "text": "super slow"
+   },
+   ", you can disable transparency by going to System Preferences > Accessibility > Display and checking \"Reduce transparency\"\n\nMy mac had been terrible since I upgraded, but after doing this it improved a lot.\n\nWhy did I even update the fckng OS?",
+   {
+    "type": "custom_emoji",
+    "text": "😭",
+    "document_id": "video_files/sticker (10).webm"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "If you upgraded to macOS Tahoe and it feels "
+   },
+   {
+    "type": "bold",
+    "text": "super slow"
+   },
+   {
+    "type": "plain",
+    "text": ", you can disable transparency by going to System Preferences > Accessibility > Display and checking \"Reduce transparency\"\n\nMy mac had been terrible since I upgraded, but after doing this it improved a lot.\n\nWhy did I even update the fckng OS?"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😭",
+    "document_id": "video_files/sticker (10).webm"
+   }
+  ]
+ }
+]

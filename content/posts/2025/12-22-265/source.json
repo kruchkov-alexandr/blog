@@ -1,0 +1,257 @@
+[
+ {
+  "id": 265,
+  "type": "message",
+  "date": "2025-12-22T17:35:33",
+  "date_unixtime": "1766421333",
+  "edited": "2025-12-22T17:43:52",
+  "edited_unixtime": "1766421832",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#aurora"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#rds"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   "\n\nДелаем бэкап параметр группы (привычка), потом выключаем в правильном порядке:\nСначала проверяем, включён ли Enhanced Binlog:\n",
+   {
+    "type": "pre",
+    "text": "SHOW VARIABLES LIKE 'aurora_enhanced_binlog';",
+    "language": "sql"
+   },
+   "\nЕсли 1 - значит, он был активен. \nТогда выключаем его правильно:\n\nВыключить Enhanced Binlog:\n",
+   {
+    "type": "pre",
+    "text": "aurora_enhanced_binlog = 0\nbinlog_backup = 1 (возвращаем обычный бэкап)",
+    "language": ""
+   },
+   "\n\nПерезагружаем. Ждём перезагрузки.\n\nВыключить сам binlog:\n",
+   {
+    "type": "pre",
+    "text": "binlog_format = OFF",
+    "language": ""
+   },
+   "\nЕщё одна перезагрузка.\n\n",
+   {
+    "type": "underline",
+    "text": "Важно"
+   },
+   " (тут переуточнить в документации, если сами будете делать): \nВ Aurora MySQL 3.x binlog_backup = 0 используется только когда Enhanced Binlog включён. Если вы просто выставите binlog_backup = 0 без aurora_enhanced_binlog = 1 - это неправильная конфигурация. Правильный порядок: сначала гасим Enhanced Binlog через aurora_enhanced_binlog = 0, потом уже можно вырубать binlog_format = OFF.\n​\nУже через 10-20 минут после перезапуска смотрим на графики.\nА там у нас победа!!!!\nЧо там чо там:\n- ",
+   {
+    "type": "code",
+    "text": "CommitLatency"
+   },
+   " снизился с 45ms до 12ms (99 перцентиль)\n- ",
+   {
+    "type": "code",
+    "text": "WriteThroughput"
+   },
+   " остался тем же, но WriteIOPS упал на 23%!!!!!!!! (только для этого проекта)\n- ",
+   {
+    "type": "code",
+    "text": "wait/io/redo_log_flus"
+   },
+   "h в Performance Schema перестал быть топ-1 контрибьютором latency\n- Инсерты, которые раньше тормозили на 30-50ms, теперь выполняются за 8-15ms\n\nПрофиты повсюду:\n- Команда разработки радуется.\n- Мониторинг перестал краснеть.\n- Яблоки вторым урожаем пошли.\n- AWS Bill на IOPS снизился на $??? в месяц (не осталось в записях точная сумма).\n\n",
+   {
+    "type": "underline",
+    "text": "Итоги:"
+   },
+   "\n",
+   {
+    "type": "italic",
+    "text": "- Всегда аудируйте binlog."
+   },
+   "\nДаже если вы думаете, что он выключен - проверьте. SHOW VARIABLES LIKE 'log_bin' - ваш лучший друг.\nВ Aurora MySQL 3.x по дефолту Enhanced Binlog выключен, но могут остаться включёнными legacy-настройки.\n",
+   {
+    "type": "italic",
+    "text": "- CDC - это не навсегда."
+   },
+   "\nКогда выключаете Debezium, DMS или любой другой CDC инструмент - проверьте, что выключили всё.\nВключая aurora_enhanced_binlog.\nОсобенно на Aurora, где Enhanced Binlog не нужен для internal репликации.\n",
+   {
+    "type": "italic",
+    "text": "- синхронный binlog на write-heavy workload - убийца performance. "
+   },
+   "\nsync_binlog = 1 + инсерты = гарантированная latency.\nЕсли вам не нужен binlog - выключайте через правильную последовательность: сначала aurora_enhanced_binlog = 0, потом binlog_format = OFF.\nЕсли нужен - используйте Enhanced Binlog, он асинхронный и влияет на производительность меньше.\n",
+   {
+    "type": "italic",
+    "text": "- документируйте зависимости"
+   },
+   "\nЕсли три года назад кто-то включил binlog для CDC - должна быть документация.\nЕсли её нет - придётся расследовать, как детектив.\nИспользуйте aws rds describe-db-parameters для аудита.\n",
+   {
+    "type": "italic",
+    "text": "- не бойтесь выключать то, что не используете."
+   },
+   "\nБаза не обидится. Зато станет быстрее.\nНо делайте это в правильном порядке и в maintenance window.\n",
+   {
+    "type": "spoiler",
+    "text": "- наймите уже DBA-шника, хватит мучать девопсов "
+   },
+   {
+    "type": "spoiler",
+    "text": "😀"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#aurora"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#rds"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nДелаем бэкап параметр группы (привычка), потом выключаем в правильном порядке:\nСначала проверяем, включён ли Enhanced Binlog:\n"
+   },
+   {
+    "type": "pre",
+    "text": "SHOW VARIABLES LIKE 'aurora_enhanced_binlog';",
+    "language": "sql"
+   },
+   {
+    "type": "plain",
+    "text": "\nЕсли 1 - значит, он был активен. \nТогда выключаем его правильно:\n\nВыключить Enhanced Binlog:\n"
+   },
+   {
+    "type": "pre",
+    "text": "aurora_enhanced_binlog = 0\nbinlog_backup = 1 (возвращаем обычный бэкап)",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПерезагружаем. Ждём перезагрузки.\n\nВыключить сам binlog:\n"
+   },
+   {
+    "type": "pre",
+    "text": "binlog_format = OFF",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nЕщё одна перезагрузка.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Важно"
+   },
+   {
+    "type": "plain",
+    "text": " (тут переуточнить в документации, если сами будете делать): \nВ Aurora MySQL 3.x binlog_backup = 0 используется только когда Enhanced Binlog включён. Если вы просто выставите binlog_backup = 0 без aurora_enhanced_binlog = 1 - это неправильная конфигурация. Правильный порядок: сначала гасим Enhanced Binlog через aurora_enhanced_binlog = 0, потом уже можно вырубать binlog_format = OFF.\n​\nУже через 10-20 минут после перезапуска смотрим на графики.\nА там у нас победа!!!!\nЧо там чо там:\n- "
+   },
+   {
+    "type": "code",
+    "text": "CommitLatency"
+   },
+   {
+    "type": "plain",
+    "text": " снизился с 45ms до 12ms (99 перцентиль)\n- "
+   },
+   {
+    "type": "code",
+    "text": "WriteThroughput"
+   },
+   {
+    "type": "plain",
+    "text": " остался тем же, но WriteIOPS упал на 23%!!!!!!!! (только для этого проекта)\n- "
+   },
+   {
+    "type": "code",
+    "text": "wait/io/redo_log_flus"
+   },
+   {
+    "type": "plain",
+    "text": "h в Performance Schema перестал быть топ-1 контрибьютором latency\n- Инсерты, которые раньше тормозили на 30-50ms, теперь выполняются за 8-15ms\n\nПрофиты повсюду:\n- Команда разработки радуется.\n- Мониторинг перестал краснеть.\n- Яблоки вторым урожаем пошли.\n- AWS Bill на IOPS снизился на $??? в месяц (не осталось в записях точная сумма).\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Итоги:"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "italic",
+    "text": "- Всегда аудируйте binlog."
+   },
+   {
+    "type": "plain",
+    "text": "\nДаже если вы думаете, что он выключен - проверьте. SHOW VARIABLES LIKE 'log_bin' - ваш лучший друг.\nВ Aurora MySQL 3.x по дефолту Enhanced Binlog выключен, но могут остаться включёнными legacy-настройки.\n"
+   },
+   {
+    "type": "italic",
+    "text": "- CDC - это не навсегда."
+   },
+   {
+    "type": "plain",
+    "text": "\nКогда выключаете Debezium, DMS или любой другой CDC инструмент - проверьте, что выключили всё.\nВключая aurora_enhanced_binlog.\nОсобенно на Aurora, где Enhanced Binlog не нужен для internal репликации.\n"
+   },
+   {
+    "type": "italic",
+    "text": "- синхронный binlog на write-heavy workload - убийца performance. "
+   },
+   {
+    "type": "plain",
+    "text": "\nsync_binlog = 1 + инсерты = гарантированная latency.\nЕсли вам не нужен binlog - выключайте через правильную последовательность: сначала aurora_enhanced_binlog = 0, потом binlog_format = OFF.\nЕсли нужен - используйте Enhanced Binlog, он асинхронный и влияет на производительность меньше.\n"
+   },
+   {
+    "type": "italic",
+    "text": "- документируйте зависимости"
+   },
+   {
+    "type": "plain",
+    "text": "\nЕсли три года назад кто-то включил binlog для CDC - должна быть документация.\nЕсли её нет - придётся расследовать, как детектив.\nИспользуйте aws rds describe-db-parameters для аудита.\n"
+   },
+   {
+    "type": "italic",
+    "text": "- не бойтесь выключать то, что не используете."
+   },
+   {
+    "type": "plain",
+    "text": "\nБаза не обидится. Зато станет быстрее.\nНо делайте это в правильном порядке и в maintenance window.\n"
+   },
+   {
+    "type": "spoiler",
+    "text": "- наймите уже DBA-шника, хватит мучать девопсов "
+   },
+   {
+    "type": "spoiler",
+    "text": "😀"
+   }
+  ]
+ }
+]

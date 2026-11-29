@@ -1,0 +1,56 @@
+[
+ {
+  "id": 149,
+  "type": "message",
+  "date": "2025-06-22T15:42:51",
+  "date_unixtime": "1750599771",
+  "edited": "2025-06-22T15:53:08",
+  "edited_unixtime": "1750600388",
+  "photo": "photos/photo_69@22-06-2025_15-42-51.jpg",
+  "photo_file_size": 33469,
+  "width": 1008,
+  "height": 240,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#slack"
+   },
+   "\n\nНезаметно для меня(но, возможно, очевидно для всех остальных внимательных людей в мире), slack incoming WebHooks стал deprecated и больше не поддерживает добавление новых каналов.\nНи в одном из моих спейсов не даёт добавить себя ни в один из каналов.",
+   {
+    "type": "custom_emoji",
+    "text": "😭",
+    "document_id": "video_files/sticker (12).webm"
+   },
+   "\n\nПереходим на slack app.\nОпять переписывать все интеграции и скрипты. ",
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#slack"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНезаметно для меня(но, возможно, очевидно для всех остальных внимательных людей в мире), slack incoming WebHooks стал deprecated и больше не поддерживает добавление новых каналов.\nНи в одном из моих спейсов не даёт добавить себя ни в один из каналов."
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😭",
+    "document_id": "video_files/sticker (12).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПереходим на slack app.\nОпять переписывать все интеграции и скрипты. "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   }
+  ]
+ }
+]

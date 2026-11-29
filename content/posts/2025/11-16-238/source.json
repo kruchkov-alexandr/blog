@@ -1,0 +1,203 @@
+[
+ {
+  "id": 238,
+  "type": "message",
+  "date": "2025-11-16T17:53:06",
+  "date_unixtime": "1763311986",
+  "edited": "2025-11-16T17:54:22",
+  "edited_unixtime": "1763312062",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   "  ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#база"
+   },
+   "\n\nТак  какого рожна сломалось именно после обновления?\nВот тут самое вкусное.\nРазработчики изменили не приложение, а ",
+   {
+    "type": "code",
+    "text": "Dockerfile"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   ":\n",
+   {
+    "type": "pre",
+    "text": "USER 1001",
+    "language": "docker"
+   },
+   "\nТо есть теперь контейнер стартует не как root, а как 1001.\nНо в ",
+   {
+    "type": "code",
+    "text": "securityContext"
+   },
+   " при этом осталось:\n",
+   {
+    "type": "pre",
+    "text": "fsGroup: 2000\nrunAsUser: 1001\nrunAsGroup: 1001",
+    "language": ""
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "fsGroup != runAsGroup"
+   },
+   " и kubelet пытается менять владельцев!!!\nА tmpfs создаётся уже внутри контейнера процессом с UID 1001!!!\n\nПолучается конфликт:\n- kubelet хочет chown\n- контейнер уже что-то пишет\n- tmpfs/emptyDir получаются с разными владельцами\nИ Kubernetes начинает жрать собственную ногу.\n\nНу и чо делать?\n- Вариант 1: отключить fsGroup, если он реально не нужен\n",
+   {
+    "type": "pre",
+    "text": "securityContext:\n  runAsUser: 1001\n  runAsGroup: 1001\n  fsGroup: null",
+    "language": ""
+   },
+   "\n- Вариант 2: поставить fsGroup = runAsGroup\n",
+   {
+    "type": "pre",
+    "text": "securityContext:\n  runAsUser: 1001\n  runAsGroup: 1001\n  fsGroup: 1001",
+    "language": ""
+   },
+   "\n- Вариант 3: включить legacy режим\n",
+   {
+    "type": "pre",
+    "text": "fsGroupChangePolicy: \"Always\"",
+    "language": ""
+   },
+   "\n",
+   {
+    "type": "underline",
+    "text": "Предполагаю"
+   },
+   ", что третий вариант это костыль, пишу как вариант, но, я сделал вариант 2.\nНо это не точно.\n\n",
+   {
+    "type": "underline",
+    "text": "Какие итоги:"
+   },
+   "\n- снова нырнул в дебаггинг. Интересно, но снова потрачено время\n- отмазкам \"мы ничо не меняли\" как обычно верить нельзя. Гит всё покажет\n- я вообще не знаю как такое допускает архитектура куба, почему не сделать разумную валидацию где-то на это, ну бред же. Мы самолично стреляем себе в коленные чашечки и потом удивляемся \"а чо не так то?\""
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": "  "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#база"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nТак  какого рожна сломалось именно после обновления?\nВот тут самое вкусное.\nРазработчики изменили не приложение, а "
+   },
+   {
+    "type": "code",
+    "text": "Dockerfile"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   {
+    "type": "plain",
+    "text": ":\n"
+   },
+   {
+    "type": "pre",
+    "text": "USER 1001",
+    "language": "docker"
+   },
+   {
+    "type": "plain",
+    "text": "\nТо есть теперь контейнер стартует не как root, а как 1001.\nНо в "
+   },
+   {
+    "type": "code",
+    "text": "securityContext"
+   },
+   {
+    "type": "plain",
+    "text": " при этом осталось:\n"
+   },
+   {
+    "type": "pre",
+    "text": "fsGroup: 2000\nrunAsUser: 1001\nrunAsGroup: 1001",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "fsGroup != runAsGroup"
+   },
+   {
+    "type": "plain",
+    "text": " и kubelet пытается менять владельцев!!!\nА tmpfs создаётся уже внутри контейнера процессом с UID 1001!!!\n\nПолучается конфликт:\n- kubelet хочет chown\n- контейнер уже что-то пишет\n- tmpfs/emptyDir получаются с разными владельцами\nИ Kubernetes начинает жрать собственную ногу.\n\nНу и чо делать?\n- Вариант 1: отключить fsGroup, если он реально не нужен\n"
+   },
+   {
+    "type": "pre",
+    "text": "securityContext:\n  runAsUser: 1001\n  runAsGroup: 1001\n  fsGroup: null",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n- Вариант 2: поставить fsGroup = runAsGroup\n"
+   },
+   {
+    "type": "pre",
+    "text": "securityContext:\n  runAsUser: 1001\n  runAsGroup: 1001\n  fsGroup: 1001",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n- Вариант 3: включить legacy режим\n"
+   },
+   {
+    "type": "pre",
+    "text": "fsGroupChangePolicy: \"Always\"",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "underline",
+    "text": "Предполагаю"
+   },
+   {
+    "type": "plain",
+    "text": ", что третий вариант это костыль, пишу как вариант, но, я сделал вариант 2.\nНо это не точно.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Какие итоги:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- снова нырнул в дебаггинг. Интересно, но снова потрачено время\n- отмазкам \"мы ничо не меняли\" как обычно верить нельзя. Гит всё покажет\n- я вообще не знаю как такое допускает архитектура куба, почему не сделать разумную валидацию где-то на это, ну бред же. Мы самолично стреляем себе в коленные чашечки и потом удивляемся \"а чо не так то?\""
+   }
+  ]
+ }
+]

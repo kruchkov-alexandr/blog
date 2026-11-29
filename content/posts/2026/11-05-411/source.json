@@ -1,0 +1,116 @@
+[
+ {
+  "id": 411,
+  "type": "message",
+  "date": "2026-11-05T14:04:03",
+  "date_unixtime": "1793883843",
+  "edited": "2026-11-05T19:12:42",
+  "edited_unixtime": "1793902362",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   "\n\nПрошу прощения за частый постинг, но это ор выше гор.\n\n",
+   {
+    "type": "link",
+    "text": "https://sshhole.com/"
+   },
+   "\n\nНовая штука, теперь в OpenSSH на musl: Alpine, OpenWrt, Buildroot, Yocto.\n\nНа аккаунты, где пароля нет вообще, ",
+   {
+    "type": "underline",
+    "text": "пускает с любым паролем длиной от 257 до 1024 символов. "
+   },
+   "\nKey-only юзеры, LDAP-юзеры и root на некоторых образах Alpine.\n\nКак так?\nНикто не накосячил по отдельности. Просто наслоилось за 14 лет:\n- 2012: musl меняет crypt(), при ошибке теперь возвращает \"*\", а не NULL\n- у пароля лимит 256 байт\n- 2016: OpenSSH добавляет fake-salt против перебора юзеров\n- 2019–2022: Alpine меняет блокировку root\n\nИ \"*\", который \"никогда ни с чем не совпадёт\", внезапно совпадает ",
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПрошу прощения за частый постинг, но это ор выше гор.\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://sshhole.com/"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНовая штука, теперь в OpenSSH на musl: Alpine, OpenWrt, Buildroot, Yocto.\n\nНа аккаунты, где пароля нет вообще, "
+   },
+   {
+    "type": "underline",
+    "text": "пускает с любым паролем длиной от 257 до 1024 символов. "
+   },
+   {
+    "type": "plain",
+    "text": "\nKey-only юзеры, LDAP-юзеры и root на некоторых образах Alpine.\n\nКак так?\nНикто не накосячил по отдельности. Просто наслоилось за 14 лет:\n- 2012: musl меняет crypt(), при ошибке теперь возвращает \"*\", а не NULL\n- у пароля лимит 256 байт\n- 2016: OpenSSH добавляет fake-salt против перебора юзеров\n- 2019–2022: Alpine меняет блокировку root\n\nИ \"*\", который \"никогда ни с чем не совпадёт\", внезапно совпадает "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   }
+  ]
+ }
+]

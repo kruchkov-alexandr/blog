@@ -1,0 +1,44 @@
+[
+ {
+  "id": 361,
+  "type": "message",
+  "date": "2026-07-30T10:19:34",
+  "date_unixtime": "1785399574",
+  "edited": "2026-07-30T10:19:46",
+  "edited_unixtime": "1785399586",
+  "photo": "photos/photo_154@30-07-2026_10-19-34.jpg",
+  "photo_file_size": 109724,
+  "width": 1280,
+  "height": 960,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " скоро ",
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   " \n\nХорошо детям.\nС них, вероятно, не берут проценты за саппорт от суммы счёта."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " скоро "
+   },
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nХорошо детям.\nС них, вероятно, не берут проценты за саппорт от суммы счёта."
+   }
+  ]
+ }
+]

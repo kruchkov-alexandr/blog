@@ -1,0 +1,163 @@
+[
+ {
+  "id": 315,
+  "type": "message",
+  "date": "2026-04-07T18:52:11",
+  "date_unixtime": "1775580731",
+  "edited": "2026-04-07T18:56:10",
+  "edited_unixtime": "1775580970",
+  "photo": "photos/photo_133@07-04-2026_18-52-11.jpg",
+  "photo_file_size": 38363,
+  "width": 950,
+  "height": 347,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#github"
+   },
+   " \n\nGitHub объявил, что с 24 апреля 2026 года данные взаимодействий Copilot (prompts, ответы, сниппеты и контекст) начинают использоваться для обучения моделей ",
+   {
+    "type": "underline",
+    "text": "по умолчанию"
+   },
+   ", если пользователь явно не отключит это в настройках для тарифов Copilot Free/Pro/Pro+.\n",
+   {
+    "type": "link",
+    "text": "https://github.blog/news-insights/company-news/updates-to-github-copilot-interaction-data-usage-policy/"
+   },
+   "\n\nКак и водится в маленьких инди компаниях, даже сроки они не стали соблюдать, залепили раньше, нарушая сроки объявленого дедлайна. Сейчас 7 апреля и у меня уже стоит эта галочка. \nВозможно уже и данные коллектят, кто знает, верить уже тяжело.\n\nКто-то может, конечно, возразить, что \"галочка включена != сбор данных\", но я не очень согласен с этим. \nГалочка стоит, текст честно написан, значит так оно и есть. \n",
+   {
+    "type": "blockquote",
+    "text": "Allow GitHub to collect and use my Inputs, Outputs, and associated context to train and improve AI models. ",
+    "collapsed": false
+   },
+   "\n\nКто еще боится в век AI утилит лишиться приватности или заставляют условия работы в компаниях, спешите снять галочку:\n- Идите по ссылке на свой профиль ",
+   {
+    "type": "link",
+    "text": "https://github.com/settings/copilot/features"
+   },
+   "\n- ",
+   {
+    "type": "code",
+    "text": "Settings"
+   },
+   " -> ",
+   {
+    "type": "code",
+    "text": "Copilot"
+   },
+   " -> ",
+   {
+    "type": "code",
+    "text": "Features"
+   },
+   " -> ",
+   {
+    "type": "code",
+    "text": "Privacy"
+   },
+   " -> ",
+   {
+    "type": "code",
+    "text": "Allow GitHub to use my data for AI model training"
+   },
+   ","
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#github"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nGitHub объявил, что с 24 апреля 2026 года данные взаимодействий Copilot (prompts, ответы, сниппеты и контекст) начинают использоваться для обучения моделей "
+   },
+   {
+    "type": "underline",
+    "text": "по умолчанию"
+   },
+   {
+    "type": "plain",
+    "text": ", если пользователь явно не отключит это в настройках для тарифов Copilot Free/Pro/Pro+.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.blog/news-insights/company-news/updates-to-github-copilot-interaction-data-usage-policy/"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nКак и водится в маленьких инди компаниях, даже сроки они не стали соблюдать, залепили раньше, нарушая сроки объявленого дедлайна. Сейчас 7 апреля и у меня уже стоит эта галочка. \nВозможно уже и данные коллектят, кто знает, верить уже тяжело.\n\nКто-то может, конечно, возразить, что \"галочка включена != сбор данных\", но я не очень согласен с этим. \nГалочка стоит, текст честно написан, значит так оно и есть. \n"
+   },
+   {
+    "type": "blockquote",
+    "text": "Allow GitHub to collect and use my Inputs, Outputs, and associated context to train and improve AI models. ",
+    "collapsed": false
+   },
+   {
+    "type": "plain",
+    "text": "\n\nКто еще боится в век AI утилит лишиться приватности или заставляют условия работы в компаниях, спешите снять галочку:\n- Идите по ссылке на свой профиль "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/settings/copilot/features"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "code",
+    "text": "Settings"
+   },
+   {
+    "type": "plain",
+    "text": " -> "
+   },
+   {
+    "type": "code",
+    "text": "Copilot"
+   },
+   {
+    "type": "plain",
+    "text": " -> "
+   },
+   {
+    "type": "code",
+    "text": "Features"
+   },
+   {
+    "type": "plain",
+    "text": " -> "
+   },
+   {
+    "type": "code",
+    "text": "Privacy"
+   },
+   {
+    "type": "plain",
+    "text": " -> "
+   },
+   {
+    "type": "code",
+    "text": "Allow GitHub to use my data for AI model training"
+   },
+   {
+    "type": "plain",
+    "text": ","
+   }
+  ]
+ }
+]

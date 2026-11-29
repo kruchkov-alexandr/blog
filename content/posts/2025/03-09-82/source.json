@@ -1,0 +1,221 @@
+[
+ {
+  "id": 82,
+  "type": "message",
+  "date": "2025-03-09T16:01:56",
+  "date_unixtime": "1741532516",
+  "edited": "2025-03-09T16:10:40",
+  "edited_unixtime": "1741533040",
+  "text": [
+   "Bottlerocket, storage.\n\nНу а куда без боттлрокета.\nДопустим вы решили перейти на боттлрокет после моих постов - ",
+   {
+    "type": "link",
+    "text": "https://t.me/makebreakreflect/35"
+   },
+   "\nСразу споткнувшись про пустой дефолтный конфиг кублета читаете и тут \n",
+   {
+    "type": "link",
+    "text": "https://t.me/makebreakreflect/38"
+   },
+   "\n\nГотово.\nУ вас и кластер AWS EKS и нод группа(ы) и лаунчтемплейт.\nВсё работает, всё круто, но спустя время вы замечаете, что у вас участились алёрты ",
+   {
+    "type": "code",
+    "text": "DiskPressure"
+   },
+   ".\nТак же в ивентах у вас нечто типа\n",
+   {
+    "type": "pre",
+    "text": "The node had condition: [DiskPressure].\nThe node was low on resource: ephemeral-storage. Threshold quantity: 4281126156, available: 3438556Ki",
+    "language": ""
+   },
+   "\n",
+   {
+    "type": "italic",
+    "text": "\"Какого х*ра рожна\""
+   },
+   " думаете вы, ведь у меня диск как был 200 гигабайт, так и остался.\nСмотрите свой код, видите там нечто типа\n",
+   {
+    "type": "pre",
+    "text": "resource \"aws_launch_template\" \"node-launch-template\" {\n...\n  block_device_mappings {\n    device_name = \"/dev/xvda\"\n    ebs {\n      volume_size = 200\n      volume_type = \"gp3\"\n    }\n  }\n...",
+    "language": ""
+   },
+   "\n",
+   {
+    "type": "italic",
+    "text": "\"ну да, двести гигов\""
+   },
+   " говорите вы вслух самому себе и идёте проверять терраформ/террагрант план. \nВсё ок. Никаких \n",
+   {
+    "type": "pre",
+    "text": "  lifecycle {\n    ignore_changes ",
+    "language": ""
+   },
+   "\nЛезете в кубер, смотрите а чо там рили.\n",
+   {
+    "type": "pre",
+    "text": "kubectl get nodes -o yaml | grep -i -A6 ephemeral-storage",
+    "language": "shell"
+   },
+   "\nВнезапно там ну вообще ни 200 гигов, там 20.\nНачинаете перепроверять код, лаунчемплейт, ласт вершн и issue github.\nА нет ничего.\nУ вас желаемое 200 гигов, а реально видно 20.\n\n\nИ тут подстава, откуда вы не ждали.\nУ ",
+   {
+    "type": "code",
+    "text": "bottlerocket"
+   },
+   " не совсем типичный подход к монтированию томов.\n\nЧтобы ноде под поды выделить больше места дефолта с 20 гигами, вам надо выдать отдельный маунт на побольше.\n",
+   {
+    "type": "pre",
+    "text": "resource \"aws_launch_template\" \"node-launch-template\" {\n...\n# !!! вот тут много не надо, это для самой ноды, операционка, можно хоть 10\n  block_device_mappings {\n    device_name = \"/dev/xvda\"\n    ebs {\n      volume_size = 20\n      volume_type = \"gp3\"\n    }\n  }\n# !!! вот это добавляем, для POD-ов\n  block_device_mappings {\n    device_name = \"/dev/xvdb\"\n    ebs {\n      volume_size = 200\n      volume_type = \"gp3\"\n    }\n  }",
+    "language": ""
+   },
+   "\nТерраформ план, терраформ апплай, проверяем \n",
+   {
+    "type": "pre",
+    "text": "kubectl get nodes -o yaml | grep -i -A6 ephemeral-storage",
+    "language": "shell"
+   },
+   "\nОтлично, теперь под эфемерку у нас 200 гигов, а не дефолтные 20(или 30, я не помню если честно) гигабайт.\nРазуемся, алёрты пропадают, эфемерки всем хватает, кластер снова сладкий как яблочки с огорода у бабушки.\n\nКому интересно могут почитать на официальном сайте детальнейшее описание причин, но там на самом деле скукота.\n\n",
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#eks"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#bottlerocket"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Bottlerocket, storage.\n\nНу а куда без боттлрокета.\nДопустим вы решили перейти на боттлрокет после моих постов - "
+   },
+   {
+    "type": "link",
+    "text": "https://t.me/makebreakreflect/35"
+   },
+   {
+    "type": "plain",
+    "text": "\nСразу споткнувшись про пустой дефолтный конфиг кублета читаете и тут \n"
+   },
+   {
+    "type": "link",
+    "text": "https://t.me/makebreakreflect/38"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nГотово.\nУ вас и кластер AWS EKS и нод группа(ы) и лаунчтемплейт.\nВсё работает, всё круто, но спустя время вы замечаете, что у вас участились алёрты "
+   },
+   {
+    "type": "code",
+    "text": "DiskPressure"
+   },
+   {
+    "type": "plain",
+    "text": ".\nТак же в ивентах у вас нечто типа\n"
+   },
+   {
+    "type": "pre",
+    "text": "The node had condition: [DiskPressure].\nThe node was low on resource: ephemeral-storage. Threshold quantity: 4281126156, available: 3438556Ki",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "italic",
+    "text": "\"Какого х*ра рожна\""
+   },
+   {
+    "type": "plain",
+    "text": " думаете вы, ведь у меня диск как был 200 гигабайт, так и остался.\nСмотрите свой код, видите там нечто типа\n"
+   },
+   {
+    "type": "pre",
+    "text": "resource \"aws_launch_template\" \"node-launch-template\" {\n...\n  block_device_mappings {\n    device_name = \"/dev/xvda\"\n    ebs {\n      volume_size = 200\n      volume_type = \"gp3\"\n    }\n  }\n...",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "italic",
+    "text": "\"ну да, двести гигов\""
+   },
+   {
+    "type": "plain",
+    "text": " говорите вы вслух самому себе и идёте проверять терраформ/террагрант план. \nВсё ок. Никаких \n"
+   },
+   {
+    "type": "pre",
+    "text": "  lifecycle {\n    ignore_changes ",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nЛезете в кубер, смотрите а чо там рили.\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get nodes -o yaml | grep -i -A6 ephemeral-storage",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nВнезапно там ну вообще ни 200 гигов, там 20.\nНачинаете перепроверять код, лаунчемплейт, ласт вершн и issue github.\nА нет ничего.\nУ вас желаемое 200 гигов, а реально видно 20.\n\n\nИ тут подстава, откуда вы не ждали.\nУ "
+   },
+   {
+    "type": "code",
+    "text": "bottlerocket"
+   },
+   {
+    "type": "plain",
+    "text": " не совсем типичный подход к монтированию томов.\n\nЧтобы ноде под поды выделить больше места дефолта с 20 гигами, вам надо выдать отдельный маунт на побольше.\n"
+   },
+   {
+    "type": "pre",
+    "text": "resource \"aws_launch_template\" \"node-launch-template\" {\n...\n# !!! вот тут много не надо, это для самой ноды, операционка, можно хоть 10\n  block_device_mappings {\n    device_name = \"/dev/xvda\"\n    ebs {\n      volume_size = 20\n      volume_type = \"gp3\"\n    }\n  }\n# !!! вот это добавляем, для POD-ов\n  block_device_mappings {\n    device_name = \"/dev/xvdb\"\n    ebs {\n      volume_size = 200\n      volume_type = \"gp3\"\n    }\n  }",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nТерраформ план, терраформ апплай, проверяем \n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get nodes -o yaml | grep -i -A6 ephemeral-storage",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nОтлично, теперь под эфемерку у нас 200 гигов, а не дефолтные 20(или 30, я не помню если честно) гигабайт.\nРазуемся, алёрты пропадают, эфемерки всем хватает, кластер снова сладкий как яблочки с огорода у бабушки.\n\nКому интересно могут почитать на официальном сайте детальнейшее описание причин, но там на самом деле скукота.\n\n"
+   },
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#eks"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#bottlerocket"
+   }
+  ]
+ }
+]

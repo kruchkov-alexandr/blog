@@ -1,0 +1,26 @@
+[
+ {
+  "id": 223,
+  "type": "message",
+  "date": "2025-10-20T18:27:53",
+  "date_unixtime": "1760977673",
+  "edited": "2025-10-20T18:28:30",
+  "edited_unixtime": "1760977710",
+  "photo": "photos/photo_99@20-10-2025_18-27-53.jpg",
+  "photo_file_size": 133090,
+  "width": 1280,
+  "height": 599,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   }
+  ]
+ }
+]

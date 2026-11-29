@@ -1,0 +1,299 @@
+[
+ {
+  "id": 316,
+  "type": "message",
+  "date": "2026-04-09T11:02:45",
+  "date_unixtime": "1775725365",
+  "edited": "2026-04-09T11:04:15",
+  "edited_unixtime": "1775725455",
+  "photo": "photos/photo_134@09-04-2026_11-02-45.jpg",
+  "photo_file_size": 10932,
+  "width": 461,
+  "height": 169,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#opensource"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#alertmanager"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   "\n\nНовости ",
+   {
+    "type": "bold",
+    "text": "opensource"
+   },
+   " мира.\n\nУ продукта Alertmanager есть неприятная недоработка.\nВсе уведомления в Slack он отправляет ",
+   {
+    "type": "underline",
+    "text": "двумя"
+   },
+   " сообщениями:\n- проблема (firing)🔴\n- проблема решена (resolved)🟢\n\nНаверняка видели.\n\nВ мире шумных уведомлений даже этого много.\nПо сути 100 алертов порождают 200 сообщений (после их решения), что не очень удобно.\nAPI самого Slack позволяет изменять сообщения, но алертменеджер не умел в это.\n\nЭто происходит прежде всего потому, что алертменеджер не хранит стейт алертов, чтобы \"запоминать\" куда слать обновление по алерту.\n\nПри этом аналоги умеют менять сообщение (меняя красный firing на зелёный resolved):\n- grafana oncall / IRM\n- pagerduty\n\nС появлением GenAI инструментов я захотел исправить эту досадную оплошность, сделал форк алертменеджера, локально всё потестировал и примерно с полгода гонял у себя - работает идеально. (Март 2025)\n\nЗатем осмелился и запилил пулл реквест:\n",
+   {
+    "type": "link",
+    "text": "https://github.com/prometheus/alertmanager/pull/4682"
+   },
+   " (Ноябрь 2025)\n\nНе скрою, пользовался GenAI, но основная идея была моя.\nЯ на 90% понимаю изменённый код и поведение.\n\nПосле вялого обсуждения другие, более активные участники, реализовали это в два пулл реквеста:\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/prometheus/alertmanager/pull/4899"
+   },
+   " (Январь 2026)\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/prometheus/alertmanager/pull/5007"
+   },
+   " (Февраль 2026)\n\nСамо собой после этого мой PR не имеет смысла, я закрыл его. (Февраль 2026)\n\nВчера, 8 апреля 2026 выпущен новый релиз v0.32.0.\n",
+   {
+    "type": "link",
+    "text": "https://github.com/prometheus/alertmanager/releases/tag/v0.32.0"
+   },
+   "\n\n",
+   {
+    "type": "bold",
+    "text": "Теперь алертменеджер умеет хранить стейт алертов для слака и менять сообщения - что очень удобно. 🎉"
+   },
+   "\n\nВсех, кто использует алертменеджер, поздравляю. \nМожете обновлять и радоваться меньшему количеству сообщений и меньшему шуму алертов.\n\n---\nНо вам же интересно глянуть, как это работает перед обновлением прода?\n\nНужен ",
+   {
+    "type": "bold",
+    "text": "Bot Token"
+   },
+   " Slack (",
+   {
+    "type": "code",
+    "text": "xoxb-..."
+   },
+   ") со скоупами ",
+   {
+    "type": "code",
+    "text": "chat:write"
+   },
+   " и ",
+   {
+    "type": "code",
+    "text": "chat:update"
+   },
+   ".\nВажно: ",
+   {
+    "type": "underline",
+    "text": "работает только с токеном, не с webhook URL."
+   },
+   "\n\nПоложить конфиг в",
+   {
+    "type": "code",
+    "text": " /tmp/am-test/alertmanager.yml"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "global:\n  resolve_timeout: 1m\n\nroute:\n  receiver: slack\n  group_by: [alertname]\n  group_wait: 10s\n  group_interval: 10s\n  repeat_interval: 12h\n\nreceivers:\n  - name: slack\n    slack_configs:\n      - send_resolved: true\n        api_url: https://slack.com/api/chat.postMessage\n        http_config:\n          authorization:\n            credentials: xoxb-YOUR-BOT-TOKEN\n        channel: '#your-channel'\n        update_message: true   # <-- вот эта опция\n        title: '{{ .GroupLabels.alertname }} - {{ .Status | toUpper }}'\n        text: |\n          {{ if eq .Status \"firing\" }}🔥 *{{ .Alerts.Firing | len }} alert(s) FIRING*{{ else }}✅ *All alerts RESOLVED*{{ end }}\n\n          {{ range .Alerts }}• {{ if .Annotations.summary }}{{ .Annotations.summary }}{{ else }}{{ .Labels.alertname }}{{ end }}\n          {{ end }}\n        color: '{{ if eq .Status \"firing\" }}danger{{ else }}good{{ end }}'",
+    "language": "yaml"
+   },
+   "\n\nЗапустить alertmanager v0.32.0 через Docker:\n",
+   {
+    "type": "pre",
+    "text": "mkdir -p /tmp/am-test\n\ndocker run -d \\\n  --name am-test \\\n  -p 9093:9093 \\\n  -v /tmp/am-test/alertmanager.yml:/etc/alertmanager/alertmanager.yml \\\n  -v /tmp/am-test/data:/alertmanager \\\n  prom/alertmanager:v0.32.0",
+    "language": "bash"
+   },
+   "\n\nСтрельнуть алертом:\n",
+   {
+    "type": "pre",
+    "text": "curl -X POST http://localhost:9093/api/v2/alerts \\\n  -H 'Content-Type: application/json' \\\n  -d '[{\n    \"labels\": {\"alertname\": \"TestAlert\", \"severity\": \"warning\"},\n    \"annotations\": {\"summary\": \"This is a test alert - will resolve in the same message\"}\n  }]'",
+    "language": "bash"
+   },
+   "\n\nПодождать ~10–15 секунд - в Slack появится сообщение с 🔴.\n\nЗарезолвить:\n",
+   {
+    "type": "pre",
+    "text": "curl -X POST http://localhost:9093/api/v2/alerts \\\n  -H 'Content-Type: application/json' \\\n  -d '[{\n    \"labels\": {\"alertname\": \"TestAlert\", \"severity\": \"warning\"},\n    \"annotations\": {\"summary\": \"This is a test alert - will resolve in the same message\"},\n    \"endsAt\": \"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'\"\n  }]'",
+    "language": "bash"
+   },
+   "\n\nПодождать ~10 секунд - ",
+   {
+    "type": "bold",
+    "text": "то же самое сообщение"
+   },
+   " изменится на 🟢. \nНового сообщения не будет!\n\nПоздравляю всех с таким мелким, но приятным обновлением."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#opensource"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#alertmanager"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНовости "
+   },
+   {
+    "type": "bold",
+    "text": "opensource"
+   },
+   {
+    "type": "plain",
+    "text": " мира.\n\nУ продукта Alertmanager есть неприятная недоработка.\nВсе уведомления в Slack он отправляет "
+   },
+   {
+    "type": "underline",
+    "text": "двумя"
+   },
+   {
+    "type": "plain",
+    "text": " сообщениями:\n- проблема (firing)🔴\n- проблема решена (resolved)🟢\n\nНаверняка видели.\n\nВ мире шумных уведомлений даже этого много.\nПо сути 100 алертов порождают 200 сообщений (после их решения), что не очень удобно.\nAPI самого Slack позволяет изменять сообщения, но алертменеджер не умел в это.\n\nЭто происходит прежде всего потому, что алертменеджер не хранит стейт алертов, чтобы \"запоминать\" куда слать обновление по алерту.\n\nПри этом аналоги умеют менять сообщение (меняя красный firing на зелёный resolved):\n- grafana oncall / IRM\n- pagerduty\n\nС появлением GenAI инструментов я захотел исправить эту досадную оплошность, сделал форк алертменеджера, локально всё потестировал и примерно с полгода гонял у себя - работает идеально. (Март 2025)\n\nЗатем осмелился и запилил пулл реквест:\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/prometheus/alertmanager/pull/4682"
+   },
+   {
+    "type": "plain",
+    "text": " (Ноябрь 2025)\n\nНе скрою, пользовался GenAI, но основная идея была моя.\nЯ на 90% понимаю изменённый код и поведение.\n\nПосле вялого обсуждения другие, более активные участники, реализовали это в два пулл реквеста:\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/prometheus/alertmanager/pull/4899"
+   },
+   {
+    "type": "plain",
+    "text": " (Январь 2026)\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/prometheus/alertmanager/pull/5007"
+   },
+   {
+    "type": "plain",
+    "text": " (Февраль 2026)\n\nСамо собой после этого мой PR не имеет смысла, я закрыл его. (Февраль 2026)\n\nВчера, 8 апреля 2026 выпущен новый релиз v0.32.0.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/prometheus/alertmanager/releases/tag/v0.32.0"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "bold",
+    "text": "Теперь алертменеджер умеет хранить стейт алертов для слака и менять сообщения - что очень удобно. 🎉"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nВсех, кто использует алертменеджер, поздравляю. \nМожете обновлять и радоваться меньшему количеству сообщений и меньшему шуму алертов.\n\n---\nНо вам же интересно глянуть, как это работает перед обновлением прода?\n\nНужен "
+   },
+   {
+    "type": "bold",
+    "text": "Bot Token"
+   },
+   {
+    "type": "plain",
+    "text": " Slack ("
+   },
+   {
+    "type": "code",
+    "text": "xoxb-..."
+   },
+   {
+    "type": "plain",
+    "text": ") со скоупами "
+   },
+   {
+    "type": "code",
+    "text": "chat:write"
+   },
+   {
+    "type": "plain",
+    "text": " и "
+   },
+   {
+    "type": "code",
+    "text": "chat:update"
+   },
+   {
+    "type": "plain",
+    "text": ".\nВажно: "
+   },
+   {
+    "type": "underline",
+    "text": "работает только с токеном, не с webhook URL."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПоложить конфиг в"
+   },
+   {
+    "type": "code",
+    "text": " /tmp/am-test/alertmanager.yml"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "global:\n  resolve_timeout: 1m\n\nroute:\n  receiver: slack\n  group_by: [alertname]\n  group_wait: 10s\n  group_interval: 10s\n  repeat_interval: 12h\n\nreceivers:\n  - name: slack\n    slack_configs:\n      - send_resolved: true\n        api_url: https://slack.com/api/chat.postMessage\n        http_config:\n          authorization:\n            credentials: xoxb-YOUR-BOT-TOKEN\n        channel: '#your-channel'\n        update_message: true   # <-- вот эта опция\n        title: '{{ .GroupLabels.alertname }} - {{ .Status | toUpper }}'\n        text: |\n          {{ if eq .Status \"firing\" }}🔥 *{{ .Alerts.Firing | len }} alert(s) FIRING*{{ else }}✅ *All alerts RESOLVED*{{ end }}\n\n          {{ range .Alerts }}• {{ if .Annotations.summary }}{{ .Annotations.summary }}{{ else }}{{ .Labels.alertname }}{{ end }}\n          {{ end }}\n        color: '{{ if eq .Status \"firing\" }}danger{{ else }}good{{ end }}'",
+    "language": "yaml"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЗапустить alertmanager v0.32.0 через Docker:\n"
+   },
+   {
+    "type": "pre",
+    "text": "mkdir -p /tmp/am-test\n\ndocker run -d \\\n  --name am-test \\\n  -p 9093:9093 \\\n  -v /tmp/am-test/alertmanager.yml:/etc/alertmanager/alertmanager.yml \\\n  -v /tmp/am-test/data:/alertmanager \\\n  prom/alertmanager:v0.32.0",
+    "language": "bash"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nСтрельнуть алертом:\n"
+   },
+   {
+    "type": "pre",
+    "text": "curl -X POST http://localhost:9093/api/v2/alerts \\\n  -H 'Content-Type: application/json' \\\n  -d '[{\n    \"labels\": {\"alertname\": \"TestAlert\", \"severity\": \"warning\"},\n    \"annotations\": {\"summary\": \"This is a test alert - will resolve in the same message\"}\n  }]'",
+    "language": "bash"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПодождать ~10–15 секунд - в Slack появится сообщение с 🔴.\n\nЗарезолвить:\n"
+   },
+   {
+    "type": "pre",
+    "text": "curl -X POST http://localhost:9093/api/v2/alerts \\\n  -H 'Content-Type: application/json' \\\n  -d '[{\n    \"labels\": {\"alertname\": \"TestAlert\", \"severity\": \"warning\"},\n    \"annotations\": {\"summary\": \"This is a test alert - will resolve in the same message\"},\n    \"endsAt\": \"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'\"\n  }]'",
+    "language": "bash"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПодождать ~10 секунд - "
+   },
+   {
+    "type": "bold",
+    "text": "то же самое сообщение"
+   },
+   {
+    "type": "plain",
+    "text": " изменится на 🟢. \nНового сообщения не будет!\n\nПоздравляю всех с таким мелким, но приятным обновлением."
+   }
+  ]
+ }
+]

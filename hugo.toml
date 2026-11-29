@@ -23,3 +23,15 @@ title = "Make. Build. Break. Reflect."
 
 [outputs]
   home = ["html", "rss"]
+
+# source.json next to each post is importer state, not site content.
+[[module.mounts]]
+  source = "content"
+  target = "content"
+  files = ["! **/source.json"]
+[[module.mounts]]
+  source = "static"
+  target = "static"
+[[module.mounts]]
+  source = "layouts"
+  target = "layouts"

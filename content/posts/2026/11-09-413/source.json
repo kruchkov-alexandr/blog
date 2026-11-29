@@ -1,0 +1,151 @@
+[
+ {
+  "id": 413,
+  "type": "message",
+  "date": "2026-11-09T08:30:01",
+  "date_unixtime": "1794209401",
+  "edited": "2026-11-09T08:31:03",
+  "edited_unixtime": "1794209463",
+  "photo": "photos/photo_185@09-11-2026_08-30-01.jpg",
+  "photo_file_size": 98393,
+  "width": 1073,
+  "height": 1280,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#база"
+   },
+   "\n\nДавайте хоть немного забудем про нескончаемый поток уязвимостей и ИИстерию.\nПоворчу на другое ",
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "document_id": "video_files/sticker (31).webm"
+   },
+   "\n\nЧего только не увидишь на просторах интернетов.\nНоябрь 2026, иностранная социальная сеть для поиска работы.\nПикча с\n",
+   {
+    "type": "pre",
+    "text": "lifecycle:\n  preStop:\n    exec: \n      command: [\"/bin/sleep\", \"10\"]",
+    "language": ""
+   },
+   "\nсо свежего поста собирает сотни лайков и радости людей.\n\nА в это время KEP-3960 ",
+   {
+    "type": "bold",
+    "text": "просто существует"
+   },
+   ".\n",
+   {
+    "type": "link",
+    "text": "https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/3960-pod-lifecycle-sleep-action"
+   },
+   "\n\nБета с 1.30 (включено по умолчанию), GA с 1.34. Можно писать так:\n",
+   {
+    "type": "pre",
+    "text": "lifecycle:\n  preStop:\n    sleep:\n      seconds: 10",
+    "language": ""
+   },
+   "\n\nЗачем вообще эта пауза: пока под выкидывают из Endpoints и kube-proxy/ingress это замечают, трафик на него ещё идёт.\n\nИ дело не только в красоте.\nexec запускает /bin/sleep внутри контейнера. В distroless или scratch никакого /bin/sleep нет: хук падает, паузы нет, SIGTERM прилетает сразу, пока на под ещё идёт трафик, и привет, 502.\nНовый sleep выполняет сам кублет, бинарь в образе не нужен.\n\nКубер компьюнити каждый релиз закрывает какой-нибудь наш костыль",
+   {
+    "type": "spoiler",
+    "text": " и порождает пару новых"
+   },
+   ".\nТолько changelog никто не читает, а пикчи из 2019 года продолжают собирать лайки в иностранной социальной сети для поиска работы ",
+   {
+    "type": "custom_emoji",
+    "text": "😢",
+    "document_id": "video_files/sticker (58).webm"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#база"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nДавайте хоть немного забудем про нескончаемый поток уязвимостей и ИИстерию.\nПоворчу на другое "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "document_id": "video_files/sticker (31).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЧего только не увидишь на просторах интернетов.\nНоябрь 2026, иностранная социальная сеть для поиска работы.\nПикча с\n"
+   },
+   {
+    "type": "pre",
+    "text": "lifecycle:\n  preStop:\n    exec: \n      command: [\"/bin/sleep\", \"10\"]",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nсо свежего поста собирает сотни лайков и радости людей.\n\nА в это время KEP-3960 "
+   },
+   {
+    "type": "bold",
+    "text": "просто существует"
+   },
+   {
+    "type": "plain",
+    "text": ".\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/3960-pod-lifecycle-sleep-action"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nБета с 1.30 (включено по умолчанию), GA с 1.34. Можно писать так:\n"
+   },
+   {
+    "type": "pre",
+    "text": "lifecycle:\n  preStop:\n    sleep:\n      seconds: 10",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЗачем вообще эта пауза: пока под выкидывают из Endpoints и kube-proxy/ingress это замечают, трафик на него ещё идёт.\n\nИ дело не только в красоте.\nexec запускает /bin/sleep внутри контейнера. В distroless или scratch никакого /bin/sleep нет: хук падает, паузы нет, SIGTERM прилетает сразу, пока на под ещё идёт трафик, и привет, 502.\nНовый sleep выполняет сам кублет, бинарь в образе не нужен.\n\nКубер компьюнити каждый релиз закрывает какой-нибудь наш костыль"
+   },
+   {
+    "type": "spoiler",
+    "text": " и порождает пару новых"
+   },
+   {
+    "type": "plain",
+    "text": ".\nТолько changelog никто не читает, а пикчи из 2019 года продолжают собирать лайки в иностранной социальной сети для поиска работы "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😢",
+    "document_id": "video_files/sticker (58).webm"
+   }
+  ]
+ }
+]

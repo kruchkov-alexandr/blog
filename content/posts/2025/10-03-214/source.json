@@ -1,0 +1,401 @@
+[
+ {
+  "id": 214,
+  "type": "message",
+  "date": "2025-10-03T18:22:39",
+  "date_unixtime": "1759508559",
+  "edited": "2025-10-03T20:12:25",
+  "edited_unixtime": "1759515145",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#gcp"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   "\n\nДопустим вы сменили место работы.\nНа новом месте GCP, Azure, AWS. Миллионы куберов.\nРазные тенанты, разные сабскрипшны, разные профили, разные аккаунты, разные регионы.\n\nВаше железо с нуля, в нём пока нет ничего (а зачем старое со старых работ тащить?)\nНадо установить утилиты, Надо обновить кубконфиг.\nЧтобы видеть сразу всё и сразу (из доступного по правам).\n\nПервым делом ставим ",
+   {
+    "type": "code",
+    "text": "asdf"
+   },
+   ".\n",
+   {
+    "type": "link",
+    "text": "https://github.com/asdf-vm/asdf/releases"
+   },
+   "\nЗатем добавляем тулзы.\n",
+   {
+    "type": "pre",
+    "text": "cat ~/.tool-versions\n\nkubelogin 0.1.4\nhelm 3.17.0\ndive 0.12.0\nsops 3.9.4\nterragrunt 0.54.15\nterraform 1.5.3\nkubectl 1.29.0\nawscli 2.31.6\naws-sso-cli 2.0.3\nkubectx 0.9.5\neksctl 0.215.0\nazure-cli 2.77.0\njq 1.8.1",
+    "language": "shell"
+   },
+   "\nАпплаим (у меня это алиас ",
+   {
+    "type": "code",
+    "text": "asdfu"
+   },
+   ")\n",
+   {
+    "type": "pre",
+    "text": "cut -d' ' -f1 ~/.tool-versions | xargs -I{} asdf plugin add {} && asdf install",
+    "language": "shell"
+   },
+   "\nТеперь у нас есть все необходимые утилиты\n\nЗатем конфигурируем ",
+   {
+    "type": "underline",
+    "text": "один раз "
+   },
+   "профили(если есть).\n",
+   {
+    "type": "pre",
+    "text": "aws configure sso \n# или\naws configure sso --profile profilename\naz login",
+    "language": "shell"
+   },
+   "\n\nТеперь нам надо ",
+   {
+    "type": "underline",
+    "text": "один раз"
+   },
+   " залогиниться в ажур и амазон.\nГде-то достаточно \n",
+   {
+    "type": "code",
+    "text": "az login "
+   },
+   "и ",
+   {
+    "type": "code",
+    "text": "aws sso login"
+   },
+   "\nгде-то разово надо попрыгать по профилям\n",
+   {
+    "type": "pre",
+    "text": "aws sso login --profile profilename",
+    "language": "shell"
+   },
+   "\nМы залогинились во все тенанты, все подписки, все аккаунты.\nКак теперь в автоматике собрать все кубконфиги?\nНа помощь нам приходит любимый ",
+   {
+    "type": "code",
+    "text": "bash"
+   },
+   " ",
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "document_id": "video_files/sticker (14).webm"
+   },
+   ".\n\nAWS (пример)\n",
+   {
+    "type": "pre",
+    "text": "account_id=$(aws sts get-caller-identity --query Account --output text)\neksctl get cluster --all-regions -o json | jq -r '.[] | [.Name, .Region] | @tsv' | while read -r name region; do\n  aws eks update-kubeconfig \\\n    --name \"$name\" \\\n    --region \"$region\" \\\n    --alias \"${account_id}_${name}-${region}\"\ndone",
+    "language": "shell"
+   },
+   "\nAzure (пример)\n",
+   {
+    "type": "pre",
+    "text": "origin_context=$(kubectl config current-context)\noriginal_subscription_info=$(az account show --query '{id:id, name:name}' --output json)\noriginal_subscription_id=$(echo \"$original_subscription_info\" | jq -r '.id')\n\nsubscriptions=$(az account list --query \"[].id\" --output tsv)\nfor subscription in $subscriptions; do\n    az account set --subscription \"$subscription\"\n    clusters=$(az aks list --query \"[].{name:name, resourceGroup:resourceGroup}\" --output json)\n    for cluster in $(echo \"$clusters\" | jq -c '.[]'); do\n        cluster_name=$(echo \"$cluster\" | jq -r '.name')\n        resource_group=$(echo \"$cluster\" | jq -r '.resourceGroup')\n        az aks get-credentials \\\n            --resource-group \"$resource_group\" \\\n            --name \"$cluster_name\" \\\n            --overwrite-existing \\\n            --context \"${subscription}_${cluster_name}\"\n        kubelogin convert-kubeconfig -l azurecli\n    done\ndone\nkubectl config use-context \"$origin_context\"\naz account set --subscription \"$original_subscription_id\"",
+    "language": "shell"
+   },
+   "\nЭто ",
+   {
+    "type": "underline",
+    "text": "пример"
+   },
+   " логики скриптов.\nМожно изменять под любые цели, мне в целом удобнее формат алиасов кластеров\n",
+   {
+    "type": "pre",
+    "text": "# AWS\n<account_id>_<cluster_name>-<region>\n# Azure\n<subscription_id>_<cluster_name>-<region>",
+    "language": ""
+   },
+   "\n",
+   {
+    "type": "underline",
+    "text": "Алиасы каждый пилит сам под себя - как кому удобнее. "
+   },
+   "\nМожно даже добавлять суффикс, что за кластера\n",
+   {
+    "type": "pre",
+    "text": "# AWS\neks-<account_id>_<cluster_name>-<region>\n# Azure\naks-<subscription_id>_<cluster_name>-<region>",
+    "language": ""
+   },
+   "\n",
+   {
+    "type": "underline",
+    "text": "Очевидно, что если аккаунт один, подписка одна и регион один - сложный нейминг не нужен."
+   },
+   "\n\nТеперь наше рабочее место настроено и в любой момент времени можно обновить актуальные кластера всех провайдеров, всех тенантов, подписок, аккаунтов и даже всех регионов.\n\nВводим ",
+   {
+    "type": "code",
+    "text": "kubectx"
+   },
+   ", видим огромный список всего.\n",
+   {
+    "type": "pre",
+    "text": "> kubectx\n\naks-98765-98765-98765_stage-fake-centralus\naks-54321-54321-54321_dev-fake-eastus2\naks-12345-12345-12345_uat-fake-germanywestcentral\neks-123456789_dev-project1-us-east-1\neks-123456789_stage-project2-us-east-2\n...",
+    "language": ""
+   },
+   "\nCвичимся в нужное и поехали работать.\n\n",
+   {
+    "type": "italic",
+    "text": "* в условиях разных SSO и корпоративных политик некоторые способы могут отличаться. Это лишь общий паттерн."
+   },
+   "\n\n",
+   {
+    "type": "spoiler",
+    "text": "А доступ в GCP вам так и не дали "
+   },
+   {
+    "type": "spoiler",
+    "text": "😀"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#gcp"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nДопустим вы сменили место работы.\nНа новом месте GCP, Azure, AWS. Миллионы куберов.\nРазные тенанты, разные сабскрипшны, разные профили, разные аккаунты, разные регионы.\n\nВаше железо с нуля, в нём пока нет ничего (а зачем старое со старых работ тащить?)\nНадо установить утилиты, Надо обновить кубконфиг.\nЧтобы видеть сразу всё и сразу (из доступного по правам).\n\nПервым делом ставим "
+   },
+   {
+    "type": "code",
+    "text": "asdf"
+   },
+   {
+    "type": "plain",
+    "text": ".\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/asdf-vm/asdf/releases"
+   },
+   {
+    "type": "plain",
+    "text": "\nЗатем добавляем тулзы.\n"
+   },
+   {
+    "type": "pre",
+    "text": "cat ~/.tool-versions\n\nkubelogin 0.1.4\nhelm 3.17.0\ndive 0.12.0\nsops 3.9.4\nterragrunt 0.54.15\nterraform 1.5.3\nkubectl 1.29.0\nawscli 2.31.6\naws-sso-cli 2.0.3\nkubectx 0.9.5\neksctl 0.215.0\nazure-cli 2.77.0\njq 1.8.1",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nАпплаим (у меня это алиас "
+   },
+   {
+    "type": "code",
+    "text": "asdfu"
+   },
+   {
+    "type": "plain",
+    "text": ")\n"
+   },
+   {
+    "type": "pre",
+    "text": "cut -d' ' -f1 ~/.tool-versions | xargs -I{} asdf plugin add {} && asdf install",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nТеперь у нас есть все необходимые утилиты\n\nЗатем конфигурируем "
+   },
+   {
+    "type": "underline",
+    "text": "один раз "
+   },
+   {
+    "type": "plain",
+    "text": "профили(если есть).\n"
+   },
+   {
+    "type": "pre",
+    "text": "aws configure sso \n# или\naws configure sso --profile profilename\naz login",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nТеперь нам надо "
+   },
+   {
+    "type": "underline",
+    "text": "один раз"
+   },
+   {
+    "type": "plain",
+    "text": " залогиниться в ажур и амазон.\nГде-то достаточно \n"
+   },
+   {
+    "type": "code",
+    "text": "az login "
+   },
+   {
+    "type": "plain",
+    "text": "и "
+   },
+   {
+    "type": "code",
+    "text": "aws sso login"
+   },
+   {
+    "type": "plain",
+    "text": "\nгде-то разово надо попрыгать по профилям\n"
+   },
+   {
+    "type": "pre",
+    "text": "aws sso login --profile profilename",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nМы залогинились во все тенанты, все подписки, все аккаунты.\nКак теперь в автоматике собрать все кубконфиги?\nНа помощь нам приходит любимый "
+   },
+   {
+    "type": "code",
+    "text": "bash"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "document_id": "video_files/sticker (14).webm"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nAWS (пример)\n"
+   },
+   {
+    "type": "pre",
+    "text": "account_id=$(aws sts get-caller-identity --query Account --output text)\neksctl get cluster --all-regions -o json | jq -r '.[] | [.Name, .Region] | @tsv' | while read -r name region; do\n  aws eks update-kubeconfig \\\n    --name \"$name\" \\\n    --region \"$region\" \\\n    --alias \"${account_id}_${name}-${region}\"\ndone",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nAzure (пример)\n"
+   },
+   {
+    "type": "pre",
+    "text": "origin_context=$(kubectl config current-context)\noriginal_subscription_info=$(az account show --query '{id:id, name:name}' --output json)\noriginal_subscription_id=$(echo \"$original_subscription_info\" | jq -r '.id')\n\nsubscriptions=$(az account list --query \"[].id\" --output tsv)\nfor subscription in $subscriptions; do\n    az account set --subscription \"$subscription\"\n    clusters=$(az aks list --query \"[].{name:name, resourceGroup:resourceGroup}\" --output json)\n    for cluster in $(echo \"$clusters\" | jq -c '.[]'); do\n        cluster_name=$(echo \"$cluster\" | jq -r '.name')\n        resource_group=$(echo \"$cluster\" | jq -r '.resourceGroup')\n        az aks get-credentials \\\n            --resource-group \"$resource_group\" \\\n            --name \"$cluster_name\" \\\n            --overwrite-existing \\\n            --context \"${subscription}_${cluster_name}\"\n        kubelogin convert-kubeconfig -l azurecli\n    done\ndone\nkubectl config use-context \"$origin_context\"\naz account set --subscription \"$original_subscription_id\"",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nЭто "
+   },
+   {
+    "type": "underline",
+    "text": "пример"
+   },
+   {
+    "type": "plain",
+    "text": " логики скриптов.\nМожно изменять под любые цели, мне в целом удобнее формат алиасов кластеров\n"
+   },
+   {
+    "type": "pre",
+    "text": "# AWS\n<account_id>_<cluster_name>-<region>\n# Azure\n<subscription_id>_<cluster_name>-<region>",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "underline",
+    "text": "Алиасы каждый пилит сам под себя - как кому удобнее. "
+   },
+   {
+    "type": "plain",
+    "text": "\nМожно даже добавлять суффикс, что за кластера\n"
+   },
+   {
+    "type": "pre",
+    "text": "# AWS\neks-<account_id>_<cluster_name>-<region>\n# Azure\naks-<subscription_id>_<cluster_name>-<region>",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "underline",
+    "text": "Очевидно, что если аккаунт один, подписка одна и регион один - сложный нейминг не нужен."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nТеперь наше рабочее место настроено и в любой момент времени можно обновить актуальные кластера всех провайдеров, всех тенантов, подписок, аккаунтов и даже всех регионов.\n\nВводим "
+   },
+   {
+    "type": "code",
+    "text": "kubectx"
+   },
+   {
+    "type": "plain",
+    "text": ", видим огромный список всего.\n"
+   },
+   {
+    "type": "pre",
+    "text": "> kubectx\n\naks-98765-98765-98765_stage-fake-centralus\naks-54321-54321-54321_dev-fake-eastus2\naks-12345-12345-12345_uat-fake-germanywestcentral\neks-123456789_dev-project1-us-east-1\neks-123456789_stage-project2-us-east-2\n...",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nCвичимся в нужное и поехали работать.\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "* в условиях разных SSO и корпоративных политик некоторые способы могут отличаться. Это лишь общий паттерн."
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "spoiler",
+    "text": "А доступ в GCP вам так и не дали "
+   },
+   {
+    "type": "spoiler",
+    "text": "😀"
+   }
+  ]
+ }
+]

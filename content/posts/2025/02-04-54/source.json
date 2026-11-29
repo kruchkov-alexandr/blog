@@ -1,0 +1,137 @@
+[
+ {
+  "id": 54,
+  "type": "message",
+  "date": "2025-02-04T11:11:02",
+  "date_unixtime": "1738663862",
+  "edited": "2025-02-04T11:11:36",
+  "edited_unixtime": "1738663896",
+  "photo": "photos/photo_20@04-02-2025_11-11-02.jpg",
+  "photo_file_size": 4697,
+  "width": 283,
+  "height": 91,
+  "text": [
+   "Очень важный апдейт со стороны let's encrypt. \n",
+   {
+    "type": "link",
+    "text": "https://letsencrypt.org/2025/01/22/ending-expiration-emails/"
+   },
+   "\nНадеюсь, что у всех настроен мониторинг и алертинг протухшести сертификатов.\n",
+   {
+    "type": "underline",
+    "text": "Пример"
+   },
+   " на базе ",
+   {
+    "type": "code",
+    "text": "nginx ingress controller"
+   },
+   " + ",
+   {
+    "type": "code",
+    "text": "alertmanager"
+   },
+   " для ",
+   {
+    "type": "code",
+    "text": "kubernetes"
+   },
+   ":\n",
+   {
+    "type": "pre",
+    "text": "      rules:\n        - alert: SSLexpiresSoon\n          expr: nginx_ingress_controller_ssl_expire_time_seconds - time() <= 7 * 24 * 60 * 60\n          annotations:\n            summary: \"SSL for `{{ $labels.host }}` expires in {{ .Value | humanizeDuration }}\"",
+    "language": ""
+   },
+   "\nТак же не забывайте смотреть и в другие места, например сертменеджер.\nМожно украсть у ",
+   {
+    "type": "link",
+    "text": "https://github.com/monitoring-mixins/website/blob/master/assets/cert-manager/alerts.yaml"
+   },
+   " \nВсегда краду алёрты.\n\n",
+   {
+    "type": "hashtag",
+    "text": "#alertmanager"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#monitoring"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Очень важный апдейт со стороны let's encrypt. \n"
+   },
+   {
+    "type": "link",
+    "text": "https://letsencrypt.org/2025/01/22/ending-expiration-emails/"
+   },
+   {
+    "type": "plain",
+    "text": "\nНадеюсь, что у всех настроен мониторинг и алертинг протухшести сертификатов.\n"
+   },
+   {
+    "type": "underline",
+    "text": "Пример"
+   },
+   {
+    "type": "plain",
+    "text": " на базе "
+   },
+   {
+    "type": "code",
+    "text": "nginx ingress controller"
+   },
+   {
+    "type": "plain",
+    "text": " + "
+   },
+   {
+    "type": "code",
+    "text": "alertmanager"
+   },
+   {
+    "type": "plain",
+    "text": " для "
+   },
+   {
+    "type": "code",
+    "text": "kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": ":\n"
+   },
+   {
+    "type": "pre",
+    "text": "      rules:\n        - alert: SSLexpiresSoon\n          expr: nginx_ingress_controller_ssl_expire_time_seconds - time() <= 7 * 24 * 60 * 60\n          annotations:\n            summary: \"SSL for `{{ $labels.host }}` expires in {{ .Value | humanizeDuration }}\"",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nТак же не забывайте смотреть и в другие места, например сертменеджер.\nМожно украсть у "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/monitoring-mixins/website/blob/master/assets/cert-manager/alerts.yaml"
+   },
+   {
+    "type": "plain",
+    "text": " \nВсегда краду алёрты.\n\n"
+   },
+   {
+    "type": "hashtag",
+    "text": "#alertmanager"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#monitoring"
+   }
+  ]
+ }
+]

@@ -1,0 +1,111 @@
+[
+ {
+  "id": 130,
+  "type": "message",
+  "date": "2025-05-22T16:02:42",
+  "date_unixtime": "1747922562",
+  "edited": "2025-05-22T16:03:01",
+  "edited_unixtime": "1747922581",
+  "photo": "photos/photo_61@22-05-2025_16-02-42.jpg",
+  "photo_file_size": 96902,
+  "width": 1280,
+  "height": 771,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#vanta"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#ai"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   "\n\nНа этом моём скриншоте прекрасно всё.\nДобро пожаловать в 2025 год.\n\n",
+   {
+    "type": "text_link",
+    "text": "Vanta",
+    "href": "https://app.vanta.com/"
+   },
+   ", компания, которая за ",
+   {
+    "type": "underline",
+    "text": "огромные"
+   },
+   " деньги позволяет проходить аудит от SOC2 до PCIDSS, при помощи AI генерирует рекомендации с ",
+   {
+    "type": "underline",
+    "text": "несуществующими"
+   },
+   " ресурсами терраформ.\n\nУ меня всё."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#vanta"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#ai"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНа этом моём скриншоте прекрасно всё.\nДобро пожаловать в 2025 год.\n\n"
+   },
+   {
+    "type": "text_link",
+    "text": "Vanta",
+    "href": "https://app.vanta.com/"
+   },
+   {
+    "type": "plain",
+    "text": ", компания, которая за "
+   },
+   {
+    "type": "underline",
+    "text": "огромные"
+   },
+   {
+    "type": "plain",
+    "text": " деньги позволяет проходить аудит от SOC2 до PCIDSS, при помощи AI генерирует рекомендации с "
+   },
+   {
+    "type": "underline",
+    "text": "несуществующими"
+   },
+   {
+    "type": "plain",
+    "text": " ресурсами терраформ.\n\nУ меня всё."
+   }
+  ]
+ }
+]

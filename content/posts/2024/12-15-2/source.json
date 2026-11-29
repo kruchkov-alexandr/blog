@@ -1,0 +1,184 @@
+[
+ {
+  "id": 2,
+  "type": "message",
+  "date": "2024-12-15T17:58:50",
+  "date_unixtime": "1734281930",
+  "edited": "2024-12-19T19:03:58",
+  "edited_unixtime": "1734631438",
+  "photo": "photos/photo_1@15-12-2024_17-58-50.jpg",
+  "photo_file_size": 52265,
+  "width": 1280,
+  "height": 542,
+  "text": [
+   {
+    "type": "underline",
+    "text": "ℹ️ Оптимизация расходов на AWS SQS"
+   },
+   "\n\nЕсли вы используете ",
+   {
+    "type": "text_link",
+    "text": "AWS SQS",
+    "href": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sqs_queue"
+   },
+   " с дефолтными настройками и у вас более миллиона сообщений в день, обратите внимание на параметр ",
+   {
+    "type": "code",
+    "text": "receive_wait_time_seconds"
+   },
+   ".\n",
+   {
+    "type": "bold",
+    "text": "По умолчанию"
+   },
+   " его значение равно ",
+   {
+    "type": "code",
+    "text": "0"
+   },
+   ", что означает использование Short Polling. \nПри таком подходе AWS будет брать с вас плату за каждый API-запрос, ",
+   {
+    "type": "underline",
+    "text": "даже если очередь пуста"
+   },
+   ".\n",
+   {
+    "type": "underline",
+    "text": "Что можно сделать:"
+   },
+   "\nУстановите ",
+   {
+    "type": "code",
+    "text": "receive_wait_time_seconds = 20"
+   },
+   " в вашем Terraform-конфиге, чтобы включить Long Polling. \nПри этом режиме AWS будет удерживать соединение до 20 секунд в ожидании сообщений, что существенно сократит количество API-вызовов.\n",
+   {
+    "type": "underline",
+    "text": "Результат:"
+   },
+   "\nВ моём случае это снизило расходы примерно в 3 раза! Ваша экономия может отличаться в зависимости от паттерна использования очереди и частоты появления сообщений.\n",
+   {
+    "type": "underline",
+    "text": "⚠️Важно:"
+   },
+   "\nПодходит для случаев, когда вам не критична минимальная задержка в получении сообщений. \nЕсли ваш сценарий требует мгновенной обработки - оставьте Short Polling и платите больше.\n\n",
+   {
+    "type": "hashtag",
+    "text": "#AWS"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#Terraform"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#CostOptimization"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "underline",
+    "text": "ℹ️ Оптимизация расходов на AWS SQS"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЕсли вы используете "
+   },
+   {
+    "type": "text_link",
+    "text": "AWS SQS",
+    "href": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sqs_queue"
+   },
+   {
+    "type": "plain",
+    "text": " с дефолтными настройками и у вас более миллиона сообщений в день, обратите внимание на параметр "
+   },
+   {
+    "type": "code",
+    "text": "receive_wait_time_seconds"
+   },
+   {
+    "type": "plain",
+    "text": ".\n"
+   },
+   {
+    "type": "bold",
+    "text": "По умолчанию"
+   },
+   {
+    "type": "plain",
+    "text": " его значение равно "
+   },
+   {
+    "type": "code",
+    "text": "0"
+   },
+   {
+    "type": "plain",
+    "text": ", что означает использование Short Polling. \nПри таком подходе AWS будет брать с вас плату за каждый API-запрос, "
+   },
+   {
+    "type": "underline",
+    "text": "даже если очередь пуста"
+   },
+   {
+    "type": "plain",
+    "text": ".\n"
+   },
+   {
+    "type": "underline",
+    "text": "Что можно сделать:"
+   },
+   {
+    "type": "plain",
+    "text": "\nУстановите "
+   },
+   {
+    "type": "code",
+    "text": "receive_wait_time_seconds = 20"
+   },
+   {
+    "type": "plain",
+    "text": " в вашем Terraform-конфиге, чтобы включить Long Polling. \nПри этом режиме AWS будет удерживать соединение до 20 секунд в ожидании сообщений, что существенно сократит количество API-вызовов.\n"
+   },
+   {
+    "type": "underline",
+    "text": "Результат:"
+   },
+   {
+    "type": "plain",
+    "text": "\nВ моём случае это снизило расходы примерно в 3 раза! Ваша экономия может отличаться в зависимости от паттерна использования очереди и частоты появления сообщений.\n"
+   },
+   {
+    "type": "underline",
+    "text": "⚠️Важно:"
+   },
+   {
+    "type": "plain",
+    "text": "\nПодходит для случаев, когда вам не критична минимальная задержка в получении сообщений. \nЕсли ваш сценарий требует мгновенной обработки - оставьте Short Polling и платите больше.\n\n"
+   },
+   {
+    "type": "hashtag",
+    "text": "#AWS"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#Terraform"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#CostOptimization"
+   }
+  ]
+ }
+]

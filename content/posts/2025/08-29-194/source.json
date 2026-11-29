@@ -1,0 +1,243 @@
+[
+ {
+  "id": 194,
+  "type": "message",
+  "date": "2025-08-29T10:47:45",
+  "date_unixtime": "1756457265",
+  "edited": "2025-09-01T22:30:08",
+  "edited_unixtime": "1756758608",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#aks"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#argo"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#dapr"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#api"
+   },
+   "\n",
+   {
+    "type": "underline",
+    "text": "\nЧасть 2 из 2."
+   },
+   "\n\nДумаю ну может я дурак, Меняю снова, уже не иду в логи, А проверяю на месте.\nИ картина там такая:\n",
+   {
+    "type": "pre",
+    "text": "kubectl edit crd subscriptions.dapr.io\ncustomresourcedefinition.apiextensions.k8s.io/subscriptions.dapr.io edited\n\nkubectl get crd subscriptions.dapr.io -o yaml | grep namespace\n          namespace: dapr-system\n\nkubectl get crd subscriptions.dapr.io -o yaml | grep namespace\n          namespace: replaceme",
+    "language": "shell"
+   },
+   "\nБррр, как такое возможно.\nИду в гугл, нейронку, мне говорят \"",
+   {
+    "type": "italic",
+    "text": "а ты посмотри - кто последний то меняет объект"
+   },
+   "?\".\nСмотрю\n",
+   {
+    "type": "pre",
+    "text": "kubectl get crd subscriptions.dapr.io -o jsonpath='{.metadata.managedFields[*].manager}' | tr ' ' '\\n' | sort | uniq -c\n      1 argocd-controller\n      1 kube-apiserver\n      1 kubectl-edit\n      1 operator",
+    "language": "shell"
+   },
+   "\nПффф, а арго то тут причем?\nСнова меняю, снова смотрю - да, арго меняет обратно неймспейс на дефолт.\nИду в репозиторий арго, но там просто \n",
+   {
+    "type": "pre",
+    "text": "---\nname: dapr\nnamespace: dapr-system\nrepoURL: https://dapr.github.io/helm-charts/\ntargetRevision: 1.14.2\nchart: dapr",
+    "language": ""
+   },
+   "\nНу и ",
+   {
+    "type": "code",
+    "text": "applicationset"
+   },
+   " есть.\nА больше мы ничего не меняем. \nСнова документация, гугл.\nОказалось вот что:\n- арго выкачивает ВЕСЬ чарт, внутри есть директория CRD и там внутри дефолт(путь к чарту был выше, внутри есть CRD директория с манифестами).\n\n",
+   {
+    "type": "underline",
+    "text": "Промежуточное описание проблемы:"
+   },
+   "\nкаждый N период времени оператор DAPR меняет namespace в CRD, тут же сам applicationset DAPR переходит в OutOfSync, арго начинает резко синкать, подтягивает весь чарт, видит, что поменялся CRD и меняет на дефолт. И так по кругу. Насилие ради насилия.\n\nЯ и коллега начали фиксить это несколькими вариантами через ",
+   {
+    "type": "code",
+    "text": "applicationset"
+   },
+   ", типа\n",
+   {
+    "type": "pre",
+    "text": "---\napiVersion: argoproj.io/v1alpha1\nkind: ApplicationSet\n...\n  template:\n...\n    spec:\n...\n      ignoreDifferences:\n...\n        - group: apiextensions.k8s.io\n          kind: CustomResourceDefinition\n          name: subscriptions.dapr.io\n          jqPathExpressions:\n            - .spec.conversion.webhook.clientConfig.service.namespace",
+    "language": ""
+   },
+   "\nЗатем снова руками меняю неймспейс, смотрю - ура.\nНеймспейс больше не ревратится, в аудит логе АПИ ошибки(этой) больше нет.\nДа, арго больше не меняет.\n\nНагрузку снизили на ...   на 4%. Мало, но уже что-то.\nВыключаю аудит лог(он оооооооооочень дорогой), закрываю одну из саб-тасок касательно АПИ.\n\nЕщё раз описание ишшуи:\n- задеплоили арго аппликейшнсет через сторонний чарт с DAPR\n- арго создаёт все сущности через хелмп темплейт (даже те, о которых мы в явном виде не знали)\n- затем вебхук от оператора дапр переписывает CRD\n- арго при синке видит дифф по CRD и переписывыает его снова\n- и так по кругу\nПока не глянешь в кишки и не добавишь в игнор - насилие над апи кубера, так как весь функционал арго и дапра - через кубер апи.\n\n",
+   {
+    "type": "underline",
+    "text": "Итог:"
+   },
+   "\n- я научился смотреть в логи аудита по Azure AKS API\n- сгорел от дурости DAPR оператора и ArgoCD оператора в попытках переписать друг за другом CRD\n- узнал про игноры в арго (вообще есть и иные решения для проблемы, но игнор самый простой)\n- снизил нагрузку на 4% лишь с одним фиксом\n\nВпереди ещё несколько подходов к апи, есть десятки других ошибок, буду с каждой разбираться отдельно. \nЭто оказалось интересно."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#aks"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#argo"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#dapr"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#api"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "underline",
+    "text": "\nЧасть 2 из 2."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nДумаю ну может я дурак, Меняю снова, уже не иду в логи, А проверяю на месте.\nИ картина там такая:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl edit crd subscriptions.dapr.io\ncustomresourcedefinition.apiextensions.k8s.io/subscriptions.dapr.io edited\n\nkubectl get crd subscriptions.dapr.io -o yaml | grep namespace\n          namespace: dapr-system\n\nkubectl get crd subscriptions.dapr.io -o yaml | grep namespace\n          namespace: replaceme",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nБррр, как такое возможно.\nИду в гугл, нейронку, мне говорят \""
+   },
+   {
+    "type": "italic",
+    "text": "а ты посмотри - кто последний то меняет объект"
+   },
+   {
+    "type": "plain",
+    "text": "?\".\nСмотрю\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get crd subscriptions.dapr.io -o jsonpath='{.metadata.managedFields[*].manager}' | tr ' ' '\\n' | sort | uniq -c\n      1 argocd-controller\n      1 kube-apiserver\n      1 kubectl-edit\n      1 operator",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nПффф, а арго то тут причем?\nСнова меняю, снова смотрю - да, арго меняет обратно неймспейс на дефолт.\nИду в репозиторий арго, но там просто \n"
+   },
+   {
+    "type": "pre",
+    "text": "---\nname: dapr\nnamespace: dapr-system\nrepoURL: https://dapr.github.io/helm-charts/\ntargetRevision: 1.14.2\nchart: dapr",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nНу и "
+   },
+   {
+    "type": "code",
+    "text": "applicationset"
+   },
+   {
+    "type": "plain",
+    "text": " есть.\nА больше мы ничего не меняем. \nСнова документация, гугл.\nОказалось вот что:\n- арго выкачивает ВЕСЬ чарт, внутри есть директория CRD и там внутри дефолт(путь к чарту был выше, внутри есть CRD директория с манифестами).\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Промежуточное описание проблемы:"
+   },
+   {
+    "type": "plain",
+    "text": "\nкаждый N период времени оператор DAPR меняет namespace в CRD, тут же сам applicationset DAPR переходит в OutOfSync, арго начинает резко синкать, подтягивает весь чарт, видит, что поменялся CRD и меняет на дефолт. И так по кругу. Насилие ради насилия.\n\nЯ и коллега начали фиксить это несколькими вариантами через "
+   },
+   {
+    "type": "code",
+    "text": "applicationset"
+   },
+   {
+    "type": "plain",
+    "text": ", типа\n"
+   },
+   {
+    "type": "pre",
+    "text": "---\napiVersion: argoproj.io/v1alpha1\nkind: ApplicationSet\n...\n  template:\n...\n    spec:\n...\n      ignoreDifferences:\n...\n        - group: apiextensions.k8s.io\n          kind: CustomResourceDefinition\n          name: subscriptions.dapr.io\n          jqPathExpressions:\n            - .spec.conversion.webhook.clientConfig.service.namespace",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nЗатем снова руками меняю неймспейс, смотрю - ура.\nНеймспейс больше не ревратится, в аудит логе АПИ ошибки(этой) больше нет.\nДа, арго больше не меняет.\n\nНагрузку снизили на ...   на 4%. Мало, но уже что-то.\nВыключаю аудит лог(он оооооооооочень дорогой), закрываю одну из саб-тасок касательно АПИ.\n\nЕщё раз описание ишшуи:\n- задеплоили арго аппликейшнсет через сторонний чарт с DAPR\n- арго создаёт все сущности через хелмп темплейт (даже те, о которых мы в явном виде не знали)\n- затем вебхук от оператора дапр переписывает CRD\n- арго при синке видит дифф по CRD и переписывыает его снова\n- и так по кругу\nПока не глянешь в кишки и не добавишь в игнор - насилие над апи кубера, так как весь функционал арго и дапра - через кубер апи.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Итог:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- я научился смотреть в логи аудита по Azure AKS API\n- сгорел от дурости DAPR оператора и ArgoCD оператора в попытках переписать друг за другом CRD\n- узнал про игноры в арго (вообще есть и иные решения для проблемы, но игнор самый простой)\n- снизил нагрузку на 4% лишь с одним фиксом\n\nВпереди ещё несколько подходов к апи, есть десятки других ошибок, буду с каждой разбираться отдельно. \nЭто оказалось интересно."
+   }
+  ]
+ }
+]

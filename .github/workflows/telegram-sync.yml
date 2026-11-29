@@ -1,0 +1,64 @@
+name: Telegram sync
+
+# Pulls new and edited channel posts via the Telegram Bot API, commits them,
+# then triggers the site deploy. Runs only on schedule or by hand, never on
+# pull requests, so the bot token is never exposed to forks.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: telegram-sync
+  cancel-in-progress: false
+
+env:
+  CHANNEL_ID: "-1002391828146"
+  CHANNEL: makebreakreflect
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch updates from Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          python3 tools/telegram_bot_sync.py --channel-id "$CHANNEL_ID" --channel "$CHANNEL" \
+            --state-file "$RUNNER_TEMP/last_update_id"
+
+      - name: Commit and push
+        id: commit
+        run: |
+          git add -A content static
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync posts from Telegram"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Confirm updates only after they are safely in git; otherwise they are retried.
+      - name: Acknowledge updates
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          if [ -f "$RUNNER_TEMP/last_update_id" ]; then
+            python3 tools/telegram_bot_sync.py --ack "$(cat "$RUNNER_TEMP/last_update_id")"
+          fi
+
+      # Pushes made with GITHUB_TOKEN do not trigger other workflows; start the deploy explicitly.
+      - name: Deploy site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

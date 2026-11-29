@@ -1,0 +1,164 @@
+[
+ {
+  "id": 281,
+  "type": "message",
+  "date": "2026-01-20T19:01:55",
+  "date_unixtime": "1768932115",
+  "edited": "2026-01-20T19:03:28",
+  "edited_unixtime": "1768932208",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#мысли"
+   },
+   "\n\nСижу, разбираюсь с ",
+   {
+    "type": "code",
+    "text": "Crossplane"
+   },
+   " и провайдерами для Azure.\n- ",
+   {
+    "type": "link",
+    "text": "https://docs.crossplane.io/latest/"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://marketplace.upbound.io/providers"
+   },
+   " (да, мне понравились ",
+   {
+    "type": "bold",
+    "text": "upbound"
+   },
+   ")\nНадо было кое-что найти, а обычный лист выдаёт сотни ответов без грепа.\nГлянул сколько у нас всего кастом кайндов, а там..\n\nАх этот безумный-безумный мир.\n",
+   {
+    "type": "pre",
+    "text": "kubectl api-resources --verbs=list | grep -v customresourcedefinition | wc -l",
+    "language": "shell"
+   },
+   "\n513\n",
+   {
+    "type": "pre",
+    "text": "kubectl get crd -o name | wc -l",
+    "language": "shell"
+   },
+   "\n498\n\nВ наших кластерах CRD станет скоро больше, чем базовых сущностей кубернетиса.\nБезумие, абсолютное безумие.\n\nВ целом можно на собеседовании/в баре с коллегами по девопс-цеху меряться:\n",
+   {
+    "type": "italic",
+    "text": "- У нас в кластере 498 CRD, а сколько у вас?  "
+   },
+   {
+    "type": "italic",
+    "text": "😁"
+   },
+   {
+    "type": "italic",
+    "text": "\n"
+   },
+   "\nСкоро это будет показывать насколько зрелый проект, мощная команда и глубокое погружение в экосистему кубера ",
+   {
+    "type": "spoiler",
+    "text": "(надеюсь нет)."
+   },
+   "\n\nОчередной раз не завидую всем молодым специалистам, кому надо будет учить этот кубер."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#мысли"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nСижу, разбираюсь с "
+   },
+   {
+    "type": "code",
+    "text": "Crossplane"
+   },
+   {
+    "type": "plain",
+    "text": " и провайдерами для Azure.\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://docs.crossplane.io/latest/"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://marketplace.upbound.io/providers"
+   },
+   {
+    "type": "plain",
+    "text": " (да, мне понравились "
+   },
+   {
+    "type": "bold",
+    "text": "upbound"
+   },
+   {
+    "type": "plain",
+    "text": ")\nНадо было кое-что найти, а обычный лист выдаёт сотни ответов без грепа.\nГлянул сколько у нас всего кастом кайндов, а там..\n\nАх этот безумный-безумный мир.\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl api-resources --verbs=list | grep -v customresourcedefinition | wc -l",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n513\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get crd -o name | wc -l",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n498\n\nВ наших кластерах CRD станет скоро больше, чем базовых сущностей кубернетиса.\nБезумие, абсолютное безумие.\n\nВ целом можно на собеседовании/в баре с коллегами по девопс-цеху меряться:\n"
+   },
+   {
+    "type": "italic",
+    "text": "- У нас в кластере 498 CRD, а сколько у вас?  "
+   },
+   {
+    "type": "italic",
+    "text": "😁"
+   },
+   {
+    "type": "italic",
+    "text": "\n"
+   },
+   {
+    "type": "plain",
+    "text": "\nСкоро это будет показывать насколько зрелый проект, мощная команда и глубокое погружение в экосистему кубера "
+   },
+   {
+    "type": "spoiler",
+    "text": "(надеюсь нет)."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nОчередной раз не завидую всем молодым специалистам, кому надо будет учить этот кубер."
+   }
+  ]
+ }
+]

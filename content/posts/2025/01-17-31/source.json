@@ -1,0 +1,70 @@
+[
+ {
+  "id": 31,
+  "type": "message",
+  "date": "2025-01-17T17:59:40",
+  "date_unixtime": "1737133180",
+  "edited": "2025-01-18T12:11:38",
+  "edited_unixtime": "1737198698",
+  "text": [
+   "Всё, метрики от клаудвоча в вашем прометиусе.\nМожете создавать любые алёрты.\nНапример вот так для редиса:\n",
+   {
+    "type": "pre",
+    "text": "- alert: REDIS_HIGH_CPU_USAGE\n  expr: aws_elasticache_cpuutilization_average > 80\n  for: 5m\n  labels:\n    severity: critical\n    emoji: 🔥\n  annotations:\n    summary: '`{{ $labels.cacheclusterid }}` is using {{ $value }}% of CPU. <https://****.grafana-workspace.us-east-1.amazonaws.com/d/AWSERedis/aws-elasticache-redis?var-cacheclusterid={{ $labels.cacheclusterid }}|Dashboard> | <https://****.pagerduty.com/incidents|PD>'",
+    "language": "yaml"
+   },
+   "\nили для RDS:\n",
+   {
+    "type": "pre",
+    "text": "- alert: RDS_HIGH_CPU_USAGE\n  expr: round(avg_over_time(aws_rds_cpuutilization_average[5m]), 0.01) > 80\n  for: 5m\n  labels:\n    severity: critical\n    emoji: 🔥\n  annotations:\n    summary: '`{{ $labels.dbinstance_identifier }}` is using {{ $value }}% of CPU. <https://****.grafana-workspace.us-east-1.amazonaws.com/d/AWSRDSdbi/aws-rds?var-dbinstanceidentifier={{ $labels.dbinstance_identifier }}|Dashboard> | <https://***.pagerduty.com/incidents|PD>'",
+    "language": "yaml"
+   },
+   "\n\n❤️Profit!\nВсё! Больше ничего делать не надо!\nСколько бы вы потом не создали сотен и тысяч SQS/Redis/RDS - вам не надо для каждого из них писать отдельный алёрт!\nТо есть мы ну вообще никак не завязаны на конкретных инстансах или нодах!\n\nПросто один раз установка экспортёра, один раз внести сбор метрик для прометиуса(если нет автодискавери) и добавить демешны/фильтры.\n\n⚠️",
+   {
+    "type": "bold",
+    "text": "ВАЖНО"
+   },
+   "\nВажно понимать, что каждый запрос от клаудвоч экспортёра до клаудвоча это деньги.\n- нужно собирать метрики не часто, чтобы не чарджить в большую сумму\n- можно фильтровать(в конфиге пример с production)\n- нужно собирать ровно то, что вам нужно, например только cpu usage average, min/max нам для самого алёрта не надо\n- тайминги надо выставить для вас - чтобы не очень часто, чтобы много платить, но чтобы и не слишком редко - тогда вы будете поздно получать алёрты\n\n",
+   {
+    "type": "hashtag",
+    "text": "#AWS"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Всё, метрики от клаудвоча в вашем прометиусе.\nМожете создавать любые алёрты.\nНапример вот так для редиса:\n"
+   },
+   {
+    "type": "pre",
+    "text": "- alert: REDIS_HIGH_CPU_USAGE\n  expr: aws_elasticache_cpuutilization_average > 80\n  for: 5m\n  labels:\n    severity: critical\n    emoji: 🔥\n  annotations:\n    summary: '`{{ $labels.cacheclusterid }}` is using {{ $value }}% of CPU. <https://****.grafana-workspace.us-east-1.amazonaws.com/d/AWSERedis/aws-elasticache-redis?var-cacheclusterid={{ $labels.cacheclusterid }}|Dashboard> | <https://****.pagerduty.com/incidents|PD>'",
+    "language": "yaml"
+   },
+   {
+    "type": "plain",
+    "text": "\nили для RDS:\n"
+   },
+   {
+    "type": "pre",
+    "text": "- alert: RDS_HIGH_CPU_USAGE\n  expr: round(avg_over_time(aws_rds_cpuutilization_average[5m]), 0.01) > 80\n  for: 5m\n  labels:\n    severity: critical\n    emoji: 🔥\n  annotations:\n    summary: '`{{ $labels.dbinstance_identifier }}` is using {{ $value }}% of CPU. <https://****.grafana-workspace.us-east-1.amazonaws.com/d/AWSRDSdbi/aws-rds?var-dbinstanceidentifier={{ $labels.dbinstance_identifier }}|Dashboard> | <https://***.pagerduty.com/incidents|PD>'",
+    "language": "yaml"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n❤️Profit!\nВсё! Больше ничего делать не надо!\nСколько бы вы потом не создали сотен и тысяч SQS/Redis/RDS - вам не надо для каждого из них писать отдельный алёрт!\nТо есть мы ну вообще никак не завязаны на конкретных инстансах или нодах!\n\nПросто один раз установка экспортёра, один раз внести сбор метрик для прометиуса(если нет автодискавери) и добавить демешны/фильтры.\n\n⚠️"
+   },
+   {
+    "type": "bold",
+    "text": "ВАЖНО"
+   },
+   {
+    "type": "plain",
+    "text": "\nВажно понимать, что каждый запрос от клаудвоч экспортёра до клаудвоча это деньги.\n- нужно собирать метрики не часто, чтобы не чарджить в большую сумму\n- можно фильтровать(в конфиге пример с production)\n- нужно собирать ровно то, что вам нужно, например только cpu usage average, min/max нам для самого алёрта не надо\n- тайминги надо выставить для вас - чтобы не очень часто, чтобы много платить, но чтобы и не слишком редко - тогда вы будете поздно получать алёрты\n\n"
+   },
+   {
+    "type": "hashtag",
+    "text": "#AWS"
+   }
+  ]
+ }
+]

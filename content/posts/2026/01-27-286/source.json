@@ -1,0 +1,81 @@
+[
+ {
+  "id": 286,
+  "type": "message",
+  "date": "2026-01-27T09:51:23",
+  "date_unixtime": "1769503883",
+  "edited": "2026-01-29T15:16:18",
+  "edited_unixtime": "1769696178",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   "\n\nПока я спал там взломали все инторнеты и все кубернетисы.\n\nИсточник на английском с глубоким разбором.\n- ",
+   {
+    "type": "link",
+    "text": "https://grahamhelton.com/blog/nodes-proxy-rce"
+   },
+   "\n\nХорошие ребята, кого не жалко репостнуть:\n- ",
+   {
+    "type": "link",
+    "text": "https://t.me/tech_b0lt_Genona/6101"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://labs.iximiuz.com/tutorials/nodes-proxy-rce-c9e436a9"
+   },
+   "\n\nХорошо, что все кубернетисы (кроме моих личных лабораторий) на предыдущих и нынешней работах это приватные сетки (что спасает от внешних негодяев, но не спасает от внутренних, но таких у нас нет).\n\nКак проверить, подвержен ли ваш кластер/SA? А легко!\nКопи-паст скрипта в своем кластере:\n",
+   {
+    "type": "pre",
+    "text": "kubectl get serviceaccounts --all-namespaces -o json | \\\njq -r '.items[] | \"\\(.metadata.namespace)\\t\\(.metadata.name)\"' | \\\nwhile IFS=$'\\t' read -r ns sa; do\n  if kubectl auth can-i get nodes/proxy --as=\"system:serviceaccount:${ns}:${sa}\" -n \"$ns\" >/dev/null 2>&1; then\n    echo -e \"${ns}\\t${sa}\\tyes\"\n  fi\ndone",
+    "language": "shell"
+   },
+   "\nДа, такие дела. Ну и порт 10250 должен быть доступен."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПока я спал там взломали все инторнеты и все кубернетисы.\n\nИсточник на английском с глубоким разбором.\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://grahamhelton.com/blog/nodes-proxy-rce"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nХорошие ребята, кого не жалко репостнуть:\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://t.me/tech_b0lt_Genona/6101"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://labs.iximiuz.com/tutorials/nodes-proxy-rce-c9e436a9"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nХорошо, что все кубернетисы (кроме моих личных лабораторий) на предыдущих и нынешней работах это приватные сетки (что спасает от внешних негодяев, но не спасает от внутренних, но таких у нас нет).\n\nКак проверить, подвержен ли ваш кластер/SA? А легко!\nКопи-паст скрипта в своем кластере:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get serviceaccounts --all-namespaces -o json | \\\njq -r '.items[] | \"\\(.metadata.namespace)\\t\\(.metadata.name)\"' | \\\nwhile IFS=$'\\t' read -r ns sa; do\n  if kubectl auth can-i get nodes/proxy --as=\"system:serviceaccount:${ns}:${sa}\" -n \"$ns\" >/dev/null 2>&1; then\n    echo -e \"${ns}\\t${sa}\\tyes\"\n  fi\ndone",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nДа, такие дела. Ну и порт 10250 должен быть доступен."
+   }
+  ]
+ }
+]

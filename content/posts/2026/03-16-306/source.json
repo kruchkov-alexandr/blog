@@ -1,0 +1,54 @@
+[
+ {
+  "id": 306,
+  "type": "message",
+  "date": "2026-03-16T10:16:45",
+  "date_unixtime": "1773652605",
+  "edited": "2026-03-16T10:17:23",
+  "edited_unixtime": "1773652643",
+  "photo": "photos/photo_130@16-03-2026_10-16-45.jpg",
+  "photo_file_size": 188874,
+  "width": 864,
+  "height": 1234,
+  "text": [
+   "Понедельник начинается с ",
+   {
+    "type": "strikethrough",
+    "text": "кофе"
+   },
+   " прохождения ",
+   {
+    "type": "code",
+    "text": "AI adoption survey "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "video_files/sticker (29).webm"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Понедельник начинается с "
+   },
+   {
+    "type": "strikethrough",
+    "text": "кофе"
+   },
+   {
+    "type": "plain",
+    "text": " прохождения "
+   },
+   {
+    "type": "code",
+    "text": "AI adoption survey "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "video_files/sticker (29).webm"
+   }
+  ]
+ }
+]

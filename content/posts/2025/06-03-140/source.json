@@ -1,0 +1,42 @@
+[
+ {
+  "id": 140,
+  "type": "message",
+  "date": "2025-06-03T18:08:17",
+  "date_unixtime": "1748966897",
+  "edited": "2025-06-03T18:09:43",
+  "edited_unixtime": "1748966983",
+  "forwarded_from": "DevOps & SRE notes",
+  "forwarded_from_id": "channel1207413403",
+  "text": [
+   "Kaniko is dead\n",
+   {
+    "type": "code",
+    "text": "🧊 This project is archived and no longer developed or maintained. 🧊"
+   },
+   "\n\n",
+   {
+    "type": "link",
+    "text": "https://github.com/GoogleContainerTools/kaniko"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Kaniko is dead\n"
+   },
+   {
+    "type": "code",
+    "text": "🧊 This project is archived and no longer developed or maintained. 🧊"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/GoogleContainerTools/kaniko"
+   }
+  ]
+ }
+]

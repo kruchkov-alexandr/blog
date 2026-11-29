@@ -1,0 +1,41 @@
+[
+ {
+  "id": 408,
+  "type": "message",
+  "date": "2026-11-02T18:00:01",
+  "date_unixtime": "1793638801",
+  "edited": "2026-11-02T18:00:33",
+  "edited_unixtime": "1793638833",
+  "photo": "photos/photo_181@02-11-2026_18-00-01.jpg",
+  "photo_file_size": 124114,
+  "width": 853,
+  "height": 1280,
+  "text": [
+   {
+    "type": "italic",
+    "text": "Никогда создание огромных объёмов технического долга не было так легко, как сейчас"
+   },
+   " ",
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "document_id": "video_files/sticker (55).webm"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "italic",
+    "text": "Никогда создание огромных объёмов технического долга не было так легко, как сейчас"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "document_id": "video_files/sticker (55).webm"
+   }
+  ]
+ }
+]

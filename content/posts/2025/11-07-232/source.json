@@ -1,0 +1,992 @@
+[
+ {
+  "id": 232,
+  "type": "message",
+  "date": "2025-11-07T18:02:25",
+  "date_unixtime": "1762534945",
+  "edited": "2025-11-07T18:12:14",
+  "edited_unixtime": "1762535534",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#helm"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   "\n\nТри прыжка. \n\n",
+   {
+    "type": "pre",
+    "text": "Как же идёт порядок генерации манифестов по шаблону, сортировка и применение в кластере при использовании Helm v3?  ",
+    "language": ""
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "Прыжок в воду 1."
+   },
+   "\n\nМожно просто почитать официальную ",
+   {
+    "type": "text_link",
+    "text": "документацию",
+    "href": "https://helm.sh/docs/intro/using_helm/#:~:text=Helm%20installs%20resources%20in%20the%20following%20order%3A"
+   },
+   " на версию 3.19\nНемного лукавит из-за нерегулярного обновления, но в целом 90% инженерам этого достаточно.\nМы теперь знаем, что перед деплойментом у нас есть секрет, перед ним PVC, а ещё раньше их неймспейс.\nЭто логично и не рождает проблем в стандартных чартах.\n\n",
+   {
+    "type": "underline",
+    "text": "Прыжок в воду 2"
+   },
+   ".\n\nТак же можно посмотреть в ",
+   {
+    "type": "text_link",
+    "text": "исходном",
+    "href": "https://github.com/helm/helm/blob/release-3.19/pkg/releaseutil/kind_sorter.go"
+   },
+   " коде на версию 3.19\nТам видно ",
+   {
+    "type": "underline",
+    "text": "настоящий"
+   },
+   " список, а так же указаны логические операторы про анноун ресурсам и сортировке.\nВсякие CRD, хуки и весы.\nЧуть точнее и глубже, этого достаточно ещё 5% людей.\n\n",
+   {
+    "type": "underline",
+    "text": "Прыжок в воду 3."
+   },
+   "\n\nПобудем сегодня любопытными инженерами и узнаем всё до конца, нырнув глубже.\n\nВ общем и целом есть несколько основных категорий:\n- ",
+   {
+    "type": "code",
+    "text": "pre-*"
+   },
+   " хуки\n- ",
+   {
+    "type": "code",
+    "text": "post-*"
+   },
+   " хуки\n- ",
+   {
+    "type": "code",
+    "text": "Standard"
+   },
+   " ресурсы\n- ",
+   {
+    "type": "code",
+    "text": "CRD"
+   },
+   "\n- ",
+   {
+    "type": "code",
+    "text": "Unknown"
+   },
+   " ресурсы\n\nПри запуске ",
+   {
+    "type": "code",
+    "text": "helm install"
+   },
+   "/",
+   {
+    "type": "code",
+    "text": "helm upgrade --install"
+   },
+   " у нас идёт такой порядок:\n1) ",
+   {
+    "type": "code",
+    "text": "CRD"
+   },
+   ".  Всегда первым. Из директории ",
+   {
+    "type": "code",
+    "text": "<чарт>/crds/"
+   },
+   ".\nОни не шаблонизируются, а применяются как есть.\n",
+   {
+    "type": "link",
+    "text": "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/"
+   },
+   " \n\n2) ",
+   {
+    "type": "code",
+    "text": "pre-install"
+   },
+   " hooks. \nЕсли есть. (",
+   {
+    "type": "code",
+    "text": "\"helm.sh/hook\": *"
+   },
+   ")\nВнутри группы хуков сначала сортируются по весу(",
+   {
+    "type": "code",
+    "text": "\"helm.sh/hook-weight\""
+   },
+   "):\n- ",
+   {
+    "type": "code",
+    "text": "отрицательный"
+   },
+   " \n- ",
+   {
+    "type": "code",
+    "text": "ноль"
+   },
+   " (по умолчанию)",
+   {
+    "type": "code",
+    "text": "\n"
+   },
+   "- ",
+   {
+    "type": "code",
+    "text": "положительный\n"
+   },
+   "- ",
+   {
+    "type": "code",
+    "text": "по имени"
+   },
+   "\nВнутри одного веса сортировка идёт по имени ресурса (алфавитно).\n",
+   {
+    "type": "link",
+    "text": "https://helm.sh/docs/topics/charts_hooks/"
+   },
+   "\n\n3) ",
+   {
+    "type": "code",
+    "text": "standard"
+   },
+   " ресурсы, по порядку в исходном коде в ",
+   {
+    "type": "text_link",
+    "text": "kind_sorter.go",
+    "href": "https://github.com/helm/helm/blob/release-3.19/pkg/releaseutil/kind_sorter.go#L32"
+   },
+   "\nСортировка происходит после рендеринга шаблонов, но до их применения к кластеру.\nРендеринг -> сортировка -> применение. \n- ",
+   {
+    "type": "code",
+    "text": "PriorityClass"
+   },
+   "\n- ",
+   {
+    "type": "code",
+    "text": "Namespace"
+   },
+   "\n..\n- ",
+   {
+    "type": "code",
+    "text": "ClusterRoleBinding"
+   },
+   "\n..\n- ",
+   {
+    "type": "code",
+    "text": "Deployment"
+   },
+   "\n..\n\n4) ",
+   {
+    "type": "code",
+    "text": "Unknown"
+   },
+   " ресурсы\nТак сказать всё остальное бесчисленное множество.\nВажно понимать, что внутри группы ",
+   {
+    "type": "code",
+    "text": "Unknown"
+   },
+   " ресурсов порядок детерминирован и следует правилу: сначала сортировка по ",
+   {
+    "type": "code",
+    "text": "Kind"
+   },
+   " (алфавитно) (например, ",
+   {
+    "type": "code",
+    "text": "ApplicationSet"
+   },
+   " перед ",
+   {
+    "type": "code",
+    "text": "PostgreSQL"
+   },
+   "), а затем по имени ресурса (алфавитно).\n- ",
+   {
+    "type": "code",
+    "text": "ApplicationsSet"
+   },
+   " (ArgoCD)\n- ",
+   {
+    "type": "code",
+    "text": "PostgreSQL"
+   },
+   " (Zalando)\n..\n- ",
+   {
+    "type": "code",
+    "text": "ScaledObject"
+   },
+   " (KEDA)\nЭтот алфавитный порядок зачастую не совпадает с требуемым ",
+   {
+    "type": "bold",
+    "text": "логическим"
+   },
+   " порядком зависимостей.\n\n5) ",
+   {
+    "type": "code",
+    "text": "post-install"
+   },
+   " хуки. \nЕсли есть.  (",
+   {
+    "type": "code",
+    "text": "\"helm.sh/hook\": *"
+   },
+   ")\nВнутри группы хуков сначала сортируются по весу(",
+   {
+    "type": "code",
+    "text": "\"helm.sh/hook-weight\""
+   },
+   "):\n- ",
+   {
+    "type": "code",
+    "text": "отрицательный"
+   },
+   " \n- ",
+   {
+    "type": "code",
+    "text": "ноль"
+   },
+   " (по умолчанию)",
+   {
+    "type": "code",
+    "text": "\n"
+   },
+   "- ",
+   {
+    "type": "code",
+    "text": "положительный\n"
+   },
+   "- ",
+   {
+    "type": "code",
+    "text": "по имени"
+   },
+   "\nВнутри одного веса сортировка идёт по имени ресурса (алфавитно).\n",
+   {
+    "type": "link",
+    "text": "https://helm.sh/docs/topics/charts_hooks/"
+   },
+   "\nВот теперь картина полная и мы славные инженеры.\n\n- - - \nДля чего же мы ныряем так глубоко? Зачем нам это?\n\nИногда прилетают задачи о оптимизации имеющегося чарта.\n",
+   {
+    "type": "underline",
+    "text": "Например"
+   },
+   " (это. лишь. пример), у нас сложная технологическая платформа, а в чарте есть и ",
+   {
+    "type": "code",
+    "text": "cert-manager"
+   },
+   " с выпуском сертификатов, и ",
+   {
+    "type": "code",
+    "text": "externalsecrets"
+   },
+   " и ",
+   {
+    "type": "code",
+    "text": "issuer"
+   },
+   ", и многое другое.\nВсе ресурсы категории ",
+   {
+    "type": "code",
+    "text": "Unknown"
+   },
+   " и нам нужен ",
+   {
+    "type": "underline",
+    "text": "строгий"
+   },
+   " порядок или, что хуже, тайминг(чтобы успело создаться что-то до следующего ресурса).\n\nНет ишшуера/не будет выпущен серт - не будет его куда запушить/примонтировать - не будет секрета/пушсикрета - проблема платформы. Да и серт не мгновенно выпускается. Нужно время. Как быть?\nТот же ",
+   {
+    "type": "code",
+    "text": "issuer"
+   },
+   " по алфавиту идёт после ",
+   {
+    "type": "code",
+    "text": "certificate"
+   },
+   ", хотя должно быть и иначе, а ",
+   {
+    "type": "code",
+    "text": "pushsecret"
+   },
+   " ничего не сможет прокинуть, потому что серт ещё не выпущен. И всё обёрнуто через ArgoCD.\n\nКак раз тут и пригодятся нам эти глубокие знания.\nЗная правила мы спокойно решаем задачу.\n\n",
+   {
+    "type": "italic",
+    "text": "- Алекс, а что там с Арго?"
+   },
+   "\nПод капотом ArgoCD использует как раз ",
+   {
+    "type": "code",
+    "text": "helm template"
+   },
+   ".\n",
+   {
+    "type": "link",
+    "text": "https://argo-cd.readthedocs.io/en/stable/user-guide/helm/"
+   },
+   "\n",
+   {
+    "type": "italic",
+    "text": "- А что там с хуками?"
+   },
+   "\nArgo CD автоматически конвертирует эту логику в свои Hooks и Waves, сохраняя ваш строгий контроль над порядком.\n- ",
+   {
+    "type": "code",
+    "text": "helm.sh/hook"
+   },
+   " -> ",
+   {
+    "type": "code",
+    "text": "Resource Hooks"
+   },
+   "\n- ",
+   {
+    "type": "code",
+    "text": "helm.sh/hook-weight"
+   },
+   " -> ",
+   {
+    "type": "code",
+    "text": "Sync Waves"
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "https://argo-cd.readthedocs.io/en/release-2.14/user-guide/resource_hooks/"
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/"
+   },
+   "\n\n",
+   {
+    "type": "italic",
+    "text": "Занимательное"
+   },
+   ":\n- при ",
+   {
+    "type": "code",
+    "text": "helm upgrade"
+   },
+   " CRD из crds/ ",
+   {
+    "type": "underline",
+    "text": "не обновляются"
+   },
+   " (Helm не изменяет их содержимое, нужно делать вручную), только при ",
+   {
+    "type": "code",
+    "text": "helm install"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#helm"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nТри прыжка. \n\n"
+   },
+   {
+    "type": "pre",
+    "text": "Как же идёт порядок генерации манифестов по шаблону, сортировка и применение в кластере при использовании Helm v3?  ",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Прыжок в воду 1."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nМожно просто почитать официальную "
+   },
+   {
+    "type": "text_link",
+    "text": "документацию",
+    "href": "https://helm.sh/docs/intro/using_helm/#:~:text=Helm%20installs%20resources%20in%20the%20following%20order%3A"
+   },
+   {
+    "type": "plain",
+    "text": " на версию 3.19\nНемного лукавит из-за нерегулярного обновления, но в целом 90% инженерам этого достаточно.\nМы теперь знаем, что перед деплойментом у нас есть секрет, перед ним PVC, а ещё раньше их неймспейс.\nЭто логично и не рождает проблем в стандартных чартах.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Прыжок в воду 2"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nТак же можно посмотреть в "
+   },
+   {
+    "type": "text_link",
+    "text": "исходном",
+    "href": "https://github.com/helm/helm/blob/release-3.19/pkg/releaseutil/kind_sorter.go"
+   },
+   {
+    "type": "plain",
+    "text": " коде на версию 3.19\nТам видно "
+   },
+   {
+    "type": "underline",
+    "text": "настоящий"
+   },
+   {
+    "type": "plain",
+    "text": " список, а так же указаны логические операторы про анноун ресурсам и сортировке.\nВсякие CRD, хуки и весы.\nЧуть точнее и глубже, этого достаточно ещё 5% людей.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Прыжок в воду 3."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПобудем сегодня любопытными инженерами и узнаем всё до конца, нырнув глубже.\n\nВ общем и целом есть несколько основных категорий:\n- "
+   },
+   {
+    "type": "code",
+    "text": "pre-*"
+   },
+   {
+    "type": "plain",
+    "text": " хуки\n- "
+   },
+   {
+    "type": "code",
+    "text": "post-*"
+   },
+   {
+    "type": "plain",
+    "text": " хуки\n- "
+   },
+   {
+    "type": "code",
+    "text": "Standard"
+   },
+   {
+    "type": "plain",
+    "text": " ресурсы\n- "
+   },
+   {
+    "type": "code",
+    "text": "CRD"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "code",
+    "text": "Unknown"
+   },
+   {
+    "type": "plain",
+    "text": " ресурсы\n\nПри запуске "
+   },
+   {
+    "type": "code",
+    "text": "helm install"
+   },
+   {
+    "type": "plain",
+    "text": "/"
+   },
+   {
+    "type": "code",
+    "text": "helm upgrade --install"
+   },
+   {
+    "type": "plain",
+    "text": " у нас идёт такой порядок:\n1) "
+   },
+   {
+    "type": "code",
+    "text": "CRD"
+   },
+   {
+    "type": "plain",
+    "text": ".  Всегда первым. Из директории "
+   },
+   {
+    "type": "code",
+    "text": "<чарт>/crds/"
+   },
+   {
+    "type": "plain",
+    "text": ".\nОни не шаблонизируются, а применяются как есть.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/"
+   },
+   {
+    "type": "plain",
+    "text": " \n\n2) "
+   },
+   {
+    "type": "code",
+    "text": "pre-install"
+   },
+   {
+    "type": "plain",
+    "text": " hooks. \nЕсли есть. ("
+   },
+   {
+    "type": "code",
+    "text": "\"helm.sh/hook\": *"
+   },
+   {
+    "type": "plain",
+    "text": ")\nВнутри группы хуков сначала сортируются по весу("
+   },
+   {
+    "type": "code",
+    "text": "\"helm.sh/hook-weight\""
+   },
+   {
+    "type": "plain",
+    "text": "):\n- "
+   },
+   {
+    "type": "code",
+    "text": "отрицательный"
+   },
+   {
+    "type": "plain",
+    "text": " \n- "
+   },
+   {
+    "type": "code",
+    "text": "ноль"
+   },
+   {
+    "type": "plain",
+    "text": " (по умолчанию)"
+   },
+   {
+    "type": "code",
+    "text": "\n"
+   },
+   {
+    "type": "plain",
+    "text": "- "
+   },
+   {
+    "type": "code",
+    "text": "положительный\n"
+   },
+   {
+    "type": "plain",
+    "text": "- "
+   },
+   {
+    "type": "code",
+    "text": "по имени"
+   },
+   {
+    "type": "plain",
+    "text": "\nВнутри одного веса сортировка идёт по имени ресурса (алфавитно).\n"
+   },
+   {
+    "type": "link",
+    "text": "https://helm.sh/docs/topics/charts_hooks/"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n3) "
+   },
+   {
+    "type": "code",
+    "text": "standard"
+   },
+   {
+    "type": "plain",
+    "text": " ресурсы, по порядку в исходном коде в "
+   },
+   {
+    "type": "text_link",
+    "text": "kind_sorter.go",
+    "href": "https://github.com/helm/helm/blob/release-3.19/pkg/releaseutil/kind_sorter.go#L32"
+   },
+   {
+    "type": "plain",
+    "text": "\nСортировка происходит после рендеринга шаблонов, но до их применения к кластеру.\nРендеринг -> сортировка -> применение. \n- "
+   },
+   {
+    "type": "code",
+    "text": "PriorityClass"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "code",
+    "text": "Namespace"
+   },
+   {
+    "type": "plain",
+    "text": "\n..\n- "
+   },
+   {
+    "type": "code",
+    "text": "ClusterRoleBinding"
+   },
+   {
+    "type": "plain",
+    "text": "\n..\n- "
+   },
+   {
+    "type": "code",
+    "text": "Deployment"
+   },
+   {
+    "type": "plain",
+    "text": "\n..\n\n4) "
+   },
+   {
+    "type": "code",
+    "text": "Unknown"
+   },
+   {
+    "type": "plain",
+    "text": " ресурсы\nТак сказать всё остальное бесчисленное множество.\nВажно понимать, что внутри группы "
+   },
+   {
+    "type": "code",
+    "text": "Unknown"
+   },
+   {
+    "type": "plain",
+    "text": " ресурсов порядок детерминирован и следует правилу: сначала сортировка по "
+   },
+   {
+    "type": "code",
+    "text": "Kind"
+   },
+   {
+    "type": "plain",
+    "text": " (алфавитно) (например, "
+   },
+   {
+    "type": "code",
+    "text": "ApplicationSet"
+   },
+   {
+    "type": "plain",
+    "text": " перед "
+   },
+   {
+    "type": "code",
+    "text": "PostgreSQL"
+   },
+   {
+    "type": "plain",
+    "text": "), а затем по имени ресурса (алфавитно).\n- "
+   },
+   {
+    "type": "code",
+    "text": "ApplicationsSet"
+   },
+   {
+    "type": "plain",
+    "text": " (ArgoCD)\n- "
+   },
+   {
+    "type": "code",
+    "text": "PostgreSQL"
+   },
+   {
+    "type": "plain",
+    "text": " (Zalando)\n..\n- "
+   },
+   {
+    "type": "code",
+    "text": "ScaledObject"
+   },
+   {
+    "type": "plain",
+    "text": " (KEDA)\nЭтот алфавитный порядок зачастую не совпадает с требуемым "
+   },
+   {
+    "type": "bold",
+    "text": "логическим"
+   },
+   {
+    "type": "plain",
+    "text": " порядком зависимостей.\n\n5) "
+   },
+   {
+    "type": "code",
+    "text": "post-install"
+   },
+   {
+    "type": "plain",
+    "text": " хуки. \nЕсли есть.  ("
+   },
+   {
+    "type": "code",
+    "text": "\"helm.sh/hook\": *"
+   },
+   {
+    "type": "plain",
+    "text": ")\nВнутри группы хуков сначала сортируются по весу("
+   },
+   {
+    "type": "code",
+    "text": "\"helm.sh/hook-weight\""
+   },
+   {
+    "type": "plain",
+    "text": "):\n- "
+   },
+   {
+    "type": "code",
+    "text": "отрицательный"
+   },
+   {
+    "type": "plain",
+    "text": " \n- "
+   },
+   {
+    "type": "code",
+    "text": "ноль"
+   },
+   {
+    "type": "plain",
+    "text": " (по умолчанию)"
+   },
+   {
+    "type": "code",
+    "text": "\n"
+   },
+   {
+    "type": "plain",
+    "text": "- "
+   },
+   {
+    "type": "code",
+    "text": "положительный\n"
+   },
+   {
+    "type": "plain",
+    "text": "- "
+   },
+   {
+    "type": "code",
+    "text": "по имени"
+   },
+   {
+    "type": "plain",
+    "text": "\nВнутри одного веса сортировка идёт по имени ресурса (алфавитно).\n"
+   },
+   {
+    "type": "link",
+    "text": "https://helm.sh/docs/topics/charts_hooks/"
+   },
+   {
+    "type": "plain",
+    "text": "\nВот теперь картина полная и мы славные инженеры.\n\n- - - \nДля чего же мы ныряем так глубоко? Зачем нам это?\n\nИногда прилетают задачи о оптимизации имеющегося чарта.\n"
+   },
+   {
+    "type": "underline",
+    "text": "Например"
+   },
+   {
+    "type": "plain",
+    "text": " (это. лишь. пример), у нас сложная технологическая платформа, а в чарте есть и "
+   },
+   {
+    "type": "code",
+    "text": "cert-manager"
+   },
+   {
+    "type": "plain",
+    "text": " с выпуском сертификатов, и "
+   },
+   {
+    "type": "code",
+    "text": "externalsecrets"
+   },
+   {
+    "type": "plain",
+    "text": " и "
+   },
+   {
+    "type": "code",
+    "text": "issuer"
+   },
+   {
+    "type": "plain",
+    "text": ", и многое другое.\nВсе ресурсы категории "
+   },
+   {
+    "type": "code",
+    "text": "Unknown"
+   },
+   {
+    "type": "plain",
+    "text": " и нам нужен "
+   },
+   {
+    "type": "underline",
+    "text": "строгий"
+   },
+   {
+    "type": "plain",
+    "text": " порядок или, что хуже, тайминг(чтобы успело создаться что-то до следующего ресурса).\n\nНет ишшуера/не будет выпущен серт - не будет его куда запушить/примонтировать - не будет секрета/пушсикрета - проблема платформы. Да и серт не мгновенно выпускается. Нужно время. Как быть?\nТот же "
+   },
+   {
+    "type": "code",
+    "text": "issuer"
+   },
+   {
+    "type": "plain",
+    "text": " по алфавиту идёт после "
+   },
+   {
+    "type": "code",
+    "text": "certificate"
+   },
+   {
+    "type": "plain",
+    "text": ", хотя должно быть и иначе, а "
+   },
+   {
+    "type": "code",
+    "text": "pushsecret"
+   },
+   {
+    "type": "plain",
+    "text": " ничего не сможет прокинуть, потому что серт ещё не выпущен. И всё обёрнуто через ArgoCD.\n\nКак раз тут и пригодятся нам эти глубокие знания.\nЗная правила мы спокойно решаем задачу.\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "- Алекс, а что там с Арго?"
+   },
+   {
+    "type": "plain",
+    "text": "\nПод капотом ArgoCD использует как раз "
+   },
+   {
+    "type": "code",
+    "text": "helm template"
+   },
+   {
+    "type": "plain",
+    "text": ".\n"
+   },
+   {
+    "type": "link",
+    "text": "https://argo-cd.readthedocs.io/en/stable/user-guide/helm/"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "italic",
+    "text": "- А что там с хуками?"
+   },
+   {
+    "type": "plain",
+    "text": "\nArgo CD автоматически конвертирует эту логику в свои Hooks и Waves, сохраняя ваш строгий контроль над порядком.\n- "
+   },
+   {
+    "type": "code",
+    "text": "helm.sh/hook"
+   },
+   {
+    "type": "plain",
+    "text": " -> "
+   },
+   {
+    "type": "code",
+    "text": "Resource Hooks"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "code",
+    "text": "helm.sh/hook-weight"
+   },
+   {
+    "type": "plain",
+    "text": " -> "
+   },
+   {
+    "type": "code",
+    "text": "Sync Waves"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://argo-cd.readthedocs.io/en/release-2.14/user-guide/resource_hooks/"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "Занимательное"
+   },
+   {
+    "type": "plain",
+    "text": ":\n- при "
+   },
+   {
+    "type": "code",
+    "text": "helm upgrade"
+   },
+   {
+    "type": "plain",
+    "text": " CRD из crds/ "
+   },
+   {
+    "type": "underline",
+    "text": "не обновляются"
+   },
+   {
+    "type": "plain",
+    "text": " (Helm не изменяет их содержимое, нужно делать вручную), только при "
+   },
+   {
+    "type": "code",
+    "text": "helm install"
+   }
+  ]
+ }
+]

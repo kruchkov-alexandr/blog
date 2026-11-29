@@ -1,0 +1,226 @@
+[
+ {
+  "id": 102,
+  "type": "message",
+  "date": "2025-04-09T19:10:00",
+  "date_unixtime": "1744218600",
+  "edited": "2025-04-09T20:14:48",
+  "edited_unixtime": "1744222488",
+  "photo": "photos/photo_43@09-04-2025_19-10-00.jpg",
+  "photo_file_size": 4234,
+  "width": 113,
+  "height": 110,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#бытовое"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#AI"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   "\n\nЛибо мои промпты не ок, либо IA как зумеры ",
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   "\nНе умеет рисовать циферблат часов с указанным временем",
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   },
+   "\n\nПотратил некоторое время, чтобы нарисовать изображение с ",
+   {
+    "type": "code",
+    "text": "циферблатом часов, показывающими 19:30"
+   },
+   " для презентации, но в итоге просто спёр изображение со стоков без вотермарки."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#бытовое"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#AI"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЛибо мои промпты не ок, либо IA как зумеры "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\nНе умеет рисовать циферблат часов с указанным временем"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПотратил некоторое время, чтобы нарисовать изображение с "
+   },
+   {
+    "type": "code",
+    "text": "циферблатом часов, показывающими 19:30"
+   },
+   {
+    "type": "plain",
+    "text": " для презентации, но в итоге просто спёр изображение со стоков без вотермарки."
+   }
+  ]
+ },
+ {
+  "id": 103,
+  "type": "message",
+  "date": "2025-04-09T19:10:00",
+  "date_unixtime": "1744218600",
+  "edited": "2025-04-09T19:10:03",
+  "edited_unixtime": "1744218603",
+  "photo": "photos/photo_44@09-04-2025_19-10-00.jpg",
+  "photo_file_size": 2150,
+  "width": 74,
+  "height": 75,
+  "text": "",
+  "text_entities": []
+ },
+ {
+  "id": 104,
+  "type": "message",
+  "date": "2025-04-09T19:10:00",
+  "date_unixtime": "1744218600",
+  "edited": "2025-04-09T19:10:03",
+  "edited_unixtime": "1744218603",
+  "photo": "photos/photo_45@09-04-2025_19-10-00.jpg",
+  "photo_file_size": 2700,
+  "width": 98,
+  "height": 89,
+  "text": "",
+  "text_entities": []
+ },
+ {
+  "id": 105,
+  "type": "message",
+  "date": "2025-04-09T19:10:00",
+  "date_unixtime": "1744218600",
+  "edited": "2025-04-09T19:10:03",
+  "edited_unixtime": "1744218603",
+  "photo": "photos/photo_46@09-04-2025_19-10-00.jpg",
+  "photo_file_size": 1929,
+  "width": 82,
+  "height": 61,
+  "text": "",
+  "text_entities": []
+ },
+ {
+  "id": 106,
+  "type": "message",
+  "date": "2025-04-09T19:10:00",
+  "date_unixtime": "1744218600",
+  "edited": "2025-04-09T19:10:03",
+  "edited_unixtime": "1744218603",
+  "photo": "photos/photo_47@09-04-2025_19-10-00.jpg",
+  "photo_file_size": 3309,
+  "width": 105,
+  "height": 96,
+  "text": "",
+  "text_entities": []
+ },
+ {
+  "id": 107,
+  "type": "message",
+  "date": "2025-04-09T19:10:00",
+  "date_unixtime": "1744218600",
+  "edited": "2025-04-09T19:10:03",
+  "edited_unixtime": "1744218603",
+  "photo": "photos/photo_48@09-04-2025_19-10-00.jpg",
+  "photo_file_size": 68976,
+  "width": 775,
+  "height": 815,
+  "text": "",
+  "text_entities": []
+ },
+ {
+  "id": 108,
+  "type": "message",
+  "date": "2025-04-09T19:10:00",
+  "date_unixtime": "1744218600",
+  "edited": "2025-04-09T19:10:03",
+  "edited_unixtime": "1744218603",
+  "photo": "photos/photo_49@09-04-2025_19-10-00.jpg",
+  "photo_file_size": 8378,
+  "width": 150,
+  "height": 173,
+  "text": "",
+  "text_entities": []
+ },
+ {
+  "id": 109,
+  "type": "message",
+  "date": "2025-04-09T19:10:00",
+  "date_unixtime": "1744218600",
+  "edited": "2025-04-09T19:10:03",
+  "edited_unixtime": "1744218603",
+  "photo": "photos/photo_50@09-04-2025_19-10-00.jpg",
+  "photo_file_size": 13173,
+  "width": 327,
+  "height": 174,
+  "text": "",
+  "text_entities": []
+ },
+ {
+  "id": 110,
+  "type": "message",
+  "date": "2025-04-09T19:10:00",
+  "date_unixtime": "1744218600",
+  "edited": "2025-04-09T19:10:03",
+  "edited_unixtime": "1744218603",
+  "photo": "photos/photo_51@09-04-2025_19-10-00.jpg",
+  "photo_file_size": 11311,
+  "width": 210,
+  "height": 231,
+  "text": "",
+  "text_entities": []
+ },
+ {
+  "id": 111,
+  "type": "message",
+  "date": "2025-04-09T19:10:00",
+  "date_unixtime": "1744218600",
+  "edited": "2025-04-09T19:10:03",
+  "edited_unixtime": "1744218603",
+  "photo": "photos/photo_52@09-04-2025_19-10-00.jpg",
+  "photo_file_size": 11088,
+  "width": 213,
+  "height": 217,
+  "text": "",
+  "text_entities": []
+ }
+]

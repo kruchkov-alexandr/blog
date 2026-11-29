@@ -1,0 +1,310 @@
+[
+ {
+  "id": 283,
+  "type": "message",
+  "date": "2026-01-27T08:01:53",
+  "date_unixtime": "1769497313",
+  "edited": "2026-01-27T08:10:21",
+  "edited_unixtime": "1769497821",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#longread"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#grafana"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   "\n\nА давненько не было лонгридов.\n\n",
+   {
+    "type": "bold",
+    "text": "Три дашборда на границе Grafana"
+   },
+   "\n",
+   {
+    "type": "underline",
+    "text": "Часть 1 из 3."
+   },
+   "\n\nУ нас был дашборд ",
+   {
+    "type": "code",
+    "text": "service-metrics-overview"
+   },
+   ", который работал с Loki. \nПришло время мигрировать на VictoriaLogs. \nЧтобы не ломать продакшен, я сделал всё по уму: создал копию дашборда с новым UID ",
+   {
+    "type": "code",
+    "text": "service-metrics-overview-vl-draft"
+   },
+   " и пометкой \"[VictoriaLogs Draft]\" в названии.\n\nПару недель работал над ним параллельно с основным. \nПереписывал запросы, проверял, что данные сходятся. \nВсё работало. \nСтарый дашборд на Loki, новый на VictoriaLogs - оба живут рядом, никому не мешают.\n\nКогда draft был готов, убрал из названия \"Draft\", поменял UID на ",
+   {
+    "type": "code",
+    "text": "service-metrics-overview-vl"
+   },
+   ". \nЕщё через неделю решили, что суффикс ",
+   {
+    "type": "code",
+    "text": "-vl"
+   },
+   " не нужен - пусть будет просто ",
+   {
+    "type": "code",
+    "text": "service-metrics-overview"
+   },
+   ", как раньше. Старый Loki-дашборд к тому моменту уже удалили.\n\nМеняю в JSON:\n",
+   {
+    "type": "pre",
+    "text": "\"title\": \"Service Metrics Overview [VictoriaLogs Draft]\"",
+    "language": "json"
+   },
+   "\nна\n",
+   {
+    "type": "pre",
+    "text": "\"title\": \"Service Metrics Overview [VictoriaLogs]\"",
+    "language": "json"
+   },
+   "\n\nИ UID с ",
+   {
+    "type": "code",
+    "text": "service-metrics-overview-vl-draft"
+   },
+   " на ",
+   {
+    "type": "code",
+    "text": "service-metrics-overview"
+   },
+   ".\n\nКоммит, пуш, ArgoCD синкается.\nЗелёненькое. Красота.\nИду пить чай.\nА, нет, не иду, коллеги пишут, что многое не работает, ссылки ведут на старую/поломанную борду.\n\nИду в Grafana проверить. \n",
+   {
+    "type": "underline",
+    "text": "А там старый дашборд."
+   },
+   " С \"Draft\" в названии. \n",
+   {
+    "type": "underline",
+    "text": "И рядом ещё какие-то СТАРЫЕ версии. "
+   },
+   "\nИ переменная ",
+   {
+    "type": "code",
+    "text": "loki"
+   },
+   " висит, хотя я её точно убирал.\n\nЭээ, а я вообще смеержил в main ветку?\nДа, смержил, вижу новый код в git.\n\nПервая мысль - может ArgoCD не синканул?\n",
+   {
+    "type": "pre",
+    "text": "argocd app get dashboards --refresh",
+    "language": "bash"
+   },
+   "\nВсё синхронизировано. \nСтатус: Healthy, Synced.\nСтранно.\n\nМожет ConfigMap в кубернетисе не обновился?\n",
+   {
+    "type": "pre",
+    "text": "kubectl get configmap -n grafana dashboards-myapp-service-metrics-common -o yaml | tail -20",
+    "language": "bash"
+   },
+   "\nСмотрю - там новый JSON. \nБез \"Draft\". Всё верно.\nНичего старого.\n\nМожет в поде Grafana старый файл закэшировался?\n",
+   {
+    "type": "pre",
+    "text": "kubectl exec -n grafana deployment/prod-region1-grafana -c grafana -- tail -5 /tmp/dashboards/MyApp/service-metrics-overview.json",
+    "language": "bash"
+   },
+   "\nНет, файл тоже новый. UID правильный. Title без \"Draft\".\n\nМожет другие файлы рядом лежат и он их синкает?\nВсе файлы внутри пода проверил - не, только новые тут.\nПроверил во второй реплике POD Grafana -так же только новые дашборды.\nБред.\n\nЧего имеем:\n- в гите есть изменения, старых дашбордов нет\n- ConfigMap правильный\n- файл в поде правильный\nа в UI - старое. \nЧто-то не сходится.\nЧто я упускаю?"
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#longread"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#grafana"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nА давненько не было лонгридов.\n\n"
+   },
+   {
+    "type": "bold",
+    "text": "Три дашборда на границе Grafana"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "underline",
+    "text": "Часть 1 из 3."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nУ нас был дашборд "
+   },
+   {
+    "type": "code",
+    "text": "service-metrics-overview"
+   },
+   {
+    "type": "plain",
+    "text": ", который работал с Loki. \nПришло время мигрировать на VictoriaLogs. \nЧтобы не ломать продакшен, я сделал всё по уму: создал копию дашборда с новым UID "
+   },
+   {
+    "type": "code",
+    "text": "service-metrics-overview-vl-draft"
+   },
+   {
+    "type": "plain",
+    "text": " и пометкой \"[VictoriaLogs Draft]\" в названии.\n\nПару недель работал над ним параллельно с основным. \nПереписывал запросы, проверял, что данные сходятся. \nВсё работало. \nСтарый дашборд на Loki, новый на VictoriaLogs - оба живут рядом, никому не мешают.\n\nКогда draft был готов, убрал из названия \"Draft\", поменял UID на "
+   },
+   {
+    "type": "code",
+    "text": "service-metrics-overview-vl"
+   },
+   {
+    "type": "plain",
+    "text": ". \nЕщё через неделю решили, что суффикс "
+   },
+   {
+    "type": "code",
+    "text": "-vl"
+   },
+   {
+    "type": "plain",
+    "text": " не нужен - пусть будет просто "
+   },
+   {
+    "type": "code",
+    "text": "service-metrics-overview"
+   },
+   {
+    "type": "plain",
+    "text": ", как раньше. Старый Loki-дашборд к тому моменту уже удалили.\n\nМеняю в JSON:\n"
+   },
+   {
+    "type": "pre",
+    "text": "\"title\": \"Service Metrics Overview [VictoriaLogs Draft]\"",
+    "language": "json"
+   },
+   {
+    "type": "plain",
+    "text": "\nна\n"
+   },
+   {
+    "type": "pre",
+    "text": "\"title\": \"Service Metrics Overview [VictoriaLogs]\"",
+    "language": "json"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nИ UID с "
+   },
+   {
+    "type": "code",
+    "text": "service-metrics-overview-vl-draft"
+   },
+   {
+    "type": "plain",
+    "text": " на "
+   },
+   {
+    "type": "code",
+    "text": "service-metrics-overview"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nКоммит, пуш, ArgoCD синкается.\nЗелёненькое. Красота.\nИду пить чай.\nА, нет, не иду, коллеги пишут, что многое не работает, ссылки ведут на старую/поломанную борду.\n\nИду в Grafana проверить. \n"
+   },
+   {
+    "type": "underline",
+    "text": "А там старый дашборд."
+   },
+   {
+    "type": "plain",
+    "text": " С \"Draft\" в названии. \n"
+   },
+   {
+    "type": "underline",
+    "text": "И рядом ещё какие-то СТАРЫЕ версии. "
+   },
+   {
+    "type": "plain",
+    "text": "\nИ переменная "
+   },
+   {
+    "type": "code",
+    "text": "loki"
+   },
+   {
+    "type": "plain",
+    "text": " висит, хотя я её точно убирал.\n\nЭээ, а я вообще смеержил в main ветку?\nДа, смержил, вижу новый код в git.\n\nПервая мысль - может ArgoCD не синканул?\n"
+   },
+   {
+    "type": "pre",
+    "text": "argocd app get dashboards --refresh",
+    "language": "bash"
+   },
+   {
+    "type": "plain",
+    "text": "\nВсё синхронизировано. \nСтатус: Healthy, Synced.\nСтранно.\n\nМожет ConfigMap в кубернетисе не обновился?\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get configmap -n grafana dashboards-myapp-service-metrics-common -o yaml | tail -20",
+    "language": "bash"
+   },
+   {
+    "type": "plain",
+    "text": "\nСмотрю - там новый JSON. \nБез \"Draft\". Всё верно.\nНичего старого.\n\nМожет в поде Grafana старый файл закэшировался?\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl exec -n grafana deployment/prod-region1-grafana -c grafana -- tail -5 /tmp/dashboards/MyApp/service-metrics-overview.json",
+    "language": "bash"
+   },
+   {
+    "type": "plain",
+    "text": "\nНет, файл тоже новый. UID правильный. Title без \"Draft\".\n\nМожет другие файлы рядом лежат и он их синкает?\nВсе файлы внутри пода проверил - не, только новые тут.\nПроверил во второй реплике POD Grafana -так же только новые дашборды.\nБред.\n\nЧего имеем:\n- в гите есть изменения, старых дашбордов нет\n- ConfigMap правильный\n- файл в поде правильный\nа в UI - старое. \nЧто-то не сходится.\nЧто я упускаю?"
+   }
+  ]
+ }
+]

@@ -1,0 +1,237 @@
+[
+ {
+  "id": 425,
+  "type": "message",
+  "date": "2026-11-24T12:15:58",
+  "date_unixtime": "1795518958",
+  "edited": "2026-11-24T12:16:45",
+  "edited_unixtime": "1795519005",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#tools"
+   },
+   " \n\nИскренне желаю краха продуктам, которые выпускают откровенный шлак. \nИ с удовольствием ухожу с платного/вендорлока на опенсорс-аналоги.\n\nОчередная находка: замена ублюдскому, глючному, тупорылому ",
+   {
+    "type": "code",
+    "text": "Logitech Options+"
+   },
+   " 🤮🤮🤮 для мышки.\n\nЧто с ним не так:\n- Настройки кнопок и профили слетают после обновлений. Д",
+   {
+    "type": "underline",
+    "text": "аже с выключенным автоапдейтом "
+   },
+   {
+    "type": "underline",
+    "text": "🤨"
+   },
+   "\n- Драйвер для мышки жрёт память. А ещё в него зачем-то встроили AI-ассистента с ChatGPT. В драйвер. Мышки. Soooooqa.\n- Требует аккаунт и облако, при этом каждые несколько дней разлогинивает ",
+   {
+    "type": "custom_emoji",
+    "text": "🥲",
+    "document_id": "video_files/sticker (26).webm"
+   },
+   "\n- Его даже не удалить нормально, после удаления остаются хвосты, на реддите в r/MacOS есть отдельные гайды \"как снести полностью\".\n\nЗамена:\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/AprilNEA/OpenLogi"
+   },
+   "  ",
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "document_id": "video_files/sticker (55).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "document_id": "video_files/sticker (55).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "document_id": "video_files/sticker (55).webm"
+   },
+   "\n\n",
+   {
+    "type": "code",
+    "text": "OpenLogi"
+   },
+   " нативная, без облака, без телеметрии и аккаунтов",
+   {
+    "type": "spoiler",
+    "text": ", на Rust"
+   },
+   ". \nКнопки, DPI, SmartShift - всё на месте.\n",
+   {
+    "type": "underline",
+    "text": "И невероятная фича:"
+   },
+   " настройки не слетают после обновы!\n\nЕщё из моих последних замен:\n- Postman -> Bruno ",
+   {
+    "type": "link",
+    "text": "https://github.com/usebruno/bruno"
+   },
+   "\n- Docker Desktop -> Colima ",
+   {
+    "type": "link",
+    "text": "https://github.com/abiosoft/colima"
+   },
+   " ",
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "document_id": "video_files/sticker (55).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "document_id": "video_files/sticker (55).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "document_id": "video_files/sticker (55).webm"
+   },
+   "\n- CleanMyMac -> Mole ",
+   {
+    "type": "link",
+    "text": "https://github.com/tw93/Mole"
+   },
+   "\n\nМышки у Logitech - ок (не отличные, кстати). \nА Options+ - говно говна с говном, а не продукт.\nЗа такое вообще надо с позором выгонять из индустрии."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#tools"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nИскренне желаю краха продуктам, которые выпускают откровенный шлак. \nИ с удовольствием ухожу с платного/вендорлока на опенсорс-аналоги.\n\nОчередная находка: замена ублюдскому, глючному, тупорылому "
+   },
+   {
+    "type": "code",
+    "text": "Logitech Options+"
+   },
+   {
+    "type": "plain",
+    "text": " 🤮🤮🤮 для мышки.\n\nЧто с ним не так:\n- Настройки кнопок и профили слетают после обновлений. Д"
+   },
+   {
+    "type": "underline",
+    "text": "аже с выключенным автоапдейтом "
+   },
+   {
+    "type": "underline",
+    "text": "🤨"
+   },
+   {
+    "type": "plain",
+    "text": "\n- Драйвер для мышки жрёт память. А ещё в него зачем-то встроили AI-ассистента с ChatGPT. В драйвер. Мышки. Soooooqa.\n- Требует аккаунт и облако, при этом каждые несколько дней разлогинивает "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🥲",
+    "document_id": "video_files/sticker (26).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n- Его даже не удалить нормально, после удаления остаются хвосты, на реддите в r/MacOS есть отдельные гайды \"как снести полностью\".\n\nЗамена:\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/AprilNEA/OpenLogi"
+   },
+   {
+    "type": "plain",
+    "text": "  "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "document_id": "video_files/sticker (55).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "document_id": "video_files/sticker (55).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "document_id": "video_files/sticker (55).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "code",
+    "text": "OpenLogi"
+   },
+   {
+    "type": "plain",
+    "text": " нативная, без облака, без телеметрии и аккаунтов"
+   },
+   {
+    "type": "spoiler",
+    "text": ", на Rust"
+   },
+   {
+    "type": "plain",
+    "text": ". \nКнопки, DPI, SmartShift - всё на месте.\n"
+   },
+   {
+    "type": "underline",
+    "text": "И невероятная фича:"
+   },
+   {
+    "type": "plain",
+    "text": " настройки не слетают после обновы!\n\nЕщё из моих последних замен:\n- Postman -> Bruno "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/usebruno/bruno"
+   },
+   {
+    "type": "plain",
+    "text": "\n- Docker Desktop -> Colima "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/abiosoft/colima"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "document_id": "video_files/sticker (55).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "document_id": "video_files/sticker (55).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "document_id": "video_files/sticker (55).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n- CleanMyMac -> Mole "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/tw93/Mole"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nМышки у Logitech - ок (не отличные, кстати). \nА Options+ - говно говна с говном, а не продукт.\nЗа такое вообще надо с позором выгонять из индустрии."
+   }
+  ]
+ }
+]

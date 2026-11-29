@@ -1,0 +1,219 @@
+[
+ {
+  "id": 319,
+  "type": "message",
+  "date": "2026-04-21T14:04:37",
+  "date_unixtime": "1776773077",
+  "edited": "2026-04-21T14:14:56",
+  "edited_unixtime": "1776773696",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#terraform"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#AWS"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#IaC"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   "\n\nВсе мы живём в привычках. \nКак однажды научили - так и делаем, словно котики, повторяющие одно и то же всю жизнь.\n\nУчили поднимать руку, чтобы постучать в дверь. \nА можно стучать кистью, не поднимая руку. \nМелочь, но никто не задумывается, потому что \"так делается\".\n\nКогда у нас с супругой появилась посудомоечная машина, я внимательно читал инструкции - и от самой техники, и от капсул. \nТогда были капсулы со специальным покрытием, которое нужно было срывать перед загрузкой. \nПотом она купила новые капсулы с плёнкой, которая растворяется от воды сама, и положила их в старую коробку - удобная была. \nЯ об этом не знал. \nИ каждый раз, словно дурачок, аккуратно срывал плёнку перед загрузкой. \nНу скажем сильно больше одного дня я так делал) Сильно больше)\nВедь меня так научили. Да и коробка - та же самая.\n\nВот так и в нашем айти.\n\nКогда меня учили Terraform и в проекте были накликанные руками ресурсы, объясняли процесс примерно так: пишешь код ресурса, потом идёшь на ",
+   {
+    "type": "link",
+    "text": "registry.terraform.io"
+   },
+   ", находишь нужный ресурс, листаешь вниз до секции Import - там написано в каком формате передавать ID (у каждого ресурса свой синтаксис, угадай с первого раза). \nПотом идёшь в AWS консоль за нужным ARN или именем ресурса. Возвращаешься, запускаешь команду:\n",
+   {
+    "type": "pre",
+    "text": "terraform import aws_iam_role.eks_node_role eks-node-role-production",
+    "language": "shell"
+   },
+   "\nДелаешь план, убираешь дрифт. Следующий ресурс - снова на сайт, снова читаешь синтаксис, снова в консоль за ARN:\n",
+   {
+    "type": "pre",
+    "text": "terraform import aws_iam_role_policy_attachment.eks_worker_node_policy \\\n  eks-node-role-production/arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy",
+    "language": "shell"
+   },
+   "\nИ так для каждого накликанного ресурса, по одному. \n\nНу я как обезьянка и повторял. \nIAM роль? ",
+   {
+    "type": "code",
+    "text": "terraform import"
+   },
+   ". \nПолитика? ",
+   {
+    "type": "code",
+    "text": "terraform import."
+   },
+   " \nNode group? ",
+   {
+    "type": "code",
+    "text": "terraform import"
+   },
+   ". \nПять ресурсов - пять итераций, пять заходов на сайт.\n\nОказывается, с Terraform 1.5 (лето 2023, и да, я снова не знал ",
+   {
+    "type": "custom_emoji",
+    "text": "🚬",
+    "document_id": "video_files/sticker.webm"
+   },
+   ") есть блок import прямо в коде. \nБез отдельных команд.\nБез итераций.\nБез \"а я точно не забыл что-то запустить\".\n",
+   {
+    "type": "pre",
+    "text": "import {\n  to = aws_iam_role.eks_node_role\n  id = \"eks-node-role-production\"\n}\nresource \"aws_iam_role\" \"eks_node_role\" {\n  name = \"eks-node-role-production\"\n  ...\n}\n\nimport {\n  to = aws_iam_role_policy_attachment.eks_worker_node_policy\n  id = \"eks-node-role-production/arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy\"\n}\nresource \"aws_iam_role_policy_attachment\" \"eks_worker_node_policy\" {\n  role       = aws_iam_role.eks_node_role.name\n  policy_arn = \"arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy\"\n}",
+    "language": ""
+   },
+   "\n\nЗапускаешь обычный ",
+   {
+    "type": "code",
+    "text": "terraform apply"
+   },
+   " - он сам всё импортирует. \nЭто в коде, видно в PR, и при потере стейта не нужно вспоминать, что и как импортировать.\nДокументация прямо внутри конфига.\n\nImport block не избавляет от необходимости знать ID формат, ",
+   {
+    "type": "underline",
+    "text": "он просто убирает CLI-танцы."
+   },
+   "\nВажно: import block выполняется только если ресурса нет в state.\nПосле успешного импорта его можно удалить - он больше не нужен.\n\nА если совсем не хочется писать конфиг руками - можно ещё и сгенерировать его через \n",
+   {
+    "type": "pre",
+    "text": "terraform plan -generate-config-out=generated.tf",
+    "language": "shell"
+   },
+   "\n\nТак и живём. \nСрываем саморастворяющуюся плёнку с капсул, хотя давно этого делать не нужно."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#terraform"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#AWS"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#IaC"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nВсе мы живём в привычках. \nКак однажды научили - так и делаем, словно котики, повторяющие одно и то же всю жизнь.\n\nУчили поднимать руку, чтобы постучать в дверь. \nА можно стучать кистью, не поднимая руку. \nМелочь, но никто не задумывается, потому что \"так делается\".\n\nКогда у нас с супругой появилась посудомоечная машина, я внимательно читал инструкции - и от самой техники, и от капсул. \nТогда были капсулы со специальным покрытием, которое нужно было срывать перед загрузкой. \nПотом она купила новые капсулы с плёнкой, которая растворяется от воды сама, и положила их в старую коробку - удобная была. \nЯ об этом не знал. \nИ каждый раз, словно дурачок, аккуратно срывал плёнку перед загрузкой. \nНу скажем сильно больше одного дня я так делал) Сильно больше)\nВедь меня так научили. Да и коробка - та же самая.\n\nВот так и в нашем айти.\n\nКогда меня учили Terraform и в проекте были накликанные руками ресурсы, объясняли процесс примерно так: пишешь код ресурса, потом идёшь на "
+   },
+   {
+    "type": "link",
+    "text": "registry.terraform.io"
+   },
+   {
+    "type": "plain",
+    "text": ", находишь нужный ресурс, листаешь вниз до секции Import - там написано в каком формате передавать ID (у каждого ресурса свой синтаксис, угадай с первого раза). \nПотом идёшь в AWS консоль за нужным ARN или именем ресурса. Возвращаешься, запускаешь команду:\n"
+   },
+   {
+    "type": "pre",
+    "text": "terraform import aws_iam_role.eks_node_role eks-node-role-production",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nДелаешь план, убираешь дрифт. Следующий ресурс - снова на сайт, снова читаешь синтаксис, снова в консоль за ARN:\n"
+   },
+   {
+    "type": "pre",
+    "text": "terraform import aws_iam_role_policy_attachment.eks_worker_node_policy \\\n  eks-node-role-production/arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nИ так для каждого накликанного ресурса, по одному. \n\nНу я как обезьянка и повторял. \nIAM роль? "
+   },
+   {
+    "type": "code",
+    "text": "terraform import"
+   },
+   {
+    "type": "plain",
+    "text": ". \nПолитика? "
+   },
+   {
+    "type": "code",
+    "text": "terraform import."
+   },
+   {
+    "type": "plain",
+    "text": " \nNode group? "
+   },
+   {
+    "type": "code",
+    "text": "terraform import"
+   },
+   {
+    "type": "plain",
+    "text": ". \nПять ресурсов - пять итераций, пять заходов на сайт.\n\nОказывается, с Terraform 1.5 (лето 2023, и да, я снова не знал "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🚬",
+    "document_id": "video_files/sticker.webm"
+   },
+   {
+    "type": "plain",
+    "text": ") есть блок import прямо в коде. \nБез отдельных команд.\nБез итераций.\nБез \"а я точно не забыл что-то запустить\".\n"
+   },
+   {
+    "type": "pre",
+    "text": "import {\n  to = aws_iam_role.eks_node_role\n  id = \"eks-node-role-production\"\n}\nresource \"aws_iam_role\" \"eks_node_role\" {\n  name = \"eks-node-role-production\"\n  ...\n}\n\nimport {\n  to = aws_iam_role_policy_attachment.eks_worker_node_policy\n  id = \"eks-node-role-production/arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy\"\n}\nresource \"aws_iam_role_policy_attachment\" \"eks_worker_node_policy\" {\n  role       = aws_iam_role.eks_node_role.name\n  policy_arn = \"arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy\"\n}",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЗапускаешь обычный "
+   },
+   {
+    "type": "code",
+    "text": "terraform apply"
+   },
+   {
+    "type": "plain",
+    "text": " - он сам всё импортирует. \nЭто в коде, видно в PR, и при потере стейта не нужно вспоминать, что и как импортировать.\nДокументация прямо внутри конфига.\n\nImport block не избавляет от необходимости знать ID формат, "
+   },
+   {
+    "type": "underline",
+    "text": "он просто убирает CLI-танцы."
+   },
+   {
+    "type": "plain",
+    "text": "\nВажно: import block выполняется только если ресурса нет в state.\nПосле успешного импорта его можно удалить - он больше не нужен.\n\nА если совсем не хочется писать конфиг руками - можно ещё и сгенерировать его через \n"
+   },
+   {
+    "type": "pre",
+    "text": "terraform plan -generate-config-out=generated.tf",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nТак и живём. \nСрываем саморастворяющуюся плёнку с капсул, хотя давно этого делать не нужно."
+   }
+  ]
+ }
+]

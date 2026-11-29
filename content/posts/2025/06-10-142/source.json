@@ -1,0 +1,136 @@
+[
+ {
+  "id": 142,
+  "type": "message",
+  "date": "2025-06-10T13:12:02",
+  "date_unixtime": "1749553922",
+  "edited": "2025-06-10T13:14:34",
+  "edited_unixtime": "1749554074",
+  "photo": "photos/photo_67@10-06-2025_13-12-02.jpg",
+  "photo_file_size": 5563,
+  "width": 169,
+  "height": 157,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#docker"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   "\n\n",
+   {
+    "type": "italic",
+    "text": "\"Тревога-тревога, волк унёс зайчат!\"\n\"Алекс, не работает VPN\""
+   },
+   "\nИ сразу от нескольких человек.\n\nНу не работает, ну ладно.\nЧего хоть не работает? Спрашиваем. \nАга, с ресолвами.\nАга, с доступом до ресурсов. Снова днс.\nПробую сам сделать коннект - ошибка.\nЗахожу в аминку впн - ошибка в UI.\nЛадно.\n\nХер знает как у нас работает впн, сам никогда не лез.\nСам только тыкал мышкой в \"коннект\" на клиенте и всё.\nЗаходим в репозиторий с VPN/infra.\nАга, виртуальная машина, внутри докеры-полупокеры, юзердата шелл скрипт и tailscale админка.\n\nНу в целом понятно. \nВсё на виртуалке, никаких кубернетисов.\nЛоги вряд ли мне, несведущему, чему-то помогут, пойдём сперва попроще.\nЧто может быть? Может диск заполнился.\nГрафана, дашборд node exporter - всё ок. Ни скачков по диску, ни по IOPS, ни по сети.\nЭм, ну ок.\nМожет ажур поднасрал? Ни автоапдейтов, ни ивентов, ничего по ажуру.\nЖаль, а так хотелось поху*сосить ажур снова.\n\nНу чо, впн это блокер для команды, нет времени разбираться. \nСемь бед - один ресет.\nЗахожу в ажур, выбираю VM, делаю рестарт.\nПомогло, но лишь частично - админка UI заработала и начали работать коннекты, но проблема с днс осталась.\nКопаем дальше.\nДальше нырнув в код, вижу есть и пара других VM в инфре для впн.\nУ них так же явный трабл с DNS.\nНу я же синёр - повторяем семь бед - один ресет обеих тачек.\nПосле рестарта всё заработало, клиенты довольны, команда больше не в блокере, днс ресолвит.\n\nТеперь можно налить чай и дебажить \"а чо было\", да и надо куда-то часы трекера списать.\nНа час окунулся в логи приложения - ничего особо не понял, я половины терминов и компонентов даже не знаю, ну так же про днс что-то.\nПошли на виртуалки. Джампхост, ссш, шелл.\nСмотрим какие у нас services есть, доступны ли все.\nВсе есть, все доступны.\nОднако логи докера(компоуз) дали наводку.\n",
+   {
+    "type": "pre",
+    "text": "~$ sudo journalctl -u docker\n...\n****** 02 14:41:32 ******-vm-us-3 dockerd[1989830]: time=\"20**-06-02T14:41:32.495924354Z\" level=error msg=\"[resolver] failed to query external DNS server\" client-addr=\"udp:127.0.0.1:57484\" dns-server=\"udp:12>\n****** 05 05:43:42 ******-vm-us-3 dockerd[1989830]: time=\"20**-06-05T05:43:42.432809963Z\" level=error msg=\"[resolver] failed to query external DNS server\" client-addr=\"udp:127.0.0.1:60244\" dns-server=\"udp:12>",
+    "language": "shell"
+   },
+   "\nИ так по кругу на миллион сообщений.\nЗначит проблема не со стороны аппликейшна в докере(компоузе), а с сетью - уровень докер лейера или операционной системы(скорее всего).\nЛадно, а чо у нас с остальными логами.\nВидим, что утром начался авто апдейт (",
+   {
+    "type": "code",
+    "text": "unattended-upgrades"
+   },
+   " в убунту).\nТо есть авто апдейт не на уровне ажура, а самой операционке.\n",
+   {
+    "type": "pre",
+    "text": "******-06-10 06:17:03,994 INFO Starting unattended upgrades script\n******-06-10 06:17:03,995 INFO Allowed origins are: o=Ubuntu,a=jammy, o=Ubuntu,a=jammy-security, o=Docker,a=jammy, o=UbuntuESMApps,a=jammy-apps-security, o=UbuntuESM,a=jammy-infra-security\n******-06-10 06:17:03,995 INFO Initial blacklist: \n******-06-10 06:17:03,995 INFO Initial whitelist (not strict): \n******-06-10 06:17:09,777 INFO Packages that will be upgraded: apport libnss-systemd libpam-systemd libsystemd0 libudev1 python3-apport python3-problem-report systemd systemd-sysv udev\n******-06-10 06:17:09,777 INFO Writing dpkg log to /var/log/unattended-upgrades/unattended-upgrades-dpkg.log\n******-06-10 06:18:00,563 INFO All upgrades installed",
+    "language": ""
+   },
+   "\nИ.. и всё, компонент",
+   {
+    "type": "code",
+    "text": " systemd-resolved"
+   },
+   " не захотел подниматься после апдейта.\n",
+   {
+    "type": "pre",
+    "text": "****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: Positive Trust Anchors:\n****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: . IN DS 20326 8 2 e06d44b80b8f1d3457104237c7f8ec8d\n****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: Negative trust anchors: home.arpa *.in-addr.arpa *.172.in-addr.arpa ***.192.in-addr.arpa d.f.ip6.arpa corp home internal intranet lan local private test\n****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: Using system hostname '******-vm-us-3'.\n****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: Failed to connect to system bus: Permission denied\n****** 10 06:17:24 ******-vm-us-3 systemd-resolved",
+    "language": ""
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#docker"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "\"Тревога-тревога, волк унёс зайчат!\"\n\"Алекс, не работает VPN\""
+   },
+   {
+    "type": "plain",
+    "text": "\nИ сразу от нескольких человек.\n\nНу не работает, ну ладно.\nЧего хоть не работает? Спрашиваем. \nАга, с ресолвами.\nАга, с доступом до ресурсов. Снова днс.\nПробую сам сделать коннект - ошибка.\nЗахожу в аминку впн - ошибка в UI.\nЛадно.\n\nХер знает как у нас работает впн, сам никогда не лез.\nСам только тыкал мышкой в \"коннект\" на клиенте и всё.\nЗаходим в репозиторий с VPN/infra.\nАга, виртуальная машина, внутри докеры-полупокеры, юзердата шелл скрипт и tailscale админка.\n\nНу в целом понятно. \nВсё на виртуалке, никаких кубернетисов.\nЛоги вряд ли мне, несведущему, чему-то помогут, пойдём сперва попроще.\nЧто может быть? Может диск заполнился.\nГрафана, дашборд node exporter - всё ок. Ни скачков по диску, ни по IOPS, ни по сети.\nЭм, ну ок.\nМожет ажур поднасрал? Ни автоапдейтов, ни ивентов, ничего по ажуру.\nЖаль, а так хотелось поху*сосить ажур снова.\n\nНу чо, впн это блокер для команды, нет времени разбираться. \nСемь бед - один ресет.\nЗахожу в ажур, выбираю VM, делаю рестарт.\nПомогло, но лишь частично - админка UI заработала и начали работать коннекты, но проблема с днс осталась.\nКопаем дальше.\nДальше нырнув в код, вижу есть и пара других VM в инфре для впн.\nУ них так же явный трабл с DNS.\nНу я же синёр - повторяем семь бед - один ресет обеих тачек.\nПосле рестарта всё заработало, клиенты довольны, команда больше не в блокере, днс ресолвит.\n\nТеперь можно налить чай и дебажить \"а чо было\", да и надо куда-то часы трекера списать.\nНа час окунулся в логи приложения - ничего особо не понял, я половины терминов и компонентов даже не знаю, ну так же про днс что-то.\nПошли на виртуалки. Джампхост, ссш, шелл.\nСмотрим какие у нас services есть, доступны ли все.\nВсе есть, все доступны.\nОднако логи докера(компоуз) дали наводку.\n"
+   },
+   {
+    "type": "pre",
+    "text": "~$ sudo journalctl -u docker\n...\n****** 02 14:41:32 ******-vm-us-3 dockerd[1989830]: time=\"20**-06-02T14:41:32.495924354Z\" level=error msg=\"[resolver] failed to query external DNS server\" client-addr=\"udp:127.0.0.1:57484\" dns-server=\"udp:12>\n****** 05 05:43:42 ******-vm-us-3 dockerd[1989830]: time=\"20**-06-05T05:43:42.432809963Z\" level=error msg=\"[resolver] failed to query external DNS server\" client-addr=\"udp:127.0.0.1:60244\" dns-server=\"udp:12>",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nИ так по кругу на миллион сообщений.\nЗначит проблема не со стороны аппликейшна в докере(компоузе), а с сетью - уровень докер лейера или операционной системы(скорее всего).\nЛадно, а чо у нас с остальными логами.\nВидим, что утром начался авто апдейт ("
+   },
+   {
+    "type": "code",
+    "text": "unattended-upgrades"
+   },
+   {
+    "type": "plain",
+    "text": " в убунту).\nТо есть авто апдейт не на уровне ажура, а самой операционке.\n"
+   },
+   {
+    "type": "pre",
+    "text": "******-06-10 06:17:03,994 INFO Starting unattended upgrades script\n******-06-10 06:17:03,995 INFO Allowed origins are: o=Ubuntu,a=jammy, o=Ubuntu,a=jammy-security, o=Docker,a=jammy, o=UbuntuESMApps,a=jammy-apps-security, o=UbuntuESM,a=jammy-infra-security\n******-06-10 06:17:03,995 INFO Initial blacklist: \n******-06-10 06:17:03,995 INFO Initial whitelist (not strict): \n******-06-10 06:17:09,777 INFO Packages that will be upgraded: apport libnss-systemd libpam-systemd libsystemd0 libudev1 python3-apport python3-problem-report systemd systemd-sysv udev\n******-06-10 06:17:09,777 INFO Writing dpkg log to /var/log/unattended-upgrades/unattended-upgrades-dpkg.log\n******-06-10 06:18:00,563 INFO All upgrades installed",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nИ.. и всё, компонент"
+   },
+   {
+    "type": "code",
+    "text": " systemd-resolved"
+   },
+   {
+    "type": "plain",
+    "text": " не захотел подниматься после апдейта.\n"
+   },
+   {
+    "type": "pre",
+    "text": "****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: Positive Trust Anchors:\n****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: . IN DS 20326 8 2 e06d44b80b8f1d3457104237c7f8ec8d\n****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: Negative trust anchors: home.arpa *.in-addr.arpa *.172.in-addr.arpa ***.192.in-addr.arpa d.f.ip6.arpa corp home internal intranet lan local private test\n****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: Using system hostname '******-vm-us-3'.\n****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: Failed to connect to system bus: Permission denied\n****** 10 06:17:24 ******-vm-us-3 systemd-resolved",
+    "language": ""
+   }
+  ]
+ }
+]

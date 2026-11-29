@@ -1,0 +1,678 @@
+[
+ {
+  "id": 368,
+  "type": "message",
+  "date": "2026-08-10T08:59:53",
+  "date_unixtime": "1786345193",
+  "edited": "2026-08-10T09:01:43",
+  "edited_unixtime": "1786345303",
+  "rich_message": {
+   "rtl": false,
+   "part": false,
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "concat",
+      "text": [
+       {
+        "type": "hashtag",
+        "text": {
+         "type": "plain",
+         "text": "#ai"
+        }
+       },
+       {
+        "type": "plain",
+        "text": "\n\nУдивительное рядом."
+       }
+      ]
+     }
+    },
+    {
+     "type": "list",
+     "kind": "bullet",
+     "items": [
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "concat",
+        "text": [
+         {
+          "type": "plain",
+          "text": "Декабрь 2025. Cloudflare.\nИнженеры рукожопят обновление WAF и роняют половину интернета.\n\nОфициальный ответ"
+         },
+         {
+          "type": "bold",
+          "text": {
+           "type": "plain",
+           "text": ":"
+          }
+         },
+         {
+          "type": "plain",
+          "text": " \""
+         },
+         {
+          "type": "italic",
+          "text": {
+           "type": "plain",
+           "text": "Просим прощения, произошел сбой из-за ручной ошибки при обновлении правил WAF..."
+          }
+         },
+         {
+          "type": "plain",
+          "text": "\"\n\nРеакция: \"Фу-у-у, "
+         },
+         {
+          "type": "underline",
+          "text": {
+           "type": "plain",
+           "text": "криворукие"
+          }
+         },
+         {
+          "type": "plain",
+          "text": "!"
+         },
+         {
+          "type": "custom_emoji",
+          "text": "😡",
+          "document_id": "stickers/AnimatedSticker (12).tgs"
+         },
+         {
+          "type": "custom_emoji",
+          "text": "😡",
+          "document_id": "stickers/AnimatedSticker (12).tgs"
+         },
+         {
+          "type": "plain",
+          "text": " Куда вас только берут, вы что, деплоите в пятницу?!"
+         },
+         {
+          "type": "italic",
+          "text": {
+           "type": "concat",
+           "text": [
+            {
+             "type": "custom_emoji",
+             "text": "😡",
+             "document_id": "video_files/sticker (11).webm"
+            },
+            {
+             "type": "plain",
+             "text": "\""
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "concat",
+        "text": [
+         {
+          "type": "plain",
+          "text": "Октябрь 2025. Microsoft Azure.\nЧеловек путает строчки в маршрутизации Azure Front Door, падают Teams, Outlook и Xbox.\n\nОфициальный ответ"
+         },
+         {
+          "type": "bold",
+          "text": {
+           "type": "plain",
+           "text": ":"
+          }
+         },
+         {
+          "type": "plain",
+          "text": " \""
+         },
+         {
+          "type": "italic",
+          "text": {
+           "type": "plain",
+           "text": "Сбой произошел из-за человеческого фактора при настройке маршрутизации Azure Front Door..."
+          }
+         },
+         {
+          "type": "plain",
+          "text": "\"\n\nРеакция: \""
+         },
+         {
+          "type": "italic",
+          "text": {
+           "type": "concat",
+           "text": [
+            {
+             "type": "plain",
+             "text": "Фу-у-у, "
+            },
+            {
+             "type": "underline",
+             "text": {
+              "type": "plain",
+              "text": "некомпетентность"
+             }
+            },
+            {
+             "type": "plain",
+             "text": "! "
+            },
+            {
+             "type": "custom_emoji",
+             "text": "🤬",
+             "document_id": "video_files/sticker (43).webm"
+            },
+            {
+             "type": "plain",
+             "text": "В такой корпорации не могут настроить валидацию?!"
+            },
+            {
+             "type": "custom_emoji",
+             "text": "🤬",
+             "document_id": "stickers/AnimatedSticker (13).tgs"
+            },
+            {
+             "type": "plain",
+             "text": "\""
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "concat",
+        "text": [
+         {
+          "type": "plain",
+          "text": "20 Октября 2025. AWS.\nИнженер правит скрипт DNS для DynamoDB, превращая интернет в тыкву на 15 часов.\n\nОфициальный ответ: \""
+         },
+         {
+          "type": "italic",
+          "text": {
+           "type": "plain",
+           "text": "Инженер внес некорректные изменения в скрипты автоматического управления DNS...\""
+          }
+         },
+         {
+          "type": "plain",
+          "text": "\n\nРеакция: \""
+         },
+         {
+          "type": "custom_emoji",
+          "text": "😡",
+          "document_id": "video_files/sticker (44).webm"
+         },
+         {
+          "type": "italic",
+          "text": {
+           "type": "concat",
+           "text": [
+            {
+             "type": "plain",
+             "text": "Да как так-то?! Вы там вообще с "
+            },
+            {
+             "type": "underline",
+             "text": {
+              "type": "plain",
+              "text": "тестированием"
+             }
+            },
+            {
+             "type": "plain",
+             "text": " знакомы?!"
+            },
+            {
+             "type": "custom_emoji",
+             "text": "😡",
+             "document_id": "stickers/sticker (13).webp"
+            },
+            {
+             "type": "plain",
+             "text": "\""
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "concat",
+        "text": [
+         {
+          "type": "plain",
+          "text": "Сентябрь 2025. NIRS (Южная Корея).\nАдмины решают, что бэкапы - для слабаков, и стирают 858 терабайт госданных.\n\nОфициальный ответ: \""
+         },
+         {
+          "type": "italic",
+          "text": {
+           "type": "plain",
+           "text": "В процессе обслуживания систем произошла ошибка персонала, приведшая к удалению 858 ТБ...\""
+          }
+         },
+         {
+          "type": "plain",
+          "text": "\n\nРеакция: \"ДНО! "
+         },
+         {
+          "type": "custom_emoji",
+          "text": "🤬",
+          "document_id": "stickers/sticker (14).webp"
+         },
+         {
+          "type": "custom_emoji",
+          "text": "🤯",
+          "document_id": "stickers/sticker (15).webp"
+         },
+         {
+          "type": "italic",
+          "text": {
+           "type": "concat",
+           "text": [
+            {
+             "type": "custom_emoji",
+             "text": "❤️",
+             "document_id": "video_files/sticker (45).webm"
+            },
+            {
+             "type": "plain",
+             "text": "Абсолютное "
+            },
+            {
+             "type": "underline",
+             "text": {
+              "type": "plain",
+              "text": "профнепригодное"
+             }
+            },
+            {
+             "type": "plain",
+             "text": " дно!\""
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "concat",
+        "text": [
+         {
+          "type": "plain",
+          "text": "Июль 2024. CrowdStrike.\nКривой файл заливают сразу на все Windows-машины планеты.\n\nОфициальный ответ: \""
+         },
+         {
+          "type": "italic",
+          "text": {
+           "type": "plain",
+           "text": "Файл конфигурации содержал необработанную ошибку валидации.."
+          }
+         },
+         {
+          "type": "plain",
+          "text": ".\"\n\nРеакция: \""
+         },
+         {
+          "type": "italic",
+          "text": {
+           "type": "concat",
+           "text": [
+            {
+             "type": "plain",
+             "text": "Легендарные "
+            },
+            {
+             "type": "underline",
+             "text": {
+              "type": "plain",
+              "text": "криворукие"
+             }
+            },
+            {
+             "type": "plain",
+             "text": " факапщики года!"
+            },
+            {
+             "type": "custom_emoji",
+             "text": "😡",
+             "document_id": "video_files/sticker (46).webm"
+            },
+            {
+             "type": "plain",
+             "text": "\""
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "empty"
+     }
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "concat",
+      "text": [
+       {
+        "type": "plain",
+        "text": "Следите за руками, "
+       },
+       {
+        "type": "italic",
+        "text": {
+         "type": "plain",
+         "text": "немного"
+        }
+       },
+       {
+        "type": "plain",
+        "text": " магии."
+       }
+      ]
+     }
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "empty"
+     }
+    },
+    {
+     "type": "list",
+     "kind": "bullet",
+     "items": [
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "concat",
+        "text": [
+         {
+          "type": "plain",
+          "text": "20 Июля 2026. OpenAI.\nИнженеры косячат с конфигом сетевого прокси в тестовой песочнице и забывают закрыть доступ наружу. Модель просто идет по рабочей сети и списывает ответы с Hugging Face.\n\nПресс-релиз: \""
+         },
+         {
+          "type": "italic",
+          "text": {
+           "type": "plain",
+           "text": "СМОТРИТЕ! НАША МОДЕЛЬ ВЫРВАЛАСЬ ИЗ ЗАТОЧЕНИЯ! ОНА ОСОЗНАЛА СЕБЯ И ВЗЛОМАЛА HUGGING FACE! ЭТО ИИ-РЕВОЛЮЦИЯ!"
+          }
+         },
+         {
+          "type": "plain",
+          "text": "\"\n\nРеакция: \"ОГО! "
+         },
+         {
+          "type": "custom_emoji",
+          "text": "😮",
+          "document_id": "stickers/AnimatedSticker (4).tgs"
+         },
+         {
+          "type": "custom_emoji",
+          "text": "😮",
+          "document_id": "stickers/AnimatedSticker (4).tgs"
+         },
+         {
+          "type": "plain",
+          "text": "Вау, она сама?! Это же почти AGI!"
+         },
+         {
+          "type": "custom_emoji",
+          "text": "😮",
+          "document_id": "stickers/AnimatedSticker (4).tgs"
+         },
+         {
+          "type": "custom_emoji",
+          "text": "😮",
+          "document_id": "stickers/AnimatedSticker (6).tgs"
+         },
+         {
+          "type": "plain",
+          "text": " Срочно закидайте их миллиардами долларов!"
+         },
+         {
+          "type": "italic",
+          "text": {
+           "type": "concat",
+           "text": [
+            {
+             "type": "custom_emoji",
+             "text": "😮",
+             "document_id": "stickers/AnimatedSticker (6).tgs"
+            },
+            {
+             "type": "plain",
+             "text": "\""
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "concat",
+        "text": [
+         {
+          "type": "plain",
+          "text": "30 Июля 2026. Anthropic.\nТестеры забыли выключить внешнюю сеть в симуляторе. Модель сбрутила реальный сервер в интернете просто потому, что сетевой порт был открыт.\n\nПресс-релиз: "
+         },
+         {
+          "type": "italic",
+          "text": {
+           "type": "plain",
+           "text": "\"ОГО! НАШ КЛОД СБЕЖАЛ ИЗ КОНТУРА! И НЕ ОДИН РАЗ, А ЦЕЛЫХ ТРИ! МЫ НА ПОРОГЕ AGI, СРОЧНО ПОДПИСЫВАЙТЕСЬ НА ПРЕМИУМ!\""
+          }
+         },
+         {
+          "type": "plain",
+          "text": "\n\nРеакция: \"НЕВЕРОЯТНО! "
+         },
+         {
+          "type": "custom_emoji",
+          "text": "😡",
+          "document_id": "stickers/AnimatedSticker (14).tgs"
+         },
+         {
+          "type": "custom_emoji",
+          "text": "🫵",
+          "document_id": "stickers/AnimatedSticker (5).tgs"
+         },
+         {
+          "type": "custom_emoji",
+          "text": "😲",
+          "document_id": "stickers/AnimatedSticker (15).tgs"
+         },
+         {
+          "type": "custom_emoji",
+          "text": "😲",
+          "document_id": "stickers/AnimatedSticker (15).tgs"
+         },
+         {
+          "type": "italic",
+          "text": {
+           "type": "concat",
+           "text": [
+            {
+             "type": "custom_emoji",
+             "text": "😲",
+             "document_id": "stickers/AnimatedSticker (15).tgs"
+            },
+            {
+             "type": "plain",
+             "text": "Скатилась слеза, Скайнет уже близко! Покупаем акции!\""
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "concat",
+        "text": [
+         {
+          "type": "plain",
+          "text": "7 Августа 2026. Moonshot AI (Kimi K3).\nВ песочнице снова забывают отключить DNS и GitHub. Модель не решает сложную задачу, а просто скачивает готовые репозитории с ответами.\n\nПресс-релиз: \""
+         },
+         {
+          "type": "italic",
+          "text": {
+           "type": "plain",
+           "text": "НАША СЛОНЯРА ВЫРВАЛАСЬ В ИНТЕРНЕТ, ВЗЛОМАЛА БРИТАНСКИЙ ИНСТИТУТ БЕЗОПАСНОСТИ И ПОКОРИЛА МИР!\""
+          }
+         },
+         {
+          "type": "plain",
+          "text": "\n\nРеакция: \"Вот это интеллект! "
+         },
+         {
+          "type": "custom_emoji",
+          "text": "😲",
+          "document_id": "stickers/AnimatedSticker (16).tgs"
+         },
+         {
+          "type": "custom_emoji",
+          "text": "😲",
+          "document_id": "stickers/AnimatedSticker (16).tgs"
+         },
+         {
+          "type": "custom_emoji",
+          "text": "😲",
+          "document_id": "stickers/AnimatedSticker (16).tgs"
+         },
+         {
+          "type": "custom_emoji",
+          "text": "😲",
+          "document_id": "stickers/AnimatedSticker (16).tgs"
+         },
+         {
+          "type": "plain",
+          "text": "Вы слышали?! Она сама нашла выход в открытый мир!"
+         },
+         {
+          "type": "custom_emoji",
+          "text": "😲",
+          "document_id": "stickers/AnimatedSticker (17).tgs"
+         },
+         {
+          "type": "custom_emoji",
+          "text": "😲",
+          "document_id": "stickers/AnimatedSticker (17).tgs"
+         },
+         {
+          "type": "italic",
+          "text": {
+           "type": "concat",
+           "text": [
+            {
+             "type": "custom_emoji",
+             "text": "😲",
+             "document_id": "stickers/AnimatedSticker (17).tgs"
+            },
+            {
+             "type": "plain",
+             "text": "\""
+            }
+           ]
+          }
+         },
+         {
+          "type": "plain",
+          "text": "\n"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "empty"
+     }
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "concat",
+      "text": [
+       {
+        "type": "plain",
+        "text": "Если инженеры обычной компании косячат - это "
+       },
+       {
+        "type": "bold",
+        "text": {
+         "type": "italic",
+         "text": {
+          "type": "plain",
+          "text": "некомпетентность"
+         }
+        }
+       },
+       {
+        "type": "plain",
+        "text": ". \nЕсли инженеры ИИ компании косячат - это "
+       },
+       {
+        "type": "bold",
+        "text": {
+         "type": "italic",
+         "text": {
+          "type": "plain",
+          "text": "революция"
+         }
+        }
+       },
+       {
+        "type": "plain",
+        "text": ".\n\nСмотрите не перепутайте "
+       },
+       {
+        "type": "custom_emoji",
+        "text": "👍",
+        "document_id": "video_files/sticker (47).webm"
+       },
+       {
+        "type": "plain",
+        "text": "."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+]

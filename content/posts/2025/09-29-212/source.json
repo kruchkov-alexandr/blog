@@ -1,0 +1,429 @@
+[
+ {
+  "id": 212,
+  "type": "message",
+  "date": "2025-09-29T11:10:15",
+  "date_unixtime": "1759137015",
+  "edited": "2025-09-29T11:11:14",
+  "edited_unixtime": "1759137074",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#grafana"
+   },
+   "\n\nПростая заметка исключительно для начинающих инженеров, только приступивших к работе с графаной.\nВсе опытные инженеры и так знают эту капитан-очевидную информацию. Опытным можно скипнуть.\n",
+   {
+    "type": "italic",
+    "text": "\nГде взять дашборды Grafana в 2025, как и с чего начать с нуля."
+   },
+   "\n\n1) Скачать любой ",
+   {
+    "type": "code",
+    "text": "stack"
+   },
+   " helm chart\n",
+   {
+    "type": "code",
+    "text": "aenix"
+   },
+   ", ",
+   {
+    "type": "code",
+    "text": "victoria metrics"
+   },
+   ", ",
+   {
+    "type": "code",
+    "text": "prometheus"
+   },
+   "\n- просто установить в миникуб/кубер, зайти в графану и откуда слить интересующие дашборды\n- удалить ",
+   {
+    "type": "code",
+    "text": "stack"
+   },
+   "\n\nЕсли не хочется установить, то просто слить сразу директории и файлы. Пример:\n",
+   {
+    "type": "pre",
+    "text": "helm pull oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack --untar",
+    "language": "shell"
+   },
+   "\nВсе дашборды лежат в \n",
+   {
+    "type": "pre",
+    "text": "kube-prometheus-stack/templates/grafana/dashboards-1.14\n├── alertmanager-overview.yaml\n├── apiserver.yaml\n├── cluster-total.yaml\n├── controller-manager.yaml\n├── etcd.yaml\n...",
+    "language": ""
+   },
+   "\nВнутри YAML лежит JSON.\n",
+   {
+    "type": "underline",
+    "text": "Минус варианта:"
+   },
+   "\nнадо будет ещё и ",
+   {
+    "type": "code",
+    "text": "records"
+   },
+   " за собой утащить - большая часть дашбордов используют не стандартные метрики.\n\n2) Официальные и community репозитории:\n- ",
+   {
+    "type": "link",
+    "text": "https://grafana.com/grafana/dashboards"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://play.grafana.org/dashboards"
+   },
+   "  (всякие demo, поиском искать по ключевым словам)\n- ",
+   {
+    "type": "link",
+    "text": "https://grafana.com/orgs/victoriametrics/dashboards"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/monitoring-mixins/website/tree/master/assets"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/dotdc/grafana-dashboards-kubernetes"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/voidquark/grafana-dashboards"
+   },
+   "\n\n3) Специфик репозитории. Само собой их больше, тут как пример.\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/tarantool/grafana-dashboard"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/cloudnative-pg/grafana-dashboards"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/percona/grafana-dashboards"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/temporalio/dashboards"
+   },
+   "\n\n4) Просто по тегам гитхаба (обычно по звёздам сортировать и брать нужное)\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/topics/grafana-dashboards"
+   },
+   "\n\n5) GitHub поиск:\n- Поиск по метрике (например, ",
+   {
+    "type": "code",
+    "text": "nginx_ingress_controller_requests"
+   },
+   ", ",
+   {
+    "type": "code",
+    "text": "node_load5"
+   },
+   ", ",
+   {
+    "type": "code",
+    "text": "trino_failuredetector_HeartbeatFailureDetector_ActiveCount"
+   },
+   " etc.)\n- Фильтрация по \"",
+   {
+    "type": "code",
+    "text": "dashboard"
+   },
+   "\" и \"",
+   {
+    "type": "code",
+    "text": "json"
+   },
+   "\"\n- Сортировка по звёздам, дате, популярности\n- Вытаскивать нужные ",
+   {
+    "type": "code",
+    "text": ".json"
+   },
+   " и импорт к себе\nПример: ",
+   {
+    "type": "link",
+    "text": "https://github.com/search?q=rate%28nginx_ingress_controller_requests+language%3AJSON&type=code&l=JSON"
+   },
+   "\n\n6) Для новых/непопулярных проектов можно делать так.\nСделать port-forward на сервис, скопировать все метрики(обычно по пути ",
+   {
+    "type": "code",
+    "text": "/metrics"
+   },
+   "), вставить в любую нейронку, попросить нечто типа \"",
+   {
+    "type": "italic",
+    "text": "вот все метрики по %продуктнейм%, сделай мне общую графана борду, типовые сценарии использования, дальше поправлю сам"
+   },
+   "\".\n\nБонус-инфа:\n7) Необычный проект для синка clickops/IaC по бордам\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/grafana/grafana-git-sync-demo"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#grafana"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПростая заметка исключительно для начинающих инженеров, только приступивших к работе с графаной.\nВсе опытные инженеры и так знают эту капитан-очевидную информацию. Опытным можно скипнуть.\n"
+   },
+   {
+    "type": "italic",
+    "text": "\nГде взять дашборды Grafana в 2025, как и с чего начать с нуля."
+   },
+   {
+    "type": "plain",
+    "text": "\n\n1) Скачать любой "
+   },
+   {
+    "type": "code",
+    "text": "stack"
+   },
+   {
+    "type": "plain",
+    "text": " helm chart\n"
+   },
+   {
+    "type": "code",
+    "text": "aenix"
+   },
+   {
+    "type": "plain",
+    "text": ", "
+   },
+   {
+    "type": "code",
+    "text": "victoria metrics"
+   },
+   {
+    "type": "plain",
+    "text": ", "
+   },
+   {
+    "type": "code",
+    "text": "prometheus"
+   },
+   {
+    "type": "plain",
+    "text": "\n- просто установить в миникуб/кубер, зайти в графану и откуда слить интересующие дашборды\n- удалить "
+   },
+   {
+    "type": "code",
+    "text": "stack"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЕсли не хочется установить, то просто слить сразу директории и файлы. Пример:\n"
+   },
+   {
+    "type": "pre",
+    "text": "helm pull oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack --untar",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nВсе дашборды лежат в \n"
+   },
+   {
+    "type": "pre",
+    "text": "kube-prometheus-stack/templates/grafana/dashboards-1.14\n├── alertmanager-overview.yaml\n├── apiserver.yaml\n├── cluster-total.yaml\n├── controller-manager.yaml\n├── etcd.yaml\n...",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nВнутри YAML лежит JSON.\n"
+   },
+   {
+    "type": "underline",
+    "text": "Минус варианта:"
+   },
+   {
+    "type": "plain",
+    "text": "\nнадо будет ещё и "
+   },
+   {
+    "type": "code",
+    "text": "records"
+   },
+   {
+    "type": "plain",
+    "text": " за собой утащить - большая часть дашбордов используют не стандартные метрики.\n\n2) Официальные и community репозитории:\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://grafana.com/grafana/dashboards"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://play.grafana.org/dashboards"
+   },
+   {
+    "type": "plain",
+    "text": "  (всякие demo, поиском искать по ключевым словам)\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://grafana.com/orgs/victoriametrics/dashboards"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/monitoring-mixins/website/tree/master/assets"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/dotdc/grafana-dashboards-kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/voidquark/grafana-dashboards"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n3) Специфик репозитории. Само собой их больше, тут как пример.\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/tarantool/grafana-dashboard"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/cloudnative-pg/grafana-dashboards"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/percona/grafana-dashboards"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/temporalio/dashboards"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n4) Просто по тегам гитхаба (обычно по звёздам сортировать и брать нужное)\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/topics/grafana-dashboards"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n5) GitHub поиск:\n- Поиск по метрике (например, "
+   },
+   {
+    "type": "code",
+    "text": "nginx_ingress_controller_requests"
+   },
+   {
+    "type": "plain",
+    "text": ", "
+   },
+   {
+    "type": "code",
+    "text": "node_load5"
+   },
+   {
+    "type": "plain",
+    "text": ", "
+   },
+   {
+    "type": "code",
+    "text": "trino_failuredetector_HeartbeatFailureDetector_ActiveCount"
+   },
+   {
+    "type": "plain",
+    "text": " etc.)\n- Фильтрация по \""
+   },
+   {
+    "type": "code",
+    "text": "dashboard"
+   },
+   {
+    "type": "plain",
+    "text": "\" и \""
+   },
+   {
+    "type": "code",
+    "text": "json"
+   },
+   {
+    "type": "plain",
+    "text": "\"\n- Сортировка по звёздам, дате, популярности\n- Вытаскивать нужные "
+   },
+   {
+    "type": "code",
+    "text": ".json"
+   },
+   {
+    "type": "plain",
+    "text": " и импорт к себе\nПример: "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/search?q=rate%28nginx_ingress_controller_requests+language%3AJSON&type=code&l=JSON"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n6) Для новых/непопулярных проектов можно делать так.\nСделать port-forward на сервис, скопировать все метрики(обычно по пути "
+   },
+   {
+    "type": "code",
+    "text": "/metrics"
+   },
+   {
+    "type": "plain",
+    "text": "), вставить в любую нейронку, попросить нечто типа \""
+   },
+   {
+    "type": "italic",
+    "text": "вот все метрики по %продуктнейм%, сделай мне общую графана борду, типовые сценарии использования, дальше поправлю сам"
+   },
+   {
+    "type": "plain",
+    "text": "\".\n\nБонус-инфа:\n7) Необычный проект для синка clickops/IaC по бордам\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/grafana/grafana-git-sync-demo"
+   }
+  ]
+ }
+]

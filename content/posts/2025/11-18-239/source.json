@@ -1,0 +1,44 @@
+[
+ {
+  "id": 239,
+  "type": "message",
+  "date": "2025-11-18T12:46:15",
+  "date_unixtime": "1763466375",
+  "edited": "2025-11-18T12:46:58",
+  "edited_unixtime": "1763466418",
+  "photo": "photos/photo_103@18-11-2025_12-46-15.jpg",
+  "photo_file_size": 52536,
+  "width": 868,
+  "height": 360,
+  "text": [
+   "Никогда такого не было, но кладуфлёр опять упал.\n\nВ статуспейдж пишут, что недоступен только саппорт и портал.\nНа самом деле он весь упал и у меня упал весь мой пет проект. \nПечаль.\n\n- ",
+   {
+    "type": "link",
+    "text": "https://www.cloudflarestatus.com/"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://www.reddit.com/r/CloudFlare/comments/1p09n2i/cloudflare_issuesdown/"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Никогда такого не было, но кладуфлёр опять упал.\n\nВ статуспейдж пишут, что недоступен только саппорт и портал.\nНа самом деле он весь упал и у меня упал весь мой пет проект. \nПечаль.\n\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://www.cloudflarestatus.com/"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://www.reddit.com/r/CloudFlare/comments/1p09n2i/cloudflare_issuesdown/"
+   }
+  ]
+ }
+]

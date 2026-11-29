@@ -1,0 +1,21 @@
+[
+ {
+  "id": 422,
+  "type": "message",
+  "date": "2026-11-20T10:46:13",
+  "date_unixtime": "1795167973",
+  "edited": "2026-11-20T10:46:35",
+  "edited_unixtime": "1795167995",
+  "photo": "photos/photo_190@20-11-2026_10-46-13.jpg",
+  "photo_file_size": 60249,
+  "width": 1024,
+  "height": 572,
+  "text": "Рынок IT в 2026 би лайк",
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Рынок IT в 2026 би лайк"
+   }
+  ]
+ }
+]

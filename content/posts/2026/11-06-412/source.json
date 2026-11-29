@@ -1,0 +1,65 @@
+[
+ {
+  "id": 412,
+  "type": "message",
+  "date": "2026-11-06T19:30:42",
+  "date_unixtime": "1793989842",
+  "edited": "2026-11-06T19:31:31",
+  "edited_unixtime": "1793989891",
+  "photo": "photos/photo_184@06-11-2026_19-30-42.jpg",
+  "photo_file_size": 18688,
+  "width": 422,
+  "height": 414,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   " \n\nЯ ничего сейчас на проде обновлять не собираюсь, у меня уже пятница вечер.\nНо вдруг кому скучно.\n\n",
+   {
+    "type": "link",
+    "text": "https://aws.amazon.com/ru/security/security-bulletins/2026-173-aws/"
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "https://www.cve.org/cverecord?id=CVE-2026-122193"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nЯ ничего сейчас на проде обновлять не собираюсь, у меня уже пятница вечер.\nНо вдруг кому скучно.\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://aws.amazon.com/ru/security/security-bulletins/2026-173-aws/"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://www.cve.org/cverecord?id=CVE-2026-122193"
+   }
+  ]
+ }
+]

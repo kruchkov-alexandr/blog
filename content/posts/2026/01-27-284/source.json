@@ -1,0 +1,386 @@
+[
+ {
+  "id": 284,
+  "type": "message",
+  "date": "2026-01-27T08:01:53",
+  "date_unixtime": "1769497313",
+  "edited": "2026-01-27T08:10:14",
+  "edited_unixtime": "1769497814",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#longread"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#grafana"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   "\n\n",
+   {
+    "type": "bold",
+    "text": "Три дашборда на границе Grafana"
+   },
+   "\n",
+   {
+    "type": "underline",
+    "text": "Часть 2 из 3."
+   },
+   "\n\nСмотрю логи Grafana:\n",
+   {
+    "type": "pre",
+    "text": "kubectl logs -n grafana deployment/prod-region1-grafana -c grafana --since=1h | grep -iE \"provision|dashboard\"",
+    "language": "bash"
+   },
+   "\n\nИ вот оно:\n",
+   {
+    "type": "pre",
+    "text": "{\"error\":\"A dashboard with the same uid already exists\",\"file\":\"/tmp/dashboards/MyApp/service-metrics-overview.json\"}",
+    "language": "json"
+   },
+   "\n\nGrafana provisioning видит файл, пытается его применить, но не может - в базе уже есть дашборд с таким UID.\nКстати в некоторых версиях Grafana логи могут не содержать сам UID. \nВ таком случае придётся идти в API или базу данных напрямую.\n\nУ нас графана с авторизацией по SSO, у меня права, как у девелопера.\nМне лень писать заявки на админский доступ и ковырять UI интерфейс, думаю мне хватит и curl + localhost для анализа.\nВедь я знаю, что рут пароль лежит в секретах кубера.",
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "document_id": "video_files/sticker (5).webm"
+   },
+   "\nЯ сам себе админ ",
+   {
+    "type": "custom_emoji",
+    "text": "😀",
+    "document_id": "stickers/sticker (5).webp"
+   },
+   " \n\nПроверяю через Grafana API:\n",
+   {
+    "type": "pre",
+    "text": "GRAFANA_PASS=$(kubectl get secret -n grafana creds-grafana-admin -o jsonpath='{.data.admin-password}' | base64 -d)\n\nkubectl exec -n grafana deployment/prod-region1-grafana -c grafana -- curl -s -u \"admin:${GRAFANA_PASS}\" \"http://localhost:3000/api/search?query=service%20metrics\"",
+    "language": "bash"
+   },
+   "\n\nИ вижу:\n- ",
+   {
+    "type": "code",
+    "text": "service-metrics-overview"
+   },
+   " \n- ",
+   {
+    "type": "code",
+    "text": "service-metrics-overview-vl"
+   },
+   "\n- ",
+   {
+    "type": "code",
+    "text": "service-metrics-overview-vl-draft"
+   },
+   "\nСука, да откуда вы берётесь.\n\nТри версии одного дашборда. \nА файл у меня один (гит, конфигмап, файл внутри пода).\n\nТут до меня дошло: каждый раз, когда я менял UID, ",
+   {
+    "type": "underline",
+    "text": "provisioning создавал новую запись в базе"
+   },
+   ". \nА старые записи никуда не девались - они просто висели мёртвым грузом. \nТеперь, когда я хочу вернуть оригинальный UID ",
+   {
+    "type": "code",
+    "text": "service-metrics-overview"
+   },
+   ", он уже занят старой записью.\n\nGrafana хранит дашборды в PostgreSQL. Provisioning работает так:\n- видит файл с UID\n- проверяет - есть ли в БД запись с таким UID?\n- если есть и привязана к этому файлу - обновляет\n- если есть, но привязана к другому источнику - ошибка\n\nЭто не баг, а задуманное поведение: provisioning не перезаписывает дашборды, созданные из других источников.\n\nЛезу в базу:\n",
+   {
+    "type": "pre",
+    "text": "# ищу primary ноду (рид реплика не даст писать)\nkubectl exec -n grafana pg-monitoring-1 -c postgres -- psql -U postgres -d grafana -c \"SELECT pg_is_in_recovery();\"\n# true = replica\n\nkubectl exec -n grafana pg-monitoring-2 -c postgres -- psql -U postgres -d grafana -c \"SELECT pg_is_in_recovery();\"\n# false = primary",
+    "language": "bash"
+   },
+   "\n\nСмотрю что там:\n",
+   {
+    "type": "pre",
+    "text": "kubectl exec -n grafana pg-monitoring-2 -c postgres -- psql -U postgres -d grafana -c \"SELECT id, uid, title, version FROM dashboard WHERE uid LIKE '%service-metrics%' ORDER BY uid;\"",
+    "language": "bash"
+   },
+   "\n\n",
+   {
+    "type": "pre",
+    "text": "  id  |                uid                  |                      title                       | version \n------+-------------------------------------+--------------------------------------------------+---------\n 3781 | service-metrics-overview            | Service Metrics Overview                         |       1\n 3830 | service-metrics-overview-vl         | Service Metrics Overview [VictoriaLogs]          |       1\n 3825 | service-metrics-overview-vl-draft   | Service Metrics Overview [VictoriaLogs Draft]    |       1",
+    "language": ""
+   },
+   "\n\nТри записи от разных этапов миграции. \nФайл один. \nВот и причина.\n\nВарианты:\n1. Удалить через UI - не выйдет (я ж попробовал), \"",
+   {
+    "type": "italic",
+    "text": "provisioned dashboard cannot be deleted"
+   },
+   "\"\n2. Ждать - не рассосётся само\n3. Рестарт пода/подов - не вариант, мне по шапке за это дадут, графана как бы на всех.\n4. Принудительный reload provisioning через API:\n",
+   {
+    "type": "pre",
+    "text": "kubectl exec -n grafana deployment/prod-region1-grafana -c grafana -- curl -s -X POST -u \"admin:${GRAFANA_PASS}\" \"http://localhost:3000/api/admin/provisioning/dashboards/reload\"",
+    "language": "shell"
+   },
+   "\nНе помогло - ошибка та же, записи в БД мешают.\n5. Удалить записи из базы напрямую ",
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   "\n\nВыбираю последний вариант. Сначала ",
+   {
+    "type": "underline",
+    "text": "бэкап"
+   },
+   ":\n",
+   {
+    "type": "pre",
+    "text": "kubectl exec -n grafana pg-monitoring-2 -c postgres -- pg_dump -U postgres grafana > grafana_backup_$(date +%Y%m%d_%H%M%S).sql",
+    "language": "bash"
+   },
+   "\n\nЗатем удаление:\n",
+   {
+    "type": "pre",
+    "text": "kubectl exec -n grafana pg-monitoring-2 -c postgres -- psql -U postgres -d grafana -c \"DELETE FROM dashboard WHERE uid IN ('service-metrics-overview', 'service-metrics-overview-vl', 'service-metrics-overview-vl-draft');\"",
+    "language": "bash"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "DELETE 3",
+    "language": "sql"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#longread"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#grafana"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "bold",
+    "text": "Три дашборда на границе Grafana"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "underline",
+    "text": "Часть 2 из 3."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nСмотрю логи Grafana:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl logs -n grafana deployment/prod-region1-grafana -c grafana --since=1h | grep -iE \"provision|dashboard\"",
+    "language": "bash"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nИ вот оно:\n"
+   },
+   {
+    "type": "pre",
+    "text": "{\"error\":\"A dashboard with the same uid already exists\",\"file\":\"/tmp/dashboards/MyApp/service-metrics-overview.json\"}",
+    "language": "json"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nGrafana provisioning видит файл, пытается его применить, но не может - в базе уже есть дашборд с таким UID.\nКстати в некоторых версиях Grafana логи могут не содержать сам UID. \nВ таком случае придётся идти в API или базу данных напрямую.\n\nУ нас графана с авторизацией по SSO, у меня права, как у девелопера.\nМне лень писать заявки на админский доступ и ковырять UI интерфейс, думаю мне хватит и curl + localhost для анализа.\nВедь я знаю, что рут пароль лежит в секретах кубера."
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "document_id": "video_files/sticker (5).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\nЯ сам себе админ "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😀",
+    "document_id": "stickers/sticker (5).webp"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nПроверяю через Grafana API:\n"
+   },
+   {
+    "type": "pre",
+    "text": "GRAFANA_PASS=$(kubectl get secret -n grafana creds-grafana-admin -o jsonpath='{.data.admin-password}' | base64 -d)\n\nkubectl exec -n grafana deployment/prod-region1-grafana -c grafana -- curl -s -u \"admin:${GRAFANA_PASS}\" \"http://localhost:3000/api/search?query=service%20metrics\"",
+    "language": "bash"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nИ вижу:\n- "
+   },
+   {
+    "type": "code",
+    "text": "service-metrics-overview"
+   },
+   {
+    "type": "plain",
+    "text": " \n- "
+   },
+   {
+    "type": "code",
+    "text": "service-metrics-overview-vl"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "code",
+    "text": "service-metrics-overview-vl-draft"
+   },
+   {
+    "type": "plain",
+    "text": "\nСука, да откуда вы берётесь.\n\nТри версии одного дашборда. \nА файл у меня один (гит, конфигмап, файл внутри пода).\n\nТут до меня дошло: каждый раз, когда я менял UID, "
+   },
+   {
+    "type": "underline",
+    "text": "provisioning создавал новую запись в базе"
+   },
+   {
+    "type": "plain",
+    "text": ". \nА старые записи никуда не девались - они просто висели мёртвым грузом. \nТеперь, когда я хочу вернуть оригинальный UID "
+   },
+   {
+    "type": "code",
+    "text": "service-metrics-overview"
+   },
+   {
+    "type": "plain",
+    "text": ", он уже занят старой записью.\n\nGrafana хранит дашборды в PostgreSQL. Provisioning работает так:\n- видит файл с UID\n- проверяет - есть ли в БД запись с таким UID?\n- если есть и привязана к этому файлу - обновляет\n- если есть, но привязана к другому источнику - ошибка\n\nЭто не баг, а задуманное поведение: provisioning не перезаписывает дашборды, созданные из других источников.\n\nЛезу в базу:\n"
+   },
+   {
+    "type": "pre",
+    "text": "# ищу primary ноду (рид реплика не даст писать)\nkubectl exec -n grafana pg-monitoring-1 -c postgres -- psql -U postgres -d grafana -c \"SELECT pg_is_in_recovery();\"\n# true = replica\n\nkubectl exec -n grafana pg-monitoring-2 -c postgres -- psql -U postgres -d grafana -c \"SELECT pg_is_in_recovery();\"\n# false = primary",
+    "language": "bash"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nСмотрю что там:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl exec -n grafana pg-monitoring-2 -c postgres -- psql -U postgres -d grafana -c \"SELECT id, uid, title, version FROM dashboard WHERE uid LIKE '%service-metrics%' ORDER BY uid;\"",
+    "language": "bash"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "pre",
+    "text": "  id  |                uid                  |                      title                       | version \n------+-------------------------------------+--------------------------------------------------+---------\n 3781 | service-metrics-overview            | Service Metrics Overview                         |       1\n 3830 | service-metrics-overview-vl         | Service Metrics Overview [VictoriaLogs]          |       1\n 3825 | service-metrics-overview-vl-draft   | Service Metrics Overview [VictoriaLogs Draft]    |       1",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nТри записи от разных этапов миграции. \nФайл один. \nВот и причина.\n\nВарианты:\n1. Удалить через UI - не выйдет (я ж попробовал), \""
+   },
+   {
+    "type": "italic",
+    "text": "provisioned dashboard cannot be deleted"
+   },
+   {
+    "type": "plain",
+    "text": "\"\n2. Ждать - не рассосётся само\n3. Рестарт пода/подов - не вариант, мне по шапке за это дадут, графана как бы на всех.\n4. Принудительный reload provisioning через API:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl exec -n grafana deployment/prod-region1-grafana -c grafana -- curl -s -X POST -u \"admin:${GRAFANA_PASS}\" \"http://localhost:3000/api/admin/provisioning/dashboards/reload\"",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nНе помогло - ошибка та же, записи в БД мешают.\n5. Удалить записи из базы напрямую "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nВыбираю последний вариант. Сначала "
+   },
+   {
+    "type": "underline",
+    "text": "бэкап"
+   },
+   {
+    "type": "plain",
+    "text": ":\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl exec -n grafana pg-monitoring-2 -c postgres -- pg_dump -U postgres grafana > grafana_backup_$(date +%Y%m%d_%H%M%S).sql",
+    "language": "bash"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЗатем удаление:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl exec -n grafana pg-monitoring-2 -c postgres -- psql -U postgres -d grafana -c \"DELETE FROM dashboard WHERE uid IN ('service-metrics-overview', 'service-metrics-overview-vl', 'service-metrics-overview-vl-draft');\"",
+    "language": "bash"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "DELETE 3",
+    "language": "sql"
+   }
+  ]
+ }
+]

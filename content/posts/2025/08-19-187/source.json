@@ -1,0 +1,366 @@
+[
+ {
+  "id": 187,
+  "type": "message",
+  "date": "2025-08-19T12:08:29",
+  "date_unixtime": "1755598109",
+  "edited": "2025-08-22T23:12:59",
+  "edited_unixtime": "1755897179",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#gitlab"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#github"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#secrets"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   "\n\n",
+   {
+    "type": "bold",
+    "text": "Спустили с небес на землю."
+   },
+   "\n\n",
+   {
+    "type": "text_link",
+    "text": "Недавно я решил",
+    "href": "https://t.me/makebreakreflect/185"
+   },
+   ", что я мамкин хакер(нет), даже отправил несколько репортов, от medium до high severity.\nВот буквально сегодня в ночи получил ответ. Вкратце: \"",
+   {
+    "type": "italic",
+    "text": "спасибо, мы знаем, тикет закрыт, пробуйте ещё"
+   },
+   "\".\n\nОсновная ",
+   {
+    "type": "underline",
+    "text": "суть"
+   },
+   " всех моих репортов - \"",
+   {
+    "type": "italic",
+    "text": "пользователь с привилегированным(не админ)/с ограниченным доступом(не админ)/со специальными не частыми у всех условиями, может получить доступ к секретам"
+   },
+   "\".\n\nРасставлю сразу свою позицию - я никого ни в чём не обвиняю, мне позиция ясна, ответы понравились, я со всем согласен. Никаких интриг, просто общение между инженером и представителями компаний.\nИстория в 3 частях. \n\n",
+   {
+    "type": "italic",
+    "text": "Часть первая, GitLab."
+   },
+   "\n\nОднажды мне надо было достать значения секрета, помеченного ",
+   {
+    "type": "italic",
+    "text": "Masked and Hidden"
+   },
+   "*.\nУ меня были права ",
+   {
+    "type": "italic",
+    "text": "reporter"
+   },
+   " в этом репозитории.\nБазовые вещи ",
+   {
+    "type": "code",
+    "text": "echo $secret"
+   },
+   " не давали результата, там было [MASKED] в аутпуте.\nЯ просто сделал\n",
+   {
+    "type": "pre",
+    "text": "  script:\n    - echo \"$password\" | base64 > /tmp/password.txt\n    - cat /tmp/password.txt",
+    "language": ""
+   },
+   "\nскопировал значение и локально выполнил команду \n",
+   {
+    "type": "pre",
+    "text": "echo Wml4TjRUbVdpRDAxbjdoCg== | base64 -d\nZixN4TmWiD01n7h  (естесственно это пароль для статьи, вы чо, думали я реальный напишу?)",
+    "language": "shell"
+   },
+   "\nСам себя поздравляю - я могу прочитать значение секрета, помеченного ",
+   {
+    "type": "italic",
+    "text": "Masked and Hidden"
+   },
+   " в 2 команды.\nОтмечаю, что это работает для приватных моих репозиториев, а так же для всех проектов/репозиториях, куда меня добавили - то есть во всех для организации. Проверено на SelfHosted/Cloud. \nТо есть прямо сейчас ВСЕ ваши коллеги не девопсы/админы с ограниченными правами могут прочитать ВСЕ секреты в тех проектах/репозиториях, где у них есть ограниченные доступы. Даже к OpenAI и тратить токены компании или PAT к другими репозиториям с привилегированными правами(например CICD процессы GitOps между репозиториями)\n\nНа данный репорт я получаю ответ от ",
+   {
+    "type": "link",
+    "text": "https://hackerone.com/"
+   },
+   "\nAccording to current program policy, this reported finding is considered out-of-scope;\n",
+   {
+    "type": "italic",
+    "text": "CI/CD Variable Disclosure - as it stands, we currently see our guidance to use external secret storage as sufficient for addressing reports that rely on disclosing Masked CI/CD variables to prove impact.\nIt is a known security rick, based on the official document "
+   },
+   {
+    "type": "link",
+    "text": "https://docs.gitlab.com/ci/variables/#cicd-variable-security"
+   },
+   {
+    "type": "italic",
+    "text": " \nAs a result, I'm closing this report as Informative. Your effort is nonetheless appreciated, and we wish that you'll continue to research and submit any future security issues you find."
+   },
+   "\n\nИдем по линку и там\n",
+   {
+    "type": "italic",
+    "text": "Masking a CI/CD variable is not a guaranteed way to prevent malicious users from accessing variable values. To ensure security of sensitive information, consider using external secrets and file type variables to prevent commands such as env/printenv from printing secret variables."
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "Gitlab.com"
+   },
+   " ",
+   {
+    "type": "text_link",
+    "text": "сотрудничает",
+    "href": "https://about.gitlab.com/blog/gitlabs-2024-bug-bounty-year-in-review/"
+   },
+   " с ",
+   {
+    "type": "link",
+    "text": "https://hackerone.com/"
+   },
+   " и значит их ответ = ответ ",
+   {
+    "type": "link",
+    "text": "GitLab.com"
+   },
+   ".\n\nЗаписываем себе - ",
+   {
+    "type": "underline",
+    "text": "гитлаб не гарантирует ничего по сохранности секретов"
+   },
+   ". \n\n",
+   {
+    "type": "italic",
+    "text": "* В целом данная уязвимость не новая - опытные инженеры её и так знали и пользуются втихую.\nВозможно даже на других CICD "
+   },
+   {
+    "type": "italic",
+    "text": "😉"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#gitlab"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#github"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#secrets"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "bold",
+    "text": "Спустили с небес на землю."
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "text_link",
+    "text": "Недавно я решил",
+    "href": "https://t.me/makebreakreflect/185"
+   },
+   {
+    "type": "plain",
+    "text": ", что я мамкин хакер(нет), даже отправил несколько репортов, от medium до high severity.\nВот буквально сегодня в ночи получил ответ. Вкратце: \""
+   },
+   {
+    "type": "italic",
+    "text": "спасибо, мы знаем, тикет закрыт, пробуйте ещё"
+   },
+   {
+    "type": "plain",
+    "text": "\".\n\nОсновная "
+   },
+   {
+    "type": "underline",
+    "text": "суть"
+   },
+   {
+    "type": "plain",
+    "text": " всех моих репортов - \""
+   },
+   {
+    "type": "italic",
+    "text": "пользователь с привилегированным(не админ)/с ограниченным доступом(не админ)/со специальными не частыми у всех условиями, может получить доступ к секретам"
+   },
+   {
+    "type": "plain",
+    "text": "\".\n\nРасставлю сразу свою позицию - я никого ни в чём не обвиняю, мне позиция ясна, ответы понравились, я со всем согласен. Никаких интриг, просто общение между инженером и представителями компаний.\nИстория в 3 частях. \n\n"
+   },
+   {
+    "type": "italic",
+    "text": "Часть первая, GitLab."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nОднажды мне надо было достать значения секрета, помеченного "
+   },
+   {
+    "type": "italic",
+    "text": "Masked and Hidden"
+   },
+   {
+    "type": "plain",
+    "text": "*.\nУ меня были права "
+   },
+   {
+    "type": "italic",
+    "text": "reporter"
+   },
+   {
+    "type": "plain",
+    "text": " в этом репозитории.\nБазовые вещи "
+   },
+   {
+    "type": "code",
+    "text": "echo $secret"
+   },
+   {
+    "type": "plain",
+    "text": " не давали результата, там было [MASKED] в аутпуте.\nЯ просто сделал\n"
+   },
+   {
+    "type": "pre",
+    "text": "  script:\n    - echo \"$password\" | base64 > /tmp/password.txt\n    - cat /tmp/password.txt",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nскопировал значение и локально выполнил команду \n"
+   },
+   {
+    "type": "pre",
+    "text": "echo Wml4TjRUbVdpRDAxbjdoCg== | base64 -d\nZixN4TmWiD01n7h  (естесственно это пароль для статьи, вы чо, думали я реальный напишу?)",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nСам себя поздравляю - я могу прочитать значение секрета, помеченного "
+   },
+   {
+    "type": "italic",
+    "text": "Masked and Hidden"
+   },
+   {
+    "type": "plain",
+    "text": " в 2 команды.\nОтмечаю, что это работает для приватных моих репозиториев, а так же для всех проектов/репозиториях, куда меня добавили - то есть во всех для организации. Проверено на SelfHosted/Cloud. \nТо есть прямо сейчас ВСЕ ваши коллеги не девопсы/админы с ограниченными правами могут прочитать ВСЕ секреты в тех проектах/репозиториях, где у них есть ограниченные доступы. Даже к OpenAI и тратить токены компании или PAT к другими репозиториям с привилегированными правами(например CICD процессы GitOps между репозиториями)\n\nНа данный репорт я получаю ответ от "
+   },
+   {
+    "type": "link",
+    "text": "https://hackerone.com/"
+   },
+   {
+    "type": "plain",
+    "text": "\nAccording to current program policy, this reported finding is considered out-of-scope;\n"
+   },
+   {
+    "type": "italic",
+    "text": "CI/CD Variable Disclosure - as it stands, we currently see our guidance to use external secret storage as sufficient for addressing reports that rely on disclosing Masked CI/CD variables to prove impact.\nIt is a known security rick, based on the official document "
+   },
+   {
+    "type": "link",
+    "text": "https://docs.gitlab.com/ci/variables/#cicd-variable-security"
+   },
+   {
+    "type": "italic",
+    "text": " \nAs a result, I'm closing this report as Informative. Your effort is nonetheless appreciated, and we wish that you'll continue to research and submit any future security issues you find."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nИдем по линку и там\n"
+   },
+   {
+    "type": "italic",
+    "text": "Masking a CI/CD variable is not a guaranteed way to prevent malicious users from accessing variable values. To ensure security of sensitive information, consider using external secrets and file type variables to prevent commands such as env/printenv from printing secret variables."
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "Gitlab.com"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "text_link",
+    "text": "сотрудничает",
+    "href": "https://about.gitlab.com/blog/gitlabs-2024-bug-bounty-year-in-review/"
+   },
+   {
+    "type": "plain",
+    "text": " с "
+   },
+   {
+    "type": "link",
+    "text": "https://hackerone.com/"
+   },
+   {
+    "type": "plain",
+    "text": " и значит их ответ = ответ "
+   },
+   {
+    "type": "link",
+    "text": "GitLab.com"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nЗаписываем себе - "
+   },
+   {
+    "type": "underline",
+    "text": "гитлаб не гарантирует ничего по сохранности секретов"
+   },
+   {
+    "type": "plain",
+    "text": ". \n\n"
+   },
+   {
+    "type": "italic",
+    "text": "* В целом данная уязвимость не новая - опытные инженеры её и так знали и пользуются втихую.\nВозможно даже на других CICD "
+   },
+   {
+    "type": "italic",
+    "text": "😉"
+   }
+  ]
+ }
+]

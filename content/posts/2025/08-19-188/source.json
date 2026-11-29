@@ -1,0 +1,258 @@
+[
+ {
+  "id": 188,
+  "type": "message",
+  "date": "2025-08-19T12:09:14",
+  "date_unixtime": "1755598154",
+  "edited": "2025-08-22T23:12:48",
+  "edited_unixtime": "1755897168",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#gitlab"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#github"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#secrets"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   "\n\n",
+   {
+    "type": "italic",
+    "text": "История вторая. GitHub."
+   },
+   "\n\nОднажды мне надо было в моём личном репозитории кое-чего вывести в лог текстом. Ну буквально ",
+   {
+    "type": "code",
+    "text": "echo \"hello Barbie!\""
+   },
+   "\nВ логах же я увидел ",
+   {
+    "type": "code",
+    "text": "\"hello ***bie!\""
+   },
+   "\nНе сразу понял, пришлось сделать несколько тестов. Оказалось, что GirtHub при совпадении ЛЮБОЙ части ЛЮБОГО доступного(это важно) секрета маскирует символы звёздочкой.\nТо есть если у нас есть какой-то секрет, внутри которого есть ",
+   {
+    "type": "code",
+    "text": "\"Bar\""
+   },
+   " то при попытке напечатать ",
+   {
+    "type": "code",
+    "text": "Barbie"
+   },
+   " GitHub будет маскировать ",
+   {
+    "type": "code",
+    "text": "Bar"
+   },
+   ".\nЛюбопытство вязло вверх и я написал простой воркфлоу.\n",
+   {
+    "type": "pre",
+    "text": "jobs:\n...\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v4\n        with:\n          python-version: \"3.x\"\n      - name: Run print_secret script\n        run: python scripts/print_secret.py\n        env:\n          SUPERSECRET: ${{ secrets.AWS_ACCESS_KEY_ID }}\n      - name: Upload found secret artifact\n        uses: actions/upload-artifact@v4\n        with:\n          name: found-secret\n          path: found_secret.txt\n          if-no-files-found: error",
+    "language": ""
+   },
+   "\nСам скрипт простой, как три копейки.\n",
+   {
+    "type": "link",
+    "text": "https://gist.github.com/kruchkov-alexandr/241bb761b183800e2220c10878089214"
+   },
+   "\nЧто делает скрипт? Берёт на вход название секрета, печатает символы из чарсета, ожидает * при совпадении часть секрета, идёт дальше.\nВ логе это выглядит буквально \n",
+   {
+    "type": "pre",
+    "text": "Run python scripts/print_secret.py\n*???????????????????\n**??????????????????\n***?????????????????\n****????????????????\n*****???????????????\n******??????????????\n*******?????????????\n********????????????\n*********???????????\n**********??????????\n***********?????????\n************????????\n*************???????\n**************??????\n***************?????\n****************????\n*****************???\n******************??\n*******************?\n********************",
+    "language": "shell"
+   },
+   "\nЗа 0.0001мс мы \"расшифровываем\" любой секрет. Просто заходим в артефакты, качаем файл и забираем значение секрета). Алгоритм простой, как три копейки - гитхаб нам сам показывает, какие и где символы он маскирует.\nА количество звёздочек - длина секрета)\n\n",
+   {
+    "type": "spoiler",
+    "text": "На самом деле у GitHub работает и через base64, как в первой истории, но со скриптом мне было просто интересно повозиться "
+   },
+   {
+    "type": "spoiler",
+    "text": "😀"
+   },
+   {
+    "type": "spoiler",
+    "text": "\nПрикольная же идея! "
+   },
+   "\n\nЯ зарепортил и это, отметив, что это работает на личных репозиториях и в репозиториях организации с сильно ограниченным доступом. То есть любой ваш коллега может расшифровать любой доступный ему секрет.\n\nПолучаю ответ:\n",
+   {
+    "type": "italic",
+    "text": "Thanks for your submission! As noted at "
+   },
+   {
+    "type": "link",
+    "text": "https://developer.github.com/v3/actions/secrets/#create-or-update-a-secret-for-a-repository"
+   },
+   {
+    "type": "italic",
+    "text": " ... \"Anyone with write access to the repository can use this endpoint\". It is intentional that write-access to a repository grants both read and write access to secrets. Naturally, write-access users can read all secrets. Likewise, write-access users are intended to be able to create/edit secrets because they should be able to edit/create workflows and would need to be able to configure secrets to do so. GitHub is aware that there may be some discrepancies between the API and what is apparently accessible from the web UI. GitHub is tracking several issues related to this feature and Actions generally. There may be modifications or more strict enforcement in the future, but we have nothing to announce at the moment."
+   },
+   "\n\nЗаписываем себе - ",
+   {
+    "type": "underline",
+    "text": "гитхаб не гарантирует ничего по сохранности секретов"
+   },
+   "(когда мы же сами даём права в репозиторию*).\nНикакой иронии - мне понятна позиция в целом."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#gitlab"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#github"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#secrets"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "История вторая. GitHub."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nОднажды мне надо было в моём личном репозитории кое-чего вывести в лог текстом. Ну буквально "
+   },
+   {
+    "type": "code",
+    "text": "echo \"hello Barbie!\""
+   },
+   {
+    "type": "plain",
+    "text": "\nВ логах же я увидел "
+   },
+   {
+    "type": "code",
+    "text": "\"hello ***bie!\""
+   },
+   {
+    "type": "plain",
+    "text": "\nНе сразу понял, пришлось сделать несколько тестов. Оказалось, что GirtHub при совпадении ЛЮБОЙ части ЛЮБОГО доступного(это важно) секрета маскирует символы звёздочкой.\nТо есть если у нас есть какой-то секрет, внутри которого есть "
+   },
+   {
+    "type": "code",
+    "text": "\"Bar\""
+   },
+   {
+    "type": "plain",
+    "text": " то при попытке напечатать "
+   },
+   {
+    "type": "code",
+    "text": "Barbie"
+   },
+   {
+    "type": "plain",
+    "text": " GitHub будет маскировать "
+   },
+   {
+    "type": "code",
+    "text": "Bar"
+   },
+   {
+    "type": "plain",
+    "text": ".\nЛюбопытство вязло вверх и я написал простой воркфлоу.\n"
+   },
+   {
+    "type": "pre",
+    "text": "jobs:\n...\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v4\n        with:\n          python-version: \"3.x\"\n      - name: Run print_secret script\n        run: python scripts/print_secret.py\n        env:\n          SUPERSECRET: ${{ secrets.AWS_ACCESS_KEY_ID }}\n      - name: Upload found secret artifact\n        uses: actions/upload-artifact@v4\n        with:\n          name: found-secret\n          path: found_secret.txt\n          if-no-files-found: error",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nСам скрипт простой, как три копейки.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://gist.github.com/kruchkov-alexandr/241bb761b183800e2220c10878089214"
+   },
+   {
+    "type": "plain",
+    "text": "\nЧто делает скрипт? Берёт на вход название секрета, печатает символы из чарсета, ожидает * при совпадении часть секрета, идёт дальше.\nВ логе это выглядит буквально \n"
+   },
+   {
+    "type": "pre",
+    "text": "Run python scripts/print_secret.py\n*???????????????????\n**??????????????????\n***?????????????????\n****????????????????\n*****???????????????\n******??????????????\n*******?????????????\n********????????????\n*********???????????\n**********??????????\n***********?????????\n************????????\n*************???????\n**************??????\n***************?????\n****************????\n*****************???\n******************??\n*******************?\n********************",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nЗа 0.0001мс мы \"расшифровываем\" любой секрет. Просто заходим в артефакты, качаем файл и забираем значение секрета). Алгоритм простой, как три копейки - гитхаб нам сам показывает, какие и где символы он маскирует.\nА количество звёздочек - длина секрета)\n\n"
+   },
+   {
+    "type": "spoiler",
+    "text": "На самом деле у GitHub работает и через base64, как в первой истории, но со скриптом мне было просто интересно повозиться "
+   },
+   {
+    "type": "spoiler",
+    "text": "😀"
+   },
+   {
+    "type": "spoiler",
+    "text": "\nПрикольная же идея! "
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЯ зарепортил и это, отметив, что это работает на личных репозиториях и в репозиториях организации с сильно ограниченным доступом. То есть любой ваш коллега может расшифровать любой доступный ему секрет.\n\nПолучаю ответ:\n"
+   },
+   {
+    "type": "italic",
+    "text": "Thanks for your submission! As noted at "
+   },
+   {
+    "type": "link",
+    "text": "https://developer.github.com/v3/actions/secrets/#create-or-update-a-secret-for-a-repository"
+   },
+   {
+    "type": "italic",
+    "text": " ... \"Anyone with write access to the repository can use this endpoint\". It is intentional that write-access to a repository grants both read and write access to secrets. Naturally, write-access users can read all secrets. Likewise, write-access users are intended to be able to create/edit secrets because they should be able to edit/create workflows and would need to be able to configure secrets to do so. GitHub is aware that there may be some discrepancies between the API and what is apparently accessible from the web UI. GitHub is tracking several issues related to this feature and Actions generally. There may be modifications or more strict enforcement in the future, but we have nothing to announce at the moment."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЗаписываем себе - "
+   },
+   {
+    "type": "underline",
+    "text": "гитхаб не гарантирует ничего по сохранности секретов"
+   },
+   {
+    "type": "plain",
+    "text": "(когда мы же сами даём права в репозиторию*).\nНикакой иронии - мне понятна позиция в целом."
+   }
+  ]
+ }
+]

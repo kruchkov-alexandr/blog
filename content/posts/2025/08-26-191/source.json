@@ -1,0 +1,55 @@
+[
+ {
+  "id": 191,
+  "type": "message",
+  "date": "2025-08-26T11:17:19",
+  "date_unixtime": "1756199839",
+  "edited": "2025-08-27T20:51:09",
+  "edited_unixtime": "1756320669",
+  "text": [
+   "Итоги:\n- zalando operator так себе, это далеко не первый баг/моя ",
+   {
+    "type": "underline",
+    "text": "претензия"
+   },
+   " к нему\n- я узнал о новых для себя вещах типа Distributed Configuration Store (DCS)\n- не всегда ситуация \"делаем рестарт бизнес пода = помогает\" это проблема приложения. иногда мартышки это мы",
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   "\n",
+   {
+    "type": "spoiler",
+    "text": "- CNPG - лучший❤️, не используйте никогда zalando"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Итоги:\n- zalando operator так себе, это далеко не первый баг/моя "
+   },
+   {
+    "type": "underline",
+    "text": "претензия"
+   },
+   {
+    "type": "plain",
+    "text": " к нему\n- я узнал о новых для себя вещах типа Distributed Configuration Store (DCS)\n- не всегда ситуация \"делаем рестарт бизнес пода = помогает\" это проблема приложения. иногда мартышки это мы"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "spoiler",
+    "text": "- CNPG - лучший❤️, не используйте никогда zalando"
+   }
+  ]
+ }
+]

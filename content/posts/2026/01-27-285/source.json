@@ -1,0 +1,318 @@
+[
+ {
+  "id": 285,
+  "type": "message",
+  "date": "2026-01-27T08:01:53",
+  "date_unixtime": "1769497313",
+  "edited": "2026-01-27T08:10:09",
+  "edited_unixtime": "1769497809",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#longread"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#grafana"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   "\n\n",
+   {
+    "type": "bold",
+    "text": "Три дашборда на границе Grafana"
+   },
+   "\n",
+   {
+    "type": "underline",
+    "text": "Часть 3 из 3."
+   },
+   "\n\nЖду 30 секунд (updateIntervalSeconds в provisioning конфиге).\n\nПроверяю:\n",
+   {
+    "type": "pre",
+    "text": "kubectl exec -n grafana pg-monitoring-2 -c postgres -- psql -U postgres -d grafana -c \"SELECT id, uid, title FROM dashboard WHERE uid LIKE '%service-metrics%';\"",
+    "language": "bash"
+   },
+   "\n\n",
+   {
+    "type": "pre",
+    "text": "  id  |            uid              |                   title                    \n------+-----------------------------+--------------------------------------------\n 3838 | service-metrics-overview    | Service Metrics Overview [VictoriaLogs]",
+    "language": ""
+   },
+   "\n\nОдна запись. Правильный title. Правильный UID.\n\nИду в UI - работает. Никаких дублей, никаких \"Draft\", никакого Loki.\nПобеда! 🎉\n\nЕсли provisioning не срабатывает автоматически, можно вызвать reload через API (выше был пример курлом) или перезапустить pod Grafana (не мой вариант).\nПодробнее про provisioning:  ",
+   {
+    "type": "link",
+    "text": "https://grafana.com/docs/grafana/latest/administration/provisioning/"
+   },
+   "\n\nНа всё ушло часа два. \nМогло бы - минут пятнадцать, если бы сразу глянул в логи.\n\n",
+   {
+    "type": "underline",
+    "text": "Выводы, а куда без них."
+   },
+   "\n- Grafana provisioning не перезаписывает существующие записи в БД, если они созданы из другого источника. Он кидает ошибку в лог и оставляет старую версию. \n- ошибка \"A dashboard with the same uid already exists\" - это про запись в PostgreSQL, не про файл. Файл может быть идеальным, но если в базе мусор - ничего не заработает.\n- логи первым делом. Там обычно всё написано. Но не во всех версиях Grafana логи достаточно информативны.\n- удаление из БД работает, но это неофициальный подход. Я не нашёл другого способа. Для provisioned dashboards безопасно - они автоматически пересоздаются из файлов. Главное - делать на primary ноде PostgreSQL и иметь бэкап.\n- миграции дашбордов - это не \"поменять пару строк\". Особенно если UID менялся несколько раз. Особенно, если я баран.\n\n",
+   {
+    "type": "underline",
+    "text": "Как избежать этой проблемы (предполагаю):"
+   },
+   "\n- не меняйте UID после первого деплоя. Если нужна миграция - создайте новый дашборд с новым UID, а старый удалите полностью (включая запись в БД).\n- используйте стабильные UID с префиксами:\n",
+   {
+    "type": "pre",
+    "text": "myteam-service-metrics-overview\nmyteam-app-logs-dashboard",
+    "language": ""
+   },
+   "\n- не используйте один UID для дашбордов в разных папках - ",
+   {
+    "type": "bold",
+    "text": "это создаёт race condition"
+   },
+   ".\n- документируйте миграции в changelog или README.\n- используйте ",
+   {
+    "type": "code",
+    "text": "allowUiUpdates: false"
+   },
+   " в provisioning конфиге - это предотвращает дрейф конфигурации.\nПример конфигурации провижининга\n",
+   {
+    "type": "pre",
+    "text": "apiVersion: 1\nproviders:\n  - name: 'sidecarProvider'\n    orgId: 1\n    type: file\n    disableDeletion: false\n    allowUiUpdates: false        # запрет редактирования в UI\n    updateIntervalSeconds: 30    # интервал сканирования файлов\n    options:\n      foldersFromFilesStructure: true\n      path: /tmp/dashboards",
+    "language": "yaml"
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "Альтернативный подход, без прямого доступа к БД - когда его нет или страшно (предполагаю, что это правильный путь, но я не проверял):"
+   },
+   "\n- временно переименовать ConfigMap (например добавить суффикс ",
+   {
+    "type": "code",
+    "text": "-old"
+   },
+   ")\n- дождаться, пока Grafana удалит дашборды (если ",
+   {
+    "type": "code",
+    "text": "disableDeletion: false"
+   },
+   ")\n- вернуть ConfigMap с правильным именем и новым UID\n- provisioning создаст дашборды заново\nЭтот способ медленнее, но безопаснее.\n\nДля зануд:\n",
+   {
+    "type": "blockquote",
+    "text": "Прямое изменение базы данных Grafana - неофициальная практика!\nЭто не является моим советом или рекомендацией!\nПросто поделился своей историей.",
+    "collapsed": false
+   },
+   "\n\n- - -\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/grafana/grafana/issues/12411"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/grafana/grafana/issues/41085"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/grafana/grafana/issues/73043"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#longread"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#grafana"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "bold",
+    "text": "Три дашборда на границе Grafana"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "underline",
+    "text": "Часть 3 из 3."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЖду 30 секунд (updateIntervalSeconds в provisioning конфиге).\n\nПроверяю:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl exec -n grafana pg-monitoring-2 -c postgres -- psql -U postgres -d grafana -c \"SELECT id, uid, title FROM dashboard WHERE uid LIKE '%service-metrics%';\"",
+    "language": "bash"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "pre",
+    "text": "  id  |            uid              |                   title                    \n------+-----------------------------+--------------------------------------------\n 3838 | service-metrics-overview    | Service Metrics Overview [VictoriaLogs]",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nОдна запись. Правильный title. Правильный UID.\n\nИду в UI - работает. Никаких дублей, никаких \"Draft\", никакого Loki.\nПобеда! 🎉\n\nЕсли provisioning не срабатывает автоматически, можно вызвать reload через API (выше был пример курлом) или перезапустить pod Grafana (не мой вариант).\nПодробнее про provisioning:  "
+   },
+   {
+    "type": "link",
+    "text": "https://grafana.com/docs/grafana/latest/administration/provisioning/"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНа всё ушло часа два. \nМогло бы - минут пятнадцать, если бы сразу глянул в логи.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Выводы, а куда без них."
+   },
+   {
+    "type": "plain",
+    "text": "\n- Grafana provisioning не перезаписывает существующие записи в БД, если они созданы из другого источника. Он кидает ошибку в лог и оставляет старую версию. \n- ошибка \"A dashboard with the same uid already exists\" - это про запись в PostgreSQL, не про файл. Файл может быть идеальным, но если в базе мусор - ничего не заработает.\n- логи первым делом. Там обычно всё написано. Но не во всех версиях Grafana логи достаточно информативны.\n- удаление из БД работает, но это неофициальный подход. Я не нашёл другого способа. Для provisioned dashboards безопасно - они автоматически пересоздаются из файлов. Главное - делать на primary ноде PostgreSQL и иметь бэкап.\n- миграции дашбордов - это не \"поменять пару строк\". Особенно если UID менялся несколько раз. Особенно, если я баран.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Как избежать этой проблемы (предполагаю):"
+   },
+   {
+    "type": "plain",
+    "text": "\n- не меняйте UID после первого деплоя. Если нужна миграция - создайте новый дашборд с новым UID, а старый удалите полностью (включая запись в БД).\n- используйте стабильные UID с префиксами:\n"
+   },
+   {
+    "type": "pre",
+    "text": "myteam-service-metrics-overview\nmyteam-app-logs-dashboard",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n- не используйте один UID для дашбордов в разных папках - "
+   },
+   {
+    "type": "bold",
+    "text": "это создаёт race condition"
+   },
+   {
+    "type": "plain",
+    "text": ".\n- документируйте миграции в changelog или README.\n- используйте "
+   },
+   {
+    "type": "code",
+    "text": "allowUiUpdates: false"
+   },
+   {
+    "type": "plain",
+    "text": " в provisioning конфиге - это предотвращает дрейф конфигурации.\nПример конфигурации провижининга\n"
+   },
+   {
+    "type": "pre",
+    "text": "apiVersion: 1\nproviders:\n  - name: 'sidecarProvider'\n    orgId: 1\n    type: file\n    disableDeletion: false\n    allowUiUpdates: false        # запрет редактирования в UI\n    updateIntervalSeconds: 30    # интервал сканирования файлов\n    options:\n      foldersFromFilesStructure: true\n      path: /tmp/dashboards",
+    "language": "yaml"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Альтернативный подход, без прямого доступа к БД - когда его нет или страшно (предполагаю, что это правильный путь, но я не проверял):"
+   },
+   {
+    "type": "plain",
+    "text": "\n- временно переименовать ConfigMap (например добавить суффикс "
+   },
+   {
+    "type": "code",
+    "text": "-old"
+   },
+   {
+    "type": "plain",
+    "text": ")\n- дождаться, пока Grafana удалит дашборды (если "
+   },
+   {
+    "type": "code",
+    "text": "disableDeletion: false"
+   },
+   {
+    "type": "plain",
+    "text": ")\n- вернуть ConfigMap с правильным именем и новым UID\n- provisioning создаст дашборды заново\nЭтот способ медленнее, но безопаснее.\n\nДля зануд:\n"
+   },
+   {
+    "type": "blockquote",
+    "text": "Прямое изменение базы данных Grafana - неофициальная практика!\nЭто не является моим советом или рекомендацией!\nПросто поделился своей историей.",
+    "collapsed": false
+   },
+   {
+    "type": "plain",
+    "text": "\n\n- - -\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/grafana/grafana/issues/12411"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/grafana/grafana/issues/41085"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/grafana/grafana/issues/73043"
+   }
+  ]
+ }
+]

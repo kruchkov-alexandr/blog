@@ -1,0 +1,273 @@
+[
+ {
+  "id": 254,
+  "type": "message",
+  "date": "2025-12-08T16:01:48",
+  "date_unixtime": "1765206108",
+  "edited": "2025-12-09T18:36:45",
+  "edited_unixtime": "1765301805",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#costoptimization"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#newrelic"
+   },
+   "\n\nИ снова Newrelic.\n",
+   {
+    "type": "italic",
+    "text": "\"Алекс, у нас за последний год возрос биллинг за newrelic.\nМожно ли как-то это оптимизировать?\""
+   },
+   "\n\n\"",
+   {
+    "type": "italic",
+    "text": "Ну удалите его к херам"
+   },
+   "\" - думаю я.\nНо вслух говорю, конечно же - ",
+   {
+    "type": "italic",
+    "text": "\"Да-да, конечно. ща-ща, сейчас гляну чего там, подождите, пожалуйста"
+   },
+   "\".\n\nЗашёл в админ панель, а там и правда по делу меня дёрнули - ведь прайс уже $4200+ в месяц\n\nВернёмся к базе:  за что чарджит newrelic?\n- лицензии пользователей\n",
+   {
+    "type": "link",
+    "text": "https://docs.newrelic.com/docs/accounts/accounts-billing/new-relic-one-user-management/user-type/"
+   },
+   "\n- data ingestion\nсколько трафика (любого) отправили от аппликешнов - за сколько и платим\n\nПервым делом иду смотреть за что чарджит сейчас, скачиваем билл за последние 6 месяцев. \n",
+   {
+    "type": "link",
+    "text": "https://one.newrelic.com/admin-portal/plan-management/billing"
+   },
+   "\n\nДа, всё так и есть, лицензии и трафик. \n\nОбговорил с боссами, урезал 4 из 10 юзеров. \nЭтот пункт готов.\n\n",
+   {
+    "type": "code",
+    "text": "Ingestion"
+   },
+   ". Из чего ты состоишь? \n",
+   {
+    "type": "link",
+    "text": "https://one.newrelic.com/admin-portal/data-ingestion/home?account="
+   },
+   "\nTop usage в данном случае это\n- трейсы\n- логирование \n- ивенты (транзакции)\n- кастом ивенты (кастом транзакции)\nВсё остальное ничтожно.\n\nХорошо, понятно, но какие именно приложения какой именно трафик генерят?\nНасколько невероятно крутой интерфейс и удобство у самого newrelic для приложений и насколько он убогий для usage вещей. С ходу понять кто именно и за что сложно. \n\nНа помощь мне приходит их встроенная в UI SQL консоль. \n- топ апп по трейсингу\n",
+   {
+    "type": "pre",
+    "text": "SELECT bytecountestimate()/10e8 FROM `Span`, `SpanEvent` WHERE instrumentation.provider != 'pixie' FACET appName OR service.name OR entity.name LIMIT 15 SINCE unixtimestamp UNTIL unixtimestamp",
+    "language": "sql"
+   },
+   "\n- топ ивентов\n",
+   {
+    "type": "pre",
+    "text": "SELECT bytecountestimate()/10e8 FROM `Transaction`, `TransactionError` FACET appName LIMIT 15 SINCE unixtimestamp UNTIL unixtimestamp",
+    "language": "sql"
+   },
+   "\n- топ метрик\n",
+   {
+    "type": "pre",
+    "text": "SELECT bytecountestimate()/10e8 FROM `Metric` WHERE instrumentation.provider != 'kentik' AND instrumentation.provider != 'pixie' FACET CASES (WHERE newrelic.source = 'agent' AS 'Metric Time Slices', WHERE newrelic.source != 'agent' OR newrelic.source IS NULL AS 'Dimensional Metrics') SINCE unixtimestamp UNTIL unixtimestamp",
+    "language": "sql"
+   },
+   "\n\nДелаю несколько запросов за последние ",
+   {
+    "type": "phone",
+    "text": "30/60/90/180"
+   },
+   " дней сперва по типу трафика. \n\nПромежуточные итоги:\n- апп1 пишет много трейсов\n- апп2 и апп3 пишут много транзакций\n- апп5 пишет много кастом ивентов\nи так далее\n\nВ целом понятно, иду в документацию и утопаю в миллиарде информации.\nМного терминологий, много названий, ничего не понятно, но очевидно одно:\n",
+   {
+    "type": "blockquote",
+    "text": "newrelic выезжает на дефолтах",
+    "collapsed": false
+   },
+   "\n",
+   {
+    "type": "underline",
+    "text": "Дефолт значения высокие/включены по умолчанию"
+   },
+   " и надо это дело вырубать.\n\nДальше точечно прохожу по всем топам, в разных стеках разное решение.\n- в php вырубаем в 10 раз меньше семплирование\n",
+   {
+    "type": "pre",
+    "text": "newrelic.span_events.max_samples_stored       = 200   # was 2000",
+    "language": ""
+   },
+   "\n- в golang, например\n",
+   {
+    "type": "pre",
+    "text": "NEW_RELIC_SPAN_EVENTS_MAX_SAMPLES_STORED=200  # was 1000 (default)\nNEW_RELIC_TRANSACTION_EVENTS_MAX_SAMPLES_STORED=2000  # was 10000 (default)\nNEW_RELIC_APPLICATION_LOGGING_FORWARDING_ENABLED=false # was true (default)",
+    "language": "shell"
+   },
+   "\n+ обновил агента, так как старая версия не умела работать с этими переменными\nДля других стеков были другие решения, в заметках не сохранилось.\n\nЧто же я сделал? ",
+   {
+    "type": "underline",
+    "text": "Я уменьшил количество семплов в минуту."
+   },
+   "\n\nДавайте поясняю ещё раз:\n",
+   {
+    "type": "italic",
+    "text": "\"Каждую минуту каждый POD каждого приложения отправляет условные 10000 ивентов (транзакций). Это количество ивентов нам не нужно, его слишком много и там по сути мусорная для нас дата. Она не нужна, её можно сократить. Если нам покажется, что её нехватает, но можно добавить. Снижение транзакций/трейсов в 5-10 раз дало снижение Ingestion в 5-10 раз"
+   },
+   ".\n\nИз минусов: результат подобной работы виден не сразу, а лишь спустя 5-7 дней, на графиках и в NewRelic UI SQL."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#costoptimization"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#newrelic"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nИ снова Newrelic.\n"
+   },
+   {
+    "type": "italic",
+    "text": "\"Алекс, у нас за последний год возрос биллинг за newrelic.\nМожно ли как-то это оптимизировать?\""
+   },
+   {
+    "type": "plain",
+    "text": "\n\n\""
+   },
+   {
+    "type": "italic",
+    "text": "Ну удалите его к херам"
+   },
+   {
+    "type": "plain",
+    "text": "\" - думаю я.\nНо вслух говорю, конечно же - "
+   },
+   {
+    "type": "italic",
+    "text": "\"Да-да, конечно. ща-ща, сейчас гляну чего там, подождите, пожалуйста"
+   },
+   {
+    "type": "plain",
+    "text": "\".\n\nЗашёл в админ панель, а там и правда по делу меня дёрнули - ведь прайс уже $4200+ в месяц\n\nВернёмся к базе:  за что чарджит newrelic?\n- лицензии пользователей\n"
+   },
+   {
+    "type": "link",
+    "text": "https://docs.newrelic.com/docs/accounts/accounts-billing/new-relic-one-user-management/user-type/"
+   },
+   {
+    "type": "plain",
+    "text": "\n- data ingestion\nсколько трафика (любого) отправили от аппликешнов - за сколько и платим\n\nПервым делом иду смотреть за что чарджит сейчас, скачиваем билл за последние 6 месяцев. \n"
+   },
+   {
+    "type": "link",
+    "text": "https://one.newrelic.com/admin-portal/plan-management/billing"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nДа, всё так и есть, лицензии и трафик. \n\nОбговорил с боссами, урезал 4 из 10 юзеров. \nЭтот пункт готов.\n\n"
+   },
+   {
+    "type": "code",
+    "text": "Ingestion"
+   },
+   {
+    "type": "plain",
+    "text": ". Из чего ты состоишь? \n"
+   },
+   {
+    "type": "link",
+    "text": "https://one.newrelic.com/admin-portal/data-ingestion/home?account="
+   },
+   {
+    "type": "plain",
+    "text": "\nTop usage в данном случае это\n- трейсы\n- логирование \n- ивенты (транзакции)\n- кастом ивенты (кастом транзакции)\nВсё остальное ничтожно.\n\nХорошо, понятно, но какие именно приложения какой именно трафик генерят?\nНасколько невероятно крутой интерфейс и удобство у самого newrelic для приложений и насколько он убогий для usage вещей. С ходу понять кто именно и за что сложно. \n\nНа помощь мне приходит их встроенная в UI SQL консоль. \n- топ апп по трейсингу\n"
+   },
+   {
+    "type": "pre",
+    "text": "SELECT bytecountestimate()/10e8 FROM `Span`, `SpanEvent` WHERE instrumentation.provider != 'pixie' FACET appName OR service.name OR entity.name LIMIT 15 SINCE unixtimestamp UNTIL unixtimestamp",
+    "language": "sql"
+   },
+   {
+    "type": "plain",
+    "text": "\n- топ ивентов\n"
+   },
+   {
+    "type": "pre",
+    "text": "SELECT bytecountestimate()/10e8 FROM `Transaction`, `TransactionError` FACET appName LIMIT 15 SINCE unixtimestamp UNTIL unixtimestamp",
+    "language": "sql"
+   },
+   {
+    "type": "plain",
+    "text": "\n- топ метрик\n"
+   },
+   {
+    "type": "pre",
+    "text": "SELECT bytecountestimate()/10e8 FROM `Metric` WHERE instrumentation.provider != 'kentik' AND instrumentation.provider != 'pixie' FACET CASES (WHERE newrelic.source = 'agent' AS 'Metric Time Slices', WHERE newrelic.source != 'agent' OR newrelic.source IS NULL AS 'Dimensional Metrics') SINCE unixtimestamp UNTIL unixtimestamp",
+    "language": "sql"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nДелаю несколько запросов за последние "
+   },
+   {
+    "type": "phone",
+    "text": "30/60/90/180"
+   },
+   {
+    "type": "plain",
+    "text": " дней сперва по типу трафика. \n\nПромежуточные итоги:\n- апп1 пишет много трейсов\n- апп2 и апп3 пишут много транзакций\n- апп5 пишет много кастом ивентов\nи так далее\n\nВ целом понятно, иду в документацию и утопаю в миллиарде информации.\nМного терминологий, много названий, ничего не понятно, но очевидно одно:\n"
+   },
+   {
+    "type": "blockquote",
+    "text": "newrelic выезжает на дефолтах",
+    "collapsed": false
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "underline",
+    "text": "Дефолт значения высокие/включены по умолчанию"
+   },
+   {
+    "type": "plain",
+    "text": " и надо это дело вырубать.\n\nДальше точечно прохожу по всем топам, в разных стеках разное решение.\n- в php вырубаем в 10 раз меньше семплирование\n"
+   },
+   {
+    "type": "pre",
+    "text": "newrelic.span_events.max_samples_stored       = 200   # was 2000",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n- в golang, например\n"
+   },
+   {
+    "type": "pre",
+    "text": "NEW_RELIC_SPAN_EVENTS_MAX_SAMPLES_STORED=200  # was 1000 (default)\nNEW_RELIC_TRANSACTION_EVENTS_MAX_SAMPLES_STORED=2000  # was 10000 (default)\nNEW_RELIC_APPLICATION_LOGGING_FORWARDING_ENABLED=false # was true (default)",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n+ обновил агента, так как старая версия не умела работать с этими переменными\nДля других стеков были другие решения, в заметках не сохранилось.\n\nЧто же я сделал? "
+   },
+   {
+    "type": "underline",
+    "text": "Я уменьшил количество семплов в минуту."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nДавайте поясняю ещё раз:\n"
+   },
+   {
+    "type": "italic",
+    "text": "\"Каждую минуту каждый POD каждого приложения отправляет условные 10000 ивентов (транзакций). Это количество ивентов нам не нужно, его слишком много и там по сути мусорная для нас дата. Она не нужна, её можно сократить. Если нам покажется, что её нехватает, но можно добавить. Снижение транзакций/трейсов в 5-10 раз дало снижение Ingestion в 5-10 раз"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nИз минусов: результат подобной работы виден не сразу, а лишь спустя 5-7 дней, на графиках и в NewRelic UI SQL."
+   }
+  ]
+ }
+]

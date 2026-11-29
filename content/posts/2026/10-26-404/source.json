@@ -1,0 +1,39 @@
+[
+ {
+  "id": 404,
+  "type": "message",
+  "date": "2026-10-26T10:45:01",
+  "date_unixtime": "1793007901",
+  "edited": "2026-10-26T10:45:21",
+  "edited_unixtime": "1793007921",
+  "photo": "photos/photo_178@26-10-2026_10-45-01.jpg",
+  "photo_file_size": 69899,
+  "width": 1280,
+  "height": 693,
+  "text": [
+   {
+    "type": "italic",
+    "text": "Уникальный дизайн "
+   },
+   "всех",
+   {
+    "type": "italic",
+    "text": " продуктов 2026 би лайк"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "italic",
+    "text": "Уникальный дизайн "
+   },
+   {
+    "type": "plain",
+    "text": "всех"
+   },
+   {
+    "type": "italic",
+    "text": " продуктов 2026 би лайк"
+   }
+  ]
+ }
+]

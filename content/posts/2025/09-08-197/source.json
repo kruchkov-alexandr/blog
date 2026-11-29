@@ -1,0 +1,80 @@
+[
+ {
+  "id": 197,
+  "type": "message",
+  "date": "2025-09-08T18:50:30",
+  "date_unixtime": "1757350230",
+  "edited": "2025-09-08T18:50:49",
+  "edited_unixtime": "1757350249",
+  "photo": "photos/photo_93@08-09-2025_18-50-30.jpg",
+  "photo_file_size": 226150,
+  "width": 1280,
+  "height": 850,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#smallindiecompany"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#ui"
+   },
+   " #",
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   "\n\n",
+   {
+    "type": "bold",
+    "text": "ALRIGHT AWS, ALRIGHT, I GET IT"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#smallindiecompany"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#ui"
+   },
+   {
+    "type": "plain",
+    "text": " #"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "bold",
+    "text": "ALRIGHT AWS, ALRIGHT, I GET IT"
+   }
+  ]
+ }
+]

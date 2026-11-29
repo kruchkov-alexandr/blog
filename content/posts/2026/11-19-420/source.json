@@ -1,0 +1,54 @@
+[
+ {
+  "id": 420,
+  "type": "message",
+  "date": "2026-11-19T08:36:07",
+  "date_unixtime": "1795073767",
+  "edited": "2026-11-19T08:36:59",
+  "edited_unixtime": "1795073819",
+  "photo": "photos/photo_189@19-11-2026_08-36-07.jpg",
+  "photo_file_size": 128869,
+  "width": 1083,
+  "height": 1279,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   "\n\nГосподи, помоги 🫠\n\n",
+   {
+    "type": "link",
+    "text": "https://www.php.net/archive/2026.php#2026-11-18-1"
+   },
+   "\n\nНе знаю что там, но я бы на время публикации и ожидания патча просто закрыл бы на время сервис ",
+   {
+    "type": "custom_emoji",
+    "text": "😀",
+    "document_id": "stickers/sticker (5).webp"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nГосподи, помоги 🫠\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://www.php.net/archive/2026.php#2026-11-18-1"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНе знаю что там, но я бы на время публикации и ожидания патча просто закрыл бы на время сервис "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😀",
+    "document_id": "stickers/sticker (5).webp"
+   }
+  ]
+ }
+]

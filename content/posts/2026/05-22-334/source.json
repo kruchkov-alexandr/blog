@@ -1,0 +1,132 @@
+[
+ {
+  "id": 334,
+  "type": "message",
+  "date": "2026-05-22T13:01:38",
+  "date_unixtime": "1779447698",
+  "edited": "2026-05-22T13:03:02",
+  "edited_unixtime": "1779447782",
+  "photo": "photos/photo_142@22-05-2026_13-01-38.jpg",
+  "photo_file_size": 122860,
+  "width": 1200,
+  "height": 1067,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   "\n\nХочу иметь такие же стальные яйца уверенности, как у Леди Гаги, пришедшей на репетицию легендарной Metallica в максимально удобном ей наряде. \n- ",
+   {
+    "type": "link",
+    "text": "https://youtu.be/jLZ2P_QiLZo?si=njfREiqlO6fIvcd-&t=139"
+   },
+   "\n\nХочу обладать той же непоколебимой самоуверенностью, что и Slack - с десятками инцидентов в год и при этом с гордым ",
+   {
+    "type": "underline",
+    "text": "100% uptime"
+   },
+   " на статус-пейдже. ",
+   {
+    "type": "custom_emoji",
+    "text": "😎",
+    "document_id": "video_files/sticker (35).webm"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://slack-status.com/"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://slack-status.com/calendar"
+   },
+   "\n\nИ, наконец, ",
+   {
+    "type": "bold",
+    "text": "хочу прокачать до максимума талант наглости и оптимизма"
+   },
+   " - чтобы в CV спокойно писать в разделе сертификатов: дату ",
+   {
+    "type": "bold",
+    "text": "Planned"
+   },
+   ".\n- ",
+   {
+    "type": "link",
+    "text": "https://t.me/sysadminka/339409"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nХочу иметь такие же стальные яйца уверенности, как у Леди Гаги, пришедшей на репетицию легендарной Metallica в максимально удобном ей наряде. \n- "
+   },
+   {
+    "type": "link",
+    "text": "https://youtu.be/jLZ2P_QiLZo?si=njfREiqlO6fIvcd-&t=139"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nХочу обладать той же непоколебимой самоуверенностью, что и Slack - с десятками инцидентов в год и при этом с гордым "
+   },
+   {
+    "type": "underline",
+    "text": "100% uptime"
+   },
+   {
+    "type": "plain",
+    "text": " на статус-пейдже. "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😎",
+    "document_id": "video_files/sticker (35).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://slack-status.com/"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://slack-status.com/calendar"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nИ, наконец, "
+   },
+   {
+    "type": "bold",
+    "text": "хочу прокачать до максимума талант наглости и оптимизма"
+   },
+   {
+    "type": "plain",
+    "text": " - чтобы в CV спокойно писать в разделе сертификатов: дату "
+   },
+   {
+    "type": "bold",
+    "text": "Planned"
+   },
+   {
+    "type": "plain",
+    "text": ".\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://t.me/sysadminka/339409"
+   }
+  ]
+ }
+]

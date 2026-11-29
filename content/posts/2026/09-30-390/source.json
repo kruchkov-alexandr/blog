@@ -1,0 +1,293 @@
+[
+ {
+  "id": 390,
+  "type": "message",
+  "date": "2026-09-30T13:01:14",
+  "date_unixtime": "1790766074",
+  "edited": "2026-09-30T13:29:09",
+  "edited_unixtime": "1790767749",
+  "rich_message": {
+   "rtl": false,
+   "part": false,
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "concat",
+      "text": [
+       {
+        "type": "hashtag",
+        "text": {
+         "type": "plain",
+         "text": "#devops"
+        }
+       },
+       {
+        "type": "plain",
+        "text": "\n\nБыл в дороге, прочитал в соседнем канале (да, я читаю другие каналы), что вышла новая версия гита с интересными фичами."
+       }
+      ]
+     }
+    },
+    {
+     "type": "list",
+     "kind": "bullet",
+     "items": [
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "link",
+        "text": {
+         "type": "plain",
+         "text": "https://t.me/devopsbrain/250"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "plain",
+      "text": "\nПотом почитал полный хайлайт"
+     }
+    },
+    {
+     "type": "list",
+     "kind": "bullet",
+     "items": [
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "link",
+        "text": {
+         "type": "plain",
+         "text": "https://github.blog/open-source/git/highlights-from-git-2-56/"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "plain",
+      "text": "\n\nС нетерпением хотел попробовать новые фичи:"
+     }
+    },
+    {
+     "type": "list",
+     "kind": "bullet",
+     "items": [
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "массовое удаление локальных смерженных веток (до этого были алиасы-костыли)"
+       }
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "code",
+      "text": {
+       "type": "plain",
+       "text": "git branch --delete-merged 'origin/*' 'topic-*' --dry-run"
+      }
+     }
+    },
+    {
+     "type": "list",
+     "kind": "bullet",
+     "items": [
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "безопасное завершение конфликтов: добавляет в индекс только файлы, где был конфликт, и отказывается что-либо добавлять, если где-то остались маркеры конфликта"
+       }
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "concat",
+      "text": [
+       {
+        "type": "code",
+        "text": {
+         "type": "plain",
+         "text": "git add --resolved"
+        }
+       },
+       {
+        "type": "plain",
+        "text": "\n\nВ brew новая версия уже есть, обновил себе, как приехал домой"
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "text": {
+      "type": "plain",
+      "text": "which git && git --version\n/opt/homebrew/bin/git\ngit version 2.56.0"
+     },
+     "language": "shell"
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "plain",
+      "text": "Запустил --delete-merged на рабочих репах, а она ничего не нашла. Ни одной ветки. Сначала подумал, что у меня что-то не так с конфигом. Оказалось, всё так, просто фича не для моего процесса.\n\nКоманде не важно, был ли PR. Ей важны две вещи: за какой веткой на сервере следит локальная и как её смержили. Удаляет она только ветки, которые следят за origin/main (или другой общей веткой) и чьи коммиты уже есть в ней без изменений.\n\nУ меня обычный гитхаб флоу, как у большинства: создал ветку, запушил, открыл PR, гитхаб смержил его сквошем и (в наших репах включено автоудаление) удалил ветку на сервере. Под это новая команда не подходит, и причин сразу несколько (в моём случае).\n"
+     }
+    },
+    {
+     "type": "list",
+     "kind": "bullet",
+     "items": [
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "моя ветка после git push -u следит не за main, а за своей же копией на гитхабе. Такие ветки команда пропускает намеренно: сразу после push ветка совпадает со своей копией и выглядела бы смерженной, так что иначе она удаляла бы любую запушенную ветку."
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "если ветку удалили на сервере, то после git fetch --prune у неё больше нет upstream, и команда её тоже пропускает."
+       }
+      },
+      {
+       "task_state": "none",
+       "content": "text",
+       "text": {
+        "type": "plain",
+        "text": "сквош создаёт новый коммит вместо моих, так что для git работа выглядит несмерженной. Rebase на гитхабе тоже всегда создаёт новые коммиты с другими хешами."
+       }
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "concat",
+      "text": [
+       {
+        "type": "plain",
+        "text": "\nПроверил на тестовом репо все основные комбинации. Сработал ровно один вариант: ветка следит за origin/main, и её коммиты попали в main без переписывания. То есть если у вас PR мержат обычным merge-коммитом, а ветку вы создаёте от origin/main (git switch -c feature origin/main) и пушите через git push origin feature, без -u, команда отработает. Даже веткам с gone можно перевесить upstream (git branch -u origin/main feature), и если их смержили merge-коммитом, она их тоже удалит.\n\nНо для PR, которые мержат сквошем или rebase, а это мой случай и, подозреваю, многих, эта новая фича бесполезна "
+       },
+       {
+        "type": "custom_emoji",
+        "text": "🤡",
+        "document_id": "stickers/sticker (3).webp"
+       },
+       {
+        "type": "custom_emoji",
+        "text": "🤡",
+        "document_id": "stickers/sticker (3).webp"
+       },
+       {
+        "type": "custom_emoji",
+        "text": "🤡",
+        "document_id": "stickers/sticker (3).webp"
+       }
+      ]
+     }
+    },
+    {
+     "type": "photo",
+     "photo_id": "5323748088545485201",
+     "photo": "photos/photo_169@30-09-2026_13-01-14.jpg",
+     "photo_file_size": 94139,
+     "width": 900,
+     "height": 900,
+     "spoiler": false,
+     "caption": {
+      "text": {
+       "type": "empty"
+      },
+      "credit": {
+       "type": "empty"
+      }
+     }
+    },
+    {
+     "type": "paragraph",
+     "text": {
+      "type": "concat",
+      "text": [
+       {
+        "type": "plain",
+        "text": "\n\n\nСамое смешное, что старый костыль типа такого подходит лучше. Он ищет ветки, у которых апстрим уже удалён, и сквош ему не мешает:\n"
+       },
+       {
+        "type": "code",
+        "text": {
+         "type": "plain",
+         "text": "git fetch --prune && git branch -vv | awk '/: gone]/{print $1}' | xargs git branch -D"
+        }
+       },
+       {
+        "type": "plain",
+        "text": "\n\nМинус один: "
+       },
+       {
+        "type": "spoiler",
+        "text": {
+         "type": "concat",
+         "text": [
+          {
+           "type": "plain",
+           "text": "заодно снесёт и ветки, которые удалили на сервере без мержа."
+          },
+          {
+           "type": "custom_emoji",
+           "text": "🤣",
+           "document_id": "stickers/sticker (4).webp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "plain",
+        "text": "\n\nТак что возвращаемся к алиасам и костылям, а при случае и к "
+       },
+       {
+        "type": "link",
+        "text": {
+         "type": "plain",
+         "text": "https://ohshitgit.com"
+        }
+       },
+       {
+        "type": "plain",
+        "text": ", увы "
+       },
+       {
+        "type": "custom_emoji",
+        "text": "🚬",
+        "document_id": "video_files/sticker.webm"
+       },
+       {
+        "type": "plain",
+        "text": "\n\n---\nКак использовать остальные фичи (а их много), я так и не понял.\nВидимо, в повседневной работе у меня таких задач нет."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+]

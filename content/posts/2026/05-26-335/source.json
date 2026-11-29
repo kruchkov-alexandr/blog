@@ -1,0 +1,134 @@
+[
+ {
+  "id": 335,
+  "type": "message",
+  "date": "2026-05-26T13:06:18",
+  "date_unixtime": "1779793578",
+  "edited": "2026-05-26T13:06:58",
+  "edited_unixtime": "1779793618",
+  "photo": "photos/photo_143@26-05-2026_13-06-18.jpg",
+  "photo_file_size": 58782,
+  "width": 1160,
+  "height": 483,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   " \n\nМаленькая инди-компания опять не смогла.\n\n",
+   {
+    "type": "underline",
+    "text": "Google"
+   },
+   " Chrome + ",
+   {
+    "type": "underline",
+    "text": "Google"
+   },
+   " AntiGravity website+ ",
+   {
+    "type": "underline",
+    "text": "Google"
+   },
+   " Translate browser plugin.\n\nНасчёт AI не подскажу, но, вероятно, без него не обошлось.\n\n- ",
+   {
+    "type": "link",
+    "text": "https://antigravity.google/"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://antigravity.google/download"
+   },
+   "\n\n",
+   {
+    "type": "spoiler",
+    "text": "Господи, какой же это пздц "
+   },
+   {
+    "type": "spoiler",
+    "text": "🚶‍♀"
+   },
+   {
+    "type": "spoiler",
+    "text": "."
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nМаленькая инди-компания опять не смогла.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Google"
+   },
+   {
+    "type": "plain",
+    "text": " Chrome + "
+   },
+   {
+    "type": "underline",
+    "text": "Google"
+   },
+   {
+    "type": "plain",
+    "text": " AntiGravity website+ "
+   },
+   {
+    "type": "underline",
+    "text": "Google"
+   },
+   {
+    "type": "plain",
+    "text": " Translate browser plugin.\n\nНасчёт AI не подскажу, но, вероятно, без него не обошлось.\n\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://antigravity.google/"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://antigravity.google/download"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "spoiler",
+    "text": "Господи, какой же это пздц "
+   },
+   {
+    "type": "spoiler",
+    "text": "🚶‍♀"
+   },
+   {
+    "type": "spoiler",
+    "text": "."
+   }
+  ]
+ },
+ {
+  "id": 336,
+  "type": "message",
+  "date": "2026-05-26T13:06:18",
+  "date_unixtime": "1779793578",
+  "edited": "2026-05-26T13:06:21",
+  "edited_unixtime": "1779793581",
+  "photo": "photos/photo_144@26-05-2026_13-06-18.jpg",
+  "photo_file_size": 21516,
+  "width": 771,
+  "height": 359,
+  "text": "",
+  "text_entities": []
+ }
+]

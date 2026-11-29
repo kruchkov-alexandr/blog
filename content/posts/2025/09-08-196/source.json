@@ -1,0 +1,232 @@
+[
+ {
+  "id": 196,
+  "type": "message",
+  "date": "2025-09-08T12:35:03",
+  "date_unixtime": "1757327703",
+  "edited": "2025-09-08T12:39:51",
+  "edited_unixtime": "1757327991",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#ocr"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#ats"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#cv"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#ai"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#ASCII"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#PDF"
+   },
+   "\n\nВозможно кто-то из инженеров сейчас сидит и не может найти работу, потому что его CV в PDF файле не могут ",
+   {
+    "type": "underline",
+    "text": "распарсить"
+   },
+   " AI боты и ATS. Банальный баг и невнимательность.\n\nВнезапно узнал, что если вы, как и я, создаёте шаблон CV в MS Word, а потом сохраняете как PDF, то есть бага.\n\nWord -> ",
+   {
+    "type": "underline",
+    "text": "print"
+   },
+   " as PDF = ❌ non-ASCII characters\nWord -> ",
+   {
+    "type": "underline",
+    "text": "save"
+   },
+   " as PDF = ✅ всё ок (кроме сраных длинных типографских тире)\n\nС печатью в PDF, например, вместо сочетания ",
+   {
+    "type": "code",
+    "text": "TI/ti"
+   },
+   " будет ",
+   {
+    "type": "underline",
+    "text": "спецсимвол"
+   },
+   ".\n",
+   {
+    "type": "pre",
+    "text": "documenta�on, suppor�ng, GitHub Ac�ons",
+    "language": ""
+   },
+   "\nРовно как и все типы минусов/дефис/тире (их вроде около 5-6 типов).\n\nБыстро советы:\n- НЕ используйте печать как PDF для сохранения документа\n- сделал PDF(любым способом) - открыл PDF - выделил всё ctrl+A - скопировал ctrl+c - вставил на странице ",
+   {
+    "type": "link",
+    "text": "https://pages.cs.wisc.edu/~markm/ascii.html"
+   },
+   " - и так до тех пор, пока не будет спецсимволов.\n\nСейчас всё обрабатывают роботы при первичном скрининге.\nДайте роботам шанс дотащить ваш CV хотя бы до HR, сделайте его читаемым.❤️\n\nСсылки на почитать(опционально):\n- ",
+   {
+    "type": "link",
+    "text": "https://pages.cs.wisc.edu/~markm/ascii.html"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://my.onu.edu/sites/default/files/applicant_tracking_system_resume_guide.pdf"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://careerservices.uic.edu/wp-content/uploads/sites/26/2017/08/Ensure-Your-Resume-Is-Read-ATS.pdf"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://drive.google.com/file/d/1X5pOmi-s_ZIKPkKsVVElWhSjv80ihyS5/view"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#ocr"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#ats"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#cv"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#ai"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#ASCII"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#PDF"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nВозможно кто-то из инженеров сейчас сидит и не может найти работу, потому что его CV в PDF файле не могут "
+   },
+   {
+    "type": "underline",
+    "text": "распарсить"
+   },
+   {
+    "type": "plain",
+    "text": " AI боты и ATS. Банальный баг и невнимательность.\n\nВнезапно узнал, что если вы, как и я, создаёте шаблон CV в MS Word, а потом сохраняете как PDF, то есть бага.\n\nWord -> "
+   },
+   {
+    "type": "underline",
+    "text": "print"
+   },
+   {
+    "type": "plain",
+    "text": " as PDF = ❌ non-ASCII characters\nWord -> "
+   },
+   {
+    "type": "underline",
+    "text": "save"
+   },
+   {
+    "type": "plain",
+    "text": " as PDF = ✅ всё ок (кроме сраных длинных типографских тире)\n\nС печатью в PDF, например, вместо сочетания "
+   },
+   {
+    "type": "code",
+    "text": "TI/ti"
+   },
+   {
+    "type": "plain",
+    "text": " будет "
+   },
+   {
+    "type": "underline",
+    "text": "спецсимвол"
+   },
+   {
+    "type": "plain",
+    "text": ".\n"
+   },
+   {
+    "type": "pre",
+    "text": "documenta�on, suppor�ng, GitHub Ac�ons",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nРовно как и все типы минусов/дефис/тире (их вроде около 5-6 типов).\n\nБыстро советы:\n- НЕ используйте печать как PDF для сохранения документа\n- сделал PDF(любым способом) - открыл PDF - выделил всё ctrl+A - скопировал ctrl+c - вставил на странице "
+   },
+   {
+    "type": "link",
+    "text": "https://pages.cs.wisc.edu/~markm/ascii.html"
+   },
+   {
+    "type": "plain",
+    "text": " - и так до тех пор, пока не будет спецсимволов.\n\nСейчас всё обрабатывают роботы при первичном скрининге.\nДайте роботам шанс дотащить ваш CV хотя бы до HR, сделайте его читаемым.❤️\n\nСсылки на почитать(опционально):\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://pages.cs.wisc.edu/~markm/ascii.html"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://my.onu.edu/sites/default/files/applicant_tracking_system_resume_guide.pdf"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://careerservices.uic.edu/wp-content/uploads/sites/26/2017/08/Ensure-Your-Resume-Is-Read-ATS.pdf"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://drive.google.com/file/d/1X5pOmi-s_ZIKPkKsVVElWhSjv80ihyS5/view"
+   }
+  ]
+ }
+]

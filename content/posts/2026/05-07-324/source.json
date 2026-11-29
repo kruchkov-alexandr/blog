@@ -1,0 +1,126 @@
+[
+ {
+  "id": 324,
+  "type": "message",
+  "date": "2026-05-07T14:00:17",
+  "date_unixtime": "1778155217",
+  "edited": "2026-05-07T14:02:54",
+  "edited_unixtime": "1778155374",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#AWScommunity"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#EKS"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#nodejs"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#longread"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#SRE"
+   },
+   " \n\nПока был в отпуске дописал свой лонгрид по дебаггингу 502 ошибок в приложении, запущенных в кубернетис.\nИнформация может быть полезна начинающим специалистам и мидлам по направлениям DevOps/SRE/VibeOps.\nБолее старшим и опытным товарищам заметка может показаться слабой.\n\nСинёры сейчас все умные-преумные, так что, вероятно, они итак всё знают (особенно когда я так всё \"разжевал\") и без моих пояснений.\n\n",
+   {
+    "type": "link",
+    "text": "https://teletype.in/@kruchkov_alexandr/K-2Mql5Hsok"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#AWScommunity"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#EKS"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#nodejs"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#longread"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#SRE"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nПока был в отпуске дописал свой лонгрид по дебаггингу 502 ошибок в приложении, запущенных в кубернетис.\nИнформация может быть полезна начинающим специалистам и мидлам по направлениям DevOps/SRE/VibeOps.\nБолее старшим и опытным товарищам заметка может показаться слабой.\n\nСинёры сейчас все умные-преумные, так что, вероятно, они итак всё знают (особенно когда я так всё \"разжевал\") и без моих пояснений.\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://teletype.in/@kruchkov_alexandr/K-2Mql5Hsok"
+   }
+  ]
+ }
+]

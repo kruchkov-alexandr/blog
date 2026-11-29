@@ -1,0 +1,56 @@
+[
+ {
+  "id": 377,
+  "type": "message",
+  "date": "2026-09-02T10:52:26",
+  "date_unixtime": "1788339146",
+  "edited": "2026-09-02T10:52:44",
+  "edited_unixtime": "1788339164",
+  "photo": "photos/photo_161@02-09-2026_10-52-26.jpg",
+  "photo_file_size": 8765,
+  "width": 275,
+  "height": 97,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   " \n\nНу-да, ну-да.\nЭто так и работает, ага.\nБольше ничего не надо вводить.",
+   {
+    "type": "custom_emoji",
+    "text": "🥴",
+    "document_id": "stickers/sticker (16).webp"
+   },
+   "\n\nПохоже и правда пора в отпуск.",
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nНу-да, ну-да.\nЭто так и работает, ага.\nБольше ничего не надо вводить."
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🥴",
+    "document_id": "stickers/sticker (16).webp"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПохоже и правда пора в отпуск."
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   }
+  ]
+ }
+]

@@ -1,0 +1,333 @@
+[
+ {
+  "id": 160,
+  "type": "message",
+  "date": "2025-07-12T15:19:11",
+  "date_unixtime": "1752326351",
+  "edited": "2025-07-12T15:23:00",
+  "edited_unixtime": "1752326580",
+  "photo": "photos/photo_77@12-07-2025_15-19-11.jpg",
+  "photo_file_size": 22072,
+  "width": 389,
+  "height": 319,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#helm"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   "\n\nВалидации, проверки, линтеры.\nКак много мы о них говорим, но и как это иногда важно.\n\nУ меня есть helm chart.\nПосле изменения любых параметров или темплейтов я его проверяю.\n- unit tests (ооооооочень редко и не всем нужно)\n",
+   {
+    "type": "pre",
+    "text": "helm unittest ./helm-chart",
+    "language": "shell"
+   },
+   "\n- linter\n",
+   {
+    "type": "pre",
+    "text": "helm lint helm-chart",
+    "language": ""
+   },
+   "\nДальше публикация и куда-то релиз.\n",
+   {
+    "type": "pre",
+    "text": "helm package helm-chart",
+    "language": ""
+   },
+   "\n\nЧарт готов, чарт проверен в пайплайне и пре-коммит хуками.\n\nА что с values файлами на стороне приложений?\nУ меня же есть прекрасные коллеги с ровными руками.\nОни могут в values файлах своих репозиториев при использовании нашего общего чарта допустить ошибку.\nНу так бывает, все ошибаются.\nМогут написать \"true\" вместо true, могут не там сделать indent или вообще половину indent(1/3).\nКоторые при любых проблемах обвиняют девопсов ",
+   {
+    "type": "custom_emoji",
+    "text": "😮",
+    "document_id": "stickers/AnimatedSticker (4).tgs"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🫵",
+    "document_id": "stickers/AnimatedSticker (5).tgs"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😮",
+    "document_id": "stickers/AnimatedSticker (6).tgs"
+   },
+   ".\nКак быть тут?\n\nНа помощь мне приходит ",
+   {
+    "type": "code",
+    "text": "schema validation"
+   },
+   ".\nТо есть на базе template мы генерируем schema.yaml файл, по которому будет идти сравнение values.yaml файлов у коллег.\n\nДля начала я потренируюсь на кошках и возьму классный чарт отличного продукта\n",
+   {
+    "type": "link",
+    "text": "https://github.com/cloudnative-pg/charts"
+   },
+   "\nКлонирую его себе\n",
+   {
+    "type": "pre",
+    "text": "git clone git@github.com:cloudnative-pg/charts.git",
+    "language": "shell"
+   },
+   "\n\nЗатем мне надо написать схему.\nБуду ли я просить нейронки? \n",
+   {
+    "type": "custom_emoji",
+    "text": "👎",
+    "document_id": "video_files/sticker (13).webm"
+   },
+   "Да пошли они в хер, с ними голова вообще перестала работать.",
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   "\nБуду ли я сам писать схему? \nДа щас ",
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   ".\n\nИду в awesome helm репу, ищу есть ли чего у нас там для скима валидейшн.\n",
+   {
+    "type": "link",
+    "text": "https://github.com/cdwv/awesome-helm"
+   },
+   " \nНахожу поиском там генератор (второй депрекейтед)\n",
+   {
+    "type": "link",
+    "text": "https://github.com/dadav/helm-schema"
+   },
+   "\nЧитаю - всё ок, отлично подходит под мою задачу.\nКачаю, распаковываю и так далее\n",
+   {
+    "type": "pre",
+    "text": "wget https://github.com/dadav/helm-schema/releases/download/0.18.1/helm-schema_0.18.1_Linux_x86_64.tar.gz\ntar -xvf helm-schema_0.18.1_Linux_x86_64.tar.gz\nchmod +x helm-schema\nsudo cp helm-schema /usr/local/bin/",
+    "language": "shell"
+   },
+   "\n\nТеперь иду в свой склонированный cnpg репозиторий\n",
+   {
+    "type": "pre",
+    "text": "cd ~/GIT/INTERNET/cnpg/  #(у вас путь другой будет само собой)",
+    "language": ""
+   },
+   "\nи просто запускаю бинарь\n",
+   {
+    "type": "pre",
+    "text": "helm-schema",
+    "language": ""
+   },
+   "\nРезультатом будет json файл(ы) в каждом чарте.\nОдин из файлов выглядит так\n",
+   {
+    "type": "link",
+    "text": "https://gist.github.com/kruchkov-alexandr/dc4cf3e4ac9af5719fb435d42e1873e6"
+   },
+   "\n\nЧарт есть, генератор схема валидейшн есть, схема есть.\nОсталось научиться проверять.\n\nУ меня есть три основных варианта использования схемы:\n- подсунуть комментарии-аннотации в values.yaml \n- в VSCode мышкой клацнуть на схему и сам vscode будет подсвечивать ошибки\n- команда в терминале в CICD\n\nМне больше нравится последний вариант автоматизации.\nНемного душноты:\n- команда ",
+   {
+    "type": "code",
+    "text": "helm template"
+   },
+   " генерирует(рендерит) YAML манифесты.\n- если есть файл ",
+   {
+    "type": "code",
+    "text": "JSON"
+   },
+   " со схемой, то ",
+   {
+    "type": "code",
+    "text": "helm template"
+   },
+   " проверяет ещё и схему!"
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#helm"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nВалидации, проверки, линтеры.\nКак много мы о них говорим, но и как это иногда важно.\n\nУ меня есть helm chart.\nПосле изменения любых параметров или темплейтов я его проверяю.\n- unit tests (ооооооочень редко и не всем нужно)\n"
+   },
+   {
+    "type": "pre",
+    "text": "helm unittest ./helm-chart",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- linter\n"
+   },
+   {
+    "type": "pre",
+    "text": "helm lint helm-chart",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nДальше публикация и куда-то релиз.\n"
+   },
+   {
+    "type": "pre",
+    "text": "helm package helm-chart",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЧарт готов, чарт проверен в пайплайне и пре-коммит хуками.\n\nА что с values файлами на стороне приложений?\nУ меня же есть прекрасные коллеги с ровными руками.\nОни могут в values файлах своих репозиториев при использовании нашего общего чарта допустить ошибку.\nНу так бывает, все ошибаются.\nМогут написать \"true\" вместо true, могут не там сделать indent или вообще половину indent(1/3).\nКоторые при любых проблемах обвиняют девопсов "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😮",
+    "document_id": "stickers/AnimatedSticker (4).tgs"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🫵",
+    "document_id": "stickers/AnimatedSticker (5).tgs"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😮",
+    "document_id": "stickers/AnimatedSticker (6).tgs"
+   },
+   {
+    "type": "plain",
+    "text": ".\nКак быть тут?\n\nНа помощь мне приходит "
+   },
+   {
+    "type": "code",
+    "text": "schema validation"
+   },
+   {
+    "type": "plain",
+    "text": ".\nТо есть на базе template мы генерируем schema.yaml файл, по которому будет идти сравнение values.yaml файлов у коллег.\n\nДля начала я потренируюсь на кошках и возьму классный чарт отличного продукта\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/cloudnative-pg/charts"
+   },
+   {
+    "type": "plain",
+    "text": "\nКлонирую его себе\n"
+   },
+   {
+    "type": "pre",
+    "text": "git clone git@github.com:cloudnative-pg/charts.git",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЗатем мне надо написать схему.\nБуду ли я просить нейронки? \n"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "👎",
+    "document_id": "video_files/sticker (13).webm"
+   },
+   {
+    "type": "plain",
+    "text": "Да пошли они в хер, с ними голова вообще перестала работать."
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\nБуду ли я сам писать схему? \nДа щас "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nИду в awesome helm репу, ищу есть ли чего у нас там для скима валидейшн.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/cdwv/awesome-helm"
+   },
+   {
+    "type": "plain",
+    "text": " \nНахожу поиском там генератор (второй депрекейтед)\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/dadav/helm-schema"
+   },
+   {
+    "type": "plain",
+    "text": "\nЧитаю - всё ок, отлично подходит под мою задачу.\nКачаю, распаковываю и так далее\n"
+   },
+   {
+    "type": "pre",
+    "text": "wget https://github.com/dadav/helm-schema/releases/download/0.18.1/helm-schema_0.18.1_Linux_x86_64.tar.gz\ntar -xvf helm-schema_0.18.1_Linux_x86_64.tar.gz\nchmod +x helm-schema\nsudo cp helm-schema /usr/local/bin/",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nТеперь иду в свой склонированный cnpg репозиторий\n"
+   },
+   {
+    "type": "pre",
+    "text": "cd ~/GIT/INTERNET/cnpg/  #(у вас путь другой будет само собой)",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nи просто запускаю бинарь\n"
+   },
+   {
+    "type": "pre",
+    "text": "helm-schema",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nРезультатом будет json файл(ы) в каждом чарте.\nОдин из файлов выглядит так\n"
+   },
+   {
+    "type": "link",
+    "text": "https://gist.github.com/kruchkov-alexandr/dc4cf3e4ac9af5719fb435d42e1873e6"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЧарт есть, генератор схема валидейшн есть, схема есть.\nОсталось научиться проверять.\n\nУ меня есть три основных варианта использования схемы:\n- подсунуть комментарии-аннотации в values.yaml \n- в VSCode мышкой клацнуть на схему и сам vscode будет подсвечивать ошибки\n- команда в терминале в CICD\n\nМне больше нравится последний вариант автоматизации.\nНемного душноты:\n- команда "
+   },
+   {
+    "type": "code",
+    "text": "helm template"
+   },
+   {
+    "type": "plain",
+    "text": " генерирует(рендерит) YAML манифесты.\n- если есть файл "
+   },
+   {
+    "type": "code",
+    "text": "JSON"
+   },
+   {
+    "type": "plain",
+    "text": " со схемой, то "
+   },
+   {
+    "type": "code",
+    "text": "helm template"
+   },
+   {
+    "type": "plain",
+    "text": " проверяет ещё и схему!"
+   }
+  ]
+ }
+]

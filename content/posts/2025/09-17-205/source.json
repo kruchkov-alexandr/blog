@@ -1,0 +1,361 @@
+[
+ {
+  "id": 205,
+  "type": "message",
+  "date": "2025-09-17T13:51:24",
+  "date_unixtime": "1758109884",
+  "edited": "2025-09-17T13:54:06",
+  "edited_unixtime": "1758110046",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#eks"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#bottlerocket"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " \n\n",
+   {
+    "type": "underline",
+    "text": "Case: "
+   },
+   "\nAWS EKS, Bottlerocket AMI. Случайно уронили коллектор логов, сбора не было несколько часов, но логи нужны прям сейчас. Если коллектор починить, то ждать долго(кстати какого фига долго я хз). \nНужных логов в поде нет, в ArgoCD их тоже нет(логично же).\nКак быть?\n\nМожно слить с EKS node(s), но этот путь не очевидный, ведь у нас ",
+   {
+    "type": "code",
+    "text": "Bottlerocket"
+   },
+   ".\n\nДля начала нужно быть уверен, что вы включали админ доступ в TOML конфиге.",
+   {
+    "type": "code",
+    "text": "*"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "# Доступ к системным логам, получению root-оболочки (sheltie), запуску journalctl, logdog и пр.\n[settings.host-containers.admin]\nenabled = true\n\n# Доступ к Bottlerocket API для настроек и диагностики, но без глубокого доступа к логам и файловой системе ноды.\n[settings.host-containers.control]\nenabled = true",
+    "language": ""
+   },
+   "\nОк, админ доступ включён.\nСмотрим на какой ноде запущен наш под.\n",
+   {
+    "type": "pre",
+    "text": "kubectl get pods -o wide | grep podname\n...  ip-10-1-114-226.ec2.internal ...",
+    "language": "shell"
+   },
+   "\nУзнаем айди инстанса.\n",
+   {
+    "type": "pre",
+    "text": "kubectl get node -o yaml ip-10-1-114-226.ec2.internal | grep -A4 -i \"nodeid\"\n... \"i-09cd72826bee50209\" ...",
+    "language": "shell"
+   },
+   "\nПодключаемся к инстансу через SSM\n",
+   {
+    "type": "pre",
+    "text": "aws ssm start-session --target i-09cd72826bee50209",
+    "language": "shell"
+   },
+   "\nСейчас нет никаких прав, переходим в админа.\n",
+   {
+    "type": "pre",
+    "text": "enter-admin-container",
+    "language": ""
+   },
+   "\nОк, мы стали админами(через контейнер), теперь нам нужен шелл - шелти.\n",
+   {
+    "type": "pre",
+    "text": "[root@admin]# sudo sheltie",
+    "language": ""
+   },
+   "\nДальше просто смотрим в ",
+   {
+    "type": "code",
+    "text": "/var/log/"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "ls /var/log/containers/\nargo-cd-argocd-application-controller-0_argo-cd_application-controller-dfb4d12f601e71ac373b30bfaad8d02b56141218e7bcc5f1358f3a7d8f7df7f7.log\n...",
+    "language": "shell"
+   },
+   "\nНу и смотрим логи\n",
+   {
+    "type": "pre",
+    "text": "cat argo-cd-argocd-application-controller-0_argo-cd_application-controller-dfb4d12f601e71ac373b30bfaad8d02b56141218e7bcc5f1358f3a7d8f7df7f7.log",
+    "language": "shell"
+   },
+   "\n",
+   {
+    "type": "italic",
+    "text": "\n\"но Алекс, нам нужны все логи, как их слить к себе локально?\""
+   },
+   "\nОк, запускаем сборку логов в шелти\n",
+   {
+    "type": "pre",
+    "text": "bash-5.1# logdog",
+    "language": ""
+   },
+   "\nПосле коллекции у нас логи хранятся на ноде в \n",
+   {
+    "type": "pre",
+    "text": "logs are at: /var/log/support/bottlerocket-logs.tar.gz",
+    "language": ""
+   },
+   "\nТеперь со своей локальной машины дёргаем их к себе через k8s API (да-да, я тоже не знал)\n",
+   {
+    "type": "pre",
+    "text": "kubectl get --raw \"/api/v1/nodes/ip-10-1-114-226.ec2.internal/proxy/logs/support/bottlerocket-logs.tar.gz\" > ./bottlerocket-logs.tar.gz",
+    "language": "shell"
+   },
+   "\nУ нас локально теперь все логи в ",
+   {
+    "type": "code",
+    "text": "bottlerocket-logs.tar.gz"
+   },
+   "\nЗадача решена.",
+   {
+    "type": "code",
+    "text": "**"
+   },
+   "\n\n\n",
+   {
+    "type": "code",
+    "text": "*"
+   },
+   " Если изначально админ доступ не включён, то всё не ок. По идее если его включаешь в момент задачи, то ноды пересоздаются и старые логи с нод исчезают в пучине небытия и бездны. Тогда уж лучше ждать окончания работы починенного коллектора логов.\n\n",
+   {
+    "type": "code",
+    "text": "**"
+   },
+   " При необходимости повторить для других нод, если исторически старый под был запущен на других нодах."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#eks"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#bottlerocket"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " \n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Case: "
+   },
+   {
+    "type": "plain",
+    "text": "\nAWS EKS, Bottlerocket AMI. Случайно уронили коллектор логов, сбора не было несколько часов, но логи нужны прям сейчас. Если коллектор починить, то ждать долго(кстати какого фига долго я хз). \nНужных логов в поде нет, в ArgoCD их тоже нет(логично же).\nКак быть?\n\nМожно слить с EKS node(s), но этот путь не очевидный, ведь у нас "
+   },
+   {
+    "type": "code",
+    "text": "Bottlerocket"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nДля начала нужно быть уверен, что вы включали админ доступ в TOML конфиге."
+   },
+   {
+    "type": "code",
+    "text": "*"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "# Доступ к системным логам, получению root-оболочки (sheltie), запуску journalctl, logdog и пр.\n[settings.host-containers.admin]\nenabled = true\n\n# Доступ к Bottlerocket API для настроек и диагностики, но без глубокого доступа к логам и файловой системе ноды.\n[settings.host-containers.control]\nenabled = true",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nОк, админ доступ включён.\nСмотрим на какой ноде запущен наш под.\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get pods -o wide | grep podname\n...  ip-10-1-114-226.ec2.internal ...",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nУзнаем айди инстанса.\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get node -o yaml ip-10-1-114-226.ec2.internal | grep -A4 -i \"nodeid\"\n... \"i-09cd72826bee50209\" ...",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nПодключаемся к инстансу через SSM\n"
+   },
+   {
+    "type": "pre",
+    "text": "aws ssm start-session --target i-09cd72826bee50209",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nСейчас нет никаких прав, переходим в админа.\n"
+   },
+   {
+    "type": "pre",
+    "text": "enter-admin-container",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nОк, мы стали админами(через контейнер), теперь нам нужен шелл - шелти.\n"
+   },
+   {
+    "type": "pre",
+    "text": "[root@admin]# sudo sheltie",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nДальше просто смотрим в "
+   },
+   {
+    "type": "code",
+    "text": "/var/log/"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "ls /var/log/containers/\nargo-cd-argocd-application-controller-0_argo-cd_application-controller-dfb4d12f601e71ac373b30bfaad8d02b56141218e7bcc5f1358f3a7d8f7df7f7.log\n...",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nНу и смотрим логи\n"
+   },
+   {
+    "type": "pre",
+    "text": "cat argo-cd-argocd-application-controller-0_argo-cd_application-controller-dfb4d12f601e71ac373b30bfaad8d02b56141218e7bcc5f1358f3a7d8f7df7f7.log",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "italic",
+    "text": "\n\"но Алекс, нам нужны все логи, как их слить к себе локально?\""
+   },
+   {
+    "type": "plain",
+    "text": "\nОк, запускаем сборку логов в шелти\n"
+   },
+   {
+    "type": "pre",
+    "text": "bash-5.1# logdog",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nПосле коллекции у нас логи хранятся на ноде в \n"
+   },
+   {
+    "type": "pre",
+    "text": "logs are at: /var/log/support/bottlerocket-logs.tar.gz",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nТеперь со своей локальной машины дёргаем их к себе через k8s API (да-да, я тоже не знал)\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get --raw \"/api/v1/nodes/ip-10-1-114-226.ec2.internal/proxy/logs/support/bottlerocket-logs.tar.gz\" > ./bottlerocket-logs.tar.gz",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nУ нас локально теперь все логи в "
+   },
+   {
+    "type": "code",
+    "text": "bottlerocket-logs.tar.gz"
+   },
+   {
+    "type": "plain",
+    "text": "\nЗадача решена."
+   },
+   {
+    "type": "code",
+    "text": "**"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n\n"
+   },
+   {
+    "type": "code",
+    "text": "*"
+   },
+   {
+    "type": "plain",
+    "text": " Если изначально админ доступ не включён, то всё не ок. По идее если его включаешь в момент задачи, то ноды пересоздаются и старые логи с нод исчезают в пучине небытия и бездны. Тогда уж лучше ждать окончания работы починенного коллектора логов.\n\n"
+   },
+   {
+    "type": "code",
+    "text": "**"
+   },
+   {
+    "type": "plain",
+    "text": " При необходимости повторить для других нод, если исторически старый под был запущен на других нодах."
+   }
+  ]
+ }
+]

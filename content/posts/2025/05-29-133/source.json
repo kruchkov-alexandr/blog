@@ -1,0 +1,134 @@
+[
+ {
+  "id": 133,
+  "type": "message",
+  "date": "2025-05-29T11:21:11",
+  "date_unixtime": "1748510471",
+  "edited": "2025-05-29T11:49:58",
+  "edited_unixtime": "1748512198",
+  "photo": "photos/photo_62@29-05-2025_11-21-11.jpg",
+  "photo_file_size": 31179,
+  "width": 788,
+  "height": 308,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#metrics"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#aks"
+   },
+   "\n\nА какие же есть преимущества у ажура?\n",
+   {
+    "type": "bold",
+    "text": "Всратость❤️"
+   },
+   ".\n\nВзять, к примеру, метрики контрол плейна. \nНа одном кластере оно может показать нормальную метрику  ",
+   {
+    "type": "code",
+    "text": "apiserver_request_total"
+   },
+   " - ожидаемое около 30 рпс.\nНа другом кластере показать 500.000 рпс.\nА на третьем кластере прыгать от 30 до 300.000 рпс.\nЗавтра везде будет уже по нулям.\n\nДобро пожаловать в ",
+   {
+    "type": "text_link",
+    "text": "ажур",
+    "href": "https://github.com/Azure/AKS/issues/3602"
+   },
+   "❤️.\n\n",
+   {
+    "type": "italic",
+    "text": "* реальное значение около 50-60"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#azure"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#metrics"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#aks"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nА какие же есть преимущества у ажура?\n"
+   },
+   {
+    "type": "bold",
+    "text": "Всратость❤️"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nВзять, к примеру, метрики контрол плейна. \nНа одном кластере оно может показать нормальную метрику  "
+   },
+   {
+    "type": "code",
+    "text": "apiserver_request_total"
+   },
+   {
+    "type": "plain",
+    "text": " - ожидаемое около 30 рпс.\nНа другом кластере показать 500.000 рпс.\nА на третьем кластере прыгать от 30 до 300.000 рпс.\nЗавтра везде будет уже по нулям.\n\nДобро пожаловать в "
+   },
+   {
+    "type": "text_link",
+    "text": "ажур",
+    "href": "https://github.com/Azure/AKS/issues/3602"
+   },
+   {
+    "type": "plain",
+    "text": "❤️.\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "* реальное значение около 50-60"
+   }
+  ]
+ },
+ {
+  "id": 134,
+  "type": "message",
+  "date": "2025-05-29T11:21:11",
+  "date_unixtime": "1748510471",
+  "edited": "2025-05-29T11:21:14",
+  "edited_unixtime": "1748510474",
+  "photo": "photos/photo_63@29-05-2025_11-21-11.jpg",
+  "photo_file_size": 32546,
+  "width": 779,
+  "height": 307,
+  "text": "",
+  "text_entities": []
+ },
+ {
+  "id": 135,
+  "type": "message",
+  "date": "2025-05-29T11:21:11",
+  "date_unixtime": "1748510471",
+  "edited": "2025-05-29T11:21:14",
+  "edited_unixtime": "1748510474",
+  "photo": "photos/photo_64@29-05-2025_11-21-11.jpg",
+  "photo_file_size": 26708,
+  "width": 772,
+  "height": 304,
+  "text": "",
+  "text_entities": []
+ }
+]

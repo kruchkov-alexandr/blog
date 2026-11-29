@@ -1,0 +1,204 @@
+[
+ {
+  "id": 81,
+  "type": "message",
+  "date": "2025-03-06T17:10:08",
+  "date_unixtime": "1741277408",
+  "edited": "2025-03-06T17:22:49",
+  "edited_unixtime": "1741278169",
+  "text": [
+   "2)",
+   {
+    "type": "italic",
+    "text": " \"как дебажить vmrule?\""
+   },
+   "\nНапример чтобы отправить собственную метрику для проверки каких-то кондишнов\n- коннектимся к vmagent\n",
+   {
+    "type": "pre",
+    "text": ">k port-forward svc/vmagent-tratata-prod-aks-us-1 8429",
+    "language": ""
+   },
+   "\n- отправляем придуманное событие в vmagent\n",
+   {
+    "type": "pre",
+    "text": "curl -X POST http://localhost:8429/api/v1/import/prometheus \\\n-d 'kube_pod_status_phase{phase=\"Pending\",exported_namespace=\"test-namespace\",pod=\"logical-backup-pgsql-test-pod\",cluster=\"test-prod-cluster\"} 1'",
+    "language": "shell"
+   },
+   "\n- проверяем что этот алёрт ок в виктории метрикс, например нам важно какой северити у него стал/есть (этот кусок прям в Prometheus/VM/Grafana explore вводить)\n ",
+   {
+    "type": "code",
+    "text": "ALERTS{alertname=\"KubernetesPodNotHealthy\", pod=\"logical-backup-pgsql-test-pod\"}"
+   },
+   "\n- не забываем ",
+   {
+    "type": "underline",
+    "text": "потушить"
+   },
+   " алёрт, иначе он будет висеть ",
+   {
+    "type": "underline",
+    "text": "вечно"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "curl -X POST http://localhost:8429/api/v1/import/prometheus \\\n-d 'kube_pod_status_phase{phase=\"Pending\",exported_namespace=\"test-namespace\",pod=\"logical-backup-pgsql-test-pod\",cluster=\"test-prod-cluster\"} 0'",
+    "language": "shell"
+   },
+   "\nУдаление нужно в том случае, когда вы ",
+   {
+    "type": "underline",
+    "text": "не"
+   },
+   " хотите, чтобы это попало в алёртменеджер. Вам же просто протестировать ",
+   {
+    "type": "code",
+    "text": "vmrules"
+   },
+   ".\n",
+   {
+    "type": "code",
+    "text": "❕vmalert"
+   },
+   " происходит ДО попадания в ",
+   {
+    "type": "code",
+    "text": "alertmanager"
+   },
+   ".\n\n3) ",
+   {
+    "type": "italic",
+    "text": "\"как проверить рулесы алертменеджера\""
+   },
+   "\nотправить курл запрос типа\n",
+   {
+    "type": "pre",
+    "text": "curl -X POST https://alertmanager.domain.com/api/v1/alerts \\\n-H \"Content-Type: application/json\" \\\n-d '[\n {\n   \"labels\": {\n     \"alertname\": \"KubernetesPodNotHealthy\",\n     \"cluster\": \"test-prod-cluster\",\n     \"exported_namespace\": \"test-namespace\",\n     \"pod\": \"logical-backup-pgsql-test-pod\",\n     \"phase\": \"Pending\",\n     \"emoji\": \"🔥\",\n     \"incident_type\": \"outage\"\n   },\n   \"annotations\": {\n     \"summary\": \"POD'\"'\"'s state is `Pending` for `test-prod-cluster`/`test-namespace`/`logical-backup-pgsql-test-pod`\",\n     \"description\": \"Pod test-namespace/logical-backup-pgsql-test-pod has been in a non-running state for longer than 15 minutes.\\n  VALUE = 1\\n  LABELS = map[cluster:test-prod-cluster exported_namespace:test-namespace phase:Pending pod:logical-backup-pgsql-test-pod]\"\n   },\n   \"startsAt\": \"'$(date -u +\"%Y-%m-%dT%H:%M:%SZ\")'\",\n   \"endsAt\": \"'$(date -u -d \"+3 minutes\" +\"%Y-%m-%dT%H:%M:%SZ\")'\"\n }\n]'",
+    "language": "shell"
+   },
+   "\n",
+   {
+    "type": "hashtag",
+    "text": "#alertmanager"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "2)"
+   },
+   {
+    "type": "italic",
+    "text": " \"как дебажить vmrule?\""
+   },
+   {
+    "type": "plain",
+    "text": "\nНапример чтобы отправить собственную метрику для проверки каких-то кондишнов\n- коннектимся к vmagent\n"
+   },
+   {
+    "type": "pre",
+    "text": ">k port-forward svc/vmagent-tratata-prod-aks-us-1 8429",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n- отправляем придуманное событие в vmagent\n"
+   },
+   {
+    "type": "pre",
+    "text": "curl -X POST http://localhost:8429/api/v1/import/prometheus \\\n-d 'kube_pod_status_phase{phase=\"Pending\",exported_namespace=\"test-namespace\",pod=\"logical-backup-pgsql-test-pod\",cluster=\"test-prod-cluster\"} 1'",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- проверяем что этот алёрт ок в виктории метрикс, например нам важно какой северити у него стал/есть (этот кусок прям в Prometheus/VM/Grafana explore вводить)\n "
+   },
+   {
+    "type": "code",
+    "text": "ALERTS{alertname=\"KubernetesPodNotHealthy\", pod=\"logical-backup-pgsql-test-pod\"}"
+   },
+   {
+    "type": "plain",
+    "text": "\n- не забываем "
+   },
+   {
+    "type": "underline",
+    "text": "потушить"
+   },
+   {
+    "type": "plain",
+    "text": " алёрт, иначе он будет висеть "
+   },
+   {
+    "type": "underline",
+    "text": "вечно"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "curl -X POST http://localhost:8429/api/v1/import/prometheus \\\n-d 'kube_pod_status_phase{phase=\"Pending\",exported_namespace=\"test-namespace\",pod=\"logical-backup-pgsql-test-pod\",cluster=\"test-prod-cluster\"} 0'",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nУдаление нужно в том случае, когда вы "
+   },
+   {
+    "type": "underline",
+    "text": "не"
+   },
+   {
+    "type": "plain",
+    "text": " хотите, чтобы это попало в алёртменеджер. Вам же просто протестировать "
+   },
+   {
+    "type": "code",
+    "text": "vmrules"
+   },
+   {
+    "type": "plain",
+    "text": ".\n"
+   },
+   {
+    "type": "code",
+    "text": "❕vmalert"
+   },
+   {
+    "type": "plain",
+    "text": " происходит ДО попадания в "
+   },
+   {
+    "type": "code",
+    "text": "alertmanager"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\n3) "
+   },
+   {
+    "type": "italic",
+    "text": "\"как проверить рулесы алертменеджера\""
+   },
+   {
+    "type": "plain",
+    "text": "\nотправить курл запрос типа\n"
+   },
+   {
+    "type": "pre",
+    "text": "curl -X POST https://alertmanager.domain.com/api/v1/alerts \\\n-H \"Content-Type: application/json\" \\\n-d '[\n {\n   \"labels\": {\n     \"alertname\": \"KubernetesPodNotHealthy\",\n     \"cluster\": \"test-prod-cluster\",\n     \"exported_namespace\": \"test-namespace\",\n     \"pod\": \"logical-backup-pgsql-test-pod\",\n     \"phase\": \"Pending\",\n     \"emoji\": \"🔥\",\n     \"incident_type\": \"outage\"\n   },\n   \"annotations\": {\n     \"summary\": \"POD'\"'\"'s state is `Pending` for `test-prod-cluster`/`test-namespace`/`logical-backup-pgsql-test-pod`\",\n     \"description\": \"Pod test-namespace/logical-backup-pgsql-test-pod has been in a non-running state for longer than 15 minutes.\\n  VALUE = 1\\n  LABELS = map[cluster:test-prod-cluster exported_namespace:test-namespace phase:Pending pod:logical-backup-pgsql-test-pod]\"\n   },\n   \"startsAt\": \"'$(date -u +\"%Y-%m-%dT%H:%M:%SZ\")'\",\n   \"endsAt\": \"'$(date -u -d \"+3 minutes\" +\"%Y-%m-%dT%H:%M:%SZ\")'\"\n }\n]'",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "hashtag",
+    "text": "#alertmanager"
+   }
+  ]
+ }
+]

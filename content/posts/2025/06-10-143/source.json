@@ -1,0 +1,76 @@
+[
+ {
+  "id": 143,
+  "type": "message",
+  "date": "2025-06-10T13:19:31",
+  "date_unixtime": "1749554371",
+  "edited": "2025-06-10T13:29:47",
+  "edited_unixtime": "1749554987",
+  "text": [
+   {
+    "type": "italic",
+    "text": "* аригато Павел Дуров, половина сообщения пропала в предыдущем посте, но ладно."
+   },
+   {
+    "type": "italic",
+    "text": "😭"
+   },
+   "\n\n\n",
+   {
+    "type": "pre",
+    "text": "****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: Positive Trust Anchors:\n****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: . IN DS 20326 8 2 e06d44b80b8f1d39a95c0b0d7c65d08458e880409bbc683457104237c7f8ec8d\n****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: Negative trust anchors: home.arpa *.in-addr.arpa *.172.in-addr.arpa ***.192.in-addr.arpa d.f.ip6.arpa corp home internal intranet lan local private test\n****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: Using system hostname '******-vm-us-3'.\n****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: Failed to connect to system bus: Permission denied\n****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: Could not create manager: Permission denied\n****** 10 06:17:24 ******-vm-us-3 systemd[1]: systemd-resolved.service: Main process exited, code=exited, status=1/FAILURE\n****** 10 06:17:24 ******-vm-us-3 systemd[1]: systemd-resolved.service: Failed with result 'exit-code'.\n****** 10 06:17:24 ******-vm-us-3 systemd[1]: Failed to start Network Name Resolution.\n****** 10 06:17:24 ******-vm-us-3 systemd[1]: systemd-resolved.service: Scheduled restart job, restart counter is at 1.",
+    "language": ""
+   },
+   "\n\n\nВ общем что у нас есть:\n- пришёл автоапдейт пакетов операционной системы ",
+   {
+    "type": "code",
+    "text": "unattended-upgrades"
+   },
+   "\n- после апдейта не поднялся",
+   {
+    "type": "code",
+    "text": " systemd-resolved"
+   },
+   "\n- на вм начались проблемы, впн не работает\n- все кричат про неработающий впн\n\nЧто будем делать? А ничего.\nЭто такой уровень шизы контроля, что делать ничего не будем.\nАвтоапдейты не хочется отключать.\nСтавить какие-то алерты, автофайловеры, отслеживание логов - всё это бред.\nБизнес никогда не примет и не поймет все часы, которые уйдут на превентивные меры подобной задачи.\nЗа два года аптаймов этих ВМ это впервые. Маловероятно, что это повторится ещё года два.\nПоэтому просто пишем коллегам о кейсе, пишем postmortem и идём дальше жить и работать.\nТрекаем часы и возвращаемся к своим кубернетисам."
+  ],
+  "text_entities": [
+   {
+    "type": "italic",
+    "text": "* аригато Павел Дуров, половина сообщения пропала в предыдущем посте, но ладно."
+   },
+   {
+    "type": "italic",
+    "text": "😭"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n\n"
+   },
+   {
+    "type": "pre",
+    "text": "****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: Positive Trust Anchors:\n****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: . IN DS 20326 8 2 e06d44b80b8f1d39a95c0b0d7c65d08458e880409bbc683457104237c7f8ec8d\n****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: Negative trust anchors: home.arpa *.in-addr.arpa *.172.in-addr.arpa ***.192.in-addr.arpa d.f.ip6.arpa corp home internal intranet lan local private test\n****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: Using system hostname '******-vm-us-3'.\n****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: Failed to connect to system bus: Permission denied\n****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: Could not create manager: Permission denied\n****** 10 06:17:24 ******-vm-us-3 systemd[1]: systemd-resolved.service: Main process exited, code=exited, status=1/FAILURE\n****** 10 06:17:24 ******-vm-us-3 systemd[1]: systemd-resolved.service: Failed with result 'exit-code'.\n****** 10 06:17:24 ******-vm-us-3 systemd[1]: Failed to start Network Name Resolution.\n****** 10 06:17:24 ******-vm-us-3 systemd[1]: systemd-resolved.service: Scheduled restart job, restart counter is at 1.",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\n\nВ общем что у нас есть:\n- пришёл автоапдейт пакетов операционной системы "
+   },
+   {
+    "type": "code",
+    "text": "unattended-upgrades"
+   },
+   {
+    "type": "plain",
+    "text": "\n- после апдейта не поднялся"
+   },
+   {
+    "type": "code",
+    "text": " systemd-resolved"
+   },
+   {
+    "type": "plain",
+    "text": "\n- на вм начались проблемы, впн не работает\n- все кричат про неработающий впн\n\nЧто будем делать? А ничего.\nЭто такой уровень шизы контроля, что делать ничего не будем.\nАвтоапдейты не хочется отключать.\nСтавить какие-то алерты, автофайловеры, отслеживание логов - всё это бред.\nБизнес никогда не примет и не поймет все часы, которые уйдут на превентивные меры подобной задачи.\nЗа два года аптаймов этих ВМ это впервые. Маловероятно, что это повторится ещё года два.\nПоэтому просто пишем коллегам о кейсе, пишем postmortem и идём дальше жить и работать.\nТрекаем часы и возвращаемся к своим кубернетисам."
+   }
+  ]
+ }
+]

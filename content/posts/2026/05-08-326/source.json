@@ -1,0 +1,420 @@
+[
+ {
+  "id": 326,
+  "type": "message",
+  "date": "2026-05-08T17:01:38",
+  "date_unixtime": "1778252498",
+  "edited": "2026-05-08T17:09:51",
+  "edited_unixtime": "1778252991",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#eks"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#bottlerocket"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#linux"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#CVE"
+   },
+   "\n\n",
+   {
+    "type": "spoiler",
+    "text": "Сорри за частые посты сегодня"
+   },
+   {
+    "type": "spoiler",
+    "text": "☔️"
+   },
+   "\n\nПока я был в отпуске и спал, снова сломали все интернеты.\n\nВ мае 2026 вышла пара свежих уязвимостей ядра linux в ос\n- первая: CVE-",
+   {
+    "type": "phone",
+    "text": "2026-31431"
+   },
+   ", она же Copy Fail \n",
+   {
+    "type": "link",
+    "text": "https://copy.fail"
+   },
+   " \n- вторая: Dirty Frag, смежная к первой\n",
+   {
+    "type": "link",
+    "text": "https://github.com/V4bel/dirtyfrag"
+   },
+   " \n\nОбе уязвимости это локальное повышение привилегий (LPE). \nТо есть если кто-то запустил код на вашей ноде, он может стать рутом. \nВ контексте Kubernetes это означает выход из контейнера на хост.\n\nПервым делом пошёл смотреть, а вообще мы уязвимы или нет.\n",
+   {
+    "type": "underline",
+    "text": "Способ 1: "
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "kubectl debug node/<имя_ноды> -it --image=busybox -- sh",
+    "language": "shell"
+   },
+   "\nВнутри:\n",
+   {
+    "type": "pre",
+    "text": "chroot /host modprobe algif_aead",
+    "language": ""
+   },
+   "\n\nЕсли в ответ получаете:\n",
+   {
+    "type": "pre",
+    "text": "modprobe: ERROR: could not insert 'algif_aead': Operation not permitted",
+    "language": ""
+   },
+   "\nВы не уязвимы на практике, даже если версия AMI старая.\nЕсли модуль загрузился без ошибок, уязвимы, читайте дальше.\n\n",
+   {
+    "type": "underline",
+    "text": "Способ 2: "
+   },
+   "через SSM напрямую на ноду (",
+   {
+    "type": "bold",
+    "text": "только для Bottlerocket)"
+   },
+   "\nЭто нативный способ для Bottlerocket. \nЯ писал об этом не раз, искать по тегу  ",
+   {
+    "type": "hashtag",
+    "text": "#bottlerocket"
+   },
+   "\n\nПодключаемся к ноде и проверяем модули:\n",
+   {
+    "type": "pre",
+    "text": "cat /proc/modules | grep -E 'algif_aead|esp4|esp6|rxrpc'",
+    "language": "shell"
+   },
+   "\nЕсли пусто, модули не загружены.\nПробуем загрузить принудительно:\n",
+   {
+    "type": "pre",
+    "text": "modprobe algif_aead",
+    "language": ""
+   },
+   "\nЕсли Operation not permitted, не уязвимы.\n\nПочему у нас не сработало, хотя версия ядра старая\nУ нас EKS с Bottlerocket AMI. \nBottlerocket по умолчанию запускается с \n",
+   {
+    "type": "pre",
+    "text": "kernel.lockdown = integrity.",
+    "language": ""
+   },
+   "\nВ этом режиме загрузка не подписанных модулей через modprobe из пространства пользователя запрещена.\nТо есть Copy Fail + Dirty Frag требуют загрузить модуль algif_aead (или esp4/esp6/rxrpc как обход), но lockdown просто не даёт это сделать.\n\nЭто не значит, что можно расслабиться. \nЭто значит, что есть один слой защиты. \nDefence-in-depth требует добавить второй явный слой и всё равно обновить ядро.\n\nЧто делать в любом случае: явно блокируем модули\nНезависимо от того уязвимы вы или нет, правильнее явно запретить загрузку этих модулей. \nОдин lockdown это хорошо, но явный запрет лучше.\n\nBottlerocket (Terraform, launch template + user data):\nДобавляем в bottlerocket.tpl:\n",
+   {
+    "type": "pre",
+    "text": "[settings.kernel]\nlockdown = \"integrity\"\n\n[settings.kernel.modules.algif_aead]\nallowed = false\n\n[settings.kernel.modules.esp4]\nallowed = false\n\n[settings.kernel.modules.esp6]\nallowed = false\n\n[settings.kernel.modules.rxrpc]\nallowed = false",
+    "language": "lua"
+   },
+   "\nЭто работает на уровне Bottlerocket API. \nОн сам создаст нужные записи в /etc/modprobe.d/ при старте ноды.\n\nЕсли у вас Karpenter, то добавляете в NodeClass или EC2NodeClass в секцию userData аналогичный блок для вашего distro. \nЕсли у вас самописные Terraform-модули для нод-групп, то смотрите где у вас формируется user_data для launch template. \nДобавляете туда блок выше. \nПаттерн один и тот же, разница только в синтаксисе шаблона.\n\nКак проверить что всё применилось\nДля Bottlerocket есть нативный способ: через apiclient прямо с ноды, без debug подов и без sheltie. \nРаботает через SSM send-command из любого места где есть aws cli.\n\nУзнаём instance ID:\n",
+   {
+    "type": "pre",
+    "text": "kubectl get node <имя_ноды> -o jsonpath='{.spec.providerID}' | sed 's|.*\\/||'",
+    "language": "shell"
+   },
+   "\nЗапускаем команду через SSM:\n",
+   {
+    "type": "pre",
+    "text": "aws ssm send-command \\\n  --instance-ids <instance-id> \\\n  --document-name \"AWS-RunShellScript\" \\\n  --parameters 'commands=[\"apiclient get settings.kernel\"]' \\\n  --region us-east-1",
+    "language": "shell"
+   },
+   "\n\nСмотрим результат:\n",
+   {
+    "type": "pre",
+    "text": "aws ssm get-command-invocation \\\n  --command-id <command-id> \\\n  --instance-id <instance-id> \\\n  --region us-east-1 \\\n  --query 'StandardOutputContent' \\\n  --output text",
+    "language": "shell"
+   },
+   "\nЕсли всё применилось, увидите:\n",
+   {
+    "type": "pre",
+    "text": "{\n  \"settings\": {\n    \"kernel\": {\n      \"lockdown\": \"integrity\",\n      \"modules\": {\n        \"algif_aead\": { \"allowed\": false },\n        \"esp4\":       { \"allowed\": false },\n        \"esp6\":       { \"allowed\": false },\n        \"rxrpc\":      { \"allowed\": false }\n      }\n    }\n  }\n}",
+    "language": "json"
+   },
+   "\n\nЕсли патч не применён, только lockdown, без modules:\n",
+   {
+    "type": "pre",
+    "text": "{\n  \"settings\": {\n    \"kernel\": {\n      \"lockdown\": \"integrity\"\n    }\n  }\n}",
+    "language": "json"
+   },
+   "\n\nЭто показывает конфиг именно так, как его видит сама OS. \nЛучше чем смотреть файлы руками.\nМожно спать дальше ",
+   {
+    "type": "custom_emoji",
+    "text": "🛌",
+    "document_id": "video_files/sticker (33).webm"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#eks"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#bottlerocket"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#linux"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#CVE"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "spoiler",
+    "text": "Сорри за частые посты сегодня"
+   },
+   {
+    "type": "spoiler",
+    "text": "☔️"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПока я был в отпуске и спал, снова сломали все интернеты.\n\nВ мае 2026 вышла пара свежих уязвимостей ядра linux в ос\n- первая: CVE-"
+   },
+   {
+    "type": "phone",
+    "text": "2026-31431"
+   },
+   {
+    "type": "plain",
+    "text": ", она же Copy Fail \n"
+   },
+   {
+    "type": "link",
+    "text": "https://copy.fail"
+   },
+   {
+    "type": "plain",
+    "text": " \n- вторая: Dirty Frag, смежная к первой\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/V4bel/dirtyfrag"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nОбе уязвимости это локальное повышение привилегий (LPE). \nТо есть если кто-то запустил код на вашей ноде, он может стать рутом. \nВ контексте Kubernetes это означает выход из контейнера на хост.\n\nПервым делом пошёл смотреть, а вообще мы уязвимы или нет.\n"
+   },
+   {
+    "type": "underline",
+    "text": "Способ 1: "
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl debug node/<имя_ноды> -it --image=busybox -- sh",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nВнутри:\n"
+   },
+   {
+    "type": "pre",
+    "text": "chroot /host modprobe algif_aead",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЕсли в ответ получаете:\n"
+   },
+   {
+    "type": "pre",
+    "text": "modprobe: ERROR: could not insert 'algif_aead': Operation not permitted",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nВы не уязвимы на практике, даже если версия AMI старая.\nЕсли модуль загрузился без ошибок, уязвимы, читайте дальше.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Способ 2: "
+   },
+   {
+    "type": "plain",
+    "text": "через SSM напрямую на ноду ("
+   },
+   {
+    "type": "bold",
+    "text": "только для Bottlerocket)"
+   },
+   {
+    "type": "plain",
+    "text": "\nЭто нативный способ для Bottlerocket. \nЯ писал об этом не раз, искать по тегу  "
+   },
+   {
+    "type": "hashtag",
+    "text": "#bottlerocket"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПодключаемся к ноде и проверяем модули:\n"
+   },
+   {
+    "type": "pre",
+    "text": "cat /proc/modules | grep -E 'algif_aead|esp4|esp6|rxrpc'",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nЕсли пусто, модули не загружены.\nПробуем загрузить принудительно:\n"
+   },
+   {
+    "type": "pre",
+    "text": "modprobe algif_aead",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nЕсли Operation not permitted, не уязвимы.\n\nПочему у нас не сработало, хотя версия ядра старая\nУ нас EKS с Bottlerocket AMI. \nBottlerocket по умолчанию запускается с \n"
+   },
+   {
+    "type": "pre",
+    "text": "kernel.lockdown = integrity.",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nВ этом режиме загрузка не подписанных модулей через modprobe из пространства пользователя запрещена.\nТо есть Copy Fail + Dirty Frag требуют загрузить модуль algif_aead (или esp4/esp6/rxrpc как обход), но lockdown просто не даёт это сделать.\n\nЭто не значит, что можно расслабиться. \nЭто значит, что есть один слой защиты. \nDefence-in-depth требует добавить второй явный слой и всё равно обновить ядро.\n\nЧто делать в любом случае: явно блокируем модули\nНезависимо от того уязвимы вы или нет, правильнее явно запретить загрузку этих модулей. \nОдин lockdown это хорошо, но явный запрет лучше.\n\nBottlerocket (Terraform, launch template + user data):\nДобавляем в bottlerocket.tpl:\n"
+   },
+   {
+    "type": "pre",
+    "text": "[settings.kernel]\nlockdown = \"integrity\"\n\n[settings.kernel.modules.algif_aead]\nallowed = false\n\n[settings.kernel.modules.esp4]\nallowed = false\n\n[settings.kernel.modules.esp6]\nallowed = false\n\n[settings.kernel.modules.rxrpc]\nallowed = false",
+    "language": "lua"
+   },
+   {
+    "type": "plain",
+    "text": "\nЭто работает на уровне Bottlerocket API. \nОн сам создаст нужные записи в /etc/modprobe.d/ при старте ноды.\n\nЕсли у вас Karpenter, то добавляете в NodeClass или EC2NodeClass в секцию userData аналогичный блок для вашего distro. \nЕсли у вас самописные Terraform-модули для нод-групп, то смотрите где у вас формируется user_data для launch template. \nДобавляете туда блок выше. \nПаттерн один и тот же, разница только в синтаксисе шаблона.\n\nКак проверить что всё применилось\nДля Bottlerocket есть нативный способ: через apiclient прямо с ноды, без debug подов и без sheltie. \nРаботает через SSM send-command из любого места где есть aws cli.\n\nУзнаём instance ID:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get node <имя_ноды> -o jsonpath='{.spec.providerID}' | sed 's|.*\\/||'",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nЗапускаем команду через SSM:\n"
+   },
+   {
+    "type": "pre",
+    "text": "aws ssm send-command \\\n  --instance-ids <instance-id> \\\n  --document-name \"AWS-RunShellScript\" \\\n  --parameters 'commands=[\"apiclient get settings.kernel\"]' \\\n  --region us-east-1",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nСмотрим результат:\n"
+   },
+   {
+    "type": "pre",
+    "text": "aws ssm get-command-invocation \\\n  --command-id <command-id> \\\n  --instance-id <instance-id> \\\n  --region us-east-1 \\\n  --query 'StandardOutputContent' \\\n  --output text",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nЕсли всё применилось, увидите:\n"
+   },
+   {
+    "type": "pre",
+    "text": "{\n  \"settings\": {\n    \"kernel\": {\n      \"lockdown\": \"integrity\",\n      \"modules\": {\n        \"algif_aead\": { \"allowed\": false },\n        \"esp4\":       { \"allowed\": false },\n        \"esp6\":       { \"allowed\": false },\n        \"rxrpc\":      { \"allowed\": false }\n      }\n    }\n  }\n}",
+    "language": "json"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЕсли патч не применён, только lockdown, без modules:\n"
+   },
+   {
+    "type": "pre",
+    "text": "{\n  \"settings\": {\n    \"kernel\": {\n      \"lockdown\": \"integrity\"\n    }\n  }\n}",
+    "language": "json"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЭто показывает конфиг именно так, как его видит сама OS. \nЛучше чем смотреть файлы руками.\nМожно спать дальше "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🛌",
+    "document_id": "video_files/sticker (33).webm"
+   }
+  ]
+ }
+]

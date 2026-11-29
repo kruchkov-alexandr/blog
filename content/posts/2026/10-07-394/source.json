@@ -1,0 +1,414 @@
+[
+ {
+  "id": 394,
+  "type": "message",
+  "date": "2026-10-07T10:00:54",
+  "date_unixtime": "1791360054",
+  "edited": "2026-10-07T10:01:46",
+  "edited_unixtime": "1791360106",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   " \n\nОднажды пришёл на работу, я oncall, вижу алерт - поды рестартятся.\n\nСмотрю, что там:\n",
+   {
+    "type": "pre",
+    "text": "kubectl get pods -n <namespace> | grep redis\nredis-ha-server-1    1/4     Running   7    10m",
+    "language": "shell"
+   },
+   "\nАга, один под постоянно рестартится. 7 раз за 10 минут.\n\nСмотрю логи:\n",
+   {
+    "type": "pre",
+    "text": "kubectl logs -p redis-ha-server-1 -c redis -n <namespace>\n\n1:S * MASTER <-> REPLICA sync started\n1:S * Full resync from master\n1:S * MASTER <-> REPLICA sync: receiving streamed RDB from master\n1:signal-handler Received SIGTERM scheduling shutdown...\n1:S * User requested shutdown...",
+    "language": ""
+   },
+   "\nРеплика начинает Full Resync, а через 27 секунд получает SIGTERM и умирает. А синхронизация большой базы занимает минуты.\n\nСмотрю ивенты:\n",
+   {
+    "type": "pre",
+    "text": "kubectl get events -n <namespace> --field-selector involvedObject.name=redis-ha-server-1 --sort-by='.lastTimestamp'\n\nNormal    Killing     pod/redis-ha-server-1   Container redis failed startup probe, will be restarted\nWarning   Unhealthy   pod/redis-ha-server-1   Startup probe failed: role=slave; repl=sync",
+    "language": ""
+   },
+   "\nАга, контейнер убивает стартап проб.\n\nПроверяю настройки:\n",
+   {
+    "type": "pre",
+    "text": "kubectl describe pod redis-ha-server-1 -n <namespace> | grep -A1 Startup:\n\nStartup: exec [sh -c /health/redis_readiness.sh] delay=5s timeout=15s period=10s #success=1 #failure=3\n\nfailureThreshold: 3, periodSeconds: 10, initialDelaySeconds: 5.",
+    "language": ""
+   },
+   "\nПервая проверка на 5-й секунде, дальше каждые 10: 5, 15, 25. Третья неудача подряд, и контейнер убивают. Плюс пара секунд на сам скрипт, отсюда и мои 27.\n\nА база весит 550 мегабайт, и Full Resync идёт дольше.\nПока реплика синхронизируется, health check возвращает ошибку.\nЧерез три неудачи подряд startup probe считает контейнер мёртвым, и кублет его перезапускает. Синк начинается заново, и так по кругу.\n\nПроблема вроде бы понятна. Нужно увеличить failureThreshold.\n\nПравлю StatefulSet:\n",
+   {
+    "type": "code",
+    "text": "kubectl edit statefulset redis-ha-server -n <namespace>"
+   },
+   "\nМеняю failureThreshold у контейнера redis с 3 на 120. Сохраняю.\nУдаляю под:\n",
+   {
+    "type": "code",
+    "text": "kubectl delete pod redis-ha-server-1 -n <namespace>"
+   },
+   "\n\nЖду, смотрю логи.\nТа же херня, рестарты продолжаются.\nСука.\n\nПроверяю, что применилось в поде:\n",
+   {
+    "type": "pre",
+    "text": "kubectl get pod redis-ha-server-1 -n <namespace>\n  -o jsonpath='{.spec.containers[?(@.name==\"redis\")].startupProbe.failureThreshold}'\n3",
+    "language": "shell"
+   },
+   "\nБл, под создался со старым значением.\n\nА в StatefulSet что?\n",
+   {
+    "type": "pre",
+    "text": "kubectl get statefulset redis-ha-server -n <namespace>\n  -o jsonpath='{.spec.template.spec.containers[?(@.name==\"redis\")].startupProbe.failureThreshold}'\n120",
+    "language": "shell"
+   },
+   "\nВ StatefulSet уже 120, а в поде 3.\nЧто за ебанная магия?\n\nПроверяю, кто управляет StatefulSet:\n",
+   {
+    "type": "pre",
+    "text": "kubectl get statefulset redis-ha-server -n <namespace> -o yaml | head -30\n\nmetadata:\n  annotations:\n    meta.helm.sh/release-name: <release>\n    meta.helm.sh/release-namespace: <namespace>\n  labels:\n    app.kubernetes.io/managed-by: Helm",
+    "language": ""
+   },
+   "\n\nHelm. Но сам по себе Helm ничего не откатывает: reconcile у него нет, ресурсы он трогает только на helm upgrade.\nКто именно подсунул поду старый шаблон, я так и не выяснил. Если поймаете такое, смотрите managedFields: там видно, кто и когда писал в объект.\n",
+   {
+    "type": "code",
+    "text": "kubectl get statefulset redis-ha-server -n <namespace> --show-managed-fields -o yaml"
+   },
+   "\n\nЛадно. Шаблон в StatefulSet правильный, значит, надо заставить контроллер пересоздать поды из него. Смотрю стратегию обновления:\n",
+   {
+    "type": "pre",
+    "text": "kubectl get statefulset redis-ha-server -n <namespace> -o jsonpath='{.spec.updateStrategy}'\n{\"type\":\"OnDelete\"}",
+    "language": "shell"
+   },
+   "\nПри OnDelete контроллер обновляет под, только когда его удаляют. Я его и удалил, а он всё равно поднялся со старым шаблоном. Почему, честно, не знаю.\n\nПереключаю на RollingUpdate, чтобы контроллер перекатил всё сам:\n",
+   {
+    "type": "pre",
+    "text": "kubectl patch statefulset redis-ha-server -n <namespace> --type=json -p='[\n  {\"op\": \"replace\", \"path\": \"/spec/updateStrategy/type\", \"value\": \"RollingUpdate\"}\n]'",
+    "language": "shell"
+   },
+   "\n\nПроверяю новый под:\n",
+   {
+    "type": "pre",
+    "text": "kubectl get pod redis-ha-server-1 -n <namespace>\n  -o jsonpath='{.spec.containers[?(@.name==\"redis\")].startupProbe.failureThreshold}'\n120",
+    "language": "shell"
+   },
+   "\nОтлично, теперь 120.\nСмотрю логи: Full Resync завершился успешно, всё синхронизировалось.\nНо дальше вижу, что сразу после успешной синхронизации соединение теряется.\n\nСмотрю логи мастера:\n",
+   {
+    "type": "pre",
+    "text": "kubectl logs redis-ha-server-0 -c redis -n <namespace> --tail=50\n\n1:M * Connection with replica lost.\n1:M # closed for overcoming of output buffer limits",
+    "language": ""
+   },
+   "\nАга, мастер рвёт соединение, потому что переполнился output buffer.\n\nПроверяю лимиты:\n",
+   {
+    "type": "pre",
+    "text": "kubectl exec redis-ha-server-0 -c redis -n <namespace> --\n  sh -c 'redis-cli -a $AUTH CONFIG GET client-output-buffer-limit'\n\nslave 268435456 67108864 60",
+    "language": "shell"
+   },
+   "\nHard limit 256 MB, soft limit 64 MB на 60 секунд.\n\nБуфер на мастере дорос до 152 MB. До hard limit не дотянул, но soft limit (64 MB) держался превышенным дольше 60 секунд. Этого достаточно, чтобы мастер убил соединение.\n\nПока мастер стримит RDB, все новые записи копятся в этом буфере. Большая база и активная запись дают ровно такую картину.\n\nУвеличиваю лимиты:\n",
+   {
+    "type": "pre",
+    "text": "kubectl exec redis-ha-server-0 -c redis -n <namespace> --\n  sh -c 'redis-cli -a $AUTH CONFIG SET client-output-buffer-limit \"slave 1073741824 536870912 60\"'",
+    "language": ""
+   },
+   "\n\nТеперь hard limit 1 GB, soft limit 512 MB. CONFIG SET применяется сразу, без рестарта. Важен он именно на мастере, но я прописал его на всех нодах: sentinel может переключить мастера в любой момент.\n\nЗаодно поднимаю repl-backlog-size до 512 MB. Full sync это не лечит: backlog нужен, чтобы после короткого разрыва реплика догналась частичным PSYNC, а не начинала полный синк заново. Но и памяти он съедает столько же, так что проверь лимиты, если не хочешь поймать OOMKill.\n\nПерезапускаю реплику, чтобы она заново прошла full sync уже с новыми лимитами:\n",
+   {
+    "type": "code",
+    "text": "kubectl delete pod redis-ha-server-1 -n <namespace>"
+   },
+   "\nСмотрю логи: теперь всё ок. Соединение не теряется, реплика стабильна, никто не пиздит в канале алёртов.\n\nЧто сделать, чтобы всё это не слетело\nВсё, что я накрутил руками, временное:\n- kubectl edit, kubectl patch и смена updateStrategy слетят на следующем helm upgrade или sync\n- CONFIG SET живёт до рестарта пода, потом конфиг снова берётся из ConfigMap\n\nПо-нормальному это должно жить в values чарта, в Git:\n",
+   {
+    "type": "pre",
+    "text": "redis-ha:\n  redis:\n    startupProbe:\n      failureThreshold: 120\n    config:\n      client-output-buffer-limit: \"slave 1073741824 536870912 60\"\n      repl-backlog-size: \"512mb\"",
+    "language": ""
+   },
+   "\n\nИтог.\n- дефолты редиса (или чарта редиса?) не рассчитаны на 550 MB кеша (на тот момент было около 25000+ аппилкейшнов)\n- Helm не делает reconcile, но ручные правки в кластере всё равно не живут, всё постоянное должно лежать в values\n- если под пересоздаётся со старым спеком, смотрите managedFields; RollingUpdate может помочь, но мастер тоже перекатится, будет failover\n- CONFIG SET живёт до рестарта 🫠\n\nДовольный, на дейли рассказываю, как героически победил редис.\nЛид дослушивает, кивает и спрашивает:\n",
+   {
+    "type": "italic",
+    "text": "- А нахера ты с этим возился? Это ж редис арго, там только кеш. \nДропнул бы базу, и всё."
+   },
+   "\n",
+   {
+    "type": "italic",
+    "text": "- ..."
+   },
+   "\n\nЧитаю интернеты, так и есть. Всё лечилось одной командой на мастере:\n",
+   {
+    "type": "pre",
+    "text": "kubectl exec redis-ha-server-0 -c redis -n <namespace> --\n  sh -c 'redis-cli -a $AUTH FLUSHALL'",
+    "language": "shell"
+   },
+   "\nРеплика синкает пустую базу за секунды, арго сам заново греет кеш.\n\n",
+   {
+    "type": "spoiler",
+    "text": "Справедливости ради, кеш снова дорастёт до 550 MB, так что values с лимитами всё равно пригодятся. "
+   },
+   "Но это можно было сделать спокойно, а не под алертами!\n\nМораль: прежде чем героически чинить, спроси себя, что это вообще за данные и жалко ли их.",
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   "\n\nСгорая от стыда, пишу эту заметку и скрываюсь в тумане ",
+   {
+    "type": "custom_emoji",
+    "text": "🚶‍♀",
+    "document_id": "stickers/AnimatedSticker (2).tgs"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#одинденьизжизни"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nОднажды пришёл на работу, я oncall, вижу алерт - поды рестартятся.\n\nСмотрю, что там:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get pods -n <namespace> | grep redis\nredis-ha-server-1    1/4     Running   7    10m",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nАга, один под постоянно рестартится. 7 раз за 10 минут.\n\nСмотрю логи:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl logs -p redis-ha-server-1 -c redis -n <namespace>\n\n1:S * MASTER <-> REPLICA sync started\n1:S * Full resync from master\n1:S * MASTER <-> REPLICA sync: receiving streamed RDB from master\n1:signal-handler Received SIGTERM scheduling shutdown...\n1:S * User requested shutdown...",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nРеплика начинает Full Resync, а через 27 секунд получает SIGTERM и умирает. А синхронизация большой базы занимает минуты.\n\nСмотрю ивенты:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get events -n <namespace> --field-selector involvedObject.name=redis-ha-server-1 --sort-by='.lastTimestamp'\n\nNormal    Killing     pod/redis-ha-server-1   Container redis failed startup probe, will be restarted\nWarning   Unhealthy   pod/redis-ha-server-1   Startup probe failed: role=slave; repl=sync",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nАга, контейнер убивает стартап проб.\n\nПроверяю настройки:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl describe pod redis-ha-server-1 -n <namespace> | grep -A1 Startup:\n\nStartup: exec [sh -c /health/redis_readiness.sh] delay=5s timeout=15s period=10s #success=1 #failure=3\n\nfailureThreshold: 3, periodSeconds: 10, initialDelaySeconds: 5.",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nПервая проверка на 5-й секунде, дальше каждые 10: 5, 15, 25. Третья неудача подряд, и контейнер убивают. Плюс пара секунд на сам скрипт, отсюда и мои 27.\n\nА база весит 550 мегабайт, и Full Resync идёт дольше.\nПока реплика синхронизируется, health check возвращает ошибку.\nЧерез три неудачи подряд startup probe считает контейнер мёртвым, и кублет его перезапускает. Синк начинается заново, и так по кругу.\n\nПроблема вроде бы понятна. Нужно увеличить failureThreshold.\n\nПравлю StatefulSet:\n"
+   },
+   {
+    "type": "code",
+    "text": "kubectl edit statefulset redis-ha-server -n <namespace>"
+   },
+   {
+    "type": "plain",
+    "text": "\nМеняю failureThreshold у контейнера redis с 3 на 120. Сохраняю.\nУдаляю под:\n"
+   },
+   {
+    "type": "code",
+    "text": "kubectl delete pod redis-ha-server-1 -n <namespace>"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЖду, смотрю логи.\nТа же херня, рестарты продолжаются.\nСука.\n\nПроверяю, что применилось в поде:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get pod redis-ha-server-1 -n <namespace>\n  -o jsonpath='{.spec.containers[?(@.name==\"redis\")].startupProbe.failureThreshold}'\n3",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nБл, под создался со старым значением.\n\nА в StatefulSet что?\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get statefulset redis-ha-server -n <namespace>\n  -o jsonpath='{.spec.template.spec.containers[?(@.name==\"redis\")].startupProbe.failureThreshold}'\n120",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nВ StatefulSet уже 120, а в поде 3.\nЧто за ебанная магия?\n\nПроверяю, кто управляет StatefulSet:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get statefulset redis-ha-server -n <namespace> -o yaml | head -30\n\nmetadata:\n  annotations:\n    meta.helm.sh/release-name: <release>\n    meta.helm.sh/release-namespace: <namespace>\n  labels:\n    app.kubernetes.io/managed-by: Helm",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nHelm. Но сам по себе Helm ничего не откатывает: reconcile у него нет, ресурсы он трогает только на helm upgrade.\nКто именно подсунул поду старый шаблон, я так и не выяснил. Если поймаете такое, смотрите managedFields: там видно, кто и когда писал в объект.\n"
+   },
+   {
+    "type": "code",
+    "text": "kubectl get statefulset redis-ha-server -n <namespace> --show-managed-fields -o yaml"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЛадно. Шаблон в StatefulSet правильный, значит, надо заставить контроллер пересоздать поды из него. Смотрю стратегию обновления:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get statefulset redis-ha-server -n <namespace> -o jsonpath='{.spec.updateStrategy}'\n{\"type\":\"OnDelete\"}",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nПри OnDelete контроллер обновляет под, только когда его удаляют. Я его и удалил, а он всё равно поднялся со старым шаблоном. Почему, честно, не знаю.\n\nПереключаю на RollingUpdate, чтобы контроллер перекатил всё сам:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl patch statefulset redis-ha-server -n <namespace> --type=json -p='[\n  {\"op\": \"replace\", \"path\": \"/spec/updateStrategy/type\", \"value\": \"RollingUpdate\"}\n]'",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПроверяю новый под:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl get pod redis-ha-server-1 -n <namespace>\n  -o jsonpath='{.spec.containers[?(@.name==\"redis\")].startupProbe.failureThreshold}'\n120",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nОтлично, теперь 120.\nСмотрю логи: Full Resync завершился успешно, всё синхронизировалось.\nНо дальше вижу, что сразу после успешной синхронизации соединение теряется.\n\nСмотрю логи мастера:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl logs redis-ha-server-0 -c redis -n <namespace> --tail=50\n\n1:M * Connection with replica lost.\n1:M # closed for overcoming of output buffer limits",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nАга, мастер рвёт соединение, потому что переполнился output buffer.\n\nПроверяю лимиты:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl exec redis-ha-server-0 -c redis -n <namespace> --\n  sh -c 'redis-cli -a $AUTH CONFIG GET client-output-buffer-limit'\n\nslave 268435456 67108864 60",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nHard limit 256 MB, soft limit 64 MB на 60 секунд.\n\nБуфер на мастере дорос до 152 MB. До hard limit не дотянул, но soft limit (64 MB) держался превышенным дольше 60 секунд. Этого достаточно, чтобы мастер убил соединение.\n\nПока мастер стримит RDB, все новые записи копятся в этом буфере. Большая база и активная запись дают ровно такую картину.\n\nУвеличиваю лимиты:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl exec redis-ha-server-0 -c redis -n <namespace> --\n  sh -c 'redis-cli -a $AUTH CONFIG SET client-output-buffer-limit \"slave 1073741824 536870912 60\"'",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nТеперь hard limit 1 GB, soft limit 512 MB. CONFIG SET применяется сразу, без рестарта. Важен он именно на мастере, но я прописал его на всех нодах: sentinel может переключить мастера в любой момент.\n\nЗаодно поднимаю repl-backlog-size до 512 MB. Full sync это не лечит: backlog нужен, чтобы после короткого разрыва реплика догналась частичным PSYNC, а не начинала полный синк заново. Но и памяти он съедает столько же, так что проверь лимиты, если не хочешь поймать OOMKill.\n\nПерезапускаю реплику, чтобы она заново прошла full sync уже с новыми лимитами:\n"
+   },
+   {
+    "type": "code",
+    "text": "kubectl delete pod redis-ha-server-1 -n <namespace>"
+   },
+   {
+    "type": "plain",
+    "text": "\nСмотрю логи: теперь всё ок. Соединение не теряется, реплика стабильна, никто не пиздит в канале алёртов.\n\nЧто сделать, чтобы всё это не слетело\nВсё, что я накрутил руками, временное:\n- kubectl edit, kubectl patch и смена updateStrategy слетят на следующем helm upgrade или sync\n- CONFIG SET живёт до рестарта пода, потом конфиг снова берётся из ConfigMap\n\nПо-нормальному это должно жить в values чарта, в Git:\n"
+   },
+   {
+    "type": "pre",
+    "text": "redis-ha:\n  redis:\n    startupProbe:\n      failureThreshold: 120\n    config:\n      client-output-buffer-limit: \"slave 1073741824 536870912 60\"\n      repl-backlog-size: \"512mb\"",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nИтог.\n- дефолты редиса (или чарта редиса?) не рассчитаны на 550 MB кеша (на тот момент было около 25000+ аппилкейшнов)\n- Helm не делает reconcile, но ручные правки в кластере всё равно не живут, всё постоянное должно лежать в values\n- если под пересоздаётся со старым спеком, смотрите managedFields; RollingUpdate может помочь, но мастер тоже перекатится, будет failover\n- CONFIG SET живёт до рестарта 🫠\n\nДовольный, на дейли рассказываю, как героически победил редис.\nЛид дослушивает, кивает и спрашивает:\n"
+   },
+   {
+    "type": "italic",
+    "text": "- А нахера ты с этим возился? Это ж редис арго, там только кеш. \nДропнул бы базу, и всё."
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "italic",
+    "text": "- ..."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЧитаю интернеты, так и есть. Всё лечилось одной командой на мастере:\n"
+   },
+   {
+    "type": "pre",
+    "text": "kubectl exec redis-ha-server-0 -c redis -n <namespace> --\n  sh -c 'redis-cli -a $AUTH FLUSHALL'",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nРеплика синкает пустую базу за секунды, арго сам заново греет кеш.\n\n"
+   },
+   {
+    "type": "spoiler",
+    "text": "Справедливости ради, кеш снова дорастёт до 550 MB, так что values с лимитами всё равно пригодятся. "
+   },
+   {
+    "type": "plain",
+    "text": "Но это можно было сделать спокойно, а не под алертами!\n\nМораль: прежде чем героически чинить, спроси себя, что это вообще за данные и жалко ли их."
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "document_id": "stickers/sticker (3).webp"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nСгорая от стыда, пишу эту заметку и скрываюсь в тумане "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🚶‍♀",
+    "document_id": "stickers/AnimatedSticker (2).tgs"
+   }
+  ]
+ }
+]

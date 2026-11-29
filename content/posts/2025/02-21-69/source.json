@@ -1,0 +1,569 @@
+[
+ {
+  "id": 69,
+  "type": "message",
+  "date": "2025-02-21T17:18:07",
+  "date_unixtime": "1740154687",
+  "edited": "2025-02-21T17:23:08",
+  "edited_unixtime": "1740154988",
+  "text": [
+   {
+    "type": "strikethrough",
+    "text": "Мои подписчики часто спрашивают меня"
+   },
+   "\nГосподи, надеюсь я никогда не буду нести чушь инфоцыганщины",
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   "\n\nИногда я буду писать про ",
+   {
+    "type": "italic",
+    "text": "свою"
+   },
+   " ",
+   {
+    "type": "code",
+    "text": "продуктивность"
+   },
+   ".\nЭто могут быть технические советы уровня ",
+   {
+    "type": "italic",
+    "text": "junior"
+   },
+   " после курсов, а могут быть крайне высокоуровневые штуки, которые могут не пригодится никому ещё долгое время. Если вы всё знаете и умеете, то просто скипайте.\n\nНачнём с самого ",
+   {
+    "type": "italic",
+    "text": "простого"
+   },
+   ". Настройка рабочего места.\nЯ часто могу пересаживаться с рабочего Windows стационарного ПК на surface планшет и потом и вовсе на макбук.\nМне надо иметь всегда идентичное рабочее место и утилиты, как минимум консольные, и алиасы.\n\nУ меня через MS ",
+   {
+    "type": "code",
+    "text": "OneDrive"
+   },
+   " (подписка ",
+   {
+    "type": "code",
+    "text": "MS office 365 family"
+   },
+   ", ныне ",
+   {
+    "type": "code",
+    "text": "AI MS AI COPILOT AI 365 AI"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   ") идет синхронизация всех важных мне файлов:\n- ",
+   {
+    "type": "code",
+    "text": "~/.bashrc"
+   },
+   " файла\nВ нём всякие alias, кастомизации prompt и многое важное\n- ",
+   {
+    "type": "code",
+    "text": "~/.gitconfig"
+   },
+   " настройки GIT\n- ",
+   {
+    "type": "code",
+    "text": "~/.ssh/config"
+   },
+   " настройки SSH (например там у меня сетапы для jumphosts)\n- ",
+   {
+    "type": "code",
+    "text": "~/.cargo/config.toml"
+   },
+   " настройки ",
+   {
+    "type": "spoiler",
+    "text": "растоёба"
+   },
+   " для RUST\nТак же не маловажно отдельно выделю ",
+   {
+    "type": "code",
+    "text": "ASDF"
+   },
+   " пакетный менеджер.\n- ",
+   {
+    "type": "code",
+    "text": "~/.tool-versions"
+   },
+   " список утилит и их версий\n-",
+   {
+    "type": "code",
+    "text": " ~/.asdfrc"
+   },
+   " собственно сам конфиг ",
+   {
+    "type": "code",
+    "text": "asdf"
+   },
+   "\n-",
+   {
+    "type": "code",
+    "text": " ~/.asdf/plugins/ "
+   },
+   " ",
+   {
+    "type": "underline",
+    "text": "ТОЛЬКО"
+   },
+   " для кастомных плагинов, у меня их всего 3\n\nДля тех, кто незнаком с пакетными менеджерами, а всё ещё пользуется скачиванием бинарей с гитхаба.\n- установил ",
+   {
+    "type": "code",
+    "text": "asdf"
+   },
+   " ",
+   {
+    "type": "underline",
+    "text": "один раз "
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "https://github.com/asdf-vm/asdf/releases"
+   },
+   " \n- установил нужные плагины",
+   {
+    "type": "underline",
+    "text": " один раз"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "asdf plugin add golang\nasdf plugin add nodejs\nasdf plugin add python\nasdf plugin add helm\nasdf plugin add kubectl\nasdf plugin add k9s\nasdf plugin add flux\nasdf plugin add terraform",
+    "language": "shell"
+   },
+   "\n- Создаём ",
+   {
+    "type": "code",
+    "text": ".tool-versions"
+   },
+   " (один раз, потом иногда обновляем)\n",
+   {
+    "type": "pre",
+    "text": "golang 1.22.0 1.21.6\nnodejs 20.11.0 18.19.0\npython 3.12.1 3.11.7\nhelm 3.14.0 3.13.3\nterraform 1.7.2 1.6.6\nkubectl 1.29.1 1.28.4\nk9s 0.31.7 0.31.6\nflux 2.2.3 2.1.2",
+    "language": "shell"
+   },
+   "\n- установил все тулзы\n",
+   {
+    "type": "pre",
+    "text": "asdf install",
+    "language": "shell"
+   },
+   "\nИ всё, больше ничего.\n\nВ случае же моего синка можно лупануть ",
+   {
+    "type": "italic",
+    "text": "башизмом"
+   },
+   " на новой тачке нечто типа такого\n",
+   {
+    "type": "pre",
+    "text": "cut -d' ' -f1 ~/.tool-versions | xargs -I{} asdf plugin add {} && asdf install",
+    "language": "shell"
+   },
+   "\n\nВы только подумайте.\nПотерял ПК/заменил ПК/пересел на другое место(тем, кто в офис ходит и там стационар)/переобулся и стал маководом - засинкал файлы(удобным вам способом), ввел пару команд и у вас на вашем ПК:\n- все известные вам утилиты известных вам версий установлены\n- все привычные алиасы и настройки баша так же доступны\nНе надо тратить снова сутки на настройку рабочего места.\nСкорость готовности рабочего места зависит лишь от скорости интернета при скачивании пакетов.\nЯ ещё люблю саму фичу:\n- на маке, допустим, обновил helm до 3.8, пересел на винду, а у меня там уже helm3.8, а не старая 3.6.\nНевероятно удобно. Идентичная среда ",
+   {
+    "type": "underline",
+    "text": "везде и всегда"
+   },
+   ", никаких багов.\n\n* ",
+   {
+    "type": "underline",
+    "text": "все"
+   },
+   " пакеты качаются из ",
+   {
+    "type": "underline",
+    "text": "официальных"
+   },
+   " репозиториев, никаких левых пакетов!\n** файлы с креденшлами НЕ синхронизируются и так делать нельзя \n*** альтернативы OneDrive: google drive, icloud, dropbox, yandex.disk \n**** все файлы выше это лишь базовый пример, так-то у меня синкается значительно больше вещей.\n***** все файлы из ",
+   {
+    "type": "code",
+    "text": "WSL2"
+   },
+   " залинкованы через \n",
+   {
+    "type": "pre",
+    "text": "ln -s /mnt/c/Users/alex/OneDrive/wsl2/.bashrc ~/.bashrc",
+    "language": "shell"
+   },
+   "\n\nЕсли вы хотите начать, но не знаете с чего начать с asdf, можете смело украсть примеры с гитхаба у людей.\n",
+   {
+    "type": "link",
+    "text": "https://github.com/search?q=path%3A**%2F.tool-versions+kubectl&type=code"
+   },
+   "\nПолный список плагинов можно найти тут ",
+   {
+    "type": "link",
+    "text": "https://github.com/asdf-vm/asdf-plugins"
+   },
+   "\n\nРаньше я ещё синкал ",
+   {
+    "type": "code",
+    "text": "keybindings.json"
+   },
+   " ",
+   {
+    "type": "code",
+    "text": "settings.json"
+   },
+   " у ",
+   {
+    "type": "code",
+    "text": "VScode"
+   },
+   ", но теперь это синкается автоматически через мой аккаунт средствами самого ",
+   {
+    "type": "code",
+    "text": "VScode"
+   },
+   "."
+  ],
+  "text_entities": [
+   {
+    "type": "strikethrough",
+    "text": "Мои подписчики часто спрашивают меня"
+   },
+   {
+    "type": "plain",
+    "text": "\nГосподи, надеюсь я никогда не буду нести чушь инфоцыганщины"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nИногда я буду писать про "
+   },
+   {
+    "type": "italic",
+    "text": "свою"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "code",
+    "text": "продуктивность"
+   },
+   {
+    "type": "plain",
+    "text": ".\nЭто могут быть технические советы уровня "
+   },
+   {
+    "type": "italic",
+    "text": "junior"
+   },
+   {
+    "type": "plain",
+    "text": " после курсов, а могут быть крайне высокоуровневые штуки, которые могут не пригодится никому ещё долгое время. Если вы всё знаете и умеете, то просто скипайте.\n\nНачнём с самого "
+   },
+   {
+    "type": "italic",
+    "text": "простого"
+   },
+   {
+    "type": "plain",
+    "text": ". Настройка рабочего места.\nЯ часто могу пересаживаться с рабочего Windows стационарного ПК на surface планшет и потом и вовсе на макбук.\nМне надо иметь всегда идентичное рабочее место и утилиты, как минимум консольные, и алиасы.\n\nУ меня через MS "
+   },
+   {
+    "type": "code",
+    "text": "OneDrive"
+   },
+   {
+    "type": "plain",
+    "text": " (подписка "
+   },
+   {
+    "type": "code",
+    "text": "MS office 365 family"
+   },
+   {
+    "type": "plain",
+    "text": ", ныне "
+   },
+   {
+    "type": "code",
+    "text": "AI MS AI COPILOT AI 365 AI"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   {
+    "type": "plain",
+    "text": ") идет синхронизация всех важных мне файлов:\n- "
+   },
+   {
+    "type": "code",
+    "text": "~/.bashrc"
+   },
+   {
+    "type": "plain",
+    "text": " файла\nВ нём всякие alias, кастомизации prompt и многое важное\n- "
+   },
+   {
+    "type": "code",
+    "text": "~/.gitconfig"
+   },
+   {
+    "type": "plain",
+    "text": " настройки GIT\n- "
+   },
+   {
+    "type": "code",
+    "text": "~/.ssh/config"
+   },
+   {
+    "type": "plain",
+    "text": " настройки SSH (например там у меня сетапы для jumphosts)\n- "
+   },
+   {
+    "type": "code",
+    "text": "~/.cargo/config.toml"
+   },
+   {
+    "type": "plain",
+    "text": " настройки "
+   },
+   {
+    "type": "spoiler",
+    "text": "растоёба"
+   },
+   {
+    "type": "plain",
+    "text": " для RUST\nТак же не маловажно отдельно выделю "
+   },
+   {
+    "type": "code",
+    "text": "ASDF"
+   },
+   {
+    "type": "plain",
+    "text": " пакетный менеджер.\n- "
+   },
+   {
+    "type": "code",
+    "text": "~/.tool-versions"
+   },
+   {
+    "type": "plain",
+    "text": " список утилит и их версий\n-"
+   },
+   {
+    "type": "code",
+    "text": " ~/.asdfrc"
+   },
+   {
+    "type": "plain",
+    "text": " собственно сам конфиг "
+   },
+   {
+    "type": "code",
+    "text": "asdf"
+   },
+   {
+    "type": "plain",
+    "text": "\n-"
+   },
+   {
+    "type": "code",
+    "text": " ~/.asdf/plugins/ "
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "underline",
+    "text": "ТОЛЬКО"
+   },
+   {
+    "type": "plain",
+    "text": " для кастомных плагинов, у меня их всего 3\n\nДля тех, кто незнаком с пакетными менеджерами, а всё ещё пользуется скачиванием бинарей с гитхаба.\n- установил "
+   },
+   {
+    "type": "code",
+    "text": "asdf"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "underline",
+    "text": "один раз "
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/asdf-vm/asdf/releases"
+   },
+   {
+    "type": "plain",
+    "text": " \n- установил нужные плагины"
+   },
+   {
+    "type": "underline",
+    "text": " один раз"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "asdf plugin add golang\nasdf plugin add nodejs\nasdf plugin add python\nasdf plugin add helm\nasdf plugin add kubectl\nasdf plugin add k9s\nasdf plugin add flux\nasdf plugin add terraform",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- Создаём "
+   },
+   {
+    "type": "code",
+    "text": ".tool-versions"
+   },
+   {
+    "type": "plain",
+    "text": " (один раз, потом иногда обновляем)\n"
+   },
+   {
+    "type": "pre",
+    "text": "golang 1.22.0 1.21.6\nnodejs 20.11.0 18.19.0\npython 3.12.1 3.11.7\nhelm 3.14.0 3.13.3\nterraform 1.7.2 1.6.6\nkubectl 1.29.1 1.28.4\nk9s 0.31.7 0.31.6\nflux 2.2.3 2.1.2",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n- установил все тулзы\n"
+   },
+   {
+    "type": "pre",
+    "text": "asdf install",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nИ всё, больше ничего.\n\nВ случае же моего синка можно лупануть "
+   },
+   {
+    "type": "italic",
+    "text": "башизмом"
+   },
+   {
+    "type": "plain",
+    "text": " на новой тачке нечто типа такого\n"
+   },
+   {
+    "type": "pre",
+    "text": "cut -d' ' -f1 ~/.tool-versions | xargs -I{} asdf plugin add {} && asdf install",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nВы только подумайте.\nПотерял ПК/заменил ПК/пересел на другое место(тем, кто в офис ходит и там стационар)/переобулся и стал маководом - засинкал файлы(удобным вам способом), ввел пару команд и у вас на вашем ПК:\n- все известные вам утилиты известных вам версий установлены\n- все привычные алиасы и настройки баша так же доступны\nНе надо тратить снова сутки на настройку рабочего места.\nСкорость готовности рабочего места зависит лишь от скорости интернета при скачивании пакетов.\nЯ ещё люблю саму фичу:\n- на маке, допустим, обновил helm до 3.8, пересел на винду, а у меня там уже helm3.8, а не старая 3.6.\nНевероятно удобно. Идентичная среда "
+   },
+   {
+    "type": "underline",
+    "text": "везде и всегда"
+   },
+   {
+    "type": "plain",
+    "text": ", никаких багов.\n\n* "
+   },
+   {
+    "type": "underline",
+    "text": "все"
+   },
+   {
+    "type": "plain",
+    "text": " пакеты качаются из "
+   },
+   {
+    "type": "underline",
+    "text": "официальных"
+   },
+   {
+    "type": "plain",
+    "text": " репозиториев, никаких левых пакетов!\n** файлы с креденшлами НЕ синхронизируются и так делать нельзя \n*** альтернативы OneDrive: google drive, icloud, dropbox, yandex.disk \n**** все файлы выше это лишь базовый пример, так-то у меня синкается значительно больше вещей.\n***** все файлы из "
+   },
+   {
+    "type": "code",
+    "text": "WSL2"
+   },
+   {
+    "type": "plain",
+    "text": " залинкованы через \n"
+   },
+   {
+    "type": "pre",
+    "text": "ln -s /mnt/c/Users/alex/OneDrive/wsl2/.bashrc ~/.bashrc",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЕсли вы хотите начать, но не знаете с чего начать с asdf, можете смело украсть примеры с гитхаба у людей.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/search?q=path%3A**%2F.tool-versions+kubectl&type=code"
+   },
+   {
+    "type": "plain",
+    "text": "\nПолный список плагинов можно найти тут "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/asdf-vm/asdf-plugins"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nРаньше я ещё синкал "
+   },
+   {
+    "type": "code",
+    "text": "keybindings.json"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "code",
+    "text": "settings.json"
+   },
+   {
+    "type": "plain",
+    "text": " у "
+   },
+   {
+    "type": "code",
+    "text": "VScode"
+   },
+   {
+    "type": "plain",
+    "text": ", но теперь это синкается автоматически через мой аккаунт средствами самого "
+   },
+   {
+    "type": "code",
+    "text": "VScode"
+   },
+   {
+    "type": "plain",
+    "text": "."
+   }
+  ]
+ }
+]

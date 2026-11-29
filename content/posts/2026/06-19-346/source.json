@@ -1,0 +1,71 @@
+[
+ {
+  "id": 346,
+  "type": "message",
+  "date": "2026-06-19T07:59:58",
+  "date_unixtime": "1781848798",
+  "edited": "2026-06-19T08:00:30",
+  "edited_unixtime": "1781848830",
+  "photo": "photos/photo_149@19-06-2026_07-59-58.jpg",
+  "photo_file_size": 76882,
+  "width": 675,
+  "height": 499,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   " \n\nПохоже цепочка замыкается.  ",
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "document_id": "video_files/sticker (31).webm"
+   },
+   "\n\nanykey ",
+   {
+    "type": "custom_emoji",
+    "text": "🦍",
+    "document_id": "video_files/sticker (6).webm"
+   },
+   "\nsysadmin\ndevops\ndevsecops\nsre\nplatform\nmlops\naiops\nagentops\nanyops\n..\nanykey ",
+   {
+    "type": "custom_emoji",
+    "text": "🦍",
+    "document_id": "video_files/sticker (6).webm"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nПохоже цепочка замыкается.  "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "document_id": "video_files/sticker (31).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nanykey "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🦍",
+    "document_id": "video_files/sticker (6).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\nsysadmin\ndevops\ndevsecops\nsre\nplatform\nmlops\naiops\nagentops\nanyops\n..\nanykey "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🦍",
+    "document_id": "video_files/sticker (6).webm"
+   }
+  ]
+ }
+]

@@ -1,0 +1,225 @@
+[
+ {
+  "id": 219,
+  "type": "message",
+  "date": "2025-10-15T13:26:43",
+  "date_unixtime": "1760527603",
+  "edited": "2025-10-15T13:55:29",
+  "edited_unixtime": "1760529329",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#linux"
+   },
+   " \n\nСамое сложное это переступить свои привычки и стереотипы.\n\nНачал карьеру с VSCode/vim/IDEA - привыкаешь с хоткеям, интерфейсу, удобству.\nС браузером так же. Пересесть на другое - неудобно, непривычно, неохота.\n\nПо Linux утилитам тоже самое, одни плюсы: часть уже есть в операционной системе по умолчанию, часть ты знаешь так, что даже без нейронки и хелпа на память помнишь синтаксис.\n",
+   {
+    "type": "code",
+    "text": "cat"
+   },
+   ", ",
+   {
+    "type": "code",
+    "text": "sed"
+   },
+   ", ",
+   {
+    "type": "code",
+    "text": "ping"
+   },
+   ", ",
+   {
+    "type": "code",
+    "text": "du"
+   },
+   ", ",
+   {
+    "type": "code",
+    "text": "df"
+   },
+   ", ",
+   {
+    "type": "code",
+    "text": "grep"
+   },
+   ", ",
+   {
+    "type": "code",
+    "text": "awk"
+   },
+   "\n\nЗачем переходить на другое? \n- Его надо отдельно ставить. Фу.\n- Снова учить синтаксис. Больно, да.\n\nОднако причины перейти всё же есть.\nСкорость работы, удобство и новые фичи.\nКонкретно для меня это user/human-friendly.\n\nДля себя я нашёл эти и даже успел к ним привыкнуть:\n",
+   {
+    "type": "pre",
+    "text": "cat ~/.tool-versions\n...\njq 1.8.1\ndirenv 2.37.1\nduf 0.9.1\ndust 1.2.3\nbat 0.25.0\nyq 4.48.1\ndelta 0.18.2\n...",
+    "language": "shell"
+   },
+   "\nОстальное тоже пробовал, но не прижилось.\n",
+   {
+    "type": "spoiler",
+    "text": "Фигня для rustаманов-зумеров "
+   },
+   {
+    "type": "spoiler",
+    "text": "😁"
+   },
+   {
+    "type": "spoiler",
+    "text": ". \nШучу, просто не зашло по задачам"
+   },
+   {
+    "type": "spoiler",
+    "text": "🤡"
+   },
+   {
+    "type": "spoiler",
+    "text": "."
+   },
+   "\n\nНиже список репозиториев, где есть несколько современных утилит - замена/альтернатива привычных всем:\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/ibraheemdev/modern-unix"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/johnalanwoods/maintained-modern-unix"
+   },
+   "\n\nКак бонус (не замена, а просто общий список):\n- ",
+   {
+    "type": "link",
+    "text": "https://github.com/agarrharr/awesome-cli-apps"
+   },
+   "\n- ",
+   {
+    "type": "link",
+    "text": "https://terminaltrove.com/list/"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#linux"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nСамое сложное это переступить свои привычки и стереотипы.\n\nНачал карьеру с VSCode/vim/IDEA - привыкаешь с хоткеям, интерфейсу, удобству.\nС браузером так же. Пересесть на другое - неудобно, непривычно, неохота.\n\nПо Linux утилитам тоже самое, одни плюсы: часть уже есть в операционной системе по умолчанию, часть ты знаешь так, что даже без нейронки и хелпа на память помнишь синтаксис.\n"
+   },
+   {
+    "type": "code",
+    "text": "cat"
+   },
+   {
+    "type": "plain",
+    "text": ", "
+   },
+   {
+    "type": "code",
+    "text": "sed"
+   },
+   {
+    "type": "plain",
+    "text": ", "
+   },
+   {
+    "type": "code",
+    "text": "ping"
+   },
+   {
+    "type": "plain",
+    "text": ", "
+   },
+   {
+    "type": "code",
+    "text": "du"
+   },
+   {
+    "type": "plain",
+    "text": ", "
+   },
+   {
+    "type": "code",
+    "text": "df"
+   },
+   {
+    "type": "plain",
+    "text": ", "
+   },
+   {
+    "type": "code",
+    "text": "grep"
+   },
+   {
+    "type": "plain",
+    "text": ", "
+   },
+   {
+    "type": "code",
+    "text": "awk"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЗачем переходить на другое? \n- Его надо отдельно ставить. Фу.\n- Снова учить синтаксис. Больно, да.\n\nОднако причины перейти всё же есть.\nСкорость работы, удобство и новые фичи.\nКонкретно для меня это user/human-friendly.\n\nДля себя я нашёл эти и даже успел к ним привыкнуть:\n"
+   },
+   {
+    "type": "pre",
+    "text": "cat ~/.tool-versions\n...\njq 1.8.1\ndirenv 2.37.1\nduf 0.9.1\ndust 1.2.3\nbat 0.25.0\nyq 4.48.1\ndelta 0.18.2\n...",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nОстальное тоже пробовал, но не прижилось.\n"
+   },
+   {
+    "type": "spoiler",
+    "text": "Фигня для rustаманов-зумеров "
+   },
+   {
+    "type": "spoiler",
+    "text": "😁"
+   },
+   {
+    "type": "spoiler",
+    "text": ". \nШучу, просто не зашло по задачам"
+   },
+   {
+    "type": "spoiler",
+    "text": "🤡"
+   },
+   {
+    "type": "spoiler",
+    "text": "."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНиже список репозиториев, где есть несколько современных утилит - замена/альтернатива привычных всем:\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/ibraheemdev/modern-unix"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/johnalanwoods/maintained-modern-unix"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nКак бонус (не замена, а просто общий список):\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/agarrharr/awesome-cli-apps"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "link",
+    "text": "https://terminaltrove.com/list/"
+   }
+  ]
+ }
+]

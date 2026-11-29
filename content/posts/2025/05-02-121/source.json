@@ -1,0 +1,477 @@
+[
+ {
+  "id": 121,
+  "type": "message",
+  "date": "2025-05-02T10:39:17",
+  "date_unixtime": "1746175157",
+  "edited": "2025-11-10T18:47:31",
+  "edited_unixtime": "1762796851",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   "\n\nДотфайлы в репозитории: что, сколько?\n\nВ 2025 репо без дотфайлов - как микросервис без контейнера: не взлетает. \nОни решают всё: от фильтра мусора до CI/CD и AI IDE. \nСколько их сейчас нужно для стандартного проекта? \n5-10 - стандарт для микросервисов. \nМеньше - тухло, больше 15 - безусловно перегиб. \nПробежимся по категориям.\n\n1. Игнорирование: убираем мусор\n",
+   {
+    "type": "code",
+    "text": ".gitignore"
+   },
+   " - Очевидно, без вопросов. Чистит node_modules, логи, .env. Все знают, что тут.\n",
+   {
+    "type": "code",
+    "text": ".dockerignore "
+   },
+   "- Почти все проекты - контейнеры. Фильтрует контекст Docker, чтобы не тащить лишнего. Писал тут ",
+   {
+    "type": "link",
+    "text": "https://t.me/makebreakreflect/84"
+   },
+   " \n",
+   {
+    "type": "code",
+    "text": ".helmignore "
+   },
+   "- Как .dockerignore, но для Helm-чартов. Нужен для репо с чартами или гетерогенных пайплайнов.\n",
+   {
+    "type": "code",
+    "text": ".npmignore"
+   },
+   " - Чистит лишнее при публикации npm-пакетов. Только для пакетов.\n2. Окружение: переменные\n",
+   {
+    "type": "code",
+    "text": ".env"
+   },
+   " - Хранит DATABASE_URL, порты. В .gitignore, без вариантов.\n",
+   {
+    "type": "code",
+    "text": ".env.example/development/productio"
+   },
+   "n - Шаблон(ы) .env для разных окружений.\n3. Инструменты: линтеры, форматтеры, хуки\n",
+   {
+    "type": "code",
+    "text": ".eslintrc"
+   },
+   " - Линтинг JS/TS. Без него в JS/TS никуда.\n",
+   {
+    "type": "code",
+    "text": ".yamllint"
+   },
+   " - Линтинг YAML - K8s, CI/CD. Если YAML много, надо.\n",
+   {
+    "type": "code",
+    "text": ".tflint"
+   },
+   " - Линтинг Terraform. Для Terraform-проектов.\n",
+   {
+    "type": "code",
+    "text": ".prettierrc"
+   },
+   " - Форматирует код. Почти везде.\n",
+   {
+    "type": "code",
+    "text": ".nvmrc "
+   },
+   "- Фиксирует версию Node.js. Для Node.\n",
+   {
+    "type": "code",
+    "text": ".huskyrc"
+   },
+   " - Преккоммит-хуки. Автопроверки перед коммитом.\n",
+   {
+    "type": "code",
+    "text": ".lintstagedrc"
+   },
+   " - Линтинг только изменённых файлов. Работает с Husky.\n",
+   {
+    "type": "code",
+    "text": ".pre-commit-config.yaml"
+   },
+   " - Конфиг для pre-commit. Например запускает линтеры (tflint, ESLint, chehov) перед коммитом. Для автопроверок. Must have как по мне для всех.\n5. CI/CD: автоматизация\n",
+   {
+    "type": "code",
+    "text": ".github/workflows/*.yml "
+   },
+   "- Пайплайны GitHub Actions. Для GitHub CI/CD.\n",
+   {
+    "type": "code",
+    "text": ".gitlab-ci.yml"
+   },
+   " - Пайплайны GitLab. Для GitLab.\n6. Тесты и сборка\n",
+   {
+    "type": "code",
+    "text": ".jest.config.js"
+   },
+   " - Конфиг Jest для тестов JS/TS.\n",
+   {
+    "type": "code",
+    "text": ".tsconfig.json"
+   },
+   " - Конфиг TypeScript. Для TS.\n",
+   {
+    "type": "code",
+    "text": ".vite.config.js "
+   },
+   "- Сборка фронта/бэка. Для сложных сборок.\n7. IDE/AI IDE: редакторы\n",
+   {
+    "type": "code",
+    "text": ".editorconfig "
+   },
+   "- Единые настройки редакторов. Для команд.\n",
+   {
+    "type": "code",
+    "text": ".cursorignore"
+   },
+   " - Исключает файлы для AI в Cursor. Для Cursor. Например с локальным .env и паролями.\n",
+   {
+    "type": "code",
+    "text": ".cursorrules"
+   },
+   " - правила Cursor IDE\n",
+   {
+    "type": "code",
+    "text": ".cursor/rules/*.mdc "
+   },
+   "- Правила для AI Cursor - стиль кода, ограничения. Для Cursor.\n",
+   {
+    "type": "code",
+    "text": ".windsurfrules"
+   },
+   " - Правила Windsurf, стиль, ограничения.\n",
+   {
+    "type": "code",
+    "text": ".idea/ "
+   },
+   "- Конфиги IntelliJ. Для JetBrains\n\nТак сколько же? Для бизнес аппликейшн среднее значение 6-8: \n.gitignore, .dockerignore, .CICD.yaml, .editorconfig, .pre-commit-config.yaml, .IDE.yaml + для стека\nДля helm chart 3+:\n.gitignore, .helmignore,  .pre-commit-config.yaml, .yamllint.yaml\nДля terra*/инфры 5+:\n.gitignore,  .editorconfig, .pre-commit-config.yaml, .IDE.yaml, .tflint, yamllint.yaml\n\nБежать и пилить все недостающие файлы? Не, конечно не стоит.\nКаждый сам должен для себя решить когда и что ему нужно в проектах и постепенно добавлять то, чего не хватает команде и бизнесу. Взросление не происходит мгновенно. \nЕсли не знаете с чего начать, то спросите любую нейронку какие дотфайлы нужны вам для вашего проекта и какой пример содержимого.\nВ конце концов есть даже генераторы и готовые сборки, например:\n",
+   {
+    "type": "link",
+    "text": "https://github.com/PatrickJS/awesome-cursorrules"
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "https://github.com/sanjeed5/awesome-cursor-rules-mdc/"
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "https://github.com/github/gitignore"
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "https://github.com/toptal/gitignore"
+   },
+   "\n(искать через \"awesome .DOTFILENAME\")\n\nУ нас уже почти стандарт 7 файлов по минималке везде, кроме хелм чарта.\nВ монолит монорепе аж 14 дотфайлов. Все в работе.\n\n",
+   {
+    "type": "italic",
+    "text": "* Безусловно я мог пропустить часть дотфайлов, либо забыл, либо не работал с ними."
+   },
+   "\n",
+   {
+    "type": "italic",
+    "text": "** .CICD.yaml = ямл для того CICD, который на проекте, от трависа до гитхаба/гитлаба."
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "Update"
+   },
+   ": конечно я забыл про один из главных файлов ",
+   {
+    "type": "code",
+    "text": ".tool-versions"
+   },
+   " - просто мастхэв.\nПодробно писал про asdf тут ",
+   {
+    "type": "link",
+    "text": "https://t.me/makebreakreflect/69"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nДотфайлы в репозитории: что, сколько?\n\nВ 2025 репо без дотфайлов - как микросервис без контейнера: не взлетает. \nОни решают всё: от фильтра мусора до CI/CD и AI IDE. \nСколько их сейчас нужно для стандартного проекта? \n5-10 - стандарт для микросервисов. \nМеньше - тухло, больше 15 - безусловно перегиб. \nПробежимся по категориям.\n\n1. Игнорирование: убираем мусор\n"
+   },
+   {
+    "type": "code",
+    "text": ".gitignore"
+   },
+   {
+    "type": "plain",
+    "text": " - Очевидно, без вопросов. Чистит node_modules, логи, .env. Все знают, что тут.\n"
+   },
+   {
+    "type": "code",
+    "text": ".dockerignore "
+   },
+   {
+    "type": "plain",
+    "text": "- Почти все проекты - контейнеры. Фильтрует контекст Docker, чтобы не тащить лишнего. Писал тут "
+   },
+   {
+    "type": "link",
+    "text": "https://t.me/makebreakreflect/84"
+   },
+   {
+    "type": "plain",
+    "text": " \n"
+   },
+   {
+    "type": "code",
+    "text": ".helmignore "
+   },
+   {
+    "type": "plain",
+    "text": "- Как .dockerignore, но для Helm-чартов. Нужен для репо с чартами или гетерогенных пайплайнов.\n"
+   },
+   {
+    "type": "code",
+    "text": ".npmignore"
+   },
+   {
+    "type": "plain",
+    "text": " - Чистит лишнее при публикации npm-пакетов. Только для пакетов.\n2. Окружение: переменные\n"
+   },
+   {
+    "type": "code",
+    "text": ".env"
+   },
+   {
+    "type": "plain",
+    "text": " - Хранит DATABASE_URL, порты. В .gitignore, без вариантов.\n"
+   },
+   {
+    "type": "code",
+    "text": ".env.example/development/productio"
+   },
+   {
+    "type": "plain",
+    "text": "n - Шаблон(ы) .env для разных окружений.\n3. Инструменты: линтеры, форматтеры, хуки\n"
+   },
+   {
+    "type": "code",
+    "text": ".eslintrc"
+   },
+   {
+    "type": "plain",
+    "text": " - Линтинг JS/TS. Без него в JS/TS никуда.\n"
+   },
+   {
+    "type": "code",
+    "text": ".yamllint"
+   },
+   {
+    "type": "plain",
+    "text": " - Линтинг YAML - K8s, CI/CD. Если YAML много, надо.\n"
+   },
+   {
+    "type": "code",
+    "text": ".tflint"
+   },
+   {
+    "type": "plain",
+    "text": " - Линтинг Terraform. Для Terraform-проектов.\n"
+   },
+   {
+    "type": "code",
+    "text": ".prettierrc"
+   },
+   {
+    "type": "plain",
+    "text": " - Форматирует код. Почти везде.\n"
+   },
+   {
+    "type": "code",
+    "text": ".nvmrc "
+   },
+   {
+    "type": "plain",
+    "text": "- Фиксирует версию Node.js. Для Node.\n"
+   },
+   {
+    "type": "code",
+    "text": ".huskyrc"
+   },
+   {
+    "type": "plain",
+    "text": " - Преккоммит-хуки. Автопроверки перед коммитом.\n"
+   },
+   {
+    "type": "code",
+    "text": ".lintstagedrc"
+   },
+   {
+    "type": "plain",
+    "text": " - Линтинг только изменённых файлов. Работает с Husky.\n"
+   },
+   {
+    "type": "code",
+    "text": ".pre-commit-config.yaml"
+   },
+   {
+    "type": "plain",
+    "text": " - Конфиг для pre-commit. Например запускает линтеры (tflint, ESLint, chehov) перед коммитом. Для автопроверок. Must have как по мне для всех.\n5. CI/CD: автоматизация\n"
+   },
+   {
+    "type": "code",
+    "text": ".github/workflows/*.yml "
+   },
+   {
+    "type": "plain",
+    "text": "- Пайплайны GitHub Actions. Для GitHub CI/CD.\n"
+   },
+   {
+    "type": "code",
+    "text": ".gitlab-ci.yml"
+   },
+   {
+    "type": "plain",
+    "text": " - Пайплайны GitLab. Для GitLab.\n6. Тесты и сборка\n"
+   },
+   {
+    "type": "code",
+    "text": ".jest.config.js"
+   },
+   {
+    "type": "plain",
+    "text": " - Конфиг Jest для тестов JS/TS.\n"
+   },
+   {
+    "type": "code",
+    "text": ".tsconfig.json"
+   },
+   {
+    "type": "plain",
+    "text": " - Конфиг TypeScript. Для TS.\n"
+   },
+   {
+    "type": "code",
+    "text": ".vite.config.js "
+   },
+   {
+    "type": "plain",
+    "text": "- Сборка фронта/бэка. Для сложных сборок.\n7. IDE/AI IDE: редакторы\n"
+   },
+   {
+    "type": "code",
+    "text": ".editorconfig "
+   },
+   {
+    "type": "plain",
+    "text": "- Единые настройки редакторов. Для команд.\n"
+   },
+   {
+    "type": "code",
+    "text": ".cursorignore"
+   },
+   {
+    "type": "plain",
+    "text": " - Исключает файлы для AI в Cursor. Для Cursor. Например с локальным .env и паролями.\n"
+   },
+   {
+    "type": "code",
+    "text": ".cursorrules"
+   },
+   {
+    "type": "plain",
+    "text": " - правила Cursor IDE\n"
+   },
+   {
+    "type": "code",
+    "text": ".cursor/rules/*.mdc "
+   },
+   {
+    "type": "plain",
+    "text": "- Правила для AI Cursor - стиль кода, ограничения. Для Cursor.\n"
+   },
+   {
+    "type": "code",
+    "text": ".windsurfrules"
+   },
+   {
+    "type": "plain",
+    "text": " - Правила Windsurf, стиль, ограничения.\n"
+   },
+   {
+    "type": "code",
+    "text": ".idea/ "
+   },
+   {
+    "type": "plain",
+    "text": "- Конфиги IntelliJ. Для JetBrains\n\nТак сколько же? Для бизнес аппликейшн среднее значение 6-8: \n.gitignore, .dockerignore, .CICD.yaml, .editorconfig, .pre-commit-config.yaml, .IDE.yaml + для стека\nДля helm chart 3+:\n.gitignore, .helmignore,  .pre-commit-config.yaml, .yamllint.yaml\nДля terra*/инфры 5+:\n.gitignore,  .editorconfig, .pre-commit-config.yaml, .IDE.yaml, .tflint, yamllint.yaml\n\nБежать и пилить все недостающие файлы? Не, конечно не стоит.\nКаждый сам должен для себя решить когда и что ему нужно в проектах и постепенно добавлять то, чего не хватает команде и бизнесу. Взросление не происходит мгновенно. \nЕсли не знаете с чего начать, то спросите любую нейронку какие дотфайлы нужны вам для вашего проекта и какой пример содержимого.\nВ конце концов есть даже генераторы и готовые сборки, например:\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/PatrickJS/awesome-cursorrules"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/sanjeed5/awesome-cursor-rules-mdc/"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/github/gitignore"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/toptal/gitignore"
+   },
+   {
+    "type": "plain",
+    "text": "\n(искать через \"awesome .DOTFILENAME\")\n\nУ нас уже почти стандарт 7 файлов по минималке везде, кроме хелм чарта.\nВ монолит монорепе аж 14 дотфайлов. Все в работе.\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "* Безусловно я мог пропустить часть дотфайлов, либо забыл, либо не работал с ними."
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "italic",
+    "text": "** .CICD.yaml = ямл для того CICD, который на проекте, от трависа до гитхаба/гитлаба."
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Update"
+   },
+   {
+    "type": "plain",
+    "text": ": конечно я забыл про один из главных файлов "
+   },
+   {
+    "type": "code",
+    "text": ".tool-versions"
+   },
+   {
+    "type": "plain",
+    "text": " - просто мастхэв.\nПодробно писал про asdf тут "
+   },
+   {
+    "type": "link",
+    "text": "https://t.me/makebreakreflect/69"
+   }
+  ]
+ }
+]

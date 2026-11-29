@@ -1,0 +1,119 @@
+[
+ {
+  "id": 86,
+  "type": "message",
+  "date": "2025-03-12T11:46:13",
+  "date_unixtime": "1741776373",
+  "edited": "2025-03-12T11:51:23",
+  "edited_unixtime": "1741776683",
+  "photo": "photos/photo_33@12-03-2025_11-46-13.jpg",
+  "photo_file_size": 84035,
+  "width": 1280,
+  "height": 829,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#eks"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#sqs"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#CostOptimization"
+   },
+   "\n",
+   {
+    "type": "code",
+    "text": "\nscaleOnInFlight"
+   },
+   " - Indication of whether or not to include in-flight messages when calculating the number of SQS messages. (default: true, Optional)\n\nБлагодаря точной настройке мы неслабо  экономим:\n- во время нагрузки мы не скейлим так много реплик\n- нет большого лишнего скейла реплик - нет и скейла нод кластера AWS EKS\n- нет скейла нод - платим серьёзно меньше\n\nВсего один параметр и в разы снижаем нагрузку и косты.\n\n❕Прежде чем делать подобное, уточните у девелоперов и бизнеса - подойдёт ли это вам и продукту. \nНе все процессинги можно переключить только на инфлайт режим.\n\nПолный пример манифеста(код в телеге неудобно читать).\n",
+   {
+    "type": "link",
+    "text": "https://gist.github.com/kruchkov-alexandr/e6328137107e49c6a5e7c05c40851680"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#eks"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#sqs"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#CostOptimization"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "code",
+    "text": "\nscaleOnInFlight"
+   },
+   {
+    "type": "plain",
+    "text": " - Indication of whether or not to include in-flight messages when calculating the number of SQS messages. (default: true, Optional)\n\nБлагодаря точной настройке мы неслабо  экономим:\n- во время нагрузки мы не скейлим так много реплик\n- нет большого лишнего скейла реплик - нет и скейла нод кластера AWS EKS\n- нет скейла нод - платим серьёзно меньше\n\nВсего один параметр и в разы снижаем нагрузку и косты.\n\n❕Прежде чем делать подобное, уточните у девелоперов и бизнеса - подойдёт ли это вам и продукту. \nНе все процессинги можно переключить только на инфлайт режим.\n\nПолный пример манифеста(код в телеге неудобно читать).\n"
+   },
+   {
+    "type": "link",
+    "text": "https://gist.github.com/kruchkov-alexandr/e6328137107e49c6a5e7c05c40851680"
+   }
+  ]
+ },
+ {
+  "id": 87,
+  "type": "message",
+  "date": "2025-03-12T11:46:13",
+  "date_unixtime": "1741776373",
+  "edited": "2025-03-12T11:46:16",
+  "edited_unixtime": "1741776376",
+  "photo": "photos/photo_34@12-03-2025_11-46-13.jpg",
+  "photo_file_size": 73868,
+  "width": 1280,
+  "height": 852,
+  "text": "",
+  "text_entities": []
+ },
+ {
+  "id": 88,
+  "type": "message",
+  "date": "2025-03-12T11:46:13",
+  "date_unixtime": "1741776373",
+  "edited": "2025-03-12T11:46:16",
+  "edited_unixtime": "1741776376",
+  "photo": "photos/photo_35@12-03-2025_11-46-13.jpg",
+  "photo_file_size": 118651,
+  "width": 1280,
+  "height": 851,
+  "text": "",
+  "text_entities": []
+ }
+]

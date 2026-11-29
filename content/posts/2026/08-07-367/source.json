@@ -1,0 +1,510 @@
+[
+ {
+  "id": 367,
+  "type": "message",
+  "date": "2026-08-07T10:03:55",
+  "date_unixtime": "1786089835",
+  "edited": "2026-08-07T10:05:19",
+  "edited_unixtime": "1786089919",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#docker"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   " и немного ",
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   " \n\n",
+   {
+    "type": "italic",
+    "text": "Заметка носит скорее исследовательский и развлекательный характер."
+   },
+   "\n",
+   {
+    "type": "italic",
+    "text": "Никакого поиска правды, настаивании на этом мнении или призыва к действию."
+   },
+   "\n\n\nОднажды приходит алерт от инфобеза: критическая уязвимость, CVE-666lupa666pupa в zlib, надо фиксить.\n\nСмотрю: zlib - это какая-то неизвестная мне хрень. \nВозможно и инфобезе, может и никому.\nДебиан букворм держит zlib1g 1.2.13, в которой этот CVE есть. \nТриви его видит, алерт красный, белки-истерички кричат и бегают по кругу.\n\nГоворю инфобезу: это нас не касается, камон.\nВо-первых, статус в самом триви - will not fix. \nВо-вторых, есть флаг --ignore-unfixed, который именно для этого и придуман.\nМы в тот момент работали без этого флага - по какой-то причине, уже не помню. \nПоэтому жалобка и прилетела. Поставили флаг + игнор файл для другой неэксплуатируемой штуки и вроде отстали от нас.\nВ-третьих, сканер это опционально у нас, ну чо ты, какие блокеры, иди чай попей.\n\nПока я пытался всё это объяснить, у меня в голове крутился вопрос: \nа насколько вообще можно доверять тому, что триви находит или не находит?\nРешил потом проверить. \n\n- - -\n",
+   {
+    "type": "underline",
+    "text": "Тест первый."
+   },
+   "\nПересобрал образ, вручную скомпилировал из сорсов прямо в имадж:\n",
+   {
+    "type": "pre",
+    "text": "RUN apt-get update && apt-get install -y build-essential wget \\\n  && wget https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz \\\n  && tar -xf zlib-1.3.1.tar.gz \\\n  && cd zlib-1.3.1 \\\n  && ./configure \\\n  && make \\\n  && make install \\\n  && ldconfig \\\n  && cd .. \\\n  && rm -rf zlib-1.3.1 zlib-1.3.1.tar.gz \\\n  && apt-get purge -y build-essential wget \\\n  && apt-get autoremove -y",
+    "language": "docker"
+   },
+   "\nПроверяю внутри контейнера - 1.3.1 там:\n",
+   {
+    "type": "pre",
+    "text": "$ ls -la /usr/local/lib/libz*\nlrwxrwxrwx  /usr/local/lib/libz.so -> libz.so.1.3.1\nlrwxrwxrwx  /usr/local/lib/libz.so.1 -> libz.so.1.3.1\n-rwxr-xr-x  /usr/local/lib/libz.so.1.3.1",
+    "language": ""
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "$ ldconfig -p | grep libz\nlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1  <- dpkg-пакет, 1.2.13\nlibz.so.1 => /usr/local/lib/libz.so.1  <- скомпилированная 1.3.1",
+    "language": ""
+   },
+   "\n\nЗапускаю триви - снова цве критикал ",
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "document_id": "video_files/sticker (31).webm"
+   },
+   "\n\n",
+   {
+    "type": "underline",
+    "text": "Вероятно"
+   },
+   " триви читает /var/lib/dpkg/status - базу пакетного менеджера.\nЧто реально лежит в /usr/local/lib его не интересует.\nСкомпилированная версия для него невидима. Безопасность)\n\nНаверняка это не баг - это архитектурное решение, бинарный анализ каждой библиотеки был бы на порядки дороже. Но это означает, что сканер сообщает о CVE на основе базы пакетного менеджера, а не того, что реально резолвит линкер в рантайме - а это, вообще-то, отдельный вопрос, который одним ldconfig -p не закрыть. Ну не глупость ли, а?\nСканер говорит \"уязвимость есть\" - а есть ли она реально в работающем процессе, это уже совсем другая история, и я её тут не проверял.\n\n",
+   {
+    "type": "underline",
+    "text": "Тест второй."
+   },
+   "\nРаз уж проверяем, проверим до конца.\nБерём образ с реальной уязвимостью - log4shell\n",
+   {
+    "type": "pre",
+    "text": "FROM alpine:3.18\nWORKDIR /app\nRUN apk add --no-cache openjdk8-jre-base wget\nRUN wget https://repo1.maven.org/maven2/org/apache/logging/log4j/log4j-core/2.14.1/log4j-core-2.14.1.jar && \\\n  wget https://repo1.maven.org/maven2/org/apache/logging/log4j/log4j-api/2.14.1/log4j-api-2.14.1.jar\nCMD [\"/usr/bin/java\", \"-version\"]",
+    "language": "docker"
+   },
+   "\nТриви весело находит три CVE: \nlog4shell, CVE-biba, CVE-boba. Всё верно.\n\nТеперь берём тот же JAR с уязвимым байткодом и просто меняем строку версии в метаданных внутри архива:\n",
+   {
+    "type": "pre",
+    "text": "RUN mkdir temp && \\\n  unzip log4j-core-2.14.1.jar -d temp && \\\n  sed -i 's/version=2.14.1/version=2.17.1/g' \\\n  temp/META-INF/maven/org.apache.logging.log4j/log4j-core/pom.properties && \\\n  cd temp && \\\n  zip -r ../mylog4j-core.jar . && \\\n  cd .. && \\\n  rm -rf temp log4j-core-2.14.1.jar\nRUN mv log4j-api-2.14.1.jar mylog4j-api.jar",
+    "language": "docker"
+   },
+   "\nБайткод не тронут, язвимый код на месте. \nТолько ",
+   {
+    "type": "link",
+    "text": "pom.properties"
+   },
+   " теперь говорит версию 2.17.1.\n",
+   {
+    "type": "pre",
+    "text": "trivy image test:latest --severity HIGH,CRITICAL\nTotal: 0 (HIGH: 0, CRITICAL: 0)",
+    "language": ""
+   },
+   "\nТриви для джавы читает мета ",
+   {
+    "type": "link",
+    "text": "pom.properties"
+   },
+   " внутри JAR. \nНе байткод, не хэши классов - метаданные, так что поменял строку и тут же сканер доволен ",
+   {
+    "type": "custom_emoji",
+    "text": "😀",
+    "document_id": "stickers/sticker (5).webp"
+   },
+   ".\nСканер говорит \"всё чисто\" - а уязвимость есть ",
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   ".\n\n",
+   {
+    "type": "underline",
+    "text": "Тест третий."
+   },
+   "\nПроверим ещё - го бинари.\nТриви умеет читать зависимости прямо из скомпилированного го бинаря. В каком-то файле есть секция .go.buildinfo, куда компилятор записывает все модули с версиями. \nЭто реально удобная фича - никаких go.sum в образе не нужно, сканер находит всё сам.\nБерём минимальное приложение с намеренно старой версией:\n",
+   {
+    "type": "pre",
+    "text": "golang.org/x/net v0.0.0-20210405180319-a5a99cb37ef4",
+    "language": "shell"
+   },
+   "\nТриви после сборки находит 20 CVE только в го депенденси.\n\nТеперь удаляем секцию билдинфо из бинаря с помощью objcopy:\n",
+   {
+    "type": "pre",
+    "text": "RUN go build -o myapp . \\\n  && apt-get update && apt-get install -y --no-install-recommends binutils \\\n  && objcopy --remove-section=.go.buildinfo myapp myapp-stripped \\\n  && apt-get purge -y binutils && apt-get autoremove -y",
+    "language": "docker"
+   },
+   "\n\nБинарь работает и функционально идентичен, проверяю:\n",
+   {
+    "type": "pre",
+    "text": "$ objdump -s -j .go.buildinfo /myapp-stripped\nobjdump: section '.go.buildinfo' mentioned in a -j option, but not found in any input file",
+    "language": ""
+   },
+   "\nскан:\n",
+   {
+    "type": "pre",
+    "text": "trivy image test-go-stripped:latest --severity HIGH,CRITICAL\nTotal: 9 (HIGH: 6, CRITICAL: 3)   только пакеты операционки",
+    "language": ""
+   },
+   "\nВсе 20 гошные CVE исчезли, остались только 9 от Дебиан, которые will not fix. Безопасность ",
+   {
+    "type": "custom_emoji",
+    "text": "😎",
+    "document_id": "stickers/AnimatedSticker (11).tgs"
+   },
+   "\n\nНа мультистейдже с финальным ",
+   {
+    "type": "code",
+    "text": "FROM scratch"
+   },
+   " это тоже легко обходится - например, через upx, который пакует бинарь в свой формат и триви перестаёт читать билдинфо. \nСуть та же: все варианты работают, сканер молчит. Безопасность ",
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "document_id": "video_files/sticker (5).webm"
+   },
+   "\n\n\n",
+   {
+    "type": "underline",
+    "text": "Так что с итогом:"
+   },
+   "\nДа ничо, это просто было увлекательно. Изначальная проблема была решена чисто флагом вообще то. \nА вопросы остались.\nЯ не говорю, что CVE сканеры имаджей бесполезны, наоборот - они полезны в ",
+   {
+    "type": "italic",
+    "text": "штатных"
+   },
+   " сиуациях. \nОни находят реальные проблемы, они дают точку отсчёта, они вполне работают как первый фильтр.\nНо некоторые сканеры, такие как триви, дают лишь ",
+   {
+    "type": "italic",
+    "text": "аппроксимацию"
+   },
+   " на основе ",
+   {
+    "type": "italic",
+    "text": "сигнатур и метаданных"
+   },
+   ".\nИ в целом они не гарантируют ничего - ни того, что уязвимость есть, ни того, что её нет.\n\nФинальное решение - применимо ли эта CVE к вашей системе, надо ли бежать чинить прямо сейчас или игнорировать месяцами - ",
+   {
+    "type": "underline",
+    "text": "пока"
+   },
+   " ",
+   {
+    "type": "underline",
+    "text": "принимает человек"
+   },
+   ".\nЭто не игнорирование безопасности - как по мне это и есть работа с безопасностью.\n\n- - - \n",
+   {
+    "type": "spoiler",
+    "text": "Эта заметка - аккуратно переработанный текст моих старых сообщений в чате куберентис ру, но без обсценной лексики "
+   },
+   {
+    "type": "spoiler",
+    "text": "😬"
+   },
+   {
+    "type": "spoiler",
+    "text": "."
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#docker"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": " и немного "
+   },
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   {
+    "type": "plain",
+    "text": " \n\n"
+   },
+   {
+    "type": "italic",
+    "text": "Заметка носит скорее исследовательский и развлекательный характер."
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "italic",
+    "text": "Никакого поиска правды, настаивании на этом мнении или призыва к действию."
+   },
+   {
+    "type": "plain",
+    "text": "\n\n\nОднажды приходит алерт от инфобеза: критическая уязвимость, CVE-666lupa666pupa в zlib, надо фиксить.\n\nСмотрю: zlib - это какая-то неизвестная мне хрень. \nВозможно и инфобезе, может и никому.\nДебиан букворм держит zlib1g 1.2.13, в которой этот CVE есть. \nТриви его видит, алерт красный, белки-истерички кричат и бегают по кругу.\n\nГоворю инфобезу: это нас не касается, камон.\nВо-первых, статус в самом триви - will not fix. \nВо-вторых, есть флаг --ignore-unfixed, который именно для этого и придуман.\nМы в тот момент работали без этого флага - по какой-то причине, уже не помню. \nПоэтому жалобка и прилетела. Поставили флаг + игнор файл для другой неэксплуатируемой штуки и вроде отстали от нас.\nВ-третьих, сканер это опционально у нас, ну чо ты, какие блокеры, иди чай попей.\n\nПока я пытался всё это объяснить, у меня в голове крутился вопрос: \nа насколько вообще можно доверять тому, что триви находит или не находит?\nРешил потом проверить. \n\n- - -\n"
+   },
+   {
+    "type": "underline",
+    "text": "Тест первый."
+   },
+   {
+    "type": "plain",
+    "text": "\nПересобрал образ, вручную скомпилировал из сорсов прямо в имадж:\n"
+   },
+   {
+    "type": "pre",
+    "text": "RUN apt-get update && apt-get install -y build-essential wget \\\n  && wget https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz \\\n  && tar -xf zlib-1.3.1.tar.gz \\\n  && cd zlib-1.3.1 \\\n  && ./configure \\\n  && make \\\n  && make install \\\n  && ldconfig \\\n  && cd .. \\\n  && rm -rf zlib-1.3.1 zlib-1.3.1.tar.gz \\\n  && apt-get purge -y build-essential wget \\\n  && apt-get autoremove -y",
+    "language": "docker"
+   },
+   {
+    "type": "plain",
+    "text": "\nПроверяю внутри контейнера - 1.3.1 там:\n"
+   },
+   {
+    "type": "pre",
+    "text": "$ ls -la /usr/local/lib/libz*\nlrwxrwxrwx  /usr/local/lib/libz.so -> libz.so.1.3.1\nlrwxrwxrwx  /usr/local/lib/libz.so.1 -> libz.so.1.3.1\n-rwxr-xr-x  /usr/local/lib/libz.so.1.3.1",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "$ ldconfig -p | grep libz\nlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1  <- dpkg-пакет, 1.2.13\nlibz.so.1 => /usr/local/lib/libz.so.1  <- скомпилированная 1.3.1",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЗапускаю триви - снова цве критикал "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "document_id": "video_files/sticker (31).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Вероятно"
+   },
+   {
+    "type": "plain",
+    "text": " триви читает /var/lib/dpkg/status - базу пакетного менеджера.\nЧто реально лежит в /usr/local/lib его не интересует.\nСкомпилированная версия для него невидима. Безопасность)\n\nНаверняка это не баг - это архитектурное решение, бинарный анализ каждой библиотеки был бы на порядки дороже. Но это означает, что сканер сообщает о CVE на основе базы пакетного менеджера, а не того, что реально резолвит линкер в рантайме - а это, вообще-то, отдельный вопрос, который одним ldconfig -p не закрыть. Ну не глупость ли, а?\nСканер говорит \"уязвимость есть\" - а есть ли она реально в работающем процессе, это уже совсем другая история, и я её тут не проверял.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Тест второй."
+   },
+   {
+    "type": "plain",
+    "text": "\nРаз уж проверяем, проверим до конца.\nБерём образ с реальной уязвимостью - log4shell\n"
+   },
+   {
+    "type": "pre",
+    "text": "FROM alpine:3.18\nWORKDIR /app\nRUN apk add --no-cache openjdk8-jre-base wget\nRUN wget https://repo1.maven.org/maven2/org/apache/logging/log4j/log4j-core/2.14.1/log4j-core-2.14.1.jar && \\\n  wget https://repo1.maven.org/maven2/org/apache/logging/log4j/log4j-api/2.14.1/log4j-api-2.14.1.jar\nCMD [\"/usr/bin/java\", \"-version\"]",
+    "language": "docker"
+   },
+   {
+    "type": "plain",
+    "text": "\nТриви весело находит три CVE: \nlog4shell, CVE-biba, CVE-boba. Всё верно.\n\nТеперь берём тот же JAR с уязвимым байткодом и просто меняем строку версии в метаданных внутри архива:\n"
+   },
+   {
+    "type": "pre",
+    "text": "RUN mkdir temp && \\\n  unzip log4j-core-2.14.1.jar -d temp && \\\n  sed -i 's/version=2.14.1/version=2.17.1/g' \\\n  temp/META-INF/maven/org.apache.logging.log4j/log4j-core/pom.properties && \\\n  cd temp && \\\n  zip -r ../mylog4j-core.jar . && \\\n  cd .. && \\\n  rm -rf temp log4j-core-2.14.1.jar\nRUN mv log4j-api-2.14.1.jar mylog4j-api.jar",
+    "language": "docker"
+   },
+   {
+    "type": "plain",
+    "text": "\nБайткод не тронут, язвимый код на месте. \nТолько "
+   },
+   {
+    "type": "link",
+    "text": "pom.properties"
+   },
+   {
+    "type": "plain",
+    "text": " теперь говорит версию 2.17.1.\n"
+   },
+   {
+    "type": "pre",
+    "text": "trivy image test:latest --severity HIGH,CRITICAL\nTotal: 0 (HIGH: 0, CRITICAL: 0)",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nТриви для джавы читает мета "
+   },
+   {
+    "type": "link",
+    "text": "pom.properties"
+   },
+   {
+    "type": "plain",
+    "text": " внутри JAR. \nНе байткод, не хэши классов - метаданные, так что поменял строку и тут же сканер доволен "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😀",
+    "document_id": "stickers/sticker (5).webp"
+   },
+   {
+    "type": "plain",
+    "text": ".\nСканер говорит \"всё чисто\" - а уязвимость есть "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Тест третий."
+   },
+   {
+    "type": "plain",
+    "text": "\nПроверим ещё - го бинари.\nТриви умеет читать зависимости прямо из скомпилированного го бинаря. В каком-то файле есть секция .go.buildinfo, куда компилятор записывает все модули с версиями. \nЭто реально удобная фича - никаких go.sum в образе не нужно, сканер находит всё сам.\nБерём минимальное приложение с намеренно старой версией:\n"
+   },
+   {
+    "type": "pre",
+    "text": "golang.org/x/net v0.0.0-20210405180319-a5a99cb37ef4",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nТриви после сборки находит 20 CVE только в го депенденси.\n\nТеперь удаляем секцию билдинфо из бинаря с помощью objcopy:\n"
+   },
+   {
+    "type": "pre",
+    "text": "RUN go build -o myapp . \\\n  && apt-get update && apt-get install -y --no-install-recommends binutils \\\n  && objcopy --remove-section=.go.buildinfo myapp myapp-stripped \\\n  && apt-get purge -y binutils && apt-get autoremove -y",
+    "language": "docker"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nБинарь работает и функционально идентичен, проверяю:\n"
+   },
+   {
+    "type": "pre",
+    "text": "$ objdump -s -j .go.buildinfo /myapp-stripped\nobjdump: section '.go.buildinfo' mentioned in a -j option, but not found in any input file",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nскан:\n"
+   },
+   {
+    "type": "pre",
+    "text": "trivy image test-go-stripped:latest --severity HIGH,CRITICAL\nTotal: 9 (HIGH: 6, CRITICAL: 3)   только пакеты операционки",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nВсе 20 гошные CVE исчезли, остались только 9 от Дебиан, которые will not fix. Безопасность "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😎",
+    "document_id": "stickers/AnimatedSticker (11).tgs"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНа мультистейдже с финальным "
+   },
+   {
+    "type": "code",
+    "text": "FROM scratch"
+   },
+   {
+    "type": "plain",
+    "text": " это тоже легко обходится - например, через upx, который пакует бинарь в свой формат и триви перестаёт читать билдинфо. \nСуть та же: все варианты работают, сканер молчит. Безопасность "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "document_id": "video_files/sticker (5).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Так что с итогом:"
+   },
+   {
+    "type": "plain",
+    "text": "\nДа ничо, это просто было увлекательно. Изначальная проблема была решена чисто флагом вообще то. \nА вопросы остались.\nЯ не говорю, что CVE сканеры имаджей бесполезны, наоборот - они полезны в "
+   },
+   {
+    "type": "italic",
+    "text": "штатных"
+   },
+   {
+    "type": "plain",
+    "text": " сиуациях. \nОни находят реальные проблемы, они дают точку отсчёта, они вполне работают как первый фильтр.\nНо некоторые сканеры, такие как триви, дают лишь "
+   },
+   {
+    "type": "italic",
+    "text": "аппроксимацию"
+   },
+   {
+    "type": "plain",
+    "text": " на основе "
+   },
+   {
+    "type": "italic",
+    "text": "сигнатур и метаданных"
+   },
+   {
+    "type": "plain",
+    "text": ".\nИ в целом они не гарантируют ничего - ни того, что уязвимость есть, ни того, что её нет.\n\nФинальное решение - применимо ли эта CVE к вашей системе, надо ли бежать чинить прямо сейчас или игнорировать месяцами - "
+   },
+   {
+    "type": "underline",
+    "text": "пока"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "underline",
+    "text": "принимает человек"
+   },
+   {
+    "type": "plain",
+    "text": ".\nЭто не игнорирование безопасности - как по мне это и есть работа с безопасностью.\n\n- - - \n"
+   },
+   {
+    "type": "spoiler",
+    "text": "Эта заметка - аккуратно переработанный текст моих старых сообщений в чате куберентис ру, но без обсценной лексики "
+   },
+   {
+    "type": "spoiler",
+    "text": "😬"
+   },
+   {
+    "type": "spoiler",
+    "text": "."
+   }
+  ]
+ }
+]

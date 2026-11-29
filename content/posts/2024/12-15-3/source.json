@@ -1,0 +1,118 @@
+[
+ {
+  "id": 3,
+  "type": "message",
+  "date": "2024-12-15T18:11:36",
+  "date_unixtime": "1734282696",
+  "edited": "2024-12-19T19:03:53",
+  "edited_unixtime": "1734631433",
+  "text": [
+   "ℹ️",
+   {
+    "type": "underline",
+    "text": "Оптимизация расходов на AWS RDS Proxy и CloudWatch"
+   },
+   "\n\nЕсли у вас есть RDS MySQL с read replica и RDS proxy, то вы можете сильно сэкономить на CloudWatch логах.\n",
+   {
+    "type": "underline",
+    "text": "Проблема:"
+   },
+   "\n- RDS Proxy по умолчанию отправляет ВСЕ логи уровня INFO в CloudWatch\n- Это нельзя отключить через консоль или API\n- Вы платите за:\n  1. Каждый входящий лог-ивент (",
+   {
+    "type": "code",
+    "text": "PutLogEvent"
+   },
+   ")\n  2. Хранение этих логов\n- Большинство этих логов - просто информационные, не критичные для мониторинга\n",
+   {
+    "type": "underline",
+    "text": "Решение:"
+   },
+   "\n1. Написать в AWS Support\n2. Попросить изменить log level для RDS Proxy с INFO на ERROR\n3. Profit!\n",
+   {
+    "type": "underline",
+    "text": "Результат:"
+   },
+   "\n- Количество логов уменьшается в миллионы раз\n- В нашем случае счёт за CloudWatch снизился на 170$ в месяц\n",
+   {
+    "type": "underline",
+    "text": "Бонус-совет:"
+   },
+   "\nДаже если вам нужны некоторые логи, можно дополнительно уменьшить retention time в CloudWatch до 1 дня для экономии на хранении.\n\nДа, это может показаться мелочью, но:\n- Занимает 5 минут времени\n- Требует только написать письмо\n- Экономит реальные деньги, в моем случае аж $170 ежемесячно\n\n",
+   {
+    "type": "hashtag",
+    "text": "#AWS"
+   },
+   "  ",
+   {
+    "type": "hashtag",
+    "text": "#CostOptimization"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "ℹ️"
+   },
+   {
+    "type": "underline",
+    "text": "Оптимизация расходов на AWS RDS Proxy и CloudWatch"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЕсли у вас есть RDS MySQL с read replica и RDS proxy, то вы можете сильно сэкономить на CloudWatch логах.\n"
+   },
+   {
+    "type": "underline",
+    "text": "Проблема:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- RDS Proxy по умолчанию отправляет ВСЕ логи уровня INFO в CloudWatch\n- Это нельзя отключить через консоль или API\n- Вы платите за:\n  1. Каждый входящий лог-ивент ("
+   },
+   {
+    "type": "code",
+    "text": "PutLogEvent"
+   },
+   {
+    "type": "plain",
+    "text": ")\n  2. Хранение этих логов\n- Большинство этих логов - просто информационные, не критичные для мониторинга\n"
+   },
+   {
+    "type": "underline",
+    "text": "Решение:"
+   },
+   {
+    "type": "plain",
+    "text": "\n1. Написать в AWS Support\n2. Попросить изменить log level для RDS Proxy с INFO на ERROR\n3. Profit!\n"
+   },
+   {
+    "type": "underline",
+    "text": "Результат:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- Количество логов уменьшается в миллионы раз\n- В нашем случае счёт за CloudWatch снизился на 170$ в месяц\n"
+   },
+   {
+    "type": "underline",
+    "text": "Бонус-совет:"
+   },
+   {
+    "type": "plain",
+    "text": "\nДаже если вам нужны некоторые логи, можно дополнительно уменьшить retention time в CloudWatch до 1 дня для экономии на хранении.\n\nДа, это может показаться мелочью, но:\n- Занимает 5 минут времени\n- Требует только написать письмо\n- Экономит реальные деньги, в моем случае аж $170 ежемесячно\n\n"
+   },
+   {
+    "type": "hashtag",
+    "text": "#AWS"
+   },
+   {
+    "type": "plain",
+    "text": "  "
+   },
+   {
+    "type": "hashtag",
+    "text": "#CostOptimization"
+   }
+  ]
+ }
+]

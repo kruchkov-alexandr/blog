@@ -1,0 +1,204 @@
+[
+ {
+  "id": 85,
+  "type": "message",
+  "date": "2025-03-12T11:45:37",
+  "date_unixtime": "1741776337",
+  "edited": "2025-03-12T16:04:43",
+  "edited_unixtime": "1741791883",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#eks"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#sqs"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#CostOptimization"
+   },
+   "\n",
+   {
+    "type": "italic",
+    "text": "Материал уровня middle."
+   },
+   "\n\nСнова про экономию.\n\nУ нас есть AWS SQS.\nВ него прилетает миллион вебхуков с полезным и важным payload.\nБывают пики, бывают нет.\nУ нас есть AWS EKS и приложение в POD-e, который вычитывает SQS, процессит и всё ок.\nНам надо настроить масштабирование не за счёт CPU/memory usage, а за счёт количества сообщений.\nВ этом нам помогает KEDA. Опустим этапы установки/настройки/прав и авторизации.\nУ нас есть готовый манифест ",
+   {
+    "type": "code",
+    "text": "scaledobject"
+   },
+   ".\n",
+   {
+    "type": "pre",
+    "text": "---\napiVersion: keda.sh/v1alpha1\nkind: ScaledObject\n...\nspec:\n  cooldownPeriod: 300\n  maxReplicaCount: 50\n  minReplicaCount: 2\n  pollingInterval: 30\n  scaleTargetRef:\n    name: application\n  triggers:\n  - authenticationRef:\n      name: keda-aws-credentials\n    metadata:\n      awsRegion: us-east-1\n      identityOwner: operator\n      queueLength: \"500\"\n      queueURL: https://sqs.us-east-1.amazonaws.com/123456789/sqsname\n    type: aws-sqs-queue",
+    "language": ""
+   },
+   "\nВсё работает, всё скейлится, всё ок.\nВ HPA некрасиво выглядят цифры, хочется видеть точное количество мессаджем. Добавляем ",
+   {
+    "type": "code",
+    "text": "metricType"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "---\napiVersion: keda.sh/v1alpha1\nkind: ScaledObject\n...\nspec:\n...\n    metricType: Value",
+    "language": ""
+   },
+   "\nИ теперь в ",
+   {
+    "type": "code",
+    "text": "kubectl get hpa blablabla"
+   },
+   " видим точное количество мессаджей в TARGETS(а не системы счисления инопланетян).\nЭтого нам мало, нужна точная подстройка.\nЧитаем дальше доку, у нас есть адвансед настройки.\n",
+   {
+    "type": "pre",
+    "text": "---\napiVersion: keda.sh/v1alpha1\nkind: ScaledObject\n...\nspec:\n  advanced:\n    horizontalPodAutoscalerConfig:\n      behavior:\n        scaleDown:\n          policies:\n          - periodSeconds: 15\n            type: Pods\n            value: 1\n          stabilizationWindowSeconds: 300\n        scaleUp:\n          policies:\n          - periodSeconds: 15\n            type: Pods\n            value: 1\n          selectPolicy: Max\n          stabilizationWindowSeconds: 60\n... (остальное так же)",
+    "language": ""
+   },
+   "\nТеперь у нас всё динамически скейлится, прописаны все триггеры, трешхолды.\nВсё отлично и бизнес ликует(не вру, прям ликует, сильно помогло).\n\nОднако меня, как рьяного и верного пса девопс церкви, напрягает, что в период высокой нагрузки всё упирается в максимум реплик. Да, можно поставить не 50, а 100, но я думаю, что настройка неверная.\nУглубляемся дальше в доку(вру, я ничо не понял и просто спросил ребят-гуру-AWS-технологий в телеге) и вспоминаем про визибл/анвизибл настройки у sqs. \n",
+   {
+    "type": "link",
+    "text": "https://keda.sh/docs/2.14/scalers/aws-sqs/"
+   },
+   "\n",
+   {
+    "type": "link",
+    "text": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+   },
+   "\n\nОкончательно пилим манифест.\n",
+   {
+    "type": "pre",
+    "text": "---\napiVersion: keda.sh/v1alpha1\nkind: ScaledObject\n...\nspec:\n  advanced:\n...(тут тоже самое)\n    metadata:\n...\n      scaleOnInFlight: \"false\"   << - - вот это вот важное нам\n...",
+    "language": ""
+   },
+   "\n\nОтлично. Теперь самая точная и потрясающая настройка."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#eks"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#sqs"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#CostOptimization"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "italic",
+    "text": "Материал уровня middle."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nСнова про экономию.\n\nУ нас есть AWS SQS.\nВ него прилетает миллион вебхуков с полезным и важным payload.\nБывают пики, бывают нет.\nУ нас есть AWS EKS и приложение в POD-e, который вычитывает SQS, процессит и всё ок.\nНам надо настроить масштабирование не за счёт CPU/memory usage, а за счёт количества сообщений.\nВ этом нам помогает KEDA. Опустим этапы установки/настройки/прав и авторизации.\nУ нас есть готовый манифест "
+   },
+   {
+    "type": "code",
+    "text": "scaledobject"
+   },
+   {
+    "type": "plain",
+    "text": ".\n"
+   },
+   {
+    "type": "pre",
+    "text": "---\napiVersion: keda.sh/v1alpha1\nkind: ScaledObject\n...\nspec:\n  cooldownPeriod: 300\n  maxReplicaCount: 50\n  minReplicaCount: 2\n  pollingInterval: 30\n  scaleTargetRef:\n    name: application\n  triggers:\n  - authenticationRef:\n      name: keda-aws-credentials\n    metadata:\n      awsRegion: us-east-1\n      identityOwner: operator\n      queueLength: \"500\"\n      queueURL: https://sqs.us-east-1.amazonaws.com/123456789/sqsname\n    type: aws-sqs-queue",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nВсё работает, всё скейлится, всё ок.\nВ HPA некрасиво выглядят цифры, хочется видеть точное количество мессаджем. Добавляем "
+   },
+   {
+    "type": "code",
+    "text": "metricType"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "---\napiVersion: keda.sh/v1alpha1\nkind: ScaledObject\n...\nspec:\n...\n    metricType: Value",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nИ теперь в "
+   },
+   {
+    "type": "code",
+    "text": "kubectl get hpa blablabla"
+   },
+   {
+    "type": "plain",
+    "text": " видим точное количество мессаджей в TARGETS(а не системы счисления инопланетян).\nЭтого нам мало, нужна точная подстройка.\nЧитаем дальше доку, у нас есть адвансед настройки.\n"
+   },
+   {
+    "type": "pre",
+    "text": "---\napiVersion: keda.sh/v1alpha1\nkind: ScaledObject\n...\nspec:\n  advanced:\n    horizontalPodAutoscalerConfig:\n      behavior:\n        scaleDown:\n          policies:\n          - periodSeconds: 15\n            type: Pods\n            value: 1\n          stabilizationWindowSeconds: 300\n        scaleUp:\n          policies:\n          - periodSeconds: 15\n            type: Pods\n            value: 1\n          selectPolicy: Max\n          stabilizationWindowSeconds: 60\n... (остальное так же)",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nТеперь у нас всё динамически скейлится, прописаны все триггеры, трешхолды.\nВсё отлично и бизнес ликует(не вру, прям ликует, сильно помогло).\n\nОднако меня, как рьяного и верного пса девопс церкви, напрягает, что в период высокой нагрузки всё упирается в максимум реплик. Да, можно поставить не 50, а 100, но я думаю, что настройка неверная.\nУглубляемся дальше в доку(вру, я ничо не понял и просто спросил ребят-гуру-AWS-технологий в телеге) и вспоминаем про визибл/анвизибл настройки у sqs. \n"
+   },
+   {
+    "type": "link",
+    "text": "https://keda.sh/docs/2.14/scalers/aws-sqs/"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nОкончательно пилим манифест.\n"
+   },
+   {
+    "type": "pre",
+    "text": "---\napiVersion: keda.sh/v1alpha1\nkind: ScaledObject\n...\nspec:\n  advanced:\n...(тут тоже самое)\n    metadata:\n...\n      scaleOnInFlight: \"false\"   << - - вот это вот важное нам\n...",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nОтлично. Теперь самая точная и потрясающая настройка."
+   }
+  ]
+ }
+]

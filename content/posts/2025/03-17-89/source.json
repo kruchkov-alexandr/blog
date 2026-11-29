@@ -1,0 +1,412 @@
+[
+ {
+  "id": 89,
+  "type": "message",
+  "date": "2025-03-17T19:30:02",
+  "date_unixtime": "1742236202",
+  "edited": "2025-03-17T19:30:30",
+  "edited_unixtime": "1742236230",
+  "photo": "photos/photo_36@17-03-2025_19-30-02.jpg",
+  "photo_file_size": 70301,
+  "width": 1280,
+  "height": 849,
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#opensearch"
+   },
+   "\n",
+   {
+    "type": "code",
+    "text": "Как положить кластер опенсёрча при помощи AI помошников и фич IDE"
+   },
+   "  ",
+   {
+    "type": "italic",
+    "text": "\n\n\"Алекс, у нас какая-то штука, логи в OpenSearch недоступны. да просто белая страница крутится и всё. Да, мы помним, что ты давно говорил перейти на локи, но пока нет бюджета. Глянь, пожалуйста, что там может быть, да, прайс почасовой такой же.\""
+   },
+   "\n\nДа блин, я так себе мастер с опенсёрче, на этом проекте он просто дефолтный.\nФайлбит собирает с кубера с дефолт конфигом и пушит в опенсёрч.\nУ опенсёрча 2 инстанса в кластере на продакшне.\n\nОк, деньги не пахнут, а за спасибо супруге новую сумку не купить",
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   "\nЗаходим в веб - да, тормозит, белая страница по дискавери.\nНо статус кластер - грин, всё ок по мнению амазона",
+   {
+    "type": "custom_emoji",
+    "text": "😂",
+    "document_id": "stickers/sticker (2).webp"
+   },
+   ".\nСмотрим в дашборды графаны - видим 100% нагрузка CPU и она началась 15 числа (ага, можно поклянчить денег на новые алёрты ЦПУ юсадж опенсёрча).\n\nПробуем делать рестарт нод/дашбордов.\nПолучаем неожиданную ошибку\n",
+   {
+    "type": "pre",
+    "text": "Operation disabled for domains with less than three nodes.",
+    "language": ""
+   },
+   "\nНу спасибо, амазон, ну молодцы. Лллллллогика железная.\n\nЗаходим в dev tools и смотрим \"а чо там\".\n",
+   {
+    "type": "pre",
+    "text": "GET _tasks?detailed=true",
+    "language": ""
+   },
+   "\nОго, все запросы в среднем по 180 секунд висят.\nВидим что всё упирается в опендистро ",
+   {
+    "type": "code",
+    "text": "ISM"
+   },
+   "\nПробуем не глядя (а что вы мне сделаете?)\n",
+   {
+    "type": "pre",
+    "text": "POST .opendistro-ism-config/_forcemerge?max_num_segments=1\n\n{\n  \"_shards\" : {\n    \"total\" : 10,\n    \"successful\" : 10,\n    \"failed\" : 0\n  }\n}",
+    "language": "json"
+   },
+   "\nЖдём 10 минут и.. и лучше не стало.\nЗапуливаем снова что там с процессами - там всё ещё всё висит.\nОк. Логи то нужны девелоперам.\nСпрашиваем лида проекта \"могу ли всё хард ресетнуть?\". Ничего не понимая он с лицом осла из Шрека кивает и мы пуляем\n",
+   {
+    "type": "pre",
+    "text": "PUT .opendistro-ism-config-optimized\n{\n  \"settings\": {\n    \"index.number_of_shards\": 1,\n    \"index.number_of_replicas\": 1\n  }\n}\nPOST _reindex\n{\n  \"source\": {\"index\": \".opendistro-ism-config\"},\n  \"dest\": {\"index\": \".opendistro-ism-config-optimized\"}\n}",
+    "language": "json"
+   },
+   "\nЖдём 10 минут и ничего.\nЛадно.\nИщем мануалы типа \n",
+   {
+    "type": "link",
+    "text": "https://repost.aws/knowledge-center/opensearch-troubleshoot-high-cpu"
+   },
+   "\nПроходим всё, и вот эта шабола показывает нам всякое\n",
+   {
+    "type": "pre",
+    "text": "GET _tasks?actions=*search&detailed",
+    "language": ""
+   },
+   "\nпо 50 и 52 часов пользовательские (игнорируем системные).\nНу а какие варианты - ",
+   {
+    "type": "code",
+    "text": "Kill 'Em All"
+   },
+   "\n",
+   {
+    "type": "pre",
+    "text": "POST _tasks/bDFfq7RrRyGGnzfHPBy14g:794713665/_cancel\nPOST _tasks/bDFfq7RrRyGGnzfHPBy14g:817036855/_cancel",
+    "language": ""
+   },
+   "\nИи.. и ничего не происходит.\nОпенсёрч ставит в очередь на удаление и всё.\nЖдём ещё полчаса и нет результата.\nПробуем точечно и родительские и дочерние процессы кильнуть - ноль на массу.\n\nНу то есть по моему личному мнению по анализу запросов, дебагу и прочему я понимаю, что \"подвисли\" запросы по 50+ часов с 15 числа.\nУбить их не удаётся. Нет, не так описал: то есть их убивает, при повторной попытке убить он пишет \"already deleted\" но всё равно тратит память и такты ЦПУ. Очередь на удаление на часы.\n\nПишем тикет в саппорт \"дяденьки спасити памагити\", ставим system impaired.\n\nСпустя час вижу, что нагрузка стала меньше, 95% запросов таки убило.\nОстался один максимально всратый.\n\nОставил его всем на сладенькое.\n",
+   {
+    "type": "link",
+    "text": "https://gist.githubusercontent.com/kruchkov-alexandr/3d28e37918dbf6c844c020b286a062df/raw/28a6ac4b2a5b6584c1f77ed51d2d9b3189f2344c/parasha.json"
+   },
+   "\nДа, я вот так же это читал и реагировал ",
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   },
+   "\nСлегка заорал чайкой от ",
+   {
+    "type": "code",
+    "text": "multi_match"
+   },
+   " на ",
+   {
+    "type": "code",
+    "text": "200+"
+   },
+   " вэльюсов, я отправляю коллегам с текстом ",
+   {
+    "type": "italic",
+    "text": "are you okhueli there?!!?"
+   },
+   "\nПолучаю ответ\n",
+   {
+    "type": "italic",
+    "text": "- \"used Cursor AI and multi cursor to build it up lol"
+   },
+   "\"\n",
+   {
+    "type": "custom_emoji",
+    "text": "😂",
+    "document_id": "stickers/sticker.webp"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😂",
+    "document_id": "stickers/sticker.webp"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😂",
+    "document_id": "stickers/sticker.webp"
+   },
+   "\nи взвизгнул гиеной на весь город, это в мемы.\nНу то есть девелопер выполнил буквально такой запрос:\n",
+   {
+    "type": "link",
+    "text": "https://gist.github.com/kruchkov-alexandr/bb6b2bb2ce46828e26b9c5feb6af878d"
+   },
+   "\nСобственно этот запроси был причиной проблемы.\n\nСпустя 45-60 минут этот цирк заканчивается, все квери удалены, нагрузка на CPU снижается, интерфейс оживает для девелоперов.\nТрекаем время (Не, ну я же ждал всё это время, да? Ждал же? Трекаем!",
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   ") и закрываем таску.\n\nЗакрываем таску в саппорт амазона, на 3 часа так и не ответили ничего, даже ассайна не было с систем импайрд, ну ладно."
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#opensearch"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "code",
+    "text": "Как положить кластер опенсёрча при помощи AI помошников и фич IDE"
+   },
+   {
+    "type": "plain",
+    "text": "  "
+   },
+   {
+    "type": "italic",
+    "text": "\n\n\"Алекс, у нас какая-то штука, логи в OpenSearch недоступны. да просто белая страница крутится и всё. Да, мы помним, что ты давно говорил перейти на локи, но пока нет бюджета. Глянь, пожалуйста, что там может быть, да, прайс почасовой такой же.\""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nДа блин, я так себе мастер с опенсёрче, на этом проекте он просто дефолтный.\nФайлбит собирает с кубера с дефолт конфигом и пушит в опенсёрч.\nУ опенсёрча 2 инстанса в кластере на продакшне.\n\nОк, деньги не пахнут, а за спасибо супруге новую сумку не купить"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\nЗаходим в веб - да, тормозит, белая страница по дискавери.\nНо статус кластер - грин, всё ок по мнению амазона"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😂",
+    "document_id": "stickers/sticker (2).webp"
+   },
+   {
+    "type": "plain",
+    "text": ".\nСмотрим в дашборды графаны - видим 100% нагрузка CPU и она началась 15 числа (ага, можно поклянчить денег на новые алёрты ЦПУ юсадж опенсёрча).\n\nПробуем делать рестарт нод/дашбордов.\nПолучаем неожиданную ошибку\n"
+   },
+   {
+    "type": "pre",
+    "text": "Operation disabled for domains with less than three nodes.",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nНу спасибо, амазон, ну молодцы. Лллллллогика железная.\n\nЗаходим в dev tools и смотрим \"а чо там\".\n"
+   },
+   {
+    "type": "pre",
+    "text": "GET _tasks?detailed=true",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nОго, все запросы в среднем по 180 секунд висят.\nВидим что всё упирается в опендистро "
+   },
+   {
+    "type": "code",
+    "text": "ISM"
+   },
+   {
+    "type": "plain",
+    "text": "\nПробуем не глядя (а что вы мне сделаете?)\n"
+   },
+   {
+    "type": "pre",
+    "text": "POST .opendistro-ism-config/_forcemerge?max_num_segments=1\n\n{\n  \"_shards\" : {\n    \"total\" : 10,\n    \"successful\" : 10,\n    \"failed\" : 0\n  }\n}",
+    "language": "json"
+   },
+   {
+    "type": "plain",
+    "text": "\nЖдём 10 минут и.. и лучше не стало.\nЗапуливаем снова что там с процессами - там всё ещё всё висит.\nОк. Логи то нужны девелоперам.\nСпрашиваем лида проекта \"могу ли всё хард ресетнуть?\". Ничего не понимая он с лицом осла из Шрека кивает и мы пуляем\n"
+   },
+   {
+    "type": "pre",
+    "text": "PUT .opendistro-ism-config-optimized\n{\n  \"settings\": {\n    \"index.number_of_shards\": 1,\n    \"index.number_of_replicas\": 1\n  }\n}\nPOST _reindex\n{\n  \"source\": {\"index\": \".opendistro-ism-config\"},\n  \"dest\": {\"index\": \".opendistro-ism-config-optimized\"}\n}",
+    "language": "json"
+   },
+   {
+    "type": "plain",
+    "text": "\nЖдём 10 минут и ничего.\nЛадно.\nИщем мануалы типа \n"
+   },
+   {
+    "type": "link",
+    "text": "https://repost.aws/knowledge-center/opensearch-troubleshoot-high-cpu"
+   },
+   {
+    "type": "plain",
+    "text": "\nПроходим всё, и вот эта шабола показывает нам всякое\n"
+   },
+   {
+    "type": "pre",
+    "text": "GET _tasks?actions=*search&detailed",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nпо 50 и 52 часов пользовательские (игнорируем системные).\nНу а какие варианты - "
+   },
+   {
+    "type": "code",
+    "text": "Kill 'Em All"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "pre",
+    "text": "POST _tasks/bDFfq7RrRyGGnzfHPBy14g:794713665/_cancel\nPOST _tasks/bDFfq7RrRyGGnzfHPBy14g:817036855/_cancel",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nИи.. и ничего не происходит.\nОпенсёрч ставит в очередь на удаление и всё.\nЖдём ещё полчаса и нет результата.\nПробуем точечно и родительские и дочерние процессы кильнуть - ноль на массу.\n\nНу то есть по моему личному мнению по анализу запросов, дебагу и прочему я понимаю, что \"подвисли\" запросы по 50+ часов с 15 числа.\nУбить их не удаётся. Нет, не так описал: то есть их убивает, при повторной попытке убить он пишет \"already deleted\" но всё равно тратит память и такты ЦПУ. Очередь на удаление на часы.\n\nПишем тикет в саппорт \"дяденьки спасити памагити\", ставим system impaired.\n\nСпустя час вижу, что нагрузка стала меньше, 95% запросов таки убило.\nОстался один максимально всратый.\n\nОставил его всем на сладенькое.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://gist.githubusercontent.com/kruchkov-alexandr/3d28e37918dbf6c844c020b286a062df/raw/28a6ac4b2a5b6584c1f77ed51d2d9b3189f2344c/parasha.json"
+   },
+   {
+    "type": "plain",
+    "text": "\nДа, я вот так же это читал и реагировал "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (8).webm"
+   },
+   {
+    "type": "plain",
+    "text": "\nСлегка заорал чайкой от "
+   },
+   {
+    "type": "code",
+    "text": "multi_match"
+   },
+   {
+    "type": "plain",
+    "text": " на "
+   },
+   {
+    "type": "code",
+    "text": "200+"
+   },
+   {
+    "type": "plain",
+    "text": " вэльюсов, я отправляю коллегам с текстом "
+   },
+   {
+    "type": "italic",
+    "text": "are you okhueli there?!!?"
+   },
+   {
+    "type": "plain",
+    "text": "\nПолучаю ответ\n"
+   },
+   {
+    "type": "italic",
+    "text": "- \"used Cursor AI and multi cursor to build it up lol"
+   },
+   {
+    "type": "plain",
+    "text": "\"\n"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😂",
+    "document_id": "stickers/sticker.webp"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😂",
+    "document_id": "stickers/sticker.webp"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😂",
+    "document_id": "stickers/sticker.webp"
+   },
+   {
+    "type": "plain",
+    "text": "\nи взвизгнул гиеной на весь город, это в мемы.\nНу то есть девелопер выполнил буквально такой запрос:\n"
+   },
+   {
+    "type": "link",
+    "text": "https://gist.github.com/kruchkov-alexandr/bb6b2bb2ce46828e26b9c5feb6af878d"
+   },
+   {
+    "type": "plain",
+    "text": "\nСобственно этот запроси был причиной проблемы.\n\nСпустя 45-60 минут этот цирк заканчивается, все квери удалены, нагрузка на CPU снижается, интерфейс оживает для девелоперов.\nТрекаем время (Не, ну я же ждал всё это время, да? Ждал же? Трекаем!"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤣",
+    "document_id": "video_files/sticker (2).webm"
+   },
+   {
+    "type": "plain",
+    "text": ") и закрываем таску.\n\nЗакрываем таску в саппорт амазона, на 3 часа так и не ответили ничего, даже ассайна не было с систем импайрд, ну ладно."
+   }
+  ]
+ }
+]

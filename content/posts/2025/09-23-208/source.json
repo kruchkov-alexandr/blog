@@ -1,0 +1,279 @@
+[
+ {
+  "id": 208,
+  "type": "message",
+  "date": "2025-09-23T18:43:31",
+  "date_unixtime": "1758645811",
+  "edited": "2025-09-23T21:51:22",
+  "edited_unixtime": "1758657082",
+  "text": [
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#ssh"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#retool"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#paranoia"
+   },
+   " ",
+   {
+    "type": "hashtag",
+    "text": "#linux"
+   },
+   "\n\nЕсть такая штука, называется ",
+   {
+    "type": "code",
+    "text": "retool"
+   },
+   " ",
+   {
+    "type": "link",
+    "text": "https://retool.com/"
+   },
+   "\nКакая-то платформа для менеджеров, я ей не пользовался никогда в бизнес уровне.\nВ UI интерфейсе мышкой подключаются ",
+   {
+    "type": "code",
+    "text": "resource"
+   },
+   " и на их базе могут строятся какие-то таблички, панели и прочая не интересная мне информация для менеджеров и сейлзов(наверное).\n",
+   {
+    "type": "code",
+    "text": "Resources"
+   },
+   " чаще всего это база данных. Например MySQL или PostgreSQL. У retool тысячи их для любых интеграций.\nЭто всё, что надо знать для начала, идём дальше.\n\nВ основном ",
+   {
+    "type": "code",
+    "text": "Retool"
+   },
+   " из интернета подключается к вашим ресурсам либо напрямую по hostname, либо к AWS через IAM credentials, либо через SSH bastion host.\nПервый случай я не знаю для кого, у меня пока не было опыта публичных БД, второй способ мне не нравится, да и не пройти с ним SOC2 аудит, так что у нас только третий вариант - через ssh tunnel.\n\nУ них есть вполне годный гайд ",
+   {
+    "type": "link",
+    "text": "https://docs.retool.com/data-sources/guides/connections/ssh-tunnels"
+   },
+   ", который подойдёт для 99% случаев.\nСоздаётся пользователь на бастион хосте(например через ",
+   {
+    "type": "code",
+    "text": "ansible"
+   },
+   " или руками), добавляется их ",
+   {
+    "type": "code",
+    "text": "ssh public key"
+   },
+   ", раскидываются права - всё готово. В общем всё по инструкции.\nПри подключении ресурса вы в UI указываете ваш bastion хост, порт и прожимаете test connection.\nЕсли всё ок- ошибки нет. Не ок - ошибка. \nОшибка чаще всего дурацкая, потому что открывается какой-то аналог developer tool и показывает длинный стактрейс. \n\nС ",
+   {
+    "type": "code",
+    "text": "retool"
+   },
+   " я уже работал, подключал на проект много лет назад. \nВ то время в качестве бастион хоста была убунту 18 вроде и мне пришлось промучить весь стакоферфлоу, чтобы найти решение для себя при ошибке, мне не хватало \n",
+   {
+    "type": "pre",
+    "text": "PubkeyAcceptedKeyTypes +ssh-rsa",
+    "language": ""
+   },
+   "\nРовно после этого в официальной документации и появился этот совет, если коннекта нет.\nНаписал им в поддержку, чтобы поправили мануал для глупеньких я.\nТогда подключили какие-то бд, я сидел дальше ковырялся с конфигами, безопасностью, со временем обложил всё секьюрити группами типа \n",
+   {
+    "type": "pre",
+    "text": "resource \"aws_security_group\" \"bastion\" {\n...\n  ingress {\n    from_port = 22\n    to_port   = 22\n    protocol  = \"tcp\"\n    # https://docs.retool.com/data-sources/reference/ip-allowlist-cloud-orgs\n    # retool ip ranges only\n    # tfsec:ignore:aws-ec2-no-public-ingress-sgr\n    cidr_blocks = [\n      \"35.90.103.132/30\",\n      \"44.208.168.68/30\",\n      \"3.77.79.248/30\"\n    ]\n    description = \"SSH access from allowed IP ranges\"\n  }\n...",
+    "language": "ruby"
+   },
+   "\nПотом добавились секюрити группы по MySQL/PostgreSQL типа\n",
+   {
+    "type": "pre",
+    "text": "resource \"aws_security_group_rule\" \"this\" {\n  type              = \"ingress\"\n  from_port         = 5432\n  to_port           = 5432\n  protocol          = \"tcp\"\n  cidr_blocks       = [\"*********\"]\n  security_group_id = aws_security_group.rds.id\n  description       = \"Allow PostgreSQL access from ***** VPC\"\n}",
+    "language": "ruby"
+   },
+   "\nТак же сразу сделал отдельного пользователя в БД с чётко обрезанными правами.\nДелал что-то ещё, и в целом был удовлетворён, что тварь какая-то ходит в мои сети.\n\nПрошло много лет.\n\nКо мне приходят ребята инженеры, говорят хотят добавить новую БД для retool.\nУже подключена монга, mysql и всякое, а теперь надо и PostgreSQL.\nОк, говорю, ну там всё уже настроено - все ssh ключи, секьюрити группы и прочее - всё должно работать - другие то ресурсы(БД) работает до сих пор.\nБерите креды и сами настраиваете, мы же договорились, что не должно быть боттлнека -девопса.\nОни высылают скрин, что ошибка подключения. Я само собой не верю (бл, когда я научусь думать, что другие люди не глупее меня ",
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   ", баран самоуверенный).\nИду сам в retool, копирую все креды, создаю ресурс, но у меня тоже ошибка.\nИзвиняюсь перед ребятами, пилю тикет, начинаю разбираться.",
+   {
+    "type": "custom_emoji",
+    "text": "😭",
+    "document_id": "video_files/sticker (10).webm"
+   }
+  ],
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#aws"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#ssh"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#retool"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#paranoia"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#linux"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЕсть такая штука, называется "
+   },
+   {
+    "type": "code",
+    "text": "retool"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "link",
+    "text": "https://retool.com/"
+   },
+   {
+    "type": "plain",
+    "text": "\nКакая-то платформа для менеджеров, я ей не пользовался никогда в бизнес уровне.\nВ UI интерфейсе мышкой подключаются "
+   },
+   {
+    "type": "code",
+    "text": "resource"
+   },
+   {
+    "type": "plain",
+    "text": " и на их базе могут строятся какие-то таблички, панели и прочая не интересная мне информация для менеджеров и сейлзов(наверное).\n"
+   },
+   {
+    "type": "code",
+    "text": "Resources"
+   },
+   {
+    "type": "plain",
+    "text": " чаще всего это база данных. Например MySQL или PostgreSQL. У retool тысячи их для любых интеграций.\nЭто всё, что надо знать для начала, идём дальше.\n\nВ основном "
+   },
+   {
+    "type": "code",
+    "text": "Retool"
+   },
+   {
+    "type": "plain",
+    "text": " из интернета подключается к вашим ресурсам либо напрямую по hostname, либо к AWS через IAM credentials, либо через SSH bastion host.\nПервый случай я не знаю для кого, у меня пока не было опыта публичных БД, второй способ мне не нравится, да и не пройти с ним SOC2 аудит, так что у нас только третий вариант - через ssh tunnel.\n\nУ них есть вполне годный гайд "
+   },
+   {
+    "type": "link",
+    "text": "https://docs.retool.com/data-sources/guides/connections/ssh-tunnels"
+   },
+   {
+    "type": "plain",
+    "text": ", который подойдёт для 99% случаев.\nСоздаётся пользователь на бастион хосте(например через "
+   },
+   {
+    "type": "code",
+    "text": "ansible"
+   },
+   {
+    "type": "plain",
+    "text": " или руками), добавляется их "
+   },
+   {
+    "type": "code",
+    "text": "ssh public key"
+   },
+   {
+    "type": "plain",
+    "text": ", раскидываются права - всё готово. В общем всё по инструкции.\nПри подключении ресурса вы в UI указываете ваш bastion хост, порт и прожимаете test connection.\nЕсли всё ок- ошибки нет. Не ок - ошибка. \nОшибка чаще всего дурацкая, потому что открывается какой-то аналог developer tool и показывает длинный стактрейс. \n\nС "
+   },
+   {
+    "type": "code",
+    "text": "retool"
+   },
+   {
+    "type": "plain",
+    "text": " я уже работал, подключал на проект много лет назад. \nВ то время в качестве бастион хоста была убунту 18 вроде и мне пришлось промучить весь стакоферфлоу, чтобы найти решение для себя при ошибке, мне не хватало \n"
+   },
+   {
+    "type": "pre",
+    "text": "PubkeyAcceptedKeyTypes +ssh-rsa",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nРовно после этого в официальной документации и появился этот совет, если коннекта нет.\nНаписал им в поддержку, чтобы поправили мануал для глупеньких я.\nТогда подключили какие-то бд, я сидел дальше ковырялся с конфигами, безопасностью, со временем обложил всё секьюрити группами типа \n"
+   },
+   {
+    "type": "pre",
+    "text": "resource \"aws_security_group\" \"bastion\" {\n...\n  ingress {\n    from_port = 22\n    to_port   = 22\n    protocol  = \"tcp\"\n    # https://docs.retool.com/data-sources/reference/ip-allowlist-cloud-orgs\n    # retool ip ranges only\n    # tfsec:ignore:aws-ec2-no-public-ingress-sgr\n    cidr_blocks = [\n      \"35.90.103.132/30\",\n      \"44.208.168.68/30\",\n      \"3.77.79.248/30\"\n    ]\n    description = \"SSH access from allowed IP ranges\"\n  }\n...",
+    "language": "ruby"
+   },
+   {
+    "type": "plain",
+    "text": "\nПотом добавились секюрити группы по MySQL/PostgreSQL типа\n"
+   },
+   {
+    "type": "pre",
+    "text": "resource \"aws_security_group_rule\" \"this\" {\n  type              = \"ingress\"\n  from_port         = 5432\n  to_port           = 5432\n  protocol          = \"tcp\"\n  cidr_blocks       = [\"*********\"]\n  security_group_id = aws_security_group.rds.id\n  description       = \"Allow PostgreSQL access from ***** VPC\"\n}",
+    "language": "ruby"
+   },
+   {
+    "type": "plain",
+    "text": "\nТак же сразу сделал отдельного пользователя в БД с чётко обрезанными правами.\nДелал что-то ещё, и в целом был удовлетворён, что тварь какая-то ходит в мои сети.\n\nПрошло много лет.\n\nКо мне приходят ребята инженеры, говорят хотят добавить новую БД для retool.\nУже подключена монга, mysql и всякое, а теперь надо и PostgreSQL.\nОк, говорю, ну там всё уже настроено - все ssh ключи, секьюрити группы и прочее - всё должно работать - другие то ресурсы(БД) работает до сих пор.\nБерите креды и сами настраиваете, мы же договорились, что не должно быть боттлнека -девопса.\nОни высылают скрин, что ошибка подключения. Я само собой не верю (бл, когда я научусь думать, что другие люди не глупее меня "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🐒",
+    "document_id": "video_files/sticker (9).webm"
+   },
+   {
+    "type": "plain",
+    "text": ", баран самоуверенный).\nИду сам в retool, копирую все креды, создаю ресурс, но у меня тоже ошибка.\nИзвиняюсь перед ребятами, пилю тикет, начинаю разбираться."
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😭",
+    "document_id": "video_files/sticker (10).webm"
+   }
+  ]
+ }
+]
