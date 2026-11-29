@@ -1,0 +1,35 @@
+{{- $pages := where site.RegularPages "Section" "posts" -}}
+{{- if not .IsHome }}{{ $pages = .RegularPages }}{{ end -}}
+{{- $limit := site.Config.Services.RSS.Limit -}}
+{{- if ge $limit 1 }}{{ $pages = $pages | first $limit }}{{ end -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ if .IsHome }}{{ site.Title }}{{ else }}#{{ .LinkTitle }} · {{ site.Title }}{{ end }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ site.Params.description }}</description>
+    <language>ru</language>
+    {{- with $pages }}<lastBuildDate>{{ (index . 0).Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>{{ end }}
+    {{- with .OutputFormats.Get "rss" }}
+    <atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml"/>
+    {{- end }}
+    {{- range $pages }}
+    {{- /* Readers resolve nothing relative: make post media and tag links absolute. */ -}}
+    {{- $c := string .Content -}}
+    {{- $c = replaceRE `(href|src)="(\.\./)+` (printf `$1="%s` site.BaseURL) $c -}}
+    {{- $c = replaceRE `(href|src)="([^":/#?]+)"` (printf `$1="%s$2"` .Permalink) $c -}}
+    {{- $c = replaceRE `<span class="ce" data-ce="[^"]*">([^<]*)</span>` "$1" $c -}}
+    {{- with .Params.telegram_url }}{{ $c = printf `%s<p><a href="%s">Оригинал в Telegram</a></p>` $c . }}{{ end }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <guid>{{ .Permalink }}</guid>
+      {{- range .GetTerms "tags" }}
+      <category>{{ .LinkTitle }}</category>
+      {{- end }}
+      <description>{{ $c | transform.XMLEscape | safeHTML }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

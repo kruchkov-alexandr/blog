@@ -12,6 +12,9 @@ title = "Make. Build. Break. Reflect."
 [pagination]
   pagerSize = 20
 
+[services.rss]
+  limit = 50
+
 [taxonomies]
   tag = "tags"
 
