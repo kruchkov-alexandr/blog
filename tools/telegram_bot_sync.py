@@ -26,14 +26,17 @@ import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import import_telegram as it  # noqa: E402
 
 API = "https://api.telegram.org"
 ALLOWED_UPDATES = ["channel_post", "edited_channel_post"]
+# Telegram Desktop exported local (Central European) time; keep new posts consistent.
+TZ = ZoneInfo("CET")
 
 # When entities overlap, the segment takes the most specific one.
 PRIORITY = [
@@ -82,7 +85,7 @@ class Bot:
 
 
 def iso(ts: int) -> str:
-    return datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
+    return datetime.fromtimestamp(ts, tz=TZ).isoformat()
 
 
 def to_entities(text: str, entities: list) -> list:
