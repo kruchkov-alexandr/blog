@@ -6,6 +6,6 @@
   </div>
   <h1>{{ .Title }}</h1>
   {{ .Content }}
-  {{ with .GetTerms "tags" }}<p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .Title }}</a>{{ end }}</p>{{ end }}
+  {{ with .GetTerms "tags" }}<div class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</div>{{ end }}
 </article>
 {{ end }}
