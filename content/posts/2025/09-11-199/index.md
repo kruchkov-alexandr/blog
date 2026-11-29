@@ -1,8 +1,9 @@
 ---
-title: "№ 199"
+title: "#199"
 date: 2025-09-11T11:49:11
 lastmod: 2025-11-10T18:53:03
 tags: ["azure", "finops", "devops"]
+cover: "photo_95@11-09-2025_11-49-11.jpg"
 telegram_id: 199
 telegram_url: "https://t.me/makebreakreflect/199"
 ---

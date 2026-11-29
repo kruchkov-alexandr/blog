@@ -1,8 +1,9 @@
 ---
-title: "№ 343"
+title: "#343"
 date: 2026-06-12T16:59:58
 lastmod: 2026-06-12T17:01:02
 tags: ["devops", "ai"]
+cover: "photo_147@12-06-2026_16-59-58.jpg"
 telegram_id: 343
 telegram_url: "https://t.me/makebreakreflect/343"
 ---

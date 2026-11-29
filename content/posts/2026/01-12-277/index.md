@@ -1,8 +1,9 @@
 ---
-title: "№ 277"
+title: "#277"
 date: 2026-01-12T09:55:29
 lastmod: 2026-01-12T09:58:39
 tags: ["aws"]
+cover: "photo_117@12-01-2026_09-55-29.jpg"
 telegram_id: 277
 telegram_url: "https://t.me/makebreakreflect/277"
 ---

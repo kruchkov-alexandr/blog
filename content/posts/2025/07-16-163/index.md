@@ -1,8 +1,9 @@
 ---
-title: "№ 163"
+title: "#163"
 date: 2025-07-16T18:22:20
 lastmod: 2025-07-16T18:36:22
 tags: ["aws", "tampermonkey"]
+cover: "photo_78@16-07-2025_18-22-20.jpg"
 telegram_id: 163
 telegram_url: "https://t.me/makebreakreflect/163"
 ---

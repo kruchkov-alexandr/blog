@@ -1,8 +1,9 @@
 ---
-title: "№ 251"
+title: "#251"
 date: 2025-12-05T13:00:04
 lastmod: 2025-12-10T21:44:38
 tags: ["eks", "aks", "kubernetes"]
+cover: "photo_108@05-12-2025_13-00-04.jpg"
 telegram_id: 251
 telegram_url: "https://t.me/makebreakreflect/251"
 ---

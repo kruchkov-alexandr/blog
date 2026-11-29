@@ -1,8 +1,9 @@
 ---
-title: "№ 117"
+title: "#117"
 date: 2025-04-18T16:05:49
 lastmod: 2025-04-18T16:06:27
 tags: ["пятница", "мысли", "ai"]
+cover: "photo_54@18-04-2025_16-05-49.jpg"
 telegram_id: 117
 telegram_url: "https://t.me/makebreakreflect/117"
 ---

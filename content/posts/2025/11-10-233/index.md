@@ -1,5 +1,5 @@
 ---
-title: "№ 233"
+title: "#233"
 date: 2025-11-10T10:54:05
 lastmod: 2025-11-10T11:02:04
 tags: ["terragrunt"]

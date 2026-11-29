@@ -1,7 +1,8 @@
 ---
-title: "№ 301"
+title: "#301"
 date: 2026-03-11T17:09:36
 lastmod: 2026-03-11T17:10:20
+cover: "photo_126@11-03-2026_17-09-36.jpg"
 telegram_id: 301
 telegram_url: "https://t.me/makebreakreflect/301"
 ---

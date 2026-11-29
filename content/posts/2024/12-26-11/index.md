@@ -1,5 +1,5 @@
 ---
-title: "№ 11"
+title: "#11"
 date: 2024-12-26T18:38:25
 lastmod: 2024-12-27T12:57:16
 tags: ["pmm", "kubernetes"]

@@ -1,5 +1,5 @@
 ---
-title: "№ 118"
+title: "#118"
 date: 2025-04-20T18:58:11
 lastmod: 2025-11-10T18:47:07
 tags: ["aws", "aurora", "eks", "troubleshooting", "longread"]

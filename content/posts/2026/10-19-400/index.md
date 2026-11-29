@@ -1,5 +1,5 @@
 ---
-title: "№ 400"
+title: "#400"
 date: 2026-10-19T11:15:01
 lastmod: 2026-10-19T11:15:34
 telegram_id: 400

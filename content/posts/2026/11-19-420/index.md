@@ -1,8 +1,9 @@
 ---
-title: "№ 420"
+title: "#420"
 date: 2026-11-19T08:36:07
 lastmod: 2026-11-19T08:36:59
 tags: ["security"]
+cover: "photo_189@19-11-2026_08-36-07.jpg"
 telegram_id: 420
 telegram_url: "https://t.me/makebreakreflect/420"
 ---

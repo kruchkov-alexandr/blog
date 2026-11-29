@@ -1,5 +1,5 @@
 ---
-title: "№ 161"
+title: "#161"
 date: 2025-07-12T15:19:52
 lastmod: 2025-07-12T15:20:05
 tags: ["helm", "devops"]

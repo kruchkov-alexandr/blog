@@ -1,8 +1,9 @@
 ---
-title: "№ 337"
+title: "#337"
 date: 2026-05-28T22:40:15
 lastmod: 2026-05-28T22:54:39
 tags: ["всратость"]
+cover: "photo_145@28-05-2026_22-40-15.jpg"
 telegram_id: 337
 telegram_url: "https://t.me/makebreakreflect/337"
 ---

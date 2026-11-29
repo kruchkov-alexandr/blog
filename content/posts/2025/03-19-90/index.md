@@ -1,8 +1,9 @@
 ---
-title: "№ 90"
+title: "#90"
 date: 2025-03-19T15:19:12
 lastmod: 2025-03-19T15:35:01
 tags: ["aws", "aurora", "terraform", "finops"]
+cover: "photo_37@19-03-2025_15-19-12.jpg"
 telegram_id: 90
 telegram_url: "https://t.me/makebreakreflect/90"
 ---

@@ -1,8 +1,9 @@
 ---
-title: "№ 76"
+title: "#76"
 date: 2025-03-03T19:22:13
 lastmod: 2025-03-05T12:47:04
 tags: ["trino", "grafana"]
+cover: "photo_31@03-03-2025_19-22-13.jpg"
 telegram_id: 76
 telegram_url: "https://t.me/makebreakreflect/76"
 ---

@@ -1,5 +1,5 @@
 ---
-title: "№ 255"
+title: "#255"
 date: 2025-12-08T16:01:52
 lastmod: 2025-12-08T16:21:34
 tags: ["costoptimization", "newrelic"]

@@ -1,5 +1,5 @@
 ---
-title: "№ 262"
+title: "#262"
 date: 2025-12-18T08:00:56
 lastmod: 2025-12-18T08:03:25
 tags: ["costoptimization", "aws", "cloudwatch", "одинденьизжизни"]

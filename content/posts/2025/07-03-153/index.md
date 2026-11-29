@@ -1,8 +1,9 @@
 ---
-title: "№ 153"
+title: "#153"
 date: 2025-07-03T15:54:56
 lastmod: 2025-07-03T16:17:20
 tags: ["docker", "aws"]
+cover: "photo_73@03-07-2025_15-54-56.jpg"
 telegram_id: 153
 telegram_url: "https://t.me/makebreakreflect/153"
 ---

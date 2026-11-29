@@ -1,8 +1,9 @@
 ---
-title: "№ 361"
+title: "#361"
 date: 2026-07-30T10:19:34
 lastmod: 2026-07-30T10:19:46
 tags: ["aws", "пятница"]
+cover: "photo_154@30-07-2026_10-19-34.jpg"
 telegram_id: 361
 telegram_url: "https://t.me/makebreakreflect/361"
 ---

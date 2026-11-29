@@ -1,5 +1,5 @@
 ---
-title: "№ 188"
+title: "#188"
 date: 2025-08-19T12:09:14
 lastmod: 2025-08-22T23:12:48
 tags: ["gitlab", "github", "secrets", "security"]

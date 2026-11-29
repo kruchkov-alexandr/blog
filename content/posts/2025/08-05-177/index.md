@@ -1,8 +1,9 @@
 ---
-title: "№ 177"
+title: "#177"
 date: 2025-08-05T07:49:01
 lastmod: 2025-08-05T07:52:26
 tags: ["azure", "всратость", "troubleshooting"]
+cover: "photo_85@05-08-2025_07-49-01.jpg"
 telegram_id: 177
 telegram_url: "https://t.me/makebreakreflect/177"
 ---

@@ -1,8 +1,9 @@
 ---
-title: "№ 373"
+title: "#373"
 date: 2026-08-24T10:31:15
 lastmod: 2026-08-24T10:45:08
 tags: ["awscommunity", "aws", "longread", "rds", "aurora", "mysql", "airflow", "devops", "troubleshooting"]
+cover: "photo_159@24-08-2026_10-31-15.jpg"
 telegram_id: 373
 telegram_url: "https://t.me/makebreakreflect/373"
 ---

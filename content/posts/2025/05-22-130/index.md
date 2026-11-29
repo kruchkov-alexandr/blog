@@ -1,8 +1,9 @@
 ---
-title: "№ 130"
+title: "#130"
 date: 2025-05-22T16:02:42
 lastmod: 2025-05-22T16:03:01
 tags: ["aws", "vanta", "ai", "azure"]
+cover: "photo_61@22-05-2025_16-02-42.jpg"
 telegram_id: 130
 telegram_url: "https://t.me/makebreakreflect/130"
 ---

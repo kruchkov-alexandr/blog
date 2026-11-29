@@ -1,5 +1,5 @@
 ---
-title: "№ 40"
+title: "#40"
 date: 2025-01-22T16:22:56
 lastmod: 2025-01-22T16:24:14
 tags: ["terragrunt"]

@@ -1,5 +1,5 @@
 ---
-title: "№ 367"
+title: "#367"
 date: 2026-08-07T10:03:55
 lastmod: 2026-08-07T10:05:19
 tags: ["security", "docker", "devops", "всратость"]

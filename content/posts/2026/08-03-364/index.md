@@ -1,8 +1,9 @@
 ---
-title: "№ 364"
+title: "#364"
 date: 2026-08-03T10:29:53
 lastmod: 2026-08-03T10:33:03
 tags: ["longread", "devops", "troubleshooting", "одинденьизжизни"]
+cover: "photo_157@03-08-2026_10-29-53.jpg"
 telegram_id: 364
 telegram_url: "https://t.me/makebreakreflect/364"
 ---

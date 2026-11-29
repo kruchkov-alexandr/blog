@@ -1,8 +1,9 @@
 ---
-title: "№ 362"
+title: "#362"
 date: 2026-07-31T15:04:36
 lastmod: 2026-07-31T15:05:21
 tags: ["всратость", "awscommunity"]
+cover: "photo_155@31-07-2026_15-04-36.jpg"
 telegram_id: 362
 telegram_url: "https://t.me/makebreakreflect/362"
 ---

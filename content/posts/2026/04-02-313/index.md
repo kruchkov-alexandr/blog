@@ -1,5 +1,5 @@
 ---
-title: "№ 313"
+title: "#313"
 date: 2026-04-02T13:02:09
 lastmod: 2026-04-02T15:18:55
 tags: ["guardduty", "aws", "eks", "security", "troubleshooting"]

@@ -1,5 +1,5 @@
 ---
-title: "№ 6"
+title: "#6"
 date: 2024-12-20T18:26:11
 lastmod: 2024-12-21T15:40:55
 tags: ["kubernetes"]

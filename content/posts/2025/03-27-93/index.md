@@ -1,8 +1,9 @@
 ---
-title: "№ 93"
+title: "#93"
 date: 2025-03-27T11:05:26
 lastmod: 2025-03-27T11:23:10
 tags: ["kubernetes", "azure", "troubleshooting"]
+cover: "photo_40@27-03-2025_11-05-26.jpg"
 telegram_id: 93
 telegram_url: "https://t.me/makebreakreflect/93"
 ---

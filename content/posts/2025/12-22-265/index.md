@@ -1,5 +1,5 @@
 ---
-title: "№ 265"
+title: "#265"
 date: 2025-12-22T17:35:33
 lastmod: 2025-12-22T17:43:52
 tags: ["aws", "aurora", "rds", "troubleshooting"]

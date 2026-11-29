@@ -1,8 +1,9 @@
 ---
-title: "№ 66"
+title: "#66"
 date: 2025-02-13T19:27:38
 lastmod: 2025-02-13T19:42:05
 tags: ["observability", "alertmanager"]
+cover: "photo_26@13-02-2025_19-27-38.jpg"
 telegram_id: 66
 telegram_url: "https://t.me/makebreakreflect/66"
 ---

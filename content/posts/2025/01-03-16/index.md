@@ -1,8 +1,9 @@
 ---
-title: "№ 16"
+title: "#16"
 date: 2025-01-03T13:49:20
 lastmod: 2025-01-03T13:52:25
 tags: ["пятница", "всратость"]
+cover: "photo_6@03-01-2025_13-49-20.jpg"
 telegram_id: 16
 telegram_url: "https://t.me/makebreakreflect/16"
 ---

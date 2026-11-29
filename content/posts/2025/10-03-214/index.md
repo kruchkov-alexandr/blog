@@ -1,5 +1,5 @@
 ---
-title: "№ 214"
+title: "#214"
 date: 2025-10-03T18:22:39
 lastmod: 2025-10-03T20:12:25
 tags: ["aws", "azure", "gcp", "kubernetes"]

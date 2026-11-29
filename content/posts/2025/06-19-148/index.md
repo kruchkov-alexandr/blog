@@ -1,8 +1,9 @@
 ---
-title: "№ 148"
+title: "#148"
 date: 2025-06-19T12:44:33
 lastmod: 2025-06-19T12:49:23
 tags: ["одинденьизжизни"]
+cover: "photo_68@19-06-2025_12-44-33.jpg"
 telegram_id: 148
 telegram_url: "https://t.me/makebreakreflect/148"
 ---

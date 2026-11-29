@@ -1,8 +1,9 @@
 ---
-title: "№ 23"
+title: "#23"
 date: 2025-01-10T18:06:14
 lastmod: 2025-11-10T18:38:09
 tags: ["всратость"]
+cover: "photo_9@10-01-2025_18-06-14.jpg"
 telegram_id: 23
 telegram_url: "https://t.me/makebreakreflect/23"
 ---

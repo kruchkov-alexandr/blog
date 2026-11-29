@@ -1,8 +1,9 @@
 ---
-title: "№ 387"
+title: "#387"
 date: 2026-09-25T09:25:01
 lastmod: 2026-09-25T09:30:51
 tags: ["kubernetes"]
+cover: "photo_166@25-09-2026_09-25-01.jpg"
 telegram_id: 387
 telegram_url: "https://t.me/makebreakreflect/387"
 ---

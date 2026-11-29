@@ -1,5 +1,5 @@
 ---
-title: "№ 194"
+title: "#194"
 date: 2025-08-29T10:47:45
 lastmod: 2025-09-01T22:30:08
 tags: ["kubernetes", "azure", "aks", "troubleshooting", "argo", "dapr", "api"]

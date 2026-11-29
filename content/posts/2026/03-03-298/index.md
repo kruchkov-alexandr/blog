@@ -1,8 +1,9 @@
 ---
-title: "№ 298"
+title: "#298"
 date: 2026-03-03T20:30:25
 lastmod: 2026-03-03T21:28:33
 tags: ["awscommunity", "aws"]
+cover: "photo_125@03-03-2026_20-30-25.jpg"
 telegram_id: 298
 telegram_url: "https://t.me/makebreakreflect/298"
 ---

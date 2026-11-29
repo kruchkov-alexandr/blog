@@ -1,5 +1,5 @@
 ---
-title: "№ 207"
+title: "#207"
 date: 2025-09-22T11:28:06
 lastmod: 2025-09-22T11:30:53
 tags: ["байки", "troubleshooting", "kubernetes", "openshift"]

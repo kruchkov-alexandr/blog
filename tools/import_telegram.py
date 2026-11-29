@@ -321,6 +321,7 @@ def render_post(post: dict, export_dir: Path, bundle: Path, channel: str, stats:
     date = datetime.fromisoformat(main["date"])
 
     media_lines = []
+    cover = None  # first picture of the post, shown in the feed preview
     for m in msgs:
         for rel, kind in media_of(m):
             src = export_dir / rel
@@ -330,6 +331,13 @@ def render_post(post: dict, export_dir: Path, bundle: Path, channel: str, stats:
             dst = bundle / src.name
             shutil.copy2(src, dst)
             media_lines.append(media_md(src.name, kind))
+            if cover is None and kind == "image":
+                cover = src.name
+            elif cover is None and kind == "video" and m.get("thumbnail"):
+                thumb = export_dir / m["thumbnail"]
+                if thumb.is_file():
+                    shutil.copy2(thumb, bundle / thumb.name)
+                    cover = thumb.name
 
     body_parts = []
     if main.get("forwarded_from"):
@@ -339,9 +347,10 @@ def render_post(post: dict, export_dir: Path, bundle: Path, channel: str, stats:
         src = export_dir / rel
         if src.is_file():
             shutil.copy2(src, bundle / src.name)
+            cover = cover or src.name
         else:
             stats["missing_media"] += 1
-    title = f"№ {main['id']}"  # Telegram post number, as in t.me/<channel>/<id>
+    title = f"#{main['id']}"  # Telegram post number, as in t.me/<channel>/<id>
     # Telegram shows attached media above the caption.
     if media_lines:
         body_parts.append("\n\n".join(media_lines))
@@ -358,6 +367,8 @@ def render_post(post: dict, export_dir: Path, bundle: Path, channel: str, stats:
     tags = hashtags(main)
     if tags:
         fm.append("tags: [" + ", ".join(yaml_str(t) for t in tags) + "]")
+    if cover:
+        fm.append(f"cover: {yaml_str(cover)}")
     fm.append(f"telegram_id: {main['id']}")
     if channel:
         url = f"https://t.me/{channel}/{main['id']}"

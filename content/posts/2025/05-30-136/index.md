@@ -1,8 +1,9 @@
 ---
-title: "№ 136"
+title: "#136"
 date: 2025-05-30T21:57:59
 lastmod: 2025-05-30T22:02:20
 tags: ["пятница"]
+cover: "photo_65@30-05-2025_21-57-59.jpg"
 telegram_id: 136
 telegram_url: "https://t.me/makebreakreflect/136"
 ---

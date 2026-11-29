@@ -1,8 +1,9 @@
 ---
-title: "№ 377"
+title: "#377"
 date: 2026-09-02T10:52:26
 lastmod: 2026-09-02T10:52:44
 tags: ["всратость"]
+cover: "photo_161@02-09-2026_10-52-26.jpg"
 telegram_id: 377
 telegram_url: "https://t.me/makebreakreflect/377"
 ---

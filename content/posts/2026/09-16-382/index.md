@@ -1,8 +1,9 @@
 ---
-title: "№ 382"
+title: "#382"
 date: 2026-09-16T09:15:05
 lastmod: 2026-09-16T09:17:57
 tags: ["kubernetes", "aws", "devops"]
+cover: "photo_163@16-09-2026_09-15-05.jpg"
 telegram_id: 382
 telegram_url: "https://t.me/makebreakreflect/382"
 ---

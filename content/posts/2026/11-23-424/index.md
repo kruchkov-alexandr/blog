@@ -1,5 +1,5 @@
 ---
-title: "№ 424"
+title: "#424"
 date: 2026-11-23T11:55:17
 lastmod: 2026-11-23T11:58:53
 tags: ["longread", "awscommunity", "aurora", "mysql", "troubleshooting", "devops"]

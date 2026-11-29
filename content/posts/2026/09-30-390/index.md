@@ -1,8 +1,9 @@
 ---
-title: "№ 390"
+title: "#390"
 date: 2026-09-30T13:01:14
 lastmod: 2026-09-30T13:29:09
 tags: ["devops"]
+cover: "photo_169@30-09-2026_13-01-14.jpg"
 telegram_id: 390
 telegram_url: "https://t.me/makebreakreflect/390"
 ---

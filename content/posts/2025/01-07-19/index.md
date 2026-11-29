@@ -1,5 +1,5 @@
 ---
-title: "№ 19"
+title: "#19"
 date: 2025-01-07T14:01:43
 lastmod: 2025-01-07T14:58:20
 tags: ["aws", "costoptimization", "sqs", "velocity"]

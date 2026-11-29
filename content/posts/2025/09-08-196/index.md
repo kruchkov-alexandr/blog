@@ -1,5 +1,5 @@
 ---
-title: "№ 196"
+title: "#196"
 date: 2025-09-08T12:35:03
 lastmod: 2025-09-08T12:39:51
 tags: ["ocr", "ats", "cv", "ai", "ascii", "pdf"]

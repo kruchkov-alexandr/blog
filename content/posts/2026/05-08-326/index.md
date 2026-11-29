@@ -1,5 +1,5 @@
 ---
-title: "№ 326"
+title: "#326"
 date: 2026-05-08T17:01:38
 lastmod: 2026-05-08T17:09:51
 tags: ["aws", "eks", "kubernetes", "bottlerocket", "troubleshooting", "security", "linux", "cve"]

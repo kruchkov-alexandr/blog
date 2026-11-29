@@ -1,5 +1,5 @@
 ---
-title: "№ 169"
+title: "#169"
 date: 2025-07-25T11:29:16
 lastmod: 2025-07-25T11:56:59
 tags: ["azure", "docker", "opersource"]

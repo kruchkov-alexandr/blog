@@ -1,8 +1,9 @@
 ---
-title: "№ 317"
+title: "#317"
 date: 2026-04-13T13:00:37
 lastmod: 2026-04-13T13:02:27
 tags: ["devops", "ai", "mcp", "skills", "troubleshooting"]
+cover: "photo_135@13-04-2026_13-00-37.jpg"
 telegram_id: 317
 telegram_url: "https://t.me/makebreakreflect/317"
 ---

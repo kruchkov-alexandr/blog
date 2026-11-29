@@ -1,8 +1,9 @@
 ---
-title: "№ 325"
+title: "#325"
 date: 2026-05-08T13:04:04
 lastmod: 2026-05-08T13:08:25
 tags: ["пятница"]
+cover: "video_2026-05-08_11-24-09.mp4_thumb.jpg"
 telegram_id: 325
 telegram_url: "https://t.me/makebreakreflect/325"
 ---

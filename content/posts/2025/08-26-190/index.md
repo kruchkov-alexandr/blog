@@ -1,5 +1,5 @@
 ---
-title: "№ 190"
+title: "#190"
 date: 2025-08-26T11:17:19
 lastmod: 2025-08-27T20:51:04
 tags: ["zalando", "kubernetes", "troubleshooting"]

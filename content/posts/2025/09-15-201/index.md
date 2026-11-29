@@ -1,5 +1,5 @@
 ---
-title: "№ 201"
+title: "#201"
 date: 2025-09-15T17:24:11
 lastmod: 2025-09-15T17:32:01
 tags: ["kubernetes", "secrets", "api"]

@@ -1,5 +1,5 @@
 ---
-title: "№ 351"
+title: "#351"
 date: 2026-07-06T18:59:57
 lastmod: 2026-07-06T19:05:17
 tags: ["aws", "awscommunity", "kubernetes", "eks", "troubleshooting", "база"]

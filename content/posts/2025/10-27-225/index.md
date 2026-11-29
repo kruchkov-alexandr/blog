@@ -1,5 +1,5 @@
 ---
-title: "№ 225"
+title: "#225"
 date: 2025-10-27T15:48:15
 lastmod: 2025-10-27T15:51:40
 tags: ["kubernetes", "linux", "база"]

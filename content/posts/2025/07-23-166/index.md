@@ -1,5 +1,5 @@
 ---
-title: "№ 166"
+title: "#166"
 date: 2025-07-23T13:12:38
 lastmod: 2025-11-10T18:50:57
 tags: ["github", "devops"]

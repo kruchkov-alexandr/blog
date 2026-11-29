@@ -1,5 +1,5 @@
 ---
-title: "№ 427"
+title: "#427"
 date: 2026-11-27T13:13:01
 lastmod: 2026-11-27T13:26:17
 tags: ["security", "devops", "мысли"]

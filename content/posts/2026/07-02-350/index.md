@@ -1,5 +1,5 @@
 ---
-title: "№ 350"
+title: "#350"
 date: 2026-07-02T18:59:57
 lastmod: 2026-07-02T19:02:26
 tags: ["apple", "devops", "tools", "всратость"]

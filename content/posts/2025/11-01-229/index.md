@@ -1,5 +1,5 @@
 ---
-title: "№ 229"
+title: "#229"
 date: 2025-11-01T11:59:58
 lastmod: 2025-11-01T12:00:01
 telegram_id: 229

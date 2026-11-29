@@ -1,5 +1,5 @@
 ---
-title: "№ 129"
+title: "#129"
 date: 2025-05-16T14:47:25
 lastmod: 2025-05-16T14:55:23
 tags: ["aws", "azure", "finops", "fuckup"]

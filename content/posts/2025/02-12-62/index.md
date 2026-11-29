@@ -1,5 +1,5 @@
 ---
-title: "№ 62"
+title: "#62"
 date: 2025-02-12T19:11:38
 lastmod: 2025-11-10T18:42:37
 tags: ["alertmanager", "troubleshooting"]

@@ -1,5 +1,5 @@
 ---
-title: "№ 396"
+title: "#396"
 date: 2026-10-12T15:00:56
 lastmod: 2026-10-12T15:10:34
 tags: ["longread", "aws", "kubernetes", "troubleshooting", "devops"]

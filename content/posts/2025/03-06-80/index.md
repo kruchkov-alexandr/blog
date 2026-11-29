@@ -1,5 +1,5 @@
 ---
-title: "№ 80"
+title: "#80"
 date: 2025-03-06T17:10:08
 lastmod: 2025-03-06T17:21:02
 tags: ["alertmanager"]

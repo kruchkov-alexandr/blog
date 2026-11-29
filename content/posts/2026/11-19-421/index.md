@@ -1,5 +1,5 @@
 ---
-title: "№ 421"
+title: "#421"
 date: 2026-11-19T12:09:48
 lastmod: 2026-11-19T12:11:27
 tags: ["security"]

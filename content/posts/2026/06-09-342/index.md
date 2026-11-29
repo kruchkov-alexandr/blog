@@ -1,8 +1,9 @@
 ---
-title: "№ 342"
+title: "#342"
 date: 2026-06-09T16:00:43
 lastmod: 2026-06-09T17:30:10
 tags: ["ai", "claude", "размышления"]
+cover: "333.MP4_thumb.jpg"
 telegram_id: 342
 telegram_url: "https://t.me/makebreakreflect/342"
 ---

@@ -1,8 +1,9 @@
 ---
-title: "№ 310"
+title: "#310"
 date: 2026-03-24T19:48:37
 lastmod: 2026-03-24T20:08:19
 tags: ["aws", "байки"]
+cover: "photo_132@24-03-2026_19-48-37.jpg"
 telegram_id: 310
 telegram_url: "https://t.me/makebreakreflect/310"
 ---

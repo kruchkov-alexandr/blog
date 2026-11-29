@@ -1,8 +1,9 @@
 ---
-title: "№ 2"
+title: "#2"
 date: 2024-12-15T17:58:50
 lastmod: 2024-12-19T19:03:58
 tags: ["aws", "terraform", "costoptimization"]
+cover: "photo_1@15-12-2024_17-58-50.jpg"
 telegram_id: 2
 telegram_url: "https://t.me/makebreakreflect/2"
 ---

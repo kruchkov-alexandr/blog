@@ -1,8 +1,9 @@
 ---
-title: "№ 149"
+title: "#149"
 date: 2025-06-22T15:42:51
 lastmod: 2025-06-22T15:53:08
 tags: ["slack"]
+cover: "photo_69@22-06-2025_15-42-51.jpg"
 telegram_id: 149
 telegram_url: "https://t.me/makebreakreflect/149"
 ---

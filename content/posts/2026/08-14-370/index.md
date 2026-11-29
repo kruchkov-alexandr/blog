@@ -1,8 +1,9 @@
 ---
-title: "№ 370"
+title: "#370"
 date: 2026-08-14T15:02:40
 lastmod: 2026-08-14T15:05:10
 tags: ["пятница"]
+cover: "photo_158@14-08-2026_15-02-40.jpg"
 telegram_id: 370
 telegram_url: "https://t.me/makebreakreflect/370"
 ---

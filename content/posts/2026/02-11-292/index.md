@@ -1,5 +1,5 @@
 ---
-title: "№ 292"
+title: "#292"
 date: 2026-02-11T19:15:16
 lastmod: 2026-02-11T20:39:22
 tags: ["longread", "troubleshooting", "operators", "kubectl", "kubernetes", "одинденьизжизни"]

@@ -1,5 +1,5 @@
 ---
-title: "№ 46"
+title: "#46"
 date: 2025-01-27T11:47:56
 lastmod: 2025-11-10T18:40:49
 tags: ["victoriametrics"]

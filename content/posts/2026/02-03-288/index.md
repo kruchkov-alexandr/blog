@@ -1,8 +1,9 @@
 ---
-title: "№ 288"
+title: "#288"
 date: 2026-02-03T06:04:52
 lastmod: 2026-02-03T08:23:21
 tags: ["kubernetes", "aws", "eks", "helm"]
+cover: "photo_120@03-02-2026_06-04-52.jpg"
 telegram_id: 288
 telegram_url: "https://t.me/makebreakreflect/288"
 ---

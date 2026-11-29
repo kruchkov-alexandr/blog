@@ -1,5 +1,5 @@
 ---
-title: "№ 394"
+title: "#394"
 date: 2026-10-07T10:00:54
 lastmod: 2026-10-07T10:01:46
 tags: ["troubleshooting", "devops", "одинденьизжизни"]

@@ -1,8 +1,9 @@
 ---
-title: "№ 193"
+title: "#193"
 date: 2025-08-29T10:41:59
 lastmod: 2025-08-29T13:50:17
 tags: ["kubernetes", "azure", "aks", "troubleshooting", "argo", "dapr", "api"]
+cover: "photo_91@29-08-2025_10-41-59.jpg"
 telegram_id: 193
 telegram_url: "https://t.me/makebreakreflect/193"
 ---

@@ -1,5 +1,5 @@
 ---
-title: "№ 217"
+title: "#217"
 date: 2025-10-09T19:19:01
 lastmod: 2025-10-09T19:20:26
 tags: ["delimiter", "separator"]

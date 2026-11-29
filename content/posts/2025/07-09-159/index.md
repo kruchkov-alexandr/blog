@@ -1,5 +1,5 @@
 ---
-title: "№ 159"
+title: "#159"
 date: 2025-07-09T18:25:19
 lastmod: 2025-07-09T18:31:01
 tags: ["troubleshooting", "одинденьизжизни"]

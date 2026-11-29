@@ -1,8 +1,9 @@
 ---
-title: "№ 341"
+title: "#341"
 date: 2026-06-05T11:18:22
 lastmod: 2026-06-05T11:21:43
 tags: ["бытовое", "ai", "пятница"]
+cover: "photo_146@05-06-2026_11-18-22.jpg"
 telegram_id: 341
 telegram_url: "https://t.me/makebreakreflect/341"
 ---

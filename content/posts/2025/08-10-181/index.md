@@ -1,5 +1,5 @@
 ---
-title: "№ 181"
+title: "#181"
 date: 2025-08-10T16:25:30
 lastmod: 2025-08-10T16:26:27
 tags: ["devops", "sql", "index"]

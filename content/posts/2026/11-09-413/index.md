@@ -1,8 +1,9 @@
 ---
-title: "№ 413"
+title: "#413"
 date: 2026-11-09T08:30:01
 lastmod: 2026-11-09T08:31:03
 tags: ["kubernetes", "devops", "база"]
+cover: "photo_185@09-11-2026_08-30-01.jpg"
 telegram_id: 413
 telegram_url: "https://t.me/makebreakreflect/413"
 ---

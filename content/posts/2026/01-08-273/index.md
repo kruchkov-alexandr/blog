@@ -1,5 +1,5 @@
 ---
-title: "№ 273"
+title: "#273"
 date: 2026-01-08T09:01:23
 lastmod: 2026-01-08T09:28:05
 tags: ["cloudfront", "aws", "troubleshooting", "одинденьизжизни"]

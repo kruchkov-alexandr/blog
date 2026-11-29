@@ -1,5 +1,5 @@
 ---
-title: "№ 297"
+title: "#297"
 date: 2026-02-27T17:01:23
 lastmod: 2026-02-27T17:03:10
 tags: ["ai", "kubernetes"]

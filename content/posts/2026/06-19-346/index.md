@@ -1,8 +1,9 @@
 ---
-title: "№ 346"
+title: "#346"
 date: 2026-06-19T07:59:58
 lastmod: 2026-06-19T08:00:30
 tags: ["пятница"]
+cover: "photo_149@19-06-2026_07-59-58.jpg"
 telegram_id: 346
 telegram_url: "https://t.me/makebreakreflect/346"
 ---

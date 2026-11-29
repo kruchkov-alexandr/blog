@@ -1,8 +1,9 @@
 ---
-title: "№ 152"
+title: "#152"
 date: 2025-06-27T16:25:08
 lastmod: 2025-11-10T18:49:48
 tags: ["aws", "пятница", "terraform"]
+cover: "photo_72@27-06-2025_16-25-08.jpg"
 telegram_id: 152
 telegram_url: "https://t.me/makebreakreflect/152"
 ---

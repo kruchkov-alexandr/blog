@@ -1,8 +1,9 @@
 ---
-title: "№ 303"
+title: "#303"
 date: 2026-03-12T21:34:05
 lastmod: 2026-03-12T21:41:14
 tags: ["devops", "troubleshooting"]
+cover: "photo_127@12-03-2026_21-34-05.jpg"
 telegram_id: 303
 telegram_url: "https://t.me/makebreakreflect/303"
 ---

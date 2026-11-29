@@ -1,8 +1,9 @@
 ---
-title: "№ 67"
+title: "#67"
 date: 2025-02-14T14:55:33
 lastmod: 2025-02-14T15:07:05
 tags: ["пятница"]
+cover: "video_1@14-02-2025_14-55-33.mp4_thumb.jpg"
 telegram_id: 67
 telegram_url: "https://t.me/makebreakreflect/67"
 ---

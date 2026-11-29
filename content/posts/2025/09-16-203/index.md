@@ -1,5 +1,5 @@
 ---
-title: "№ 203"
+title: "#203"
 date: 2025-09-16T16:55:12
 lastmod: 2025-09-16T16:59:46
 tags: ["victoriametrics", "traces"]

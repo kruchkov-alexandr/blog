@@ -1,8 +1,9 @@
 ---
-title: "№ 173"
+title: "#173"
 date: 2025-07-31T15:20:10
 lastmod: 2025-07-31T15:20:43
 tags: ["пятница", "aws", "всратость"]
+cover: "photo_82@31-07-2025_15-20-10.jpg"
 telegram_id: 173
 telegram_url: "https://t.me/makebreakreflect/173"
 ---

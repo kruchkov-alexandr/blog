@@ -1,5 +1,5 @@
 ---
-title: "№ 50"
+title: "#50"
 date: 2025-01-28T10:15:06
 lastmod: 2025-01-28T10:16:41
 tags: ["aws", "costoptimization"]

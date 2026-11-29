@@ -1,5 +1,5 @@
 ---
-title: "№ 319"
+title: "#319"
 date: 2026-04-21T14:04:37
 lastmod: 2026-04-21T14:14:56
 tags: ["terraform", "aws", "iac", "devops"]

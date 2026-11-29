@@ -1,5 +1,5 @@
 ---
-title: "№ 256"
+title: "#256"
 date: 2025-12-11T19:35:12
 lastmod: 2025-12-11T19:38:00
 tags: ["kubernetes", "devops"]

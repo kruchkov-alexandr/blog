@@ -1,8 +1,9 @@
 ---
-title: "№ 197"
+title: "#197"
 date: 2025-09-08T18:50:30
 lastmod: 2025-09-08T18:50:49
 tags: ["aws", "smallindiecompany", "ui"]
+cover: "photo_93@08-09-2025_18-50-30.jpg"
 telegram_id: 197
 telegram_url: "https://t.me/makebreakreflect/197"
 ---

@@ -1,8 +1,9 @@
 ---
-title: "№ 98"
+title: "#98"
 date: 2025-04-02T15:22:37
 lastmod: 2025-04-11T23:14:48
 tags: ["azure", "aks"]
+cover: "photo_41@02-04-2025_15-22-37.jpg"
 telegram_id: 98
 telegram_url: "https://t.me/makebreakreflect/98"
 ---

@@ -1,8 +1,9 @@
 ---
-title: "№ 269"
+title: "#269"
 date: 2026-01-04T16:00:51
 lastmod: 2026-01-04T16:19:28
 tags: ["мысли", "kubernetes"]
+cover: "photo_116@04-01-2026_16-00-51.jpg"
 telegram_id: 269
 telegram_url: "https://t.me/makebreakreflect/269"
 ---

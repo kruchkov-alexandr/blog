@@ -1,8 +1,9 @@
 ---
-title: "№ 393"
+title: "#393"
 date: 2026-10-05T14:00:53
 lastmod: 2026-10-05T14:01:14
 tags: ["kubernetes", "devops"]
+cover: "photo_172@05-10-2026_14-00-53.jpg"
 telegram_id: 393
 telegram_url: "https://t.me/makebreakreflect/393"
 ---

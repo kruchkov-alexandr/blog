@@ -1,8 +1,9 @@
 ---
-title: "№ 379"
+title: "#379"
 date: 2026-09-04T11:02:51
 lastmod: 2026-09-04T11:05:13
 tags: ["aws", "всратость"]
+cover: "v2.mp4_thumb.jpg"
 telegram_id: 379
 telegram_url: "https://t.me/makebreakreflect/379"
 ---

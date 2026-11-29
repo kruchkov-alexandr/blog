@@ -1,8 +1,9 @@
 ---
-title: "№ 195"
+title: "#195"
 date: 2025-09-01T18:12:01
 lastmod: 2025-09-01T22:29:58
 tags: ["kubernetes"]
+cover: "photo_92@01-09-2025_18-12-01.jpg"
 telegram_id: 195
 telegram_url: "https://t.me/makebreakreflect/195"
 ---

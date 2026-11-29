@@ -1,5 +1,5 @@
 ---
-title: "№ 357"
+title: "#357"
 date: 2026-07-17T12:45:25
 lastmod: 2026-07-17T12:45:57
 telegram_id: 357

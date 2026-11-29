@@ -1,5 +1,5 @@
 ---
-title: "№ 345"
+title: "#345"
 date: 2026-06-17T10:59:58
 lastmod: 2026-06-17T11:03:01
 tags: ["kubernetes"]

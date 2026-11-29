@@ -1,5 +1,5 @@
 ---
-title: "№ 171"
+title: "#171"
 date: 2025-07-30T13:02:22
 lastmod: 2025-07-30T13:03:49
 tags: ["longread", "docker", "debezium", "всратость", "mysql", "kafka", "realtime"]

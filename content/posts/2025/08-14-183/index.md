@@ -1,8 +1,9 @@
 ---
-title: "№ 183"
+title: "#183"
 date: 2025-08-14T15:00:51
 lastmod: 2025-08-14T15:03:45
 tags: ["ai", "opensearch", "всратость"]
+cover: "photo_89@14-08-2025_15-00-51.jpg"
 telegram_id: 183
 telegram_url: "https://t.me/makebreakreflect/183"
 ---

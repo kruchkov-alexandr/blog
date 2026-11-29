@@ -1,5 +1,5 @@
 ---
-title: "№ 3"
+title: "#3"
 date: 2024-12-15T18:11:36
 lastmod: 2024-12-19T19:03:53
 tags: ["aws", "costoptimization"]

@@ -1,8 +1,9 @@
 ---
-title: "№ 123"
+title: "#123"
 date: 2025-05-14T11:10:57
 lastmod: 2025-05-14T11:11:02
 tags: ["azure"]
+cover: "photo_56@14-05-2025_11-10-57.jpg"
 telegram_id: 123
 telegram_url: "https://t.me/makebreakreflect/123"
 ---

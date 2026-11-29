@@ -1,8 +1,9 @@
 ---
-title: "№ 157"
+title: "#157"
 date: 2025-07-08T11:50:19
 lastmod: 2025-07-08T11:53:42
 tags: ["kubernetes", "java"]
+cover: "photo_76@08-07-2025_11-50-19.jpg"
 telegram_id: 157
 telegram_url: "https://t.me/makebreakreflect/157"
 ---

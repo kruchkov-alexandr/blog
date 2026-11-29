@@ -1,8 +1,9 @@
 ---
-title: "№ 29"
+title: "#29"
 date: 2025-01-16T12:13:55
 lastmod: 2025-01-16T12:19:15
 tags: ["aws", "costoptimization"]
+cover: "photo_11@16-01-2025_12-13-55.jpg"
 telegram_id: 29
 telegram_url: "https://t.me/makebreakreflect/29"
 ---

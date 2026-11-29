@@ -1,8 +1,9 @@
 ---
-title: "№ 86"
+title: "#86"
 date: 2025-03-12T11:46:13
 lastmod: 2025-03-12T11:51:23
 tags: ["aws", "eks", "sqs", "costoptimization"]
+cover: "photo_33@12-03-2025_11-46-13.jpg"
 telegram_id: 86
 telegram_url: "https://t.me/makebreakreflect/86"
 ---

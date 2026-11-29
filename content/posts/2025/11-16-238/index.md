@@ -1,5 +1,5 @@
 ---
-title: "№ 238"
+title: "#238"
 date: 2025-11-16T17:53:06
 lastmod: 2025-11-16T17:54:22
 tags: ["kubernetes", "troubleshooting", "база"]

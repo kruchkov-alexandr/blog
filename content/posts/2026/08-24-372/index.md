@@ -1,5 +1,5 @@
 ---
-title: "№ 372"
+title: "#372"
 date: 2026-08-24T10:31:15
 lastmod: 2026-08-24T10:43:26
 tags: ["awscommunity", "aws", "longread", "rds", "aurora", "mysql", "airflow", "devops", "troubleshooting"]

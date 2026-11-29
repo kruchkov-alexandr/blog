@@ -1,8 +1,9 @@
 ---
-title: "№ 316"
+title: "#316"
 date: 2026-04-09T11:02:45
 lastmod: 2026-04-09T11:04:15
 tags: ["opensource", "alertmanager", "devops"]
+cover: "photo_134@09-04-2026_11-02-45.jpg"
 telegram_id: 316
 telegram_url: "https://t.me/makebreakreflect/316"
 ---

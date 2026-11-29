@@ -1,8 +1,9 @@
 ---
-title: "№ 412"
+title: "#412"
 date: 2026-11-06T19:30:42
 lastmod: 2026-11-06T19:31:31
 tags: ["aws", "security"]
+cover: "photo_184@06-11-2026_19-30-42.jpg"
 telegram_id: 412
 telegram_url: "https://t.me/makebreakreflect/412"
 ---

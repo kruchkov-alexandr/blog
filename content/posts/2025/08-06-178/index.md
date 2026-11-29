@@ -1,8 +1,9 @@
 ---
-title: "№ 178"
+title: "#178"
 date: 2025-08-06T10:59:57
 lastmod: 2025-08-06T11:03:10
 tags: ["git", "eol", "lf", "crlf"]
+cover: "photo_86@06-08-2025_10-59-57.jpg"
 telegram_id: 178
 telegram_url: "https://t.me/makebreakreflect/178"
 ---

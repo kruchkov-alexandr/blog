@@ -1,5 +1,5 @@
 ---
-title: "№ 192"
+title: "#192"
 date: 2025-08-28T12:00:22
 lastmod: 2025-08-28T12:08:02
 telegram_id: 192

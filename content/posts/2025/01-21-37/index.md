@@ -1,5 +1,5 @@
 ---
-title: "№ 37"
+title: "#37"
 date: 2025-01-21T09:43:31
 lastmod: 2025-01-21T11:19:18
 tags: ["aws", "eks", "bottlerocket"]

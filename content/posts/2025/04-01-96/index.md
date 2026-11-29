@@ -1,5 +1,5 @@
 ---
-title: "№ 96"
+title: "#96"
 date: 2025-04-01T14:29:40
 lastmod: 2025-11-10T18:44:27
 tags: ["kubernetes", "databases", "azure", "longread"]

@@ -1,8 +1,9 @@
 ---
-title: "№ 198"
+title: "#198"
 date: 2025-09-10T10:47:11
 lastmod: 2025-09-10T11:55:31
 tags: ["argocd", "gitops"]
+cover: "photo_94@10-09-2025_10-47-11.jpg"
 telegram_id: 198
 telegram_url: "https://t.me/makebreakreflect/198"
 ---

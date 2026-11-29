@@ -1,5 +1,5 @@
 ---
-title: "№ 71"
+title: "#71"
 date: 2025-02-24T18:18:02
 lastmod: 2025-02-24T18:18:40
 tags: ["terragrunt", "terraform"]

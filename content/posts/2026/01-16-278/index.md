@@ -1,8 +1,9 @@
 ---
-title: "№ 278"
+title: "#278"
 date: 2026-01-16T09:06:20
 lastmod: 2026-01-16T09:11:16
 tags: ["пятница", "всратость", "javascript"]
+cover: "photo_118@16-01-2026_09-06-20.jpg"
 telegram_id: 278
 telegram_url: "https://t.me/makebreakreflect/278"
 ---

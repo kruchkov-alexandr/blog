@@ -1,8 +1,9 @@
 ---
-title: "№ 402"
+title: "#402"
 date: 2026-10-21T12:45:11
 lastmod: 2026-10-21T12:47:08
 tags: ["devops"]
+cover: "photo_176@21-10-2026_12-45-11.jpg"
 telegram_id: 402
 telegram_url: "https://t.me/makebreakreflect/402"
 ---

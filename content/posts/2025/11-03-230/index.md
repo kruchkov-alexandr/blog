@@ -1,5 +1,5 @@
 ---
-title: "№ 230"
+title: "#230"
 date: 2025-11-03T22:00:49
 lastmod: 2025-11-03T22:07:17
 tags: ["troubleshooting", "kubernetes", "bottlerocket", "aws", "база"]

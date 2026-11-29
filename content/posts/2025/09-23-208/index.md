@@ -1,5 +1,5 @@
 ---
-title: "№ 208"
+title: "#208"
 date: 2025-09-23T18:43:31
 lastmod: 2025-09-23T21:51:22
 tags: ["troubleshooting", "aws", "ssh", "retool", "paranoia", "linux"]

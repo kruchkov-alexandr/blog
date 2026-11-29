@@ -1,5 +1,5 @@
 ---
-title: "№ 147"
+title: "#147"
 date: 2025-06-16T18:45:34
 lastmod: 2025-06-16T18:51:55
 tags: ["docker", "troubleshooting", "одинденьизжизни"]

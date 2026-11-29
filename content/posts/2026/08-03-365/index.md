@@ -1,5 +1,5 @@
 ---
-title: "№ 365"
+title: "#365"
 date: 2026-08-03T12:59:54
 lastmod: 2026-08-09T09:42:14
 tags: ["kubernetes", "argocd", "ai", "agents", "devops"]

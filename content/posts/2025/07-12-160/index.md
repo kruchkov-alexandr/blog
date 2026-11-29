@@ -1,8 +1,9 @@
 ---
-title: "№ 160"
+title: "#160"
 date: 2025-07-12T15:19:11
 lastmod: 2025-07-12T15:23:00
 tags: ["helm", "devops"]
+cover: "photo_77@12-07-2025_15-19-11.jpg"
 telegram_id: 160
 telegram_url: "https://t.me/makebreakreflect/160"
 ---

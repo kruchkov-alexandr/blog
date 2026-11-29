@@ -1,5 +1,5 @@
 ---
-title: "№ 354"
+title: "#354"
 date: 2026-07-13T14:29:56
 lastmod: 2026-07-13T14:33:29
 tags: ["aws", "azure"]

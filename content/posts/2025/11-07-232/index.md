@@ -1,5 +1,5 @@
 ---
-title: "№ 232"
+title: "#232"
 date: 2025-11-07T18:02:25
 lastmod: 2025-11-07T18:12:14
 tags: ["helm", "kubernetes"]

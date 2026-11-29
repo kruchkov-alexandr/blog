@@ -1,8 +1,9 @@
 ---
-title: "№ 282"
+title: "#282"
 date: 2026-01-22T15:06:40
 lastmod: 2026-01-22T15:10:33
 tags: ["devops", "git"]
+cover: "1.png"
 telegram_id: 282
 telegram_url: "https://t.me/makebreakreflect/282"
 ---

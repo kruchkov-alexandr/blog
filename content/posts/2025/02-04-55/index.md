@@ -1,5 +1,5 @@
 ---
-title: "№ 55"
+title: "#55"
 date: 2025-02-04T15:56:52
 lastmod: 2025-02-04T15:58:25
 tags: ["aws", "observability", "cloudwatch"]

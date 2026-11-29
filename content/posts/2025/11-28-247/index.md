@@ -1,8 +1,9 @@
 ---
-title: "№ 247"
+title: "#247"
 date: 2025-11-28T18:40:45
 lastmod: 2025-11-28T18:48:49
 tags: ["пятница"]
+cover: "photo_105@28-11-2025_18-40-45.jpg"
 telegram_id: 247
 telegram_url: "https://t.me/makebreakreflect/247"
 ---

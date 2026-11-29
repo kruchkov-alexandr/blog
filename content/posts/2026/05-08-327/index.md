@@ -1,7 +1,8 @@
 ---
-title: "№ 327"
+title: "#327"
 date: 2026-05-08T17:01:38
 lastmod: 2026-05-08T17:10:00
+cover: "photo_136@08-05-2026_17-01-38.jpg"
 telegram_id: 327
 telegram_url: "https://t.me/makebreakreflect/327"
 ---

@@ -1,5 +1,5 @@
 ---
-title: "№ 299"
+title: "#299"
 date: 2026-03-04T10:10:17
 lastmod: 2026-03-04T10:12:20
 tags: ["opensearch", "kubernetes", "troubleshooting", "одинденьизжизни"]

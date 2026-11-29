@@ -1,5 +1,5 @@
 ---
-title: "№ 121"
+title: "#121"
 date: 2025-05-02T10:39:17
 lastmod: 2025-11-10T18:47:31
 tags: ["devops"]

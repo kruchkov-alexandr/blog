@@ -1,8 +1,9 @@
 ---
-title: "№ 142"
+title: "#142"
 date: 2025-06-10T13:12:02
 lastmod: 2025-06-10T13:14:34
 tags: ["docker", "troubleshooting", "одинденьизжизни"]
+cover: "photo_67@10-06-2025_13-12-02.jpg"
 telegram_id: 142
 telegram_url: "https://t.me/makebreakreflect/142"
 ---

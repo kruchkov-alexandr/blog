@@ -1,7 +1,8 @@
 ---
-title: "№ 386"
+title: "#386"
 date: 2026-09-24T10:04:14
 lastmod: 2026-09-24T10:05:22
+cover: "photo_165@24-09-2026_10-04-14.jpg"
 telegram_id: 386
 telegram_url: "https://t.me/makebreakreflect/386"
 ---

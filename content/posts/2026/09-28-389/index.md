@@ -1,8 +1,9 @@
 ---
-title: "№ 389"
+title: "#389"
 date: 2026-09-28T13:40:01
 lastmod: 2026-09-28T13:48:15
 tags: ["aws", "awscommunity", "eks", "kubernetes"]
+cover: "photo_168@28-09-2026_13-40-01.jpg"
 telegram_id: 389
 telegram_url: "https://t.me/makebreakreflect/389"
 ---

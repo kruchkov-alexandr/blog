@@ -1,8 +1,9 @@
 ---
-title: "№ 416"
+title: "#416"
 date: 2026-11-13T08:05:23
 lastmod: 2026-11-13T08:08:38
 tags: ["пятница", "aws"]
+cover: "photo_187@13-11-2026_08-05-23.jpg"
 telegram_id: 416
 telegram_url: "https://t.me/makebreakreflect/416"
 ---

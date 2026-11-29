@@ -1,8 +1,9 @@
 ---
-title: "№ 133"
+title: "#133"
 date: 2025-05-29T11:21:11
 lastmod: 2025-05-29T11:49:58
 tags: ["azure", "metrics", "aks"]
+cover: "photo_62@29-05-2025_11-21-11.jpg"
 telegram_id: 133
 telegram_url: "https://t.me/makebreakreflect/133"
 ---

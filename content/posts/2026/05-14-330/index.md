@@ -1,8 +1,9 @@
 ---
-title: "№ 330"
+title: "#330"
 date: 2026-05-14T17:12:45
 lastmod: 2026-05-14T17:14:40
 tags: ["пятница"]
+cover: "photo_138@14-05-2026_17-12-45.jpg"
 telegram_id: 330
 telegram_url: "https://t.me/makebreakreflect/330"
 ---

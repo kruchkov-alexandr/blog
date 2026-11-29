@@ -1,5 +1,5 @@
 ---
-title: "№ 285"
+title: "#285"
 date: 2026-01-27T08:01:53
 lastmod: 2026-01-27T08:10:09
 tags: ["longread", "grafana", "kubernetes", "troubleshooting", "одинденьизжизни"]

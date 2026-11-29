@@ -1,5 +1,5 @@
 ---
-title: "№ 280"
+title: "#280"
 date: 2026-01-16T20:00:01
 lastmod: 2026-01-16T20:07:41
 tags: ["victorialogs", "victoriametrics", "grafana", "troubleshooting"]

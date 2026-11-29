@@ -1,8 +1,9 @@
 ---
-title: "№ 268"
+title: "#268"
 date: 2025-12-26T14:00:27
 lastmod: 2025-12-26T22:11:57
 tags: ["пятница", "всратость"]
+cover: "photo_115@26-12-2025_14-00-27.jpg"
 telegram_id: 268
 telegram_url: "https://t.me/makebreakreflect/268"
 ---

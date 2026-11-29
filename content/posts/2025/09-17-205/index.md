@@ -1,5 +1,5 @@
 ---
-title: "№ 205"
+title: "#205"
 date: 2025-09-17T13:51:24
 lastmod: 2025-09-17T13:54:06
 tags: ["aws", "eks", "kubernetes", "bottlerocket", "troubleshooting"]

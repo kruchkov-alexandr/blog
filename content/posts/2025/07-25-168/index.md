@@ -1,8 +1,9 @@
 ---
-title: "№ 168"
+title: "#168"
 date: 2025-07-25T11:27:59
 lastmod: 2025-07-25T11:36:25
 tags: ["azure", "docker", "opersource"]
+cover: "photo_80@25-07-2025_11-27-59.jpg"
 telegram_id: 168
 telegram_url: "https://t.me/makebreakreflect/168"
 ---

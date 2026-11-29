@@ -1,5 +1,5 @@
 ---
-title: "№ 270"
+title: "#270"
 date: 2026-01-05T15:02:21
 lastmod: 2026-01-05T15:07:46
 tags: ["devops", "security", "nginx", "tls", "privacy"]

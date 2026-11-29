@@ -1,5 +1,5 @@
 ---
-title: "№ 353"
+title: "#353"
 date: 2026-07-13T11:00:02
 lastmod: 2026-07-13T11:03:32
 tags: ["devops", "troubleshooting", "opensource"]

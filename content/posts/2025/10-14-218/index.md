@@ -1,5 +1,5 @@
 ---
-title: "№ 218"
+title: "#218"
 date: 2025-10-14T18:28:17
 lastmod: 2025-10-15T12:40:50
 tags: ["dns", "cloudflare"]

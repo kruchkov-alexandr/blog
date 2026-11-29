@@ -1,8 +1,9 @@
 ---
-title: "№ 5"
+title: "#5"
 date: 2024-12-19T18:09:40
 lastmod: 2024-12-19T19:03:40
 tags: ["kubernetes", "costoptimization"]
+cover: "photo_3@19-12-2024_18-09-40.jpg"
 telegram_id: 5
 telegram_url: "https://t.me/makebreakreflect/5"
 ---

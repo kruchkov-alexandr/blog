@@ -1,5 +1,5 @@
 ---
-title: "№ 144"
+title: "#144"
 date: 2025-06-12T12:48:33
 lastmod: 2025-06-12T13:35:16
 tags: ["security", "git", "devops"]

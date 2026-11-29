@@ -1,8 +1,9 @@
 ---
-title: "№ 395"
+title: "#395"
 date: 2026-10-09T12:00:34
 lastmod: 2026-10-09T12:01:44
 tags: ["aws", "пятница"]
+cover: "photo_173@09-10-2026_12-00-34.jpg"
 telegram_id: 395
 telegram_url: "https://t.me/makebreakreflect/395"
 ---

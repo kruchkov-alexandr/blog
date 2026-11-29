@@ -1,8 +1,9 @@
 ---
-title: "№ 315"
+title: "#315"
 date: 2026-04-07T18:52:11
 lastmod: 2026-04-07T18:56:10
 tags: ["devops", "github"]
+cover: "photo_133@07-04-2026_18-52-11.jpg"
 telegram_id: 315
 telegram_url: "https://t.me/makebreakreflect/315"
 ---

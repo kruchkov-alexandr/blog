@@ -1,5 +1,5 @@
 ---
-title: "№ 165"
+title: "#165"
 date: 2025-07-20T12:45:54
 lastmod: 2025-07-20T12:48:44
 tags: ["aws", "devops", "eks", "irsa"]

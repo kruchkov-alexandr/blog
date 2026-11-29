@@ -1,5 +1,5 @@
 ---
-title: "№ 312"
+title: "#312"
 date: 2026-04-01T16:00:22
 lastmod: 2026-04-01T16:01:59
 tags: ["troubleshooting", "aws", "azure", "kubernetes", "одинденьизжизни"]

@@ -1,5 +1,5 @@
 ---
-title: "№ 417"
+title: "#417"
 date: 2026-11-16T08:04:31
 lastmod: 2026-11-16T08:09:18
 tags: ["kubernetes", "troubleshooting", "finops", "одинденьизжизни"]

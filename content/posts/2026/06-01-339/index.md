@@ -1,5 +1,5 @@
 ---
-title: "№ 339"
+title: "#339"
 date: 2026-06-01T21:36:51
 lastmod: 2026-06-01T21:57:21
 tags: ["mcp", "ai", "devops", "troubleshooting"]

@@ -1,8 +1,9 @@
 ---
-title: "№ 102"
+title: "#102"
 date: 2025-04-09T19:10:00
 lastmod: 2025-04-09T20:14:48
 tags: ["бытовое", "ai", "всратость"]
+cover: "photo_43@09-04-2025_19-10-00.jpg"
 telegram_id: 102
 telegram_url: "https://t.me/makebreakreflect/102"
 ---

@@ -1,8 +1,9 @@
 ---
-title: "№ 17"
+title: "#17"
 date: 2025-01-05T22:58:42
 lastmod: 2025-01-05T23:12:37
 tags: ["бытовое"]
+cover: "photo_7@05-01-2025_22-58-42.jpg"
 telegram_id: 17
 telegram_url: "https://t.me/makebreakreflect/17"
 ---

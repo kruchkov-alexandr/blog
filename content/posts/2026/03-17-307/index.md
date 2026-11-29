@@ -1,5 +1,5 @@
 ---
-title: "№ 307"
+title: "#307"
 date: 2026-03-17T11:02:49
 lastmod: 2026-03-17T11:10:01
 tags: ["argocd", "keda", "kubernetes", "troubleshooting", "longread", "одинденьизжизни"]

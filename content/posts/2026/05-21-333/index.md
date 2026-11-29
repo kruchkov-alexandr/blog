@@ -1,8 +1,9 @@
 ---
-title: "№ 333"
+title: "#333"
 date: 2026-05-21T12:00:26
 lastmod: 2026-05-21T12:02:47
 tags: ["troubleshooting", "terragrunt", "devops", "всратость"]
+cover: "photo_141@21-05-2026_12-00-26.jpg"
 telegram_id: 333
 telegram_url: "https://t.me/makebreakreflect/333"
 ---

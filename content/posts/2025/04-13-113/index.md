@@ -1,5 +1,5 @@
 ---
-title: "№ 113"
+title: "#113"
 date: 2025-04-13T16:47:34
 lastmod: 2025-11-10T18:46:24
 tags: ["одинденьизжизни", "longread", "kubernetes"]

@@ -1,8 +1,9 @@
 ---
-title: "№ 34"
+title: "#34"
 date: 2025-01-18T15:27:50
 lastmod: 2025-01-18T15:35:30
 tags: ["aws", "rds", "mysql"]
+cover: "photo_13@18-01-2025_15-27-50.jpg"
 telegram_id: 34
 telegram_url: "https://t.me/makebreakreflect/34"
 ---

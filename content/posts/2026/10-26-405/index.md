@@ -1,8 +1,9 @@
 ---
-title: "№ 405"
+title: "#405"
 date: 2026-10-26T14:00:15
 lastmod: 2026-10-26T14:01:26
 tags: ["всратость", "ai"]
+cover: "photo_179@26-10-2026_14-00-15.jpg"
 telegram_id: 405
 telegram_url: "https://t.me/makebreakreflect/405"
 ---

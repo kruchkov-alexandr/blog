@@ -1,8 +1,9 @@
 ---
-title: "№ 53"
+title: "#53"
 date: 2025-01-31T13:50:21
 lastmod: 2025-11-10T18:41:35
 tags: ["пятница"]
+cover: "photo_19@31-01-2025_13-50-21.jpg"
 telegram_id: 53
 telegram_url: "https://t.me/makebreakreflect/53"
 ---

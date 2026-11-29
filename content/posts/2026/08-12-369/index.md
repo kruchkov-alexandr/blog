@@ -1,5 +1,5 @@
 ---
-title: "№ 369"
+title: "#369"
 date: 2026-08-12T17:59:52
 lastmod: 2026-08-12T18:01:20
 tags: ["kubernetes", "devops", "sre"]

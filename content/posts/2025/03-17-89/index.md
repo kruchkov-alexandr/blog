@@ -1,8 +1,9 @@
 ---
-title: "№ 89"
+title: "#89"
 date: 2025-03-17T19:30:02
 lastmod: 2025-03-17T19:30:30
 tags: ["aws", "opensearch"]
+cover: "photo_36@17-03-2025_19-30-02.jpg"
 telegram_id: 89
 telegram_url: "https://t.me/makebreakreflect/89"
 ---

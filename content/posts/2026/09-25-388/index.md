@@ -1,8 +1,9 @@
 ---
-title: "№ 388"
+title: "#388"
 date: 2026-09-25T14:32:25
 lastmod: 2026-09-25T14:32:46
 tags: ["пятница"]
+cover: "photo_167@25-09-2026_14-32-25.jpg"
 telegram_id: 388
 telegram_url: "https://t.me/makebreakreflect/388"
 ---

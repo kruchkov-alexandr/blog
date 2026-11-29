@@ -1,8 +1,9 @@
 ---
-title: "№ 252"
+title: "#252"
 date: 2025-12-06T22:56:54
 lastmod: 2025-12-10T21:44:43
 tags: ["бытовое"]
+cover: "photo_109@06-12-2025_22-56-54.jpg"
 telegram_id: 252
 telegram_url: "https://t.me/makebreakreflect/252"
 ---

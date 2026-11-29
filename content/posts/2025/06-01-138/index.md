@@ -1,8 +1,9 @@
 ---
-title: "№ 138"
+title: "#138"
 date: 2025-06-01T12:54:26
 lastmod: 2025-06-01T12:56:24
 tags: ["curl", "troubleshooting"]
+cover: "photo_66@01-06-2025_12-54-26.jpg"
 telegram_id: 138
 telegram_url: "https://t.me/makebreakreflect/138"
 ---

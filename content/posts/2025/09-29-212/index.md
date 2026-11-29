@@ -1,5 +1,5 @@
 ---
-title: "№ 212"
+title: "#212"
 date: 2025-09-29T11:10:15
 lastmod: 2025-09-29T11:11:14
 tags: ["grafana"]

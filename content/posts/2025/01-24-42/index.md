@@ -1,5 +1,5 @@
 ---
-title: "№ 42"
+title: "#42"
 date: 2025-01-24T11:29:34
 lastmod: 2025-01-24T16:19:13
 tags: ["azure", "metrics", "victoriametrics"]

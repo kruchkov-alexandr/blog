@@ -1,8 +1,9 @@
 ---
-title: "№ 115"
+title: "#115"
 date: 2025-04-15T18:54:35
 lastmod: 2025-04-15T19:13:35
 tags: ["aws", "rds"]
+cover: "photo_53@15-04-2025_18-54-35.jpg"
 telegram_id: 115
 telegram_url: "https://t.me/makebreakreflect/115"
 ---

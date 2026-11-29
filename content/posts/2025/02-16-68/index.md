@@ -1,8 +1,9 @@
 ---
-title: "№ 68"
+title: "#68"
 date: 2025-02-16T16:14:02
 lastmod: 2025-02-16T18:00:57
 tags: ["aws", "troubleshooting", "одинденьизжизни"]
+cover: "photo_27@16-02-2025_16-14-02.jpg"
 telegram_id: 68
 telegram_url: "https://t.me/makebreakreflect/68"
 ---

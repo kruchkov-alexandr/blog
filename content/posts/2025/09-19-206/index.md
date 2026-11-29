@@ -1,8 +1,9 @@
 ---
-title: "№ 206"
+title: "#206"
 date: 2025-09-19T10:47:26
 lastmod: 2025-09-19T10:48:47
 tags: ["пятница", "всратость"]
+cover: "photo_96@19-09-2025_10-47-26.jpg"
 telegram_id: 206
 telegram_url: "https://t.me/makebreakreflect/206"
 ---

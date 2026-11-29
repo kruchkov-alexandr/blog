@@ -1,5 +1,5 @@
 ---
-title: "№ 33"
+title: "#33"
 date: 2025-01-18T15:27:12
 lastmod: 2025-01-18T16:47:07
 tags: ["aws", "rds"]

@@ -1,8 +1,9 @@
 ---
-title: "№ 331"
+title: "#331"
 date: 2026-05-18T18:02:20
 lastmod: 2026-05-18T18:03:15
 tags: ["kubernetes", "kubelet", "devops", "observability"]
+cover: "photo_139@18-05-2026_18-02-20.jpg"
 telegram_id: 331
 telegram_url: "https://t.me/makebreakreflect/331"
 ---

@@ -1,8 +1,9 @@
 ---
-title: "№ 124"
+title: "#124"
 date: 2025-05-14T18:45:58
 lastmod: 2025-05-14T18:48:13
 tags: ["бытовое"]
+cover: "photo_57@14-05-2025_18-45-58.jpg"
 telegram_id: 124
 telegram_url: "https://t.me/makebreakreflect/124"
 ---

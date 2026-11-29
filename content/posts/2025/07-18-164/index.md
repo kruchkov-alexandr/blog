@@ -1,8 +1,9 @@
 ---
-title: "№ 164"
+title: "#164"
 date: 2025-07-18T15:38:37
 lastmod: 2025-07-18T15:41:00
 tags: ["пятница"]
+cover: "photo_79@18-07-2025_15-38-37.jpg"
 telegram_id: 164
 telegram_url: "https://t.me/makebreakreflect/164"
 ---

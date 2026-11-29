@@ -1,5 +1,5 @@
 ---
-title: "№ 244"
+title: "#244"
 date: 2025-11-23T17:52:11
 lastmod: 2025-11-23T18:08:10
 tags: ["aws", "costoptimization", "devops"]

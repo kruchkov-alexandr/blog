@@ -1,5 +1,5 @@
 ---
-title: "№ 318"
+title: "#318"
 date: 2026-04-14T16:41:18
 lastmod: 2026-04-14T16:49:48
 tags: ["ai", "devops"]

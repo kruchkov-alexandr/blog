@@ -1,8 +1,9 @@
 ---
-title: "№ 355"
+title: "#355"
 date: 2026-07-15T15:59:56
 lastmod: 2026-07-15T16:02:51
 tags: ["devops", "troubleshooting", "база", "одинденьизжизни"]
+cover: "photo_151@15-07-2026_15-59-56.jpg"
 telegram_id: 355
 telegram_url: "https://t.me/makebreakreflect/355"
 ---

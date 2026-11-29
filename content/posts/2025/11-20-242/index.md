@@ -1,5 +1,5 @@
 ---
-title: "№ 242"
+title: "#242"
 date: 2025-11-20T19:02:35
 lastmod: 2025-11-20T19:58:11
 tags: ["aws", "ecr", "kubernetes"]

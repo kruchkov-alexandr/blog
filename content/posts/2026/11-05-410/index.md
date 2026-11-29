@@ -1,8 +1,9 @@
 ---
-title: "№ 410"
+title: "#410"
 date: 2026-11-05T10:40:26
 lastmod: 2026-11-05T10:40:51
 tags: ["devops", "всратость"]
+cover: "photo_183@05-11-2026_10-40-26.jpg"
 telegram_id: 410
 telegram_url: "https://t.me/makebreakreflect/410"
 ---

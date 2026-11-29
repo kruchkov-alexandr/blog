@@ -1,5 +1,5 @@
 ---
-title: "№ 132"
+title: "#132"
 date: 2025-05-28T01:12:18
 lastmod: 2025-11-10T18:48:26
 tags: ["docker", "devsecops", "paranoia", "devops"]

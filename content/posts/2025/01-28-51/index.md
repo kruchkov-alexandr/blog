@@ -1,7 +1,8 @@
 ---
-title: "№ 51"
+title: "#51"
 date: 2025-01-28T16:30:54
 lastmod: 2025-01-28T16:36:17
+cover: "photo_18@28-01-2025_16-30-54.jpg"
 telegram_id: 51
 telegram_url: "https://t.me/makebreakreflect/51"
 ---

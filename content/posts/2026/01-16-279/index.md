@@ -1,8 +1,9 @@
 ---
-title: "№ 279"
+title: "#279"
 date: 2026-01-16T20:00:01
 lastmod: 2026-01-16T21:27:42
 tags: ["victorialogs", "victoriametrics", "grafana", "troubleshooting"]
+cover: "photo_119@16-01-2026_20-00-01.jpg"
 telegram_id: 279
 telegram_url: "https://t.me/makebreakreflect/279"
 ---

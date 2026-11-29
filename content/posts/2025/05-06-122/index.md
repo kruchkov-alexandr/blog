@@ -1,8 +1,9 @@
 ---
-title: "№ 122"
+title: "#122"
 date: 2025-05-06T15:38:00
 lastmod: 2025-05-06T15:39:34
 tags: ["aws", "azure", "finops"]
+cover: "photo_55@06-05-2025_15-38-00.jpg"
 telegram_id: 122
 telegram_url: "https://t.me/makebreakreflect/122"
 ---

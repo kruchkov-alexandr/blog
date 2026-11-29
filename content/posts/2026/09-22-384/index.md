@@ -1,5 +1,5 @@
 ---
-title: "№ 384"
+title: "#384"
 date: 2026-09-22T14:20:01
 lastmod: 2026-09-22T14:23:32
 tags: ["aws", "elasticache", "redis", "kubernetes", "troubleshooting", "devops", "sre", "longread"]

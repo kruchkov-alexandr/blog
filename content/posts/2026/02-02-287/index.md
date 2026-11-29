@@ -1,5 +1,5 @@
 ---
-title: "№ 287"
+title: "#287"
 date: 2026-02-02T16:03:29
 lastmod: 2026-02-02T16:04:38
 tags: ["kubernetes", "golang", "troubleshooting"]

@@ -1,5 +1,5 @@
 ---
-title: "№ 215"
+title: "#215"
 date: 2025-10-06T18:06:46
 lastmod: 2025-10-06T23:31:07
 tags: ["aws", "opensearch", "elasticsearch"]

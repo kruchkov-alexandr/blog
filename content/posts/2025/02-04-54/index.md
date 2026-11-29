@@ -1,8 +1,9 @@
 ---
-title: "№ 54"
+title: "#54"
 date: 2025-02-04T11:11:02
 lastmod: 2025-02-04T11:11:36
 tags: ["alertmanager", "monitoring"]
+cover: "photo_20@04-02-2025_11-11-02.jpg"
 telegram_id: 54
 telegram_url: "https://t.me/makebreakreflect/54"
 ---

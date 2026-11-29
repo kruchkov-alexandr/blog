@@ -1,5 +1,5 @@
 ---
-title: "№ 200"
+title: "#200"
 date: 2025-09-12T12:46:28
 lastmod: 2025-09-28T14:05:40
 tags: ["пятница", "байки", "troubleshooting"]

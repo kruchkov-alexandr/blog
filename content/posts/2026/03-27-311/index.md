@@ -1,5 +1,5 @@
 ---
-title: "№ 311"
+title: "#311"
 date: 2026-03-27T15:06:31
 lastmod: 2026-03-27T15:10:16
 tags: ["kubernetes", "tools"]

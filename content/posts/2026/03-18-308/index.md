@@ -1,8 +1,9 @@
 ---
-title: "№ 308"
+title: "#308"
 date: 2026-03-18T13:05:05
 lastmod: 2026-03-18T13:06:41
 tags: ["devops", "certificate"]
+cover: "photo_131@18-03-2026_13-05-05.jpg"
 telegram_id: 308
 telegram_url: "https://t.me/makebreakreflect/308"
 ---

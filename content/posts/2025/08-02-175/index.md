@@ -1,5 +1,5 @@
 ---
-title: "№ 175"
+title: "#175"
 date: 2025-08-02T14:32:20
 lastmod: 2025-08-05T21:40:40
 tags: ["aws", "devops", "longread", "longstory", "msk", "apigateway", "cloudfront"]

@@ -1,8 +1,9 @@
 ---
-title: "№ 399"
+title: "#399"
 date: 2026-10-19T09:00:14
 lastmod: 2026-10-19T09:00:43
 tags: ["всратость", "kubernetes"]
+cover: "photo_175@19-10-2026_09-00-14.jpg"
 telegram_id: 399
 telegram_url: "https://t.me/makebreakreflect/399"
 ---

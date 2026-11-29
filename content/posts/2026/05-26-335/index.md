@@ -1,8 +1,9 @@
 ---
-title: "№ 335"
+title: "#335"
 date: 2026-05-26T13:06:18
 lastmod: 2026-05-26T13:06:58
 tags: ["всратость"]
+cover: "photo_143@26-05-2026_13-06-18.jpg"
 telegram_id: 335
 telegram_url: "https://t.me/makebreakreflect/335"
 ---

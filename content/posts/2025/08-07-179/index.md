@@ -1,8 +1,9 @@
 ---
-title: "№ 179"
+title: "#179"
 date: 2025-08-07T19:37:46
 lastmod: 2025-08-07T19:40:52
 tags: ["всратость"]
+cover: "photo_87@07-08-2025_19-37-46.jpg"
 telegram_id: 179
 telegram_url: "https://t.me/makebreakreflect/179"
 ---

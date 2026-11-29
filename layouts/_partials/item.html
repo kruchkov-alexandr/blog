@@ -4,6 +4,11 @@
 <article class="item">
   <div class="meta">{{ .Date | time.Format "2 January 2006" }}</div>
   <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-  {{- with $summary }}<div>{{ . | truncate 320 }}</div>{{ end }}
+  {{- with .Params.cover }}{{ with $.Resources.Get . }}
+    {{- $img := . }}
+    {{- if and (in (slice "jpeg" "png" "webp") .MediaType.SubType) (gt .Width 1456) }}{{ $img = .Resize "1456x webp q80" }}{{ end }}
+  <a class="cover" href="{{ $.RelPermalink }}"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" loading="lazy" alt=""></a>
+  {{- end }}{{ end }}
+  {{- with $summary }}<div class="summary">{{ . | truncate 320 }}</div>{{ end }}
   {{- with .GetTerms "tags" }}<div class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</div>{{ end }}
 </article>

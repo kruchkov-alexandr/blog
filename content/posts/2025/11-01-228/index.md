@@ -1,5 +1,5 @@
 ---
-title: "№ 228"
+title: "#228"
 date: 2025-11-01T11:59:58
 lastmod: 2025-11-01T12:30:38
 tags: ["azure", "devops", "entra", "powershell"]

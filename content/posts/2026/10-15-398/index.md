@@ -1,8 +1,9 @@
 ---
-title: "№ 398"
+title: "#398"
 date: 2026-10-15T11:30:01
 lastmod: 2026-10-15T11:30:48
 tags: ["tools", "ai"]
+cover: "burn-rate.gif.mp4_thumb.jpg"
 telegram_id: 398
 telegram_url: "https://t.me/makebreakreflect/398"
 ---

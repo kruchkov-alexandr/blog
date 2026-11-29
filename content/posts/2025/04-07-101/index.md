@@ -1,8 +1,9 @@
 ---
-title: "№ 101"
+title: "#101"
 date: 2025-04-07T18:56:22
 lastmod: 2025-04-07T19:00:27
 tags: ["aws", "eks", "kubernetes"]
+cover: "photo_42@07-04-2025_18-56-22.jpg"
 telegram_id: 101
 telegram_url: "https://t.me/makebreakreflect/101"
 ---

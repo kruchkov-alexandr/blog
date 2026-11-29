@@ -1,5 +1,5 @@
 ---
-title: "№ 300"
+title: "#300"
 date: 2026-03-05T18:40:39
 lastmod: 2026-03-05T20:16:23
 tags: ["longread", "бытовое", "troubleshooting", "одинденьизжизни"]
