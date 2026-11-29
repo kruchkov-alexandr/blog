@@ -35,3 +35,10 @@ and triggers the Pages deploy.
 Setup: create a bot with @BotFather, add it to the channel as an admin, and store its token as the
 `TELEGRAM_BOT_TOKEN` repository secret (never commit it). Deleted posts are not reported by the
 Bot API — remove their folder from `content/posts/` by hand.
+
+## License
+
+Posts (text) are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/):
+reuse them for anything, including datasets and model training, as long as you credit the author
+(Alexandr Kruchkov, https://t.me/makebreakreflect) and link to the original post.
+Third-party images, screenshots and memes inside posts belong to their owners and are not covered.
