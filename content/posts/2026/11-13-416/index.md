@@ -7,6 +7,8 @@ telegram_id: 416
 telegram_url: "https://t.me/makebreakreflect/416"
 ---
 
+![](photo_187%4013-11-2026_08-05-23.jpg)
+
 [\#пятница](../../../tags/%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D0%B0/) [\#aws](../../../tags/aws/)
 
 Я всё понял.
@@ -17,5 +19,3 @@ telegram_url: "https://t.me/makebreakreflect/416"
 Я всё понял.
 Я всё понял.
 И нет, рекомендовать не буду. <span class="spoiler">Вы там вообще , бл, в край поехавшие!?</span>
-
-![](photo_187%4013-11-2026_08-05-23.jpg)

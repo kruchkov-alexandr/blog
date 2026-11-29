@@ -6,9 +6,9 @@ telegram_id: 222
 telegram_url: "https://t.me/makebreakreflect/222"
 ---
 
+![](photo_98%4020-10-2025_11-18-56.jpg)
+
 <https://nekrolm.github.io/blog.html>
 
 20 октября 2025 года сразу же крупнейший инцидент.
 <https://health.aws.amazon.com/health/status>
-
-![](photo_98%4020-10-2025_11-18-56.jpg)

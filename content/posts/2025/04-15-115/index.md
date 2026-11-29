@@ -7,6 +7,8 @@ telegram_id: 115
 telegram_url: "https://t.me/makebreakreflect/115"
 ---
 
+![](photo_53%4015-04-2025_18-54-35.jpg)
+
 [\#aws](../../../tags/aws/) [\#rds](../../../tags/rds/)
 
 Нырни на самое дно. Без страховки.
@@ -54,5 +56,3 @@ resource "aws_rds_cluster_parameter_group" "this" {
   }
 }
 ```
-
-![](photo_53%4015-04-2025_18-54-35.jpg)

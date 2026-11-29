@@ -6,8 +6,8 @@ telegram_id: 426
 telegram_url: "https://t.me/makebreakreflect/426"
 ---
 
+![](photo_191%4027-11-2026_12-01-58.jpg)
+
 <span class="spoiler">
 Конец недели, сил ноль, ебучие вирусы и сопли. 
 Пришлось наградить себя самому </span><span class="spoiler">😁</span>
-
-![](photo_191%4027-11-2026_12-01-58.jpg)

@@ -7,10 +7,10 @@ telegram_id: 402
 telegram_url: "https://t.me/makebreakreflect/402"
 ---
 
+![](photo_176%4021-10-2026_12-45-11.jpg)
+
 [\#devops](../../../tags/devops/) 
 
 <https://www.youtube.com/watch?v=mr834Cs9ncs>
 
 <span class="spoiler">Бл, да дайте просто поработать </span><span class="spoiler">😢</span>
-
-![](photo_176%4021-10-2026_12-45-11.jpg)

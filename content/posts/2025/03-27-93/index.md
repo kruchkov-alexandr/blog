@@ -7,6 +7,8 @@ telegram_id: 93
 telegram_url: "https://t.me/makebreakreflect/93"
 ---
 
+![](photo_40%4027-03-2025_11-05-26.jpg)
+
 [\#kubernetes](../../../tags/kubernetes/) [\#azure](../../../tags/azure/) [\#troubleshooting](../../../tags/troubleshooting/)
 <em>Материал уровень крепкий джун(на который я тут не потянул, лол, самоуверенное овно)</em>
 
@@ -98,5 +100,3 @@ patronictl list
 
  
 <em>\* Да, у нас 99% баз данных в кубере и мы с этим живём хорошо.</em>
-
-![](photo_40%4027-03-2025_11-05-26.jpg)

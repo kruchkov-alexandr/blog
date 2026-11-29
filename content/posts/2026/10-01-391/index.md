@@ -6,6 +6,8 @@ telegram_id: 391
 telegram_url: "https://t.me/makebreakreflect/391"
 ---
 
+![](photo_170%4001-10-2026_12-05-43.jpg)
+
 Типа полетели алёрты в слак из датадог/ньюрелик/алертменеджер.
 Потом включается Claude on-call.
 *Caramelizing...
@@ -48,5 +50,3 @@ VPN, SSH, SMM и прямой доступ к базам ему недоступ
 А если Prometheus/VictoriaMetrics, логи и кубер живут за VPN - либо открывать ему всё наружу<span class="ce" data-ce="3ef3d115514b.webm">🤣</span>, либо получаешь тот самый "<em>It was Release… Opening a revert PR…</em>".
 
 Ну в общем пока поживём на локальных/кубер агентах (типа <https://github.com/kagent-dev/kagent> или <http://github.com/mezmo/aura>, тысячи их), без клод онколла.
-
-![](photo_170%4001-10-2026_12-05-43.jpg)

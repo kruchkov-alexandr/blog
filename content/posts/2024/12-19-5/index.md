@@ -7,6 +7,8 @@ telegram_id: 5
 telegram_url: "https://t.me/makebreakreflect/5"
 ---
 
+![](photo_3%4019-12-2024_18-09-40.jpg)
+
 Понравилась утилита `krr` от робусты. Хотя саму робусту я, мягко говоря, недолюбливаю.
 <https://github.com/robusta-dev/krr> 
 Использование простое, например вот так:
@@ -23,5 +25,3 @@ telegram_url: "https://t.me/makebreakreflect/5"
 В конечном итоге это нужно для оптимизации костов. 
 
 [\#kubernetes](../../../tags/kubernetes/) [\#CostOptimization](../../../tags/costoptimization/)
-
-![](photo_3%4019-12-2024_18-09-40.jpg)

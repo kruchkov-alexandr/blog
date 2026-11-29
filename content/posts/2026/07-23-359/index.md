@@ -7,6 +7,8 @@ telegram_id: 359
 telegram_url: "https://t.me/makebreakreflect/359"
 ---
 
+![](photo_153%4023-07-2026_13-59-54.jpg)
+
 [\#ai](../../../tags/ai/) [\#devops](../../../tags/devops/)
 
 `/insights `
@@ -32,5 +34,3 @@ telegram_url: "https://t.me/makebreakreflect/359"
 Всегда стрёмно такое постить - сейчас вокруг все дохера умные, что ни напиши - "*я и так знаю*".<span class="ce" data-ce="2b82b0b23a63.webm">😬</span>
 А простейшая нативная фича - никто не в курсе среди моих знакомых (на работе, я уверен, все в курсе).
 Тонкая грань между "*база-базная*" и "*о, а я не знал*" <span class="ce" data-ce="f75aa0033c3a.webm">🦍</span>
-
-![](photo_153%4023-07-2026_13-59-54.jpg)

@@ -7,6 +7,8 @@ telegram_id: 136
 telegram_url: "https://t.me/makebreakreflect/136"
 ---
 
+![](photo_65%4030-05-2025_21-57-59.jpg)
+
 [\#пятница](../../../tags/%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D0%B0/)
 
 Выйду, пожалуй, на улицу. 
@@ -15,5 +17,3 @@ telegram_url: "https://t.me/makebreakreflect/136"
 
 <u>Улица:</u>
 Ага, ну давай <span class="ce" data-ce="07b5091bc646.webp">🤣</span>
-
-![](photo_65%4030-05-2025_21-57-59.jpg)

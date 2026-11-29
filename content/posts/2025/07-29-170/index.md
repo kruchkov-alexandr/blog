@@ -6,6 +6,8 @@ telegram_id: 170
 telegram_url: "https://t.me/makebreakreflect/170"
 ---
 
+![](photo_81%4029-07-2025_12-32-54.jpg)
+
 - прочитать в новостях <https://github.com/bitnami/charts/issues/35164>
 
 - похихикать над картиночками <https://t.me/devops_untraveled/1879>
@@ -27,5 +29,3 @@ kubectl get deployment,statefulset,daemonset,job,cronjob --all-namespaces -o jso
 - осознать, что часть напрямую чарты, а часть просто депенденси (Redis<span class="ce" data-ce="61bd70b3542a.webm">🐒</span>) и теперь предстоит масса работы
 
 - сказать "штош" и пойти дальше это перепиливать, ну а чё делать ещё
-
-![](photo_81%4029-07-2025_12-32-54.jpg)

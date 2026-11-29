@@ -7,6 +7,8 @@ telegram_id: 247
 telegram_url: "https://t.me/makebreakreflect/247"
 ---
 
+![](photo_105%4028-11-2025_18-40-45.jpg)
+
 [\#пятница](../../../tags/%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D0%B0/) 
 
 Мои прогнозы на [re:Invent 2025](https://reinvent.awsevents.com/):
@@ -24,5 +26,3 @@ telegram_url: "https://t.me/makebreakreflect/247"
 Зарезервировано 100% времени работы, но 1000% затрат.
 <em>- AI</em>
 Ну, а вдруг вы забыли?
-
-![](photo_105%4028-11-2025_18-40-45.jpg)

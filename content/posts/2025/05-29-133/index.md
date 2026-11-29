@@ -7,6 +7,12 @@ telegram_id: 133
 telegram_url: "https://t.me/makebreakreflect/133"
 ---
 
+![](photo_62%4029-05-2025_11-21-11.jpg)
+
+![](photo_63%4029-05-2025_11-21-11.jpg)
+
+![](photo_64%4029-05-2025_11-21-11.jpg)
+
 [\#azure](../../../tags/azure/) [\#metrics](../../../tags/metrics/) [\#aks](../../../tags/aks/)
 
 <strong>Всратость❤️</strong>.
@@ -20,9 +26,3 @@ telegram_url: "https://t.me/makebreakreflect/133"
 Добро пожаловать в [ажур](https://github.com/Azure/AKS/issues/3602)❤️.
 
 <em>\* реальное значение около 50-60</em>
-
-![](photo_62%4029-05-2025_11-21-11.jpg)
-
-![](photo_63%4029-05-2025_11-21-11.jpg)
-
-![](photo_64%4029-05-2025_11-21-11.jpg)

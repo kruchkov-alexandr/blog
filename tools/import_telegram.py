@@ -384,10 +384,11 @@ def render_post(post: dict, export_dir: Path, bundle: Path, channel: str, stats:
             stats["missing_media"] += 1
     title = make_title(main)
     text_md = drop_title_line(text_md, title)
-    if text_md:
-        body_parts.append(text_md)
+    # Telegram shows attached media above the caption.
     if media_lines:
         body_parts.append("\n\n".join(media_lines))
+    if text_md:
+        body_parts.append(text_md)
 
     fm = [
         "---",

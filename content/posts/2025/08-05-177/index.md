@@ -7,6 +7,8 @@ telegram_id: 177
 telegram_url: "https://t.me/makebreakreflect/177"
 ---
 
+![](photo_85%4005-08-2025_07-49-01.jpg)
+
 [\#azure](../../../tags/azure/) [\#всратость](../../../tags/%D0%B2%D1%81%D1%80%D0%B0%D1%82%D0%BE%D1%81%D1%82%D1%8C/) [\#troubleshooting](../../../tags/troubleshooting/)
 
 Прилетает ишшуя от кастомера - не работает %фигнянейм%.
@@ -37,5 +39,3 @@ telegram_url: "https://t.me/makebreakreflect/177"
 
 Ну и всё, фича не работает.
 Аригато, ажур штопанный.
-
-![](photo_85%4005-08-2025_07-49-01.jpg)

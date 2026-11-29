@@ -7,6 +7,8 @@ telegram_id: 282
 telegram_url: "https://t.me/makebreakreflect/282"
 ---
 
+![](1.png)
+
 [\#devops](../../../tags/devops/) [\#git](../../../tags/git/)
 
 Последние месяцы для работы со схемами/диаграммами вместо привычных ресурсов (draw.io excalidraw.com diagrams.mingrammer.com) перешёл на связку:
@@ -84,5 +86,3 @@ graph TB
 
 Мы итак многие инженерные вещи переусложнили.
 Хочется хотя бы с диаграммами и схемами сделать всё проще.
-
-![](1.png)

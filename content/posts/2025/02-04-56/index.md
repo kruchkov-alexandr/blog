@@ -7,6 +7,6 @@ telegram_id: 56
 telegram_url: "https://t.me/makebreakreflect/56"
 ---
 
-[\#AWS](../../../tags/aws/) [\#RDS](../../../tags/rds/)
-
 ![](photo_21%4004-02-2025_15-57-24.jpg)
+
+[\#AWS](../../../tags/aws/) [\#RDS](../../../tags/rds/)

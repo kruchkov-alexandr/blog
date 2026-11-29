@@ -7,6 +7,8 @@ telegram_id: 193
 telegram_url: "https://t.me/makebreakreflect/193"
 ---
 
+![](photo_91%4029-08-2025_10-41-59.jpg)
+
 [\#kubernetes](../../../tags/kubernetes/) [\#azure](../../../tags/azure/) [\#aks](../../../tags/aks/) [\#troubleshooting](../../../tags/troubleshooting/) [\#argo](../../../tags/argo/) [\#dapr](../../../tags/dapr/) [\#api](../../../tags/api/)
 
 <u>Часть 1 из 2.</u>
@@ -126,5 +128,3 @@ kubectl get crd subscriptions.dapr.io -o yaml | grep namespace
 ```
 
 Да камон.
-
-![](photo_91%4029-08-2025_10-41-59.jpg)

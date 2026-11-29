@@ -7,6 +7,8 @@ telegram_id: 160
 telegram_url: "https://t.me/makebreakreflect/160"
 ---
 
+![](photo_77%4012-07-2025_15-19-11.jpg)
+
 [\#helm](../../../tags/helm/) [\#devops](../../../tags/devops/)
 
 Как много мы о них говорим, но и как это иногда важно.
@@ -100,5 +102,3 @@ helm-schema
 Немного душноты:
 - команда `helm template` генерирует(рендерит) YAML манифесты.
 - если есть файл `JSON` со схемой, то `helm template` проверяет ещё и схему!
-
-![](photo_77%4012-07-2025_15-19-11.jpg)

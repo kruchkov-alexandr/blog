@@ -7,6 +7,8 @@ telegram_id: 156
 telegram_url: "https://t.me/makebreakreflect/156"
 ---
 
+![](photo_75%4007-07-2025_18-23-28.jpg)
+
 [\#aws](../../../tags/aws/) 
 
 AWS CDK *планируют* собирать телеметрию.
@@ -14,5 +16,3 @@ AWS CDK *планируют* собирать телеметрию.
 
 - <https://github.com/aws/aws-cdk-rfcs/blob/main/text/0732-cdk-cli-telemetry.md>
 - <https://github.com/aws/aws-cdk/issues/34892>
-
-![](photo_75%4007-07-2025_18-23-28.jpg)

@@ -7,6 +7,8 @@ telegram_id: 67
 telegram_url: "https://t.me/makebreakreflect/67"
 ---
 
+<video controls preload="metadata" src="video_1%4014-02-2025_14-55-33.mp4"></video>
+
 [\#пятница](../../../tags/%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D0%B0/)
 
 Но бывает такое, что наши дружочки-пирожочки не пользуются теми соцсетями, в которых сидим мы.
@@ -18,5 +20,3 @@ telegram_url: "https://t.me/makebreakreflect/67"
 Без рекламы, без капчи, без регистрации, без тупых баннеров, бесплатно, быстро.
 
 <https://cobalt.tools/>
-
-<video controls preload="metadata" src="video_1%4014-02-2025_14-55-33.mp4"></video>

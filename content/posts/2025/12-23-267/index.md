@@ -6,7 +6,7 @@ telegram_id: 267
 telegram_url: "https://t.me/makebreakreflect/267"
 ---
 
+![](photo_114%4023-12-2025_18-46-32.jpg)
+
 После шикарных подарков от CloudFlare и GitHub, красочно подхватывает эстафету и выдаёт DockerHub.
 <https://www.dockerstatus.com/>
-
-![](photo_114%4023-12-2025_18-46-32.jpg)

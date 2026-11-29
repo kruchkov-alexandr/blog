@@ -7,6 +7,8 @@ telegram_id: 329
 telegram_url: "https://t.me/makebreakreflect/329"
 ---
 
+![](photo_137%4013-05-2026_14-01-53.jpg)
+
 [\#devops](../../../tags/devops/) [\#linux](../../../tags/linux/) [\#security](../../../tags/security/) 
 
 - <https://copy.fail/>
@@ -19,5 +21,3 @@ telegram_url: "https://t.me/makebreakreflect/329"
 
 Чот всё как-то проклято с этими LPE.
 Ведь точно не последняя будет с такой-то волной интереса и доступностью AI агентов и ассистентов.
-
-![](photo_137%4013-05-2026_14-01-53.jpg)

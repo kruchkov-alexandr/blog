@@ -7,6 +7,8 @@ telegram_id: 68
 telegram_url: "https://t.me/makebreakreflect/68"
 ---
 
+![](photo_27%4016-02-2025_16-14-02.jpg)
+
 <em>"хей, у нас что-то с сервисом на проде, сможешь потраблшутить? Потом обсудим бюджет и оплату часов, сейчас надо понять что не так у нас. Что-то с SQS, очереди растут"</em>
 
 Ну пока супруга не видит, что работаю в выходные, пойду гляну<span class="ce" data-ce="b827b25d6e1a.webm">🤣</span> 
@@ -114,5 +116,3 @@ resource "aws_db_proxy_default_target_group" "this" {
 Можно идти дальше Пашковского смотреть.
 
 [\#aws](../../../tags/aws/) [\#troubleshooting](../../../tags/troubleshooting/) [\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/)
-
-![](photo_27%4016-02-2025_16-14-02.jpg)

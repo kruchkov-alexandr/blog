@@ -7,6 +7,8 @@ telegram_id: 333
 telegram_url: "https://t.me/makebreakreflect/333"
 ---
 
+![](photo_141%4021-05-2026_12-00-26.jpg)
+
 [\#troubleshooting](../../../tags/troubleshooting/) [\#terragrunt](../../../tags/terragrunt/) [\#devops](../../../tags/devops/) [\#всратость](../../../tags/%D0%B2%D1%81%D1%80%D0%B0%D1%82%D0%BE%D1%81%D1%82%D1%8C/)
 
 Была задача: заменить один легаси Tailscale узел нормальной HA парой.
@@ -81,5 +83,3 @@ locals {
 
 - - -
 В следующий раз, когда мне захочется поныть про "тупые" вопросы о сетях и подсетях на собесе, просто вспомню, как один /32 положил нам DNS <span class="ce" data-ce="2b82b0b23a63.webm">😬</span>
-
-![](photo_141%4021-05-2026_12-00-26.jpg)

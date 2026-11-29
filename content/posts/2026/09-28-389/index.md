@@ -7,6 +7,8 @@ telegram_id: 389
 telegram_url: "https://t.me/makebreakreflect/389"
 ---
 
+![](photo_168%4028-09-2026_13-40-01.jpg)
+
 [\#aws](../../../tags/aws/) [\#AWScommunity](../../../tags/awscommunity/) [\#eks](../../../tags/eks/) [\#kubernetes](../../../tags/kubernetes/) 
 
 <strong>Что выбрать при создании нового AWS EKS кластера в 2026 году: стандартный режим или Auto Mode?</strong>
@@ -30,5 +32,3 @@ telegram_url: "https://t.me/makebreakreflect/389"
 
 
 Лично я бы всегда по умолчанию<span class="spoiler"> брал автомод</span>.
-
-![](photo_168%4028-09-2026_13-40-01.jpg)

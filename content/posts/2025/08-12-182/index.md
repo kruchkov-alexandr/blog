@@ -6,6 +6,8 @@ telegram_id: 182
 telegram_url: "https://t.me/makebreakreflect/182"
 ---
 
+![](photo_88%4012-08-2025_15-06-00.jpg)
+
 ```shell
 awk -F'@' '/^is-/ {print $1}' yarn.lock | sort -u
 
@@ -59,5 +61,3 @@ is-weakref
 is-weakset
 is-wsl
 ```
-
-![](photo_88%4012-08-2025_15-06-00.jpg)

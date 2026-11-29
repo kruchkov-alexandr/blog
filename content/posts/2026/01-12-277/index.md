@@ -7,6 +7,8 @@ telegram_id: 277
 telegram_url: "https://t.me/makebreakreflect/277"
 ---
 
+![](photo_117%4012-01-2026_09-55-29.jpg)
+
 [\#aws](../../../tags/aws/) 
 
 Решил я обновить версию 1.33 на версию 1.34:
@@ -23,5 +25,3 @@ telegram_url: "https://t.me/makebreakreflect/277"
 
 - - -
 Ждём 1.35 на днях?
-
-![](photo_117%4012-01-2026_09-55-29.jpg)

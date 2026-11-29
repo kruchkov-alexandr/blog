@@ -7,6 +7,8 @@ telegram_id: 355
 telegram_url: "https://t.me/makebreakreflect/355"
 ---
 
+![](photo_151%4015-07-2026_15-59-56.jpg)
+
 [\#devops](../../../tags/devops/) [\#troubleshooting](../../../tags/troubleshooting/) [\#база](../../../tags/%D0%B1%D0%B0%D0%B7%D0%B0/) [\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/)
 
 Они неожиданные и вступаешь в ступор <em>"а как какать?".</em>
@@ -71,5 +73,3 @@ RFC 7208 (спека на SPF) прямо говорит: **суммарно** �
 Инвестируй в IAC - трейсинг "кто и зачем добавил" окупается на все 100% ровно в такие моменты. Git+IaC=<span class="ce" data-ce="0e2b36516b6e.webm">❤️</span>
 
 и да, иногда никакого куберентиса <span class="ce" data-ce="4a4bfebddf3c.webp">😀</span>
-
-![](photo_151%4015-07-2026_15-59-56.jpg)

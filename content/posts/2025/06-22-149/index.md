@@ -7,6 +7,8 @@ telegram_id: 149
 telegram_url: "https://t.me/makebreakreflect/149"
 ---
 
+![](photo_69%4022-06-2025_15-42-51.jpg)
+
 [\#slack](../../../tags/slack/)
 
 Незаметно для меня(но, возможно, очевидно для всех остальных внимательных людей в мире), slack incoming WebHooks стал deprecated и больше не поддерживает добавление новых каналов.
@@ -14,5 +16,3 @@ telegram_url: "https://t.me/makebreakreflect/149"
 
 Переходим на slack app.
 Опять переписывать все интеграции и скрипты. <span class="ce" data-ce="0f591c09cfcf.webp">🤡</span>
-
-![](photo_69%4022-06-2025_15-42-51.jpg)

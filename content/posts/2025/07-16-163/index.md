@@ -7,6 +7,8 @@ telegram_id: 163
 telegram_url: "https://t.me/makebreakreflect/163"
 ---
 
+![](photo_78%4016-07-2025_18-22-20.jpg)
+
 [\#aws](../../../tags/aws/) [\#tampermonkey](../../../tags/tampermonkey/)
 
 Однако очень бесит, что они стали *длинные* и мне не очень удобно "листать" вправо/влево в избранном или вводить в строке поиска. 
@@ -24,5 +26,3 @@ telegram_url: "https://t.me/makebreakreflect/163"
 
 Переименование только в шапке и только на https://\*.console.aws.amazon.com/*.
 Всё остальное это не аффектит.
-
-![](photo_78%4016-07-2025_18-22-20.jpg)

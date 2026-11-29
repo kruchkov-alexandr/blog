@@ -6,6 +6,8 @@ telegram_id: 185
 telegram_url: "https://t.me/makebreakreflect/185"
 ---
 
+![](photo_90%4016-08-2025_15-44-32.jpg)
+
 Впервые в своей жизни отправил первый `bug bounty` report через <https://hackerone.com>
 
 Пока присвоили severity high 8.4/10, хоть я и не согласен(а кто меня спрашивает).
@@ -22,5 +24,3 @@ telegram_url: "https://t.me/makebreakreflect/185"
 Если заплатит, то полусерьёзно посмотрю в эту сторону. 
 Опыта мне может хватить, база у меня хорошая.
 Северити понимаю как никто другой, сколько всратого в своей жизни видел. <span class="ce" data-ce="4a4bfebddf3c.webp">😀</span>
-
-![](photo_90%4016-08-2025_15-44-32.jpg)

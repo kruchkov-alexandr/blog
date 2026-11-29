@@ -7,8 +7,8 @@ telegram_id: 197
 telegram_url: "https://t.me/makebreakreflect/197"
 ---
 
+![](photo_93%4008-09-2025_18-50-30.jpg)
+
 [\#aws](../../../tags/aws/) [\#smallindiecompany](../../../tags/smallindiecompany/) [\#ui](../../../tags/ui/)
 
 **ALRIGHT AWS, ALRIGHT, I GET IT**
-
-![](photo_93%4008-09-2025_18-50-30.jpg)

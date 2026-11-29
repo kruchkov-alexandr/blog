@@ -7,6 +7,8 @@ telegram_id: 168
 telegram_url: "https://t.me/makebreakreflect/168"
 ---
 
+![](photo_80%4025-07-2025_11-27-59.jpg)
+
 [\#azure](../../../tags/azure/) [\#docker](../../../tags/docker/) [\#opersource](../../../tags/opersource/)
 
 Да, пусть заметка называется Apache.
@@ -79,5 +81,3 @@ USER superset
 
 Сперва dev, потом stage/uat/prod - меняю путь до локального реджистри и тега.
 Проблема решена и ура, теперь у нас + новый форк имаджа.
-
-![](photo_80%4025-07-2025_11-27-59.jpg)

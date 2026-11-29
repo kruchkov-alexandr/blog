@@ -7,6 +7,8 @@ telegram_id: 183
 telegram_url: "https://t.me/makebreakreflect/183"
 ---
 
+![](photo_89%4014-08-2025_15-00-51.jpg)
+
 [\#AI](../../../tags/ai/) [\#opensearch](../../../tags/opensearch/) [\#всратость](../../../tags/%D0%B2%D1%81%D1%80%D0%B0%D1%82%D0%BE%D1%81%D1%82%D1%8C/)
 
 По ссылке в алерте захожу в Grafana - да, места почти нет, трешхолд в 20 гигабайт остатка.
@@ -55,5 +57,3 @@ Discovery по фильтру `appname=chatbot` у меня подвис от к
 - я добавил *Europe - Final Countdown* в любимые треки, буду включать при повторах ситуации <span class="ce" data-ce="36894152b41f.webm">😁</span>
 
 <em>\* История давнишняя, просто вспомнил сейчас.</em>
-
-![](photo_89%4014-08-2025_15-00-51.jpg)

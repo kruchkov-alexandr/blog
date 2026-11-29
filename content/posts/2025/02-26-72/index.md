@@ -6,6 +6,10 @@ telegram_id: 72
 telegram_url: "https://t.me/makebreakreflect/72"
 ---
 
+![](photo_28%4026-02-2025_18-00-16.jpg)
+
+![](photo_29%4026-02-2025_18-00-16.jpg)
+
 `Slack` приуныл по всему миру.
 Алёрты не приходят(во всяком случае ко мне не все).
 
@@ -14,7 +18,3 @@ telegram_url: "https://t.me/makebreakreflect/72"
 <https://slack-status.com/>
 
 <span class="spoiler">ну так себе алёртинг я сделал</span>
-
-![](photo_28%4026-02-2025_18-00-16.jpg)
-
-![](photo_29%4026-02-2025_18-00-16.jpg)

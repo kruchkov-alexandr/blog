@@ -7,6 +7,8 @@ telegram_id: 66
 telegram_url: "https://t.me/makebreakreflect/66"
 ---
 
+![](photo_26%4013-02-2025_19-27-38.jpg)
+
 Опять `observability`.
 
 Признаюсь, за весь свой опыт работы с алёртингом я больше тратил время не на технические задачи.
@@ -93,5 +95,3 @@ argocd_app_info{sync_status!="Synced"} != 0
 Это не финальный результат, наверняка буду менять не единожды, но это уже работает и большинство коллег устраивает.
 
 [\#observability](../../../tags/observability/) [\#alertmanager](../../../tags/alertmanager/)
-
-![](photo_26%4013-02-2025_19-27-38.jpg)

@@ -7,6 +7,8 @@ telegram_id: 315
 telegram_url: "https://t.me/makebreakreflect/315"
 ---
 
+![](photo_133%4007-04-2026_18-52-11.jpg)
+
 [\#devops](../../../tags/devops/) [\#github](../../../tags/github/) 
 
 GitHub объявил, что с 24 апреля 2026 года данные взаимодействий Copilot (prompts, ответы, сниппеты и контекст) начинают использоваться для обучения моделей <u>по умолчанию</u>, если пользователь явно не отключит это в настройках для тарифов Copilot Free/Pro/Pro+.
@@ -24,5 +26,3 @@ GitHub объявил, что с 24 апреля 2026 года данные вз
 Кто еще боится в век AI утилит лишиться приватности или заставляют условия работы в компаниях, спешите снять галочку:
 - Идите по ссылке на свой профиль <https://github.com/settings/copilot/features>
 - `Settings` -\> `Copilot` -\> `Features` -\> `Privacy` -\> `Allow GitHub to use my data for AI model training`,
-
-![](photo_133%4007-04-2026_18-52-11.jpg)

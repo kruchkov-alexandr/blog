@@ -7,6 +7,8 @@ telegram_id: 279
 telegram_url: "https://t.me/makebreakreflect/279"
 ---
 
+![](photo_119%4016-01-2026_20-00-01.jpg)
+
 [\#victorialogs](../../../tags/victorialogs/) [\#victoriametrics](../../../tags/victoriametrics/) [\#grafana](../../../tags/grafana/) [\#troubleshooting](../../../tags/troubleshooting/) 
 
 > миграция дашбордов с Loki на VictoriaLogs
@@ -77,5 +79,3 @@ telegram_url: "https://t.me/makebreakreflect/279"
 Использовать stats pipe или range запрос? 
 Какой подход быстрее, а какой уложит VictoriaLogs ошибками 502 и 504?
 *Спойлер*: я раз 30 уложил на лопатки виктория сторадж.
-
-![](photo_119%4016-01-2026_20-00-01.jpg)

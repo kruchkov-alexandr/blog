@@ -7,6 +7,8 @@ telegram_id: 174
 telegram_url: "https://t.me/makebreakreflect/174"
 ---
 
+![](photo_83%4001-08-2025_09-29-01.jpg)
+
 [\#пятница](../../../tags/%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D0%B0/) [\#aws](../../../tags/aws/)
 
 Сотрудник AWS с тревожностью:
@@ -25,5 +27,3 @@ telegram_url: "https://t.me/makebreakreflect/174"
 <em>- Bias for Action, guys! Действуем</em>!
 
 <span class="spoiler">А я не знаю откуда ещё могло взяться такое название.</span>
-
-![](photo_83%4001-08-2025_09-29-01.jpg)

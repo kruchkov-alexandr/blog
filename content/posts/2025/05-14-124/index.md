@@ -7,6 +7,14 @@ telegram_id: 124
 telegram_url: "https://t.me/makebreakreflect/124"
 ---
 
+![](photo_57%4014-05-2025_18-45-58.jpg)
+
+![](photo_58%4014-05-2025_18-45-58.jpg)
+
+![](photo_59%4014-05-2025_18-45-58.jpg)
+
+![](photo_60%4014-05-2025_18-45-58.jpg)
+
 [\#бытовое](../../../tags/%D0%B1%D1%8B%D1%82%D0%BE%D0%B2%D0%BE%D0%B5/)
 
 Рабочий стол.
@@ -28,11 +36,3 @@ telegram_url: "https://t.me/makebreakreflect/124"
 Пока, безусловно, непривычно сидеть, но я надеюсь на положительный результат и одни плюсы от такого опыта.
 Со временем быть может добавлю дополнительный монитор или кронштейн заменю(мне не нравится текущая низкая высота). Может и кабель менеджмент запилю.
 Стул La Deshman' меня пока тоже устраивает, но присматриваюсь через пару зарплат к [ErgoChair Pro](https://www.autonomous.ai/office-chairs/ergonomic-chair?is_open=true&option_code=ErgoChairProN-ErgoChairProFoamMesh_ChairColor.AllBlack%2CStyleOptions.Mesh)
-
-![](photo_57%4014-05-2025_18-45-58.jpg)
-
-![](photo_58%4014-05-2025_18-45-58.jpg)
-
-![](photo_59%4014-05-2025_18-45-58.jpg)
-
-![](photo_60%4014-05-2025_18-45-58.jpg)

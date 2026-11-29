@@ -7,6 +7,8 @@ telegram_id: 142
 telegram_url: "https://t.me/makebreakreflect/142"
 ---
 
+![](photo_67%4010-06-2025_13-12-02.jpg)
+
 [\#docker](../../../tags/docker/) [\#troubleshooting](../../../tags/troubleshooting/) [\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/)
 
 "Алекс, не работает VPN"</em>
@@ -84,5 +86,3 @@ telegram_url: "https://t.me/makebreakreflect/142"
 ****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: Failed to connect to system bus: Permission denied
 ****** 10 06:17:24 ******-vm-us-3 systemd-resolved
 ```
-
-![](photo_67%4010-06-2025_13-12-02.jpg)

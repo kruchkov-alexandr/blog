@@ -7,6 +7,8 @@ telegram_id: 395
 telegram_url: "https://t.me/makebreakreflect/395"
 ---
 
+![](photo_173%4009-10-2026_12-00-34.jpg)
+
 [\#aws](../../../tags/aws/) [\#пятница](../../../tags/%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D0%B0/) 
 
 `AWS re:Invent`. Под музыку прямо на сцену въезжает фура.
@@ -59,5 +61,3 @@ telegram_url: "https://t.me/makebreakreflect/395"
 <strong>"Snowmobile AI. Now with AI agents. AI!".</strong>
 Зал аплодирует <span class="ce" data-ce="0c5d84bcd5e2.json">😲</span><span class="ce" data-ce="242eb9397e2c.json">😮</span><span class="ce" data-ce="bafdd61356ad.json">😮</span>.
 Никто не понимает, зачем там агенты, но все снимают на телефон.
-
-![](photo_173%4009-10-2026_12-00-34.jpg)

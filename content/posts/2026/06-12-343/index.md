@@ -7,6 +7,8 @@ telegram_id: 343
 telegram_url: "https://t.me/makebreakreflect/343"
 ---
 
+![](photo_147%4012-06-2026_16-59-58.jpg)
+
 [\#devops](../../../tags/devops/) [\#ai](../../../tags/ai/) 
 
 Полуавтономного такого, для микрозадач.
@@ -67,5 +69,3 @@ telegram_url: "https://t.me/makebreakreflect/343"
 - <https://ollama.com/library/qwen3.5> 
 - <https://pi.dev/>
 - <https://github.com/nousresearch/hermes-agent>
-
-![](photo_147%4012-06-2026_16-59-58.jpg)

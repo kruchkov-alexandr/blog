@@ -7,6 +7,8 @@ telegram_id: 178
 telegram_url: "https://t.me/makebreakreflect/178"
 ---
 
+![](photo_86%4006-08-2025_10-59-57.jpg)
+
 [\#git](../../../tags/git/) [\#eol](../../../tags/eol/) [\#lf](../../../tags/lf/) [\#crlf](../../../tags/crlf/)
 
 Так, пора раз и навсегда закрыть тему с `EOL`.
@@ -108,5 +110,3 @@ find . -type f -name "*.sh" -exec dos2unix {} \;
 Не совершай элементарных и детских ошибок. 
 Всё придумали до нас.
 Не нужен тебе CRLF.
-
-![](photo_86%4006-08-2025_10-59-57.jpg)

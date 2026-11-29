@@ -7,6 +7,12 @@ telegram_id: 90
 telegram_url: "https://t.me/makebreakreflect/90"
 ---
 
+![](photo_37%4019-03-2025_15-19-12.jpg)
+
+![](photo_38%4019-03-2025_15-19-13.jpg)
+
+![](photo_39%4019-03-2025_15-19-13.jpg)
+
 [\#aws](../../../tags/aws/) [\#aurora](../../../tags/aurora/) [\#terraform](../../../tags/terraform/) [\#finops](../../../tags/finops/)
 
 Мы умеем определять тип инстанса - по нагрузке на CPU/Memory и другим факторам.
@@ -44,9 +50,3 @@ I recommend sticking with our standard configuration for now. We should keep mon
 <https://aws.amazon.com/awstv/watch/b9bfc040ac5/>
 - пример расчётов (там руками считают, без ИИ)
 <https://aws.amazon.com/blogs/database/estimate-cost-savings-for-the-amazon-aurora-i-o-optimized-feature-using-amazon-cloudwatch/>
-
-![](photo_37%4019-03-2025_15-19-12.jpg)
-
-![](photo_38%4019-03-2025_15-19-13.jpg)
-
-![](photo_39%4019-03-2025_15-19-13.jpg)

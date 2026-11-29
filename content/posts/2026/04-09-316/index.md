@@ -7,6 +7,8 @@ telegram_id: 316
 telegram_url: "https://t.me/makebreakreflect/316"
 ---
 
+![](photo_134%4009-04-2026_11-02-45.jpg)
+
 [\#opensource](../../../tags/opensource/) [\#alertmanager](../../../tags/alertmanager/) [\#devops](../../../tags/devops/)
 
 У продукта Alertmanager есть неприятная недоработка.
@@ -128,5 +130,3 @@ curl -X POST http://localhost:9093/api/v2/alerts \
 Нового сообщения не будет!
 
 Поздравляю всех с таким мелким, но приятным обновлением.
-
-![](photo_134%4009-04-2026_11-02-45.jpg)

@@ -7,6 +7,8 @@ telegram_id: 387
 telegram_url: "https://t.me/makebreakreflect/387"
 ---
 
+![](photo_166%4025-09-2026_09-25-01.jpg)
+
 [\#kubernetes](../../../tags/kubernetes/) 
 
 - <https://laravel-news.com/laravel-health-kubernetes-prometheus>
@@ -31,5 +33,3 @@ telegram_url: "https://t.me/makebreakreflect/387"
 Требования: 
 - PHP 8.3+
 - Laravel 11-13
-
-![](photo_166%4025-09-2026_09-25-01.jpg)

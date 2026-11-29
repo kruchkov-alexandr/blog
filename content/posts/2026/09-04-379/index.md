@@ -7,6 +7,8 @@ telegram_id: 379
 telegram_url: "https://t.me/makebreakreflect/379"
 ---
 
+<video controls preload="metadata" src="v2.mp4"></video>
+
 [\#aws](../../../tags/aws/) [\#всратость](../../../tags/%D0%B2%D1%81%D1%80%D0%B0%D1%82%D0%BE%D1%81%D1%82%D1%8C/)
 
 Честно говоря я немного разочарован последними UI изменениями, произошедшими в AWS docs.
@@ -42,5 +44,3 @@ telegram_url: "https://t.me/makebreakreflect/379"
 Сейчас же это стало затруднительнее.
 <span class="spoiler">Надо буквально "подрочить пальцами по тачпаду на каждой табличке" чтобы понять есть ли там ещё чего или нет.</span>
 Чем мешал ранее всегда видимый скроллбар - не понимаю.
-
-<video controls preload="metadata" src="v2.mp4"></video>

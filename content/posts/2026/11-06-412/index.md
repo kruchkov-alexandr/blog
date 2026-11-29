@@ -7,11 +7,11 @@ telegram_id: 412
 telegram_url: "https://t.me/makebreakreflect/412"
 ---
 
+![](photo_184%4006-11-2026_19-30-42.jpg)
+
 [\#aws](../../../tags/aws/) [\#security](../../../tags/security/) 
 
 Но вдруг кому скучно.
 
 <https://aws.amazon.com/ru/security/security-bulletins/2026-173-aws/>
 <https://www.cve.org/cverecord?id=CVE-2026-122193>
-
-![](photo_184%4006-11-2026_19-30-42.jpg)

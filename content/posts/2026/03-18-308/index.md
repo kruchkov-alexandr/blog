@@ -7,6 +7,8 @@ telegram_id: 308
 telegram_url: "https://t.me/makebreakreflect/308"
 ---
 
+![](photo_131%4018-03-2026_13-05-05.jpg)
+
 [\#devops](../../../tags/devops/) [\#certificate](../../../tags/certificate/)
 
 Надеюсь, все избегут инцидентов с "протухшими" сертификатами в продакшене: 
@@ -52,5 +54,3 @@ telegram_url: "https://t.me/makebreakreflect/308"
 Эпоха "раз в год продлил и забыл" заканчивается.
 
 <span class="spoiler">Владельцам приватных внутренних УЦ в изолированных контурах можно пока расслабиться </span><span class="spoiler">😬</span><span class="spoiler"> - эти правила касаются именно публичных TLS.</span>
-
-![](photo_131%4018-03-2026_13-05-05.jpg)

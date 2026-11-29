@@ -7,6 +7,8 @@ telegram_id: 413
 telegram_url: "https://t.me/makebreakreflect/413"
 ---
 
+![](photo_185%4009-11-2026_08-30-01.jpg)
+
 [\#kubernetes](../../../tags/kubernetes/) [\#devops](../../../tags/devops/) [\#база](../../../tags/%D0%B1%D0%B0%D0%B7%D0%B0/)
 
 Поворчу на другое <span class="ce" data-ce="2b82b0b23a63.webm">😬</span>
@@ -44,5 +46,3 @@ exec запускает /bin/sleep внутри контейнера. В distrol
 
 Кубер компьюнити каждый релиз закрывает какой-нибудь наш костыль<span class="spoiler"> и порождает пару новых</span>.
 Только changelog никто не читает, а пикчи из 2019 года продолжают собирать лайки в иностранной социальной сети для поиска работы <span class="ce" data-ce="75414b485264.webm">😢</span>
-
-![](photo_185%4009-11-2026_08-30-01.jpg)

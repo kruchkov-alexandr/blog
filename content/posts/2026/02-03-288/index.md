@@ -7,6 +7,8 @@ telegram_id: 288
 telegram_url: "https://t.me/makebreakreflect/288"
 ---
 
+![](photo_120%4003-02-2026_06-04-52.jpg)
+
 [\#kubernetes](../../../tags/kubernetes/) [\#aws](../../../tags/aws/) [\#eks](../../../tags/eks/) [\#helm](../../../tags/helm/)
 
 <https://github.com/kubernetes-sigs/aws-load-balancer-controller>
@@ -33,5 +35,3 @@ telegram_url: "https://t.me/makebreakreflect/288"
 Почитаю issues ещё недельку, потом с командой решим - стоит ли сразу или подождать патч-релиз.
 
 Better safe than sorry, особенно с ингресс-контроллерами, которые держат весь трафик.
-
-![](photo_120%4003-02-2026_06-04-52.jpg)

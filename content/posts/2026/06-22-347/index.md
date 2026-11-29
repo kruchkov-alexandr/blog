@@ -7,6 +7,8 @@ telegram_id: 347
 telegram_url: "https://t.me/makebreakreflect/347"
 ---
 
+![](photo_150%4022-06-2026_18-18-01.jpg)
+
 [\#aws](../../../tags/aws/) [\#TIL](../../../tags/til/)
 
 Сегодня на работе узнал об ещё одном ограничении Амазона.
@@ -29,5 +31,3 @@ Maximum policy size of 10240 bytes exceeded for role RoleName
 Либо резать джейсон, либо выносить правила в менеджед полиси.
 
 - <https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html>
-
-![](photo_150%4022-06-2026_18-18-01.jpg)

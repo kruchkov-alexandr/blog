@@ -7,6 +7,8 @@ telegram_id: 153
 telegram_url: "https://t.me/makebreakreflect/153"
 ---
 
+![](photo_73%4003-07-2025_15-54-56.jpg)
+
 [\#docker](../../../tags/docker/) [\#aws](../../../tags/aws/)
 
 Я решил отказаться от долгих часов, проведенных за оптимизацией размера Docker-образов.
@@ -78,5 +80,3 @@ avg(kubelet_image_pull_duration_seconds_sum{image_size_in_bytes="100MB-500MB"} /
 <u>Снижение затрат</u>
 Тот же пункт, что и с костами для ECR, но тут за трафик.
 Трата за трафик небольшая. Не больше 5 долларов в месяц.
-
-![](photo_73%4003-07-2025_15-54-56.jpg)

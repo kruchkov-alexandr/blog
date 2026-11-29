@@ -7,6 +7,8 @@ telegram_id: 373
 telegram_url: "https://t.me/makebreakreflect/373"
 ---
 
+![](photo_159%4024-08-2026_10-31-15.jpg)
+
 [\#AWScommunity](../../../tags/awscommunity/) [\#aws](../../../tags/aws/) [\#longread](../../../tags/longread/) [\#rds](../../../tags/rds/) [\#aurora](../../../tags/aurora/) [\#mysql](../../../tags/mysql/) [\#airflow](../../../tags/airflow/) [\#devops](../../../tags/devops/) [\#troubleshooting](../../../tags/troubleshooting/) 
 
 Внимательный читатель задаст вопрос 
@@ -48,5 +50,3 @@ telegram_url: "https://t.me/makebreakreflect/373"
 Сам я как был слабый по БД, так и остался.</em> 
 
 <em>\*\* Конечно все знают кто это, аудит показывает, но при блеймлесс калча нельзя кого-либо обвинять.</em> <em>😬</em>
-
-![](photo_159%4024-08-2026_10-31-15.jpg)

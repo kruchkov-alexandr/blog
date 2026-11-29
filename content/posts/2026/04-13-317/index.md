@@ -7,6 +7,8 @@ telegram_id: 317
 telegram_url: "https://t.me/makebreakreflect/317"
 ---
 
+![](photo_135%4013-04-2026_13-00-37.jpg)
+
 [\#devops](../../../tags/devops/) [\#ai](../../../tags/ai/) [\#mcp](../../../tags/mcp/) [\#skills](../../../tags/skills/) [\#troubleshooting](../../../tags/troubleshooting/)
 
 Последние месяцы отказываюсь от MCP серверов.
@@ -51,5 +53,3 @@ Slack, Linear, Jira, Grafana, VM (Victoria metrics), VL (victoria logs) и та�
 - больший функционал, чем у MCP
 
 Я пробовал заменить MCP VM/VL на "cURL + Skills", это работает и работает отлично, но трата токенов выше примерно на 18-22% по моим графикам и данным. Нерационально, поэтому оставил MCP MV/VL.
-
-![](photo_135%4013-04-2026_13-00-37.jpg)

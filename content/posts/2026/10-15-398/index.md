@@ -7,6 +7,8 @@ telegram_id: 398
 telegram_url: "https://t.me/makebreakreflect/398"
 ---
 
+<video controls preload="metadata" src="burn-rate.gif.mp4"></video>
+
 [\#tools](../../../tags/tools/) [\#ai](../../../tags/ai/)
 
 Открыл для себя `Remotion` (им сто лет в обед).
@@ -27,5 +29,3 @@ Claude Code тоже свободно с этим работает.
 
 Шуточно-злободневный промпт для этого видео:
 <https://gist.github.com/kruchkov-alexandr/ceff15f054eb05c068c0422943b35ead>
-
-<video controls preload="metadata" src="burn-rate.gif.mp4"></video>
