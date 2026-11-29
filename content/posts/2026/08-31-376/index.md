@@ -7,7 +7,7 @@ telegram_id: 376
 telegram_url: "https://t.me/makebreakreflect/376"
 ---
 
-\#devops \#tools 
+[\#devops](../../../tags/devops/) [\#tools](../../../tags/tools/) 
 
 Просто набор интересных ссылок, которые у меня накопились для шаринга.
 По каждой отдельно писать немного странно, так что всё вместе будет.

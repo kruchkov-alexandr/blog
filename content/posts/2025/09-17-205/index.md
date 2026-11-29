@@ -7,7 +7,7 @@ telegram_id: 205
 telegram_url: "https://t.me/makebreakreflect/205"
 ---
 
-\#aws \#eks \#kubernetes \#bottlerocket \#troubleshooting 
+[\#aws](../../../tags/aws/) [\#eks](../../../tags/eks/) [\#kubernetes](../../../tags/kubernetes/) [\#bottlerocket](../../../tags/bottlerocket/) [\#troubleshooting](../../../tags/troubleshooting/) 
 
 <u>Case: </u>
 AWS EKS, Bottlerocket AMI. Случайно уронили коллектор логов, сбора не было несколько часов, но логи нужны прям сейчас. Если коллектор починить, то ждать долго(кстати какого фига долго я хз). 

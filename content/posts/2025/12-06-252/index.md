@@ -7,7 +7,7 @@ telegram_id: 252
 telegram_url: "https://t.me/makebreakreflect/252"
 ---
 
-\#бытовое
+[\#бытовое](../../../tags/%D0%B1%D1%8B%D1%82%D0%BE%D0%B2%D0%BE%D0%B5/)
 
 Пауербанк делает бррр вбдыщ вжуу. 
 

@@ -121,4 +121,4 @@ config: |-
     - targets: ['cloudwatch-exporter-prometheus-cloudwatch-exporter.monitoring.svc.cluster.local:9106']
 ```
 
-\#AWS
+[\#AWS](../../../tags/aws/)

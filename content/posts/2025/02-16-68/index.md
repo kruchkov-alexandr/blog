@@ -113,6 +113,6 @@ resource "aws_db_proxy_default_target_group" "this" {
 Трекаешь 2 часа😂
 Можно идти дальше Пашковского смотреть.
 
-\#aws \#troubleshooting \#одинденьизжизни
+[\#aws](../../../tags/aws/) [\#troubleshooting](../../../tags/troubleshooting/) [\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/)
 
 ![](photo_27%4016-02-2025_16-14-02.jpg)

@@ -7,7 +7,7 @@ telegram_id: 282
 telegram_url: "https://t.me/makebreakreflect/282"
 ---
 
-\#devops \#git
+[\#devops](../../../tags/devops/) [\#git](../../../tags/git/)
 
 Никакого рокетсайнса или, прости господи, лайфхаков, просто делюсь наблюдением.
 

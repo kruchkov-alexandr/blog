@@ -7,7 +7,7 @@ telegram_id: 161
 telegram_url: "https://t.me/makebreakreflect/161"
 ---
 
-\#helm \#devops
+[\#helm](../../../tags/helm/) [\#devops](../../../tags/devops/)
 
 Поехали проверять. 
 

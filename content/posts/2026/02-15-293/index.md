@@ -7,7 +7,7 @@ telegram_id: 293
 telegram_url: "https://t.me/makebreakreflect/293"
 ---
 
-\#devops
+[\#devops](../../../tags/devops/)
 
 Просто делюсь последними находками.
 

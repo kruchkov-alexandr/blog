@@ -7,7 +7,7 @@ telegram_id: 201
 telegram_url: "https://t.me/makebreakreflect/201"
 ---
 
-\#kubernetes  \#secrets \#api
+[\#kubernetes](../../../tags/kubernetes/)  [\#secrets](../../../tags/secrets/) [\#api](../../../tags/api/)
 
 (заметка не несёт никакой ценности, лишь мысли)
 

@@ -7,7 +7,7 @@ telegram_id: 113
 telegram_url: "https://t.me/makebreakreflect/113"
 ---
 
-\#одинденьизжизни \#longread \#kubernetes
+[\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/) [\#longread](../../../tags/longread/) [\#kubernetes](../../../tags/kubernetes/)
 
 Промежуточное мнение: у нас есть N сервисов, между собой они используют dapr сайдкар контейнеры, который инжектится при помощи оператора и сайдкар инжектора при добавлении параметра в values файле.
 Ага, ну хоть что-то.

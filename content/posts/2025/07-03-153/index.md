@@ -7,7 +7,7 @@ telegram_id: 153
 telegram_url: "https://t.me/makebreakreflect/153"
 ---
 
-\#docker \#aws
+[\#docker](../../../tags/docker/) [\#aws](../../../tags/aws/)
 
 Я решил отказаться от долгих часов, проведенных за оптимизацией размера Docker-образов.
 

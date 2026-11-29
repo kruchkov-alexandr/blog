@@ -7,7 +7,7 @@ telegram_id: 217
 telegram_url: "https://t.me/makebreakreflect/217"
 ---
 
-\#delimiter \#separator
+[\#delimiter](../../../tags/delimiter/) [\#separator](../../../tags/separator/)
 
 Заметка для самых-самых маленьких.
 

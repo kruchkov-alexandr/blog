@@ -23,6 +23,6 @@ telegram_url: "https://t.me/makebreakreflect/65"
 
 <span class="spoiler">Зачем замазывал event id я не знаю</span><span class="spoiler">🤣</span>
 
-\#aws
+[\#aws](../../../tags/aws/)
 
 ![](photo_25%4013-02-2025_10-27-25.jpg)

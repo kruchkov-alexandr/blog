@@ -7,7 +7,7 @@ telegram_id: 156
 telegram_url: "https://t.me/makebreakreflect/156"
 ---
 
-\#aws 
+[\#aws](../../../tags/aws/) 
 
 Короткая, но важная заметка о предстоящих изменениях.
 

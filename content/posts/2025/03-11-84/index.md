@@ -7,7 +7,7 @@ telegram_id: 84
 telegram_url: "https://t.me/makebreakreflect/84"
 ---
 
-\#начинающим \#docker
+[\#начинающим](../../../tags/%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%B0%D1%8E%D1%89%D0%B8%D0%BC/) [\#docker](../../../tags/docker/)
 
 Контекст(context).
 

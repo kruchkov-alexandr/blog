@@ -7,7 +7,7 @@ telegram_id: 46
 telegram_url: "https://t.me/makebreakreflect/46"
 ---
 
-\#victoriametrics
+[\#victoriametrics](../../../tags/victoriametrics/)
 
 Итак, кросс-алёртинг.
 Название мною выдуманное, я не знаю как такие вещи должны называться, может давно уже другое официальное слово есть.

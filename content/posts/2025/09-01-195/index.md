@@ -7,7 +7,7 @@ telegram_id: 195
 telegram_url: "https://t.me/makebreakreflect/195"
 ---
 
-\#kubernetes 
+[\#kubernetes](../../../tags/kubernetes/) 
 
 Тупости и лени пост.
 

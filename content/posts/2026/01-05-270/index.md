@@ -7,7 +7,7 @@ telegram_id: 270
 telegram_url: "https://t.me/makebreakreflect/270"
 ---
 
-\#devops \#security \#nginx \#tls \#privacy
+[\#devops](../../../tags/devops/) [\#security](../../../tags/security/) [\#nginx](../../../tags/nginx/) [\#tls](../../../tags/tls/) [\#privacy](../../../tags/privacy/)
 
 Тихо и незаметно (для меня) **NGINX** 1.29.4 официально добавил поддержку Encrypted Client Hello (ECH).
 Для инженеров, которые следят за приватностью трафика, это важная новость.

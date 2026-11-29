@@ -27,4 +27,4 @@ CPU usage, memory free/usage и другие системные ресурсы.
 <https://medium.com/@kruchkov.alexandr/monitoring-and-alerting-for-slow-logs-in-amazon-rds-12dd048e16db>
 <em>\* Помню, что медиум это для многих неудобно, но я уже не вспомню зачем я публикую заметки именно там.</em>
 
-\#AWS \#RDS
+[\#AWS](../../../tags/aws/) [\#RDS](../../../tags/rds/)

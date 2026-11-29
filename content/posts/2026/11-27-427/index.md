@@ -7,7 +7,7 @@ telegram_id: 427
 telegram_url: "https://t.me/makebreakreflect/427"
 ---
 
-\#security \#devops \#мысли
+[\#security](../../../tags/security/) [\#devops](../../../tags/devops/) [\#мысли](../../../tags/%D0%BC%D1%8B%D1%81%D0%BB%D0%B8/)
 
 Выскажу непопулярное мнение.
 Я не понимаю `Wazuh`.

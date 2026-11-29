@@ -7,7 +7,7 @@ telegram_id: 264
 telegram_url: "https://t.me/makebreakreflect/264"
 ---
 
-\#aws \#aurora \#rds \#troubleshooting 
+[\#aws](../../../tags/aws/) [\#aurora](../../../tags/aurora/) [\#rds](../../../tags/rds/) [\#troubleshooting](../../../tags/troubleshooting/) 
 
 
 > Не уверен, что материал будет простым, но публикую как есть, как всё знал на момент этой стори.

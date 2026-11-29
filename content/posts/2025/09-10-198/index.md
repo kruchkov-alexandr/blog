@@ -7,7 +7,7 @@ telegram_id: 198
 telegram_url: "https://t.me/makebreakreflect/198"
 ---
 
-\#argocd \#gitops
+[\#argocd](../../../tags/argocd/) [\#gitops](../../../tags/gitops/)
 
 В рамках самостоятельной профессиональной регулярной переподготовки поработал пару ночей над ArgoCD <https://argo-cd.readthedocs.io/>
 

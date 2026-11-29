@@ -7,7 +7,7 @@ telegram_id: 101
 telegram_url: "https://t.me/makebreakreflect/101"
 ---
 
-\#aws \#eks \#kubernetes
+[\#aws](../../../tags/aws/) [\#eks](../../../tags/eks/) [\#kubernetes](../../../tags/kubernetes/)
 Задача уровня `junior+/middle-
 `
 Ну вот подключил ты Karpenter/Cluster Autoscaler + [SPOT](https://aws.amazon.com/ec2/spot/) инстансы через разные node group.

@@ -7,7 +7,7 @@ telegram_id: 417
 telegram_url: "https://t.me/makebreakreflect/417"
 ---
 
-\#kubernetes \#troubleshooting \#finops \#одинденьизжизни 
+[\#kubernetes](../../../tags/kubernetes/) [\#troubleshooting](../../../tags/troubleshooting/) [\#finops](../../../tags/finops/) [\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/) 
 
 Сижу на традиционном дежурстве. 
 Прод тихий, свободное время есть, решил наконец почистить алерты на стейдже и QA.

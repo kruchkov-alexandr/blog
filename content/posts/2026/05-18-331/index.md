@@ -7,7 +7,7 @@ telegram_id: 331
 telegram_url: "https://t.me/makebreakreflect/331"
 ---
 
-\#kubernetes \#kubelet \#devops \#observability
+[\#kubernetes](../../../tags/kubernetes/) [\#kubelet](../../../tags/kubelet/) [\#devops](../../../tags/devops/) [\#observability](../../../tags/observability/)
 
 Я, конечно, понимаю, что сейчас все вокруг ИИ агент-нейтив супер синёры и все всё знают, так что заметка для обычных инженеров, которые ещё чего-то не знают.
 

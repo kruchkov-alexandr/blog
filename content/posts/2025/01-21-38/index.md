@@ -91,4 +91,4 @@ resource "aws_launch_template" "node-launch-template" {
 <em>\* если вы хотите выдать доступ к вашим нодам, то в моем конфиге надо false поменять на true и дальше по инструкции</em>
 <https://github.com/bottlerocket-os/bottlerocket?tab=readme-ov-file#control-container>
 
-\#AWS \#EKS \#bottlerocket
+[\#AWS](../../../tags/aws/) [\#EKS](../../../tags/eks/) [\#bottlerocket](../../../tags/bottlerocket/)

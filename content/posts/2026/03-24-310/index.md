@@ -7,7 +7,7 @@ telegram_id: 310
 telegram_url: "https://t.me/makebreakreflect/310"
 ---
 
-\#aws \#байки 
+[\#aws](../../../tags/aws/) [\#байки](../../../tags/%D0%B1%D0%B0%D0%B9%D0%BA%D0%B8/) 
 
 Вторниковая байка.
 

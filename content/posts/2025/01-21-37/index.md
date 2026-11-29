@@ -44,4 +44,4 @@ imagefs.available: "15%"
 
 ❕Выше была общая теория, ниже практика.
 
-\#AWS \#EKS \#bottlerocket
+[\#AWS](../../../tags/aws/) [\#EKS](../../../tags/eks/) [\#bottlerocket](../../../tags/bottlerocket/)

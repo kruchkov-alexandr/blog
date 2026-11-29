@@ -52,6 +52,12 @@ def wrap(inner: str, mark: str) -> str:
     return f"{lead}<{tag}>{core}</{tag}>{trail}"
 
 
+def tag_link(raw: str) -> str:
+    """Hashtag as a link to its tag page, relative to posts/YYYY/MM-DD-id/."""
+    tag = raw.lstrip("#").lower()
+    return f"[\\#{raw.lstrip('#')}](../../../tags/{quote(tag)}/)"
+
+
 def entity_to_md(ent: dict) -> str:
     etype = ent.get("type", "plain")
     raw = ent.get("text", "")
@@ -73,6 +79,8 @@ def entity_to_md(ent: dict) -> str:
         body = entities_to_md([{"type": "plain", "text": raw}])
         return "\n" + "\n".join("> " + line for line in body.split("\n")) + "\n"
 
+    if etype == "hashtag":
+        return tag_link(raw)
     text = escape_md(raw)
     if etype == "bold":
         return wrap(text, "**")
@@ -143,7 +151,9 @@ def rich_inline(node) -> str:
         return f"<u>{rich_inline(inner)}</u>"
     if t == "spoiler":
         return f'<span class="spoiler">{rich_inline(inner)}</span>'
-    # hashtag, custom_emoji, mention, ... -> just the text
+    if t == "hashtag":
+        return tag_link(rich_plain(inner))
+    # custom_emoji, mention, ... -> just the text
     return escape_md(inner) if isinstance(inner, str) else rich_inline(inner)
 
 

@@ -7,7 +7,7 @@ telegram_id: 384
 telegram_url: "https://t.me/makebreakreflect/384"
 ---
 
-\#aws \#elasticache \#redis \#kubernetes \#troubleshooting \#devops \#sre \#longread
+[\#aws](../../../tags/aws/) [\#elasticache](../../../tags/elasticache/) [\#redis](../../../tags/redis/) [\#kubernetes](../../../tags/kubernetes/) [\#troubleshooting](../../../tags/troubleshooting/) [\#devops](../../../tags/devops/) [\#sre](../../../tags/sre/) [\#longread](../../../tags/longread/)
 
 Ничего не предвещало беды. Сижу, работаю, обычный день. 
 Прилетает алерт: CPU на редисе.

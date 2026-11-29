@@ -7,7 +7,7 @@ telegram_id: 132
 telegram_url: "https://t.me/makebreakreflect/132"
 ---
 
-\#docker \#devsecops \#paranoia \#devops
+[\#docker](../../../tags/docker/) [\#devsecops](../../../tags/devsecops/) [\#paranoia](../../../tags/paranoia/) [\#devops](../../../tags/devops/)
 
 Что у нас есть в пайплайнах?
 Линтер питон скриптов, валидация YAML, tflint для терраформа, checkov для безопасности, git-leaks, sonarqube,  скоринг кода, sast, dast и многое другое. Миллионы всего.

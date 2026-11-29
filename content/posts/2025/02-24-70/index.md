@@ -7,7 +7,7 @@ telegram_id: 70
 telegram_url: "https://t.me/makebreakreflect/70"
 ---
 
-\#пятница
+[\#пятница](../../../tags/%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D0%B0/)
 
 Три темы писем, которые боюсь получать:
 <em>- Urgent: cloud cost anomaly detected

@@ -7,7 +7,7 @@ telegram_id: 216
 telegram_url: "https://t.me/makebreakreflect/216"
 ---
 
-\#aws \#opensearch \#elasticsearch
+[\#aws](../../../tags/aws/) [\#opensearch](../../../tags/opensearch/) [\#elasticsearch](../../../tags/elasticsearch/)
 
 Поехали к проду 🍷
 Объявили время на апдейт, утвердили даты на выходные, ну а когда же.

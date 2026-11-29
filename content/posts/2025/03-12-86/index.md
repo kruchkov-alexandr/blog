@@ -7,7 +7,7 @@ telegram_id: 86
 telegram_url: "https://t.me/makebreakreflect/86"
 ---
 
-\#aws \#eks \#sqs \#CostOptimization
+[\#aws](../../../tags/aws/) [\#eks](../../../tags/eks/) [\#sqs](../../../tags/sqs/) [\#CostOptimization](../../../tags/costoptimization/)
 `
 scaleOnInFlight` - Indication of whether or not to include in-flight messages when calculating the number of SQS messages. (default: true, Optional)
 

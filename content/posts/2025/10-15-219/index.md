@@ -7,7 +7,7 @@ telegram_id: 219
 telegram_url: "https://t.me/makebreakreflect/219"
 ---
 
-\#linux 
+[\#linux](../../../tags/linux/) 
 
 Самое сложное это переступить свои привычки и стереотипы.
 

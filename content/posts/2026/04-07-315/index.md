@@ -7,7 +7,7 @@ telegram_id: 315
 telegram_url: "https://t.me/makebreakreflect/315"
 ---
 
-\#devops \#github 
+[\#devops](../../../tags/devops/) [\#github](../../../tags/github/) 
 
 GitHub объявил, что с 24 апреля 2026 года данные взаимодействий Copilot (prompts, ответы, сниппеты и контекст) начинают использоваться для обучения моделей <u>по умолчанию</u>, если пользователь явно не отключит это в настройках для тарифов Copilot Free/Pro/Pro+.
 <https://github.blog/news-insights/company-news/updates-to-github-copilot-interaction-data-usage-policy/>

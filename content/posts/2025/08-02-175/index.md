@@ -7,7 +7,7 @@ telegram_id: 175
 telegram_url: "https://t.me/makebreakreflect/175"
 ---
 
-\#aws \#devops \#longread \#longstory \#msk \#apigateway \#cloudfront
+[\#aws](../../../tags/aws/) [\#devops](../../../tags/devops/) [\#longread](../../../tags/longread/) [\#longstory](../../../tags/longstory/) [\#msk](../../../tags/msk/) [\#apigateway](../../../tags/apigateway/) [\#cloudfront](../../../tags/cloudfront/)
 
 Суббота, отличная погода и великолепное настроение - идеальный момент для меня, чтобы написать новую историю.
 

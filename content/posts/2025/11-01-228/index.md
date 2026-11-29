@@ -7,7 +7,7 @@ telegram_id: 228
 telegram_url: "https://t.me/makebreakreflect/228"
 ---
 
-\#azure \#devops \#entra \#powershell
+[\#azure](../../../tags/azure/) [\#devops](../../../tags/devops/) [\#entra](../../../tags/entra/) [\#powershell](../../../tags/powershell/)
 
 Мелкая компания из трёх суетливых инженеров при удаче вырастает до большой организации в 150+ человек.
 Люди уходят и приходят, а хорошего процесса оффбординга Entra ID иногда нет.

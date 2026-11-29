@@ -6,9 +6,18 @@
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary | plainify | truncate 160 }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
   {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
+  <script>
+    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
   <style>
     :root { --bg:#fff; --fg:#1d1d1f; --muted:#6e6e73; --accent:#2a7ae2; --code:#f4f4f5; --border:#e5e5e5; }
-    @media (prefers-color-scheme: dark) { :root { --bg:#111; --fg:#e8e8e8; --muted:#9a9a9f; --accent:#6aa8ff; --code:#1e1e22; --border:#2a2a2e; } }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#111; --fg:#e8e8e8; --muted:#9a9a9f; --accent:#6aa8ff; --code:#1e1e22; --border:#2a2a2e; color-scheme:dark; } }
+    :root[data-theme="dark"] { --bg:#111; --fg:#e8e8e8; --muted:#9a9a9f; --accent:#6aa8ff; --code:#1e1e22; --border:#2a2a2e; color-scheme:dark; }
+    .theme-toggle { background:none; border:1px solid var(--border); color:var(--fg); border-radius:6px; padding:2px 8px; margin-left:14px; cursor:pointer; font-size:15px; line-height:1.4; }
+    nav { display:flex; align-items:center; flex-wrap:wrap; }
+    article.item .tags { margin-top:6px; }
+    .post h1 { line-height:1.25; }
+    .post { overflow-wrap:anywhere; }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
     .wrap { max-width:720px; margin:0 auto; padding:24px 16px 64px; }
@@ -40,9 +49,19 @@
         <a href="{{ "tags/" | relURL }}">Теги</a>
         <a href="{{ "index.xml" | relURL }}">RSS</a>
         {{ with site.Params.telegram }}<a href="https://t.me/{{ . }}">Telegram</a>{{ end }}
+        <button class="theme-toggle" type="button" aria-label="Сменить тему" title="Сменить тему">◐</button>
       </nav>
     </header>
     <main>{{ block "main" . }}{{ end }}</main>
   </div>
+  <script>
+    document.querySelector(".theme-toggle").addEventListener("click", () => {
+      const root = document.documentElement;
+      const current = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const next = current === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+  </script>
 </body>
 </html>

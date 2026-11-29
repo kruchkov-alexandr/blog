@@ -7,7 +7,7 @@ telegram_id: 272
 telegram_url: "https://t.me/makebreakreflect/272"
 ---
 
-\#cloudfront \#aws \#troubleshooting \#одинденьизжизни
+[\#cloudfront](../../../tags/cloudfront/) [\#aws](../../../tags/aws/) [\#troubleshooting](../../../tags/troubleshooting/) [\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/)
 
 Однажды меня попросили сделать перенос старого SPA (Single Page Application)-приложения на новый S3 bucket в CloudFront.
 Но не просто перенос, а хитрый: часть путей должна идти на новое приложение, а часть - оставаться на старом.

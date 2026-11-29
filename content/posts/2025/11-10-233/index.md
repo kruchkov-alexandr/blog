@@ -7,7 +7,7 @@ telegram_id: 233
 telegram_url: "https://t.me/makebreakreflect/233"
 ---
 
-\#terragrunt
+[\#terragrunt](../../../tags/terragrunt/)
 
 Волею случая и нового проекта надо было обновить террагрант.
 Ну типа была версия старая, по привычке используемая везде - 0.54.15.

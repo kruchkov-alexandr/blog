@@ -7,7 +7,7 @@ telegram_id: 340
 telegram_url: "https://t.me/makebreakreflect/340"
 ---
 
-\#mcp \#ai \#devops \#troubleshooting
+[\#mcp](../../../tags/mcp/) [\#ai](../../../tags/ai/) [\#devops](../../../tags/devops/) [\#troubleshooting](../../../tags/troubleshooting/)
 
 Погулил что за буква t.
 Буква t это free-threaded сборка, тот же Python, но без GIL. У неё другой ABI, cp314t. И колёс под cp314t у grpcio нет ни одного. Поэтому uv честно говорит, что готового бинаря под мой экзотический питон не завезли, и идёт собирать из исходников. На всех ядрах. Дважды.

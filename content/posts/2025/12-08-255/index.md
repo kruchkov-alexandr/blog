@@ -7,7 +7,7 @@ telegram_id: 255
 telegram_url: "https://t.me/makebreakreflect/255"
 ---
 
-\#costoptimization \#newrelic
+[\#costoptimization](../../../tags/costoptimization/) [\#newrelic](../../../tags/newrelic/)
 <u>
 Итого:</u>
 - агенты по умолчанию включают довольно много фич (distributed tracing, logs in context и так далее), что увеличивает ingest

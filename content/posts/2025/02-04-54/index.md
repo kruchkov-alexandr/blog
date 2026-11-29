@@ -24,6 +24,6 @@ telegram_url: "https://t.me/makebreakreflect/54"
 Можно украсть у <https://github.com/monitoring-mixins/website/blob/master/assets/cert-manager/alerts.yaml> 
 Всегда краду алёрты.
 
-\#alertmanager \#monitoring
+[\#alertmanager](../../../tags/alertmanager/) [\#monitoring](../../../tags/monitoring/)
 
 ![](photo_20%4004-02-2025_11-11-02.jpg)

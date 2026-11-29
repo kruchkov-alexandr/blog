@@ -7,7 +7,7 @@ telegram_id: 324
 telegram_url: "https://t.me/makebreakreflect/324"
 ---
 
-\#AWScommunity \#troubleshooting \#EKS \#kubernetes \#nodejs \#aws \#longread \#SRE 
+[\#AWScommunity](../../../tags/awscommunity/) [\#troubleshooting](../../../tags/troubleshooting/) [\#EKS](../../../tags/eks/) [\#kubernetes](../../../tags/kubernetes/) [\#nodejs](../../../tags/nodejs/) [\#aws](../../../tags/aws/) [\#longread](../../../tags/longread/) [\#SRE](../../../tags/sre/) 
 
 Пока был в отпуске дописал свой лонгрид по дебаггингу 502 ошибок в приложении, запущенных в кубернетис.
 Информация может быть полезна начинающим специалистам и мидлам по направлениям DevOps/SRE/VibeOps.

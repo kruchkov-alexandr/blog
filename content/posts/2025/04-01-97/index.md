@@ -7,7 +7,7 @@ telegram_id: 97
 telegram_url: "https://t.me/makebreakreflect/97"
 ---
 
-\#kubernetes \#databases \#azure \#longread
+[\#kubernetes](../../../tags/kubernetes/) [\#databases](../../../tags/databases/) [\#azure](../../../tags/azure/) [\#longread](../../../tags/longread/)
 <u>Часть 4 из 4</u>
 
 5. Операторы и типы баз данных.

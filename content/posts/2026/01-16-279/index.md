@@ -7,7 +7,7 @@ telegram_id: 279
 telegram_url: "https://t.me/makebreakreflect/279"
 ---
 
-\#victorialogs \#victoriametrics \#grafana \#troubleshooting 
+[\#victorialogs](../../../tags/victorialogs/) [\#victoriametrics](../../../tags/victoriametrics/) [\#grafana](../../../tags/grafana/) [\#troubleshooting](../../../tags/troubleshooting/) 
 
 Когда простая задача превращается в тупик: 
 

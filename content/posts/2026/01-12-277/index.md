@@ -7,7 +7,7 @@ telegram_id: 277
 telegram_url: "https://t.me/makebreakreflect/277"
 ---
 
-\#aws 
+[\#aws](../../../tags/aws/) 
 
 Есть у меня личный паблик EKS (да, я плачу ~93-95 долларов ежемесячно).
 

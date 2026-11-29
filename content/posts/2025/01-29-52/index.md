@@ -7,7 +7,7 @@ telegram_id: 52
 telegram_url: "https://t.me/makebreakreflect/52"
 ---
 
-\#devops
+[\#devops](../../../tags/devops/)
 
 Когда есть частая задача быстро смотреть содержимое секретов кубера, например пароли:
 

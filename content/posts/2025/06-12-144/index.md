@@ -7,7 +7,7 @@ telegram_id: 144
 telegram_url: "https://t.me/makebreakreflect/144"
 ---
 
-\#security \#git \#devops
+[\#security](../../../tags/security/) [\#git](../../../tags/git/) [\#devops](../../../tags/devops/)
 
 <u>Часть 1 из 2.</u>
 

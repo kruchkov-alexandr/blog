@@ -10,6 +10,6 @@ telegram_url: "https://t.me/makebreakreflect/44"
 Ну вот и график в графане.
 Максимум IOPS(из документации Ажура) и текущая нагрузка.
 
-\#azure \#metrics \#victoriametrics
+[\#azure](../../../tags/azure/) [\#metrics](../../../tags/metrics/) [\#victoriametrics](../../../tags/victoriametrics/)
 
 ![](photo_15%4024-01-2025_11-30-30.jpg)

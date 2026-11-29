@@ -7,7 +7,7 @@ telegram_id: 207
 telegram_url: "https://t.me/makebreakreflect/207"
 ---
 
-\#байки \#troubleshooting \#kubernetes \#openshift
+[\#байки](../../../tags/%D0%B1%D0%B0%D0%B9%D0%BA%D0%B8/) [\#troubleshooting](../../../tags/troubleshooting/) [\#kubernetes](../../../tags/kubernetes/) [\#openshift](../../../tags/openshift/)
 
 В далёком уже  2020-2021 я пилил обучающие онлайн видео для компании, где работал.
 Ну типа внутренние онлайн видео встречи "*что такое кубернетес/опеншифт*" на минималках для ВНЕШНЕЙ компании-партнёра из другой страны. От моей компании передача знаний другой компании-партнёру.

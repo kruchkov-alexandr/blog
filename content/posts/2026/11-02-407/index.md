@@ -7,7 +7,7 @@ telegram_id: 407
 telegram_url: "https://t.me/makebreakreflect/407"
 ---
 
-\#devops \#aws \#azure
+[\#devops](../../../tags/devops/) [\#aws](../../../tags/aws/) [\#azure](../../../tags/azure/)
 
 Новости `bleeding edge`\* технологий.
 <em>\* Для меня, вечно отстающего от мира.</em>

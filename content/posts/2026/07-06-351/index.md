@@ -7,7 +7,7 @@ telegram_id: 351
 telegram_url: "https://t.me/makebreakreflect/351"
 ---
 
-\#aws \#AWScommunity \#kubernetes \#eks \#troubleshooting \#база
+[\#aws](../../../tags/aws/) [\#AWScommunity](../../../tags/awscommunity/) [\#kubernetes](../../../tags/kubernetes/) [\#eks](../../../tags/eks/) [\#troubleshooting](../../../tags/troubleshooting/) [\#база](../../../tags/%D0%B1%D0%B0%D0%B7%D0%B0/)
 
 <strong>Дефолты.</strong>
 

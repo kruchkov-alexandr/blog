@@ -7,7 +7,7 @@ telegram_id: 150
 telegram_url: "https://t.me/makebreakreflect/150"
 ---
 
-\#aws 
+[\#aws](../../../tags/aws/) 
 
 Абсурд и наркомания.
 

@@ -7,7 +7,7 @@ telegram_id: 339
 telegram_url: "https://t.me/makebreakreflect/339"
 ---
 
-\#mcp \#ai \#devops \#troubleshooting
+[\#mcp](../../../tags/mcp/) [\#ai](../../../tags/ai/) [\#devops](../../../tags/devops/) [\#troubleshooting](../../../tags/troubleshooting/)
 
 
 Есть такое устойчивое выражение 

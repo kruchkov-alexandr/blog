@@ -7,7 +7,7 @@ telegram_id: 232
 telegram_url: "https://t.me/makebreakreflect/232"
 ---
 
-\#helm \#kubernetes
+[\#helm](../../../tags/helm/) [\#kubernetes](../../../tags/kubernetes/)
 
 Три прыжка. 
 

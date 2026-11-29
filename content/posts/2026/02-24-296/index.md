@@ -7,7 +7,7 @@ telegram_id: 296
 telegram_url: "https://t.me/makebreakreflect/296"
 ---
 
-\#aws \#rds \#troubleshooting
+[\#aws](../../../tags/aws/) [\#rds](../../../tags/rds/) [\#troubleshooting](../../../tags/troubleshooting/)
 
 Приходят как-то коллеги, говорят - нет прав включить Enhanced Logging на RDS Proxy.
 Для дебага очень надо на пару часов.

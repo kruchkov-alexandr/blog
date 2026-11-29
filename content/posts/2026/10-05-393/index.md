@@ -7,7 +7,7 @@ telegram_id: 393
 telegram_url: "https://t.me/makebreakreflect/393"
 ---
 
-\#kubernetes \#devops 
+[\#kubernetes](../../../tags/kubernetes/) [\#devops](../../../tags/devops/) 
 
 `Kubernetes` не решает проблемы хуёвого софта.
 

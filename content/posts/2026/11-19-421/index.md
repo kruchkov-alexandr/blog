@@ -7,7 +7,7 @@ telegram_id: 421
 telegram_url: "https://t.me/makebreakreflect/421"
 ---
 
-\#security
+[\#security](../../../tags/security/)
 
 Последний пост про **вот это вот всё** на этой неделе и больше не буду писать.
 Уже лишнее, думаю вы и сами поняли тенденцию.

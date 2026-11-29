@@ -86,4 +86,4 @@ enabled = ${enable_control_container}
 
 Тут, конечно же с телефона полная херня, но с ПК клиента все отлично.
 
-\#kubernetes
+[\#kubernetes](../../../tags/kubernetes/)

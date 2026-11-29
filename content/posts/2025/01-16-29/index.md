@@ -13,6 +13,6 @@ telegram_url: "https://t.me/makebreakreflect/29"
 Посмотрим как дальше будет это работать.
 Экономия ~$73 доллара в месяц за один инстанс(в кластере их несколько).
 
-\#AWS \#CostOptimization
+[\#AWS](../../../tags/aws/) [\#CostOptimization](../../../tags/costoptimization/)
 
 ![](photo_11%4016-01-2025_12-13-55.jpg)

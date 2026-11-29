@@ -7,7 +7,7 @@ telegram_id: 326
 telegram_url: "https://t.me/makebreakreflect/326"
 ---
 
-\#aws \#eks \#kubernetes \#bottlerocket \#troubleshooting \#security \#linux \#CVE
+[\#aws](../../../tags/aws/) [\#eks](../../../tags/eks/) [\#kubernetes](../../../tags/kubernetes/) [\#bottlerocket](../../../tags/bottlerocket/) [\#troubleshooting](../../../tags/troubleshooting/) [\#security](../../../tags/security/) [\#linux](../../../tags/linux/) [\#CVE](../../../tags/cve/)
 
 <span class="spoiler">Сорри за частые посты сегодня</span><span class="spoiler">☔️</span>
 
@@ -48,7 +48,7 @@ modprobe: ERROR: could not insert 'algif_aead': Operation not permitted
 
 <u>Способ 2: </u>через SSM напрямую на ноду (<strong>только для Bottlerocket)</strong>
 Это нативный способ для Bottlerocket. 
-Я писал об этом не раз, искать по тегу  \#bottlerocket
+Я писал об этом не раз, искать по тегу  [\#bottlerocket](../../../tags/bottlerocket/)
 
 Подключаемся к ноде и проверяем модули:
 

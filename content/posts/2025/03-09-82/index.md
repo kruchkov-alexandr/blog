@@ -97,4 +97,4 @@ kubectl get nodes -o yaml | grep -i -A6 ephemeral-storage
 
 Кому интересно могут почитать на официальном сайте детальнейшее описание причин, но там на самом деле скукота.
 
-\#aws \#eks \#bottlerocket
+[\#aws](../../../tags/aws/) [\#eks](../../../tags/eks/) [\#bottlerocket](../../../tags/bottlerocket/)

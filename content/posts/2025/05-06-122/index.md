@@ -7,7 +7,7 @@ telegram_id: 122
 telegram_url: "https://t.me/makebreakreflect/122"
 ---
 
-\#aws \#azure \#finops
+[\#aws](../../../tags/aws/) [\#azure](../../../tags/azure/) [\#finops](../../../tags/finops/)
 
 Не стыдно.
 

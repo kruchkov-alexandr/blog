@@ -7,7 +7,7 @@ telegram_id: 120
 telegram_url: "https://t.me/makebreakreflect/120"
 ---
 
-\#aws \#aurora \#eks \#troubleshooting \#longread
+[\#aws](../../../tags/aws/) [\#aurora](../../../tags/aurora/) [\#eks](../../../tags/eks/) [\#troubleshooting](../../../tags/troubleshooting/) [\#longread](../../../tags/longread/)
 
 <em>Лонгрид "история одного бага".</em>
 <u>Часть 3 из 3.</u>

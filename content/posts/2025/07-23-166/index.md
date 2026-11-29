@@ -7,7 +7,7 @@ telegram_id: 166
 telegram_url: "https://t.me/makebreakreflect/166"
 ---
 
-\#github \#devops
+[\#github](../../../tags/github/) [\#devops](../../../tags/devops/)
 
 <em>Заметка капитана очевидности.</em>
 

@@ -7,7 +7,7 @@ telegram_id: 244
 telegram_url: "https://t.me/makebreakreflect/244"
 ---
 
-\#aws \#costoptimization \#devops
+[\#aws](../../../tags/aws/) [\#costoptimization](../../../tags/costoptimization/) [\#devops](../../../tags/devops/)
 
 <strong>А иногда вообще ничего из существующих финансовых алертов не помогает. 
 Нужен глубокий, живой человеческий анализ.</strong>

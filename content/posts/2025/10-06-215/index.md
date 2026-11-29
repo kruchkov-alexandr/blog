@@ -7,7 +7,7 @@ telegram_id: 215
 telegram_url: "https://t.me/makebreakreflect/215"
 ---
 
-\#aws \#opensearch \#elasticsearch
+[\#aws](../../../tags/aws/) [\#opensearch](../../../tags/opensearch/) [\#elasticsearch](../../../tags/elasticsearch/)
 
 Однажды надо было обновить ElasticSearch в амазоне.
 По историческим причинам была старая версия эластиксёрч.

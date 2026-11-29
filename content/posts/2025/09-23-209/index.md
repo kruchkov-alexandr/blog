@@ -7,7 +7,7 @@ telegram_id: 209
 telegram_url: "https://t.me/makebreakreflect/209"
 ---
 
-\#troubleshooting \#aws \#ssh \#retool \#paranoia \#linux
+[\#troubleshooting](../../../tags/troubleshooting/) [\#aws](../../../tags/aws/) [\#ssh](../../../tags/ssh/) [\#retool](../../../tags/retool/) [\#paranoia](../../../tags/paranoia/) [\#linux](../../../tags/linux/)
 
 Ок, что же говорит ошибка. Текст типа
 

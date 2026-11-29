@@ -7,7 +7,7 @@ telegram_id: 389
 telegram_url: "https://t.me/makebreakreflect/389"
 ---
 
-\#aws \#AWScommunity \#eks \#kubernetes 
+[\#aws](../../../tags/aws/) [\#AWScommunity](../../../tags/awscommunity/) [\#eks](../../../tags/eks/) [\#kubernetes](../../../tags/kubernetes/) 
 
 <strong>Что выбрать при создании нового AWS EKS кластера в 2026 году: стандартный режим или Auto Mode?</strong>
 

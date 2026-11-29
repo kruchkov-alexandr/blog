@@ -7,7 +7,7 @@ telegram_id: 354
 telegram_url: "https://t.me/makebreakreflect/354"
 ---
 
-\#aws \#azure
+[\#aws](../../../tags/aws/) [\#azure](../../../tags/azure/)
 
 Синергия близко.    
 ☑️»☁️

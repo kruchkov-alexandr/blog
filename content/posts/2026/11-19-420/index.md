@@ -7,7 +7,7 @@ telegram_id: 420
 telegram_url: "https://t.me/makebreakreflect/420"
 ---
 
-\#security
+[\#security](../../../tags/security/)
 
 Господи, помоги 🫠
 

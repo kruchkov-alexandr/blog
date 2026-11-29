@@ -7,7 +7,7 @@ telegram_id: 168
 telegram_url: "https://t.me/makebreakreflect/168"
 ---
 
-\#azure \#docker \#opersource
+[\#azure](../../../tags/azure/) [\#docker](../../../tags/docker/) [\#opersource](../../../tags/opersource/)
 
 <em>OpenSource. Latest. Apache.</em>
 Да, пусть заметка называется Apache.

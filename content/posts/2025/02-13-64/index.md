@@ -72,4 +72,4 @@ resource "aws_elasticache_replication_group" "this" {
 
 5) Не забываем напомнить заказчику не мьютить сразу новый слак канал `#aws-backup-daily-notifications` 😁
 
-\#aws
+[\#aws](../../../tags/aws/)

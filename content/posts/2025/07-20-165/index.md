@@ -7,7 +7,7 @@ telegram_id: 165
 telegram_url: "https://t.me/makebreakreflect/165"
 ---
 
-\#aws \#devops \#EKS \#IRSA
+[\#aws](../../../tags/aws/) [\#devops](../../../tags/devops/) [\#EKS](../../../tags/eks/) [\#IRSA](../../../tags/irsa/)
 
 На одном проекте пришла задача избавиться от IAM-кредов в подах и перейти на роли.
 

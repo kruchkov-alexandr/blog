@@ -7,7 +7,7 @@ telegram_id: 96
 telegram_url: "https://t.me/makebreakreflect/96"
 ---
 
-\#kubernetes \#databases \#azure \#longread
+[\#kubernetes](../../../tags/kubernetes/) [\#databases](../../../tags/databases/) [\#azure](../../../tags/azure/) [\#longread](../../../tags/longread/)
 <u>Часть 3 из 4</u>
 
 3. Сетевой стек

@@ -7,7 +7,7 @@ telegram_id: 286
 telegram_url: "https://t.me/makebreakreflect/286"
 ---
 
-\#kubernetes
+[\#kubernetes](../../../tags/kubernetes/)
 
 Пока я спал там взломали все инторнеты и все кубернетисы.
 

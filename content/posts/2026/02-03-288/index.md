@@ -7,7 +7,7 @@ telegram_id: 288
 telegram_url: "https://t.me/makebreakreflect/288"
 ---
 
-\#kubernetes \#aws \#eks \#helm
+[\#kubernetes](../../../tags/kubernetes/) [\#aws](../../../tags/aws/) [\#eks](../../../tags/eks/) [\#helm](../../../tags/helm/)
 
 Тихо и незаметно вышла мажорная версия AWS Load Balancer Controller - 3.0.0.
 <https://github.com/kubernetes-sigs/aws-load-balancer-controller>

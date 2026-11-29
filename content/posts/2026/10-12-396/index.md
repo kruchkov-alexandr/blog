@@ -7,7 +7,7 @@ telegram_id: 396
 telegram_url: "https://t.me/makebreakreflect/396"
 ---
 
-\#longread \#aws \#kubernetes \#troubleshooting \#devops
+[\#longread](../../../tags/longread/) [\#aws](../../../tags/aws/) [\#kubernetes](../../../tags/kubernetes/) [\#troubleshooting](../../../tags/troubleshooting/) [\#devops](../../../tags/devops/)
 
   <em>Ах, как сладок вкус раннего субботнего просыпания во время моего дежурства!</em>
 

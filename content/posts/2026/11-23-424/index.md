@@ -7,7 +7,7 @@ telegram_id: 424
 telegram_url: "https://t.me/makebreakreflect/424"
 ---
 
-\#longread \#AWScommunity \#aurora \#mysql \#troubleshooting \#devops
+[\#longread](../../../tags/longread/) [\#AWScommunity](../../../tags/awscommunity/) [\#aurora](../../../tags/aurora/) [\#mysql](../../../tags/mysql/) [\#troubleshooting](../../../tags/troubleshooting/) [\#devops](../../../tags/devops/)
 
 Однажды мы включили audit log в проде на Aurora MySQL.
 Задача чисто секьюритишная: видеть, кто логинится в базу, кто что меняет в схеме и кто раздаёт гранты. Классика под SOC 2. 

@@ -7,7 +7,7 @@ telegram_id: 187
 telegram_url: "https://t.me/makebreakreflect/187"
 ---
 
-\#gitlab \#github \#secrets \#security
+[\#gitlab](../../../tags/gitlab/) [\#github](../../../tags/github/) [\#secrets](../../../tags/secrets/) [\#security](../../../tags/security/)
 
 <strong>Спустили с небес на землю.</strong>
 

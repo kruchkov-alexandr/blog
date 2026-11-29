@@ -21,6 +21,6 @@ telegram_url: "https://t.me/makebreakreflect/2"
 Подходит для случаев, когда вам не критична минимальная задержка в получении сообщений. 
 Если ваш сценарий требует мгновенной обработки - оставьте Short Polling и платите больше.
 
-\#AWS \#Terraform \#CostOptimization
+[\#AWS](../../../tags/aws/) [\#Terraform](../../../tags/terraform/) [\#CostOptimization](../../../tags/costoptimization/)
 
 ![](photo_1%4015-12-2024_17-58-50.jpg)

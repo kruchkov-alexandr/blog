@@ -7,7 +7,7 @@ telegram_id: 220
 telegram_url: "https://t.me/makebreakreflect/220"
 ---
 
-\#troubleshooting \#alertmanager 
+[\#troubleshooting](../../../tags/troubleshooting/) [\#alertmanager](../../../tags/alertmanager/) 
 
 Заметка для самых маленьких.
 

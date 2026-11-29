@@ -36,4 +36,4 @@ telegram_url: "https://t.me/makebreakreflect/50"
 там если замазать, то будет совсем непонятно, а без замазки полный NDA, а потому без картиночек.
 Trust me, Neo.</em>
 
-\#AWS \#CostOptimization
+[\#AWS](../../../tags/aws/) [\#CostOptimization](../../../tags/costoptimization/)

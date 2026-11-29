@@ -7,7 +7,7 @@ telegram_id: 179
 telegram_url: "https://t.me/makebreakreflect/179"
 ---
 
-\#всратость 
+[\#всратость](../../../tags/%D0%B2%D1%81%D1%80%D0%B0%D1%82%D0%BE%D1%81%D1%82%D1%8C/) 
 
 Приходят ко мне недавно 
 

@@ -7,7 +7,7 @@ telegram_id: 398
 telegram_url: "https://t.me/makebreakreflect/398"
 ---
 
-\#tools \#ai
+[\#tools](../../../tags/tools/) [\#ai](../../../tags/ai/)
 
 Открыл для себя `Remotion` (им сто лет в обед).
 <https://github.com/remotion-dev/remotion>

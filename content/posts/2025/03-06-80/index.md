@@ -92,4 +92,4 @@ kubectl get VMAlertmanagerConfig -A |wc -l
 - ну и сам конфиг ресивера хоть верный?
 <https://prometheus.io/docs/alerting/latest/configuration/#telegram_config>
 
-\#alertmanager
+[\#alertmanager](../../../tags/alertmanager/)

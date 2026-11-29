@@ -7,7 +7,7 @@ telegram_id: 333
 telegram_url: "https://t.me/makebreakreflect/333"
 ---
 
-\#troubleshooting \#terragrunt \#devops \#всратость
+[\#troubleshooting](../../../tags/troubleshooting/) [\#terragrunt](../../../tags/terragrunt/) [\#devops](../../../tags/devops/) [\#всратость](../../../tags/%D0%B2%D1%81%D1%80%D0%B0%D1%82%D0%BE%D1%81%D1%82%D1%8C/)
 
 Очередная всратая история<span class="spoiler"> про Tailscale</span>.
 

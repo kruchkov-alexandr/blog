@@ -7,7 +7,7 @@ telegram_id: 123
 telegram_url: "https://t.me/makebreakreflect/123"
 ---
 
-\#azure 
+[\#azure](../../../tags/azure/) 
 
 Сегодня немного ненависти😡, полезной информации не будет. 
 

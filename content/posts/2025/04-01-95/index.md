@@ -7,7 +7,7 @@ telegram_id: 95
 telegram_url: "https://t.me/makebreakreflect/95"
 ---
 
-\#kubernetes \#databases \#azure \#longread
+[\#kubernetes](../../../tags/kubernetes/) [\#databases](../../../tags/databases/) [\#azure](../../../tags/azure/) [\#longread](../../../tags/longread/)
 <u>Часть 2 из 4</u>
 
 Берём пример. 

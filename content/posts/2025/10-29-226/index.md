@@ -7,7 +7,7 @@ telegram_id: 226
 telegram_url: "https://t.me/makebreakreflect/226"
 ---
 
-\#azure
+[\#azure](../../../tags/azure/)
 
 Как неожиданно
 

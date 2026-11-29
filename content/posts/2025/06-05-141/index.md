@@ -7,7 +7,7 @@ telegram_id: 141
 telegram_url: "https://t.me/makebreakreflect/141"
 ---
 
-\#мысли
+[\#мысли](../../../tags/%D0%BC%D1%8B%D1%81%D0%BB%D0%B8/)
 
 *В DevOps-практиках не хватает\* термин*а `alert fatigue`. 
 

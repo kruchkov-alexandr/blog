@@ -7,7 +7,7 @@ telegram_id: 254
 telegram_url: "https://t.me/makebreakreflect/254"
 ---
 
-\#costoptimization \#newrelic
+[\#costoptimization](../../../tags/costoptimization/) [\#newrelic](../../../tags/newrelic/)
 
 И снова Newrelic.
 <em>"Алекс, у нас за последний год возрос биллинг за newrelic.

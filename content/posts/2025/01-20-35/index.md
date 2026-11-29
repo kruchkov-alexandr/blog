@@ -90,4 +90,4 @@ ip-10-1-34-52.ec2.internal    Ready      <none>   14s     v1.30.5-eks-baa6d11
 - крайне быстрый старт нод, основная причина
 - чуть более удобная(для меня) кастомизация kubelet, хоть там и не любимый мной TOML
 <span class="spoiler">- ну а как же без пункта best-CV-project, надо и новые вещи изучать</span>
-\#AWS \#EKS \#bottlerocket
+[\#AWS](../../../tags/aws/) [\#EKS](../../../tags/eks/) [\#bottlerocket](../../../tags/bottlerocket/)

@@ -7,7 +7,7 @@ telegram_id: 194
 telegram_url: "https://t.me/makebreakreflect/194"
 ---
 
-\#kubernetes \#azure \#aks \#troubleshooting \#argo \#dapr \#api
+[\#kubernetes](../../../tags/kubernetes/) [\#azure](../../../tags/azure/) [\#aks](../../../tags/aks/) [\#troubleshooting](../../../tags/troubleshooting/) [\#argo](../../../tags/argo/) [\#dapr](../../../tags/dapr/) [\#api](../../../tags/api/)
 <u>
 Часть 2 из 2.</u>
 

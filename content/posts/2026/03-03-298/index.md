@@ -7,7 +7,7 @@ telegram_id: 298
 telegram_url: "https://t.me/makebreakreflect/298"
 ---
 
-\#AWScommunity \#aws
+[\#AWScommunity](../../../tags/awscommunity/) [\#aws](../../../tags/aws/)
 
 Какие интересные письма порой приходят.
 И это отлично.

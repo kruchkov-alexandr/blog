@@ -7,7 +7,7 @@ telegram_id: 319
 telegram_url: "https://t.me/makebreakreflect/319"
 ---
 
-\#terraform \#AWS \#IaC \#devops
+[\#terraform](../../../tags/terraform/) [\#AWS](../../../tags/aws/) [\#IaC](../../../tags/iac/) [\#devops](../../../tags/devops/)
 
 Все мы живём в привычках. 
 Как однажды научили - так и делаем, словно котики, повторяющие одно и то же всю жизнь.

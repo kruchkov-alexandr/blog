@@ -7,7 +7,7 @@ telegram_id: 365
 telegram_url: "https://t.me/makebreakreflect/365"
 ---
 
-\#kubernetes \#argocd \#ai \#agents \#devops
+[\#kubernetes](../../../tags/kubernetes/) [\#argocd](../../../tags/argocd/) [\#ai](../../../tags/ai/) [\#agents](../../../tags/agents/) [\#devops](../../../tags/devops/)
 
   <strong>Baseline.</strong>
 

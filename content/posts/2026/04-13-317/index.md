@@ -7,7 +7,7 @@ telegram_id: 317
 telegram_url: "https://t.me/makebreakreflect/317"
 ---
 
-\#devops \#ai \#mcp \#skills \#troubleshooting
+[\#devops](../../../tags/devops/) [\#ai](../../../tags/ai/) [\#mcp](../../../tags/mcp/) [\#skills](../../../tags/skills/) [\#troubleshooting](../../../tags/troubleshooting/)
 
 <em>MCP, скиллы, ИИ, \*уи.</em>
 

@@ -7,7 +7,7 @@ telegram_id: 311
 telegram_url: "https://t.me/makebreakreflect/311"
 ---
 
-\#kubernetes \#tools 
+[\#kubernetes](../../../tags/kubernetes/) [\#tools](../../../tags/tools/) 
 
 Я не фанат UI интерфейсов для работы с кубами, мне привычнее сношения с `kubectl` и алиасами баша.
 Быстро, четко и по делу, но понимаю, что многим ближе визуальные инструменты.

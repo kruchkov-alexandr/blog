@@ -7,7 +7,7 @@ telegram_id: 225
 telegram_url: "https://t.me/makebreakreflect/225"
 ---
 
-\#kubernetes \#linux \#база
+[\#kubernetes](../../../tags/kubernetes/) [\#linux](../../../tags/linux/) [\#база](../../../tags/%D0%B1%D0%B0%D0%B7%D0%B0/)
 
 Существует достаточно частая проблема: ошибки категории "`misleading`".
 Когда копаешь в одно, а проблема в другом.

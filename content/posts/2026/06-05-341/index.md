@@ -7,7 +7,7 @@ telegram_id: 341
 telegram_url: "https://t.me/makebreakreflect/341"
 ---
 
-\#бытовое \#ai \#пятница
+[\#бытовое](../../../tags/%D0%B1%D1%8B%D1%82%D0%BE%D0%B2%D0%BE%D0%B5/) [\#ai](../../../tags/ai/) [\#пятница](../../../tags/%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D0%B0/)
 
 В эпоху ИИ<span class="spoiler">стерии</span>, агентов и "умных" ассистентов.
 

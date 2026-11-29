@@ -7,7 +7,7 @@ telegram_id: 196
 telegram_url: "https://t.me/makebreakreflect/196"
 ---
 
-\#ocr \#ats \#cv \#ai \#ASCII \#PDF
+[\#ocr](../../../tags/ocr/) [\#ats](../../../tags/ats/) [\#cv](../../../tags/cv/) [\#ai](../../../tags/ai/) [\#ASCII](../../../tags/ascii/) [\#PDF](../../../tags/pdf/)
 
 Возможно кто-то из инженеров сейчас сидит и не может найти работу, потому что его CV в PDF файле не могут <u>распарсить</u> AI боты и ATS. Банальный баг и невнимательность.
 

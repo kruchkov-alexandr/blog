@@ -61,4 +61,4 @@ curl -X POST https://alertmanager.domain.com/api/v1/alerts \
 ]'
 ```
 
-\#alertmanager
+[\#alertmanager](../../../tags/alertmanager/)

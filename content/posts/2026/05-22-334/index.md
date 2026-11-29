@@ -7,7 +7,7 @@ telegram_id: 334
 telegram_url: "https://t.me/makebreakreflect/334"
 ---
 
-\#пятница
+[\#пятница](../../../tags/%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D0%B0/)
 
 Хочу иметь такие же стальные яйца уверенности, как у Леди Гаги, пришедшей на репетицию легендарной Metallica в максимально удобном ей наряде. 
 - <https://youtu.be/jLZ2P_QiLZo?si=njfREiqlO6fIvcd-&t=139>

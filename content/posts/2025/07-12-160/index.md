@@ -7,7 +7,7 @@ telegram_id: 160
 telegram_url: "https://t.me/makebreakreflect/160"
 ---
 
-\#helm \#devops
+[\#helm](../../../tags/helm/) [\#devops](../../../tags/devops/)
 
 Валидации, проверки, линтеры.
 Как много мы о них говорим, но и как это иногда важно.

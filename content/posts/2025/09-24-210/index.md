@@ -7,7 +7,7 @@ telegram_id: 210
 telegram_url: "https://t.me/makebreakreflect/210"
 ---
 
-\#troubleshooting \#billing \#CostOptimization \#newrelic
+[\#troubleshooting](../../../tags/troubleshooting/) [\#billing](../../../tags/billing/) [\#CostOptimization](../../../tags/costoptimization/) [\#newrelic](../../../tags/newrelic/)
 
 Внезапно вырос ценник на `newrelic`.
 Заметили не сразу, не было настроены алерты по биллингу.

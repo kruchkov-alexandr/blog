@@ -7,7 +7,7 @@ telegram_id: 405
 telegram_url: "https://t.me/makebreakreflect/405"
 ---
 
-\#всратость \#ai
+[\#всратость](../../../tags/%D0%B2%D1%81%D1%80%D0%B0%D1%82%D0%BE%D1%81%D1%82%D1%8C/) [\#ai](../../../tags/ai/)
 
 Читаю на днях слак, коллега пишет:
 

@@ -7,7 +7,7 @@ telegram_id: 133
 telegram_url: "https://t.me/makebreakreflect/133"
 ---
 
-\#azure \#metrics \#aks
+[\#azure](../../../tags/azure/) [\#metrics](../../../tags/metrics/) [\#aks](../../../tags/aks/)
 
 А какие же есть преимущества у ажура?
 <strong>Всратость❤️</strong>.

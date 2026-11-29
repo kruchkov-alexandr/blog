@@ -7,7 +7,7 @@ telegram_id: 402
 telegram_url: "https://t.me/makebreakreflect/402"
 ---
 
-\#devops 
+[\#devops](../../../tags/devops/) 
 
 Обычный день инженера в 2026 - сраные CVE и факапы со всех сторон.
 <https://www.youtube.com/watch?v=mr834Cs9ncs>

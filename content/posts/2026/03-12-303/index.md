@@ -7,7 +7,7 @@ telegram_id: 303
 telegram_url: "https://t.me/makebreakreflect/303"
 ---
 
-\#devops \#troubleshooting
+[\#devops](../../../tags/devops/) [\#troubleshooting](../../../tags/troubleshooting/)
 
 Из всего невообразимого и бесконечного потока, любимого и одновременно ненавистного всеми, AIAIAIA со всех углов, мне больше всего понравились <u>skills</u>.
 Вообще ничего больше не впечатлило за последние года два - как скиллы.

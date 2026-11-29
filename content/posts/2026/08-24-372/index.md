@@ -7,7 +7,7 @@ telegram_id: 372
 telegram_url: "https://t.me/makebreakreflect/372"
 ---
 
-\#AWScommunity \#aws \#longread \#rds \#aurora \#mysql \#airflow \#devops \#troubleshooting 
+[\#AWScommunity](../../../tags/awscommunity/) [\#aws](../../../tags/aws/) [\#longread](../../../tags/longread/) [\#rds](../../../tags/rds/) [\#aurora](../../../tags/aurora/) [\#mysql](../../../tags/mysql/) [\#airflow](../../../tags/airflow/) [\#devops](../../../tags/devops/) [\#troubleshooting](../../../tags/troubleshooting/) 
 
 <em>Часть 1 из 2.</em>
 

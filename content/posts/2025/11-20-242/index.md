@@ -7,7 +7,7 @@ telegram_id: 242
 telegram_url: "https://t.me/makebreakreflect/242"
 ---
 
-\#aws \#ecr \#kubernetes
+[\#aws](../../../tags/aws/) [\#ecr](../../../tags/ecr/) [\#kubernetes](../../../tags/kubernetes/)
 
 Представим себе, что у нас есть некий софт.
 Он разрабатывается внутри компании и версионируется. 

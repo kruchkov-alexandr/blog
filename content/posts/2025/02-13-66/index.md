@@ -92,6 +92,6 @@ argocd_app_info{sync_status!="Synced"} != 0
 
 Это не финальный результат, наверняка буду менять не единожды, но это уже работает и большинство коллег устраивает.
 
-\#observability \#alertmanager
+[\#observability](../../../tags/observability/) [\#alertmanager](../../../tags/alertmanager/)
 
 ![](photo_26%4013-02-2025_19-27-38.jpg)

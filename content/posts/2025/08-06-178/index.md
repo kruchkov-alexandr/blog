@@ -7,7 +7,7 @@ telegram_id: 178
 telegram_url: "https://t.me/makebreakreflect/178"
 ---
 
-\#git \#eol \#lf \#crlf
+[\#git](../../../tags/git/) [\#eol](../../../tags/eol/) [\#lf](../../../tags/lf/) [\#crlf](../../../tags/crlf/)
 
 Так, пора раз и навсегда закрыть тему с `EOL`.
 

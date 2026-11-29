@@ -9,7 +9,7 @@ telegram_url: "https://t.me/makebreakreflect/382"
 
 ![](photo_163%4016-09-2026_09-15-05.jpg)
 
-\#kubernetes \#aws \#devops 
+[\#kubernetes](../../../tags/kubernetes/) [\#aws](../../../tags/aws/) [\#devops](../../../tags/devops/) 
 
 Новости из моей страны Слоупокии.
 

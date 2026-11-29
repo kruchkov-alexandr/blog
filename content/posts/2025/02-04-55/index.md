@@ -97,4 +97,4 @@ resource "aws_db_proxy_endpoint" "this" {
 - всё тоже самое можно сделать создав несколько RDS proxy для каждого приложения, но <u>и платить придётся сильно больше</u>
 - есть вы подключили в своей Grafana datasource=CloudWatch, то он пока не умеет выводить метрики дименшна по endpoint, только по отдельным RDS proxy. Пока красивые графики только в CloudWatch Dashboard.
 
-\#AWS \#observability \#cloudwatch
+[\#AWS](../../../tags/aws/) [\#observability](../../../tags/observability/) [\#cloudwatch](../../../tags/cloudwatch/)

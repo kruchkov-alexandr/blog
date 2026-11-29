@@ -13,4 +13,4 @@ telegram_url: "https://t.me/makebreakreflect/19"
 
 <https://medium.com/@kruchkov.alexandr/a-deep-dive-into-aws-api-gateway-velocity-mapping-templates-9a6c9f4ed742>
 
-\#AWS  \#CostOptimization \#SQS \#Velocity
+[\#AWS](../../../tags/aws/)  [\#CostOptimization](../../../tags/costoptimization/) [\#SQS](../../../tags/sqs/) [\#Velocity](../../../tags/velocity/)

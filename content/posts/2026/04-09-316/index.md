@@ -7,7 +7,7 @@ telegram_id: 316
 telegram_url: "https://t.me/makebreakreflect/316"
 ---
 
-\#opensource \#alertmanager \#devops
+[\#opensource](../../../tags/opensource/) [\#alertmanager](../../../tags/alertmanager/) [\#devops](../../../tags/devops/)
 
 Новости **opensource** мира.
 

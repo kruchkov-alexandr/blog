@@ -7,7 +7,7 @@ telegram_id: 350
 telegram_url: "https://t.me/makebreakreflect/350"
 ---
 
-\#apple \#devops \#tools и снова \#всратость 
+[\#apple](../../../tags/apple/) [\#devops](../../../tags/devops/) [\#tools](../../../tags/tools/) и снова [\#всратость](../../../tags/%D0%B2%D1%81%D1%80%D0%B0%D1%82%D0%BE%D1%81%D1%82%D1%8C/) 
 
 
 > Деградация и вайбкодинг.

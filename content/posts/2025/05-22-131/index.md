@@ -7,7 +7,7 @@ telegram_id: 131
 telegram_url: "https://t.me/makebreakreflect/131"
 ---
 
-\#kubernetes 
+[\#kubernetes](../../../tags/kubernetes/) 
 
 <em>Настройка пула соединений для базы данных в Kubernetes.</em>
 

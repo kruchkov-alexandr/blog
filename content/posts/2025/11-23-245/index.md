@@ -7,7 +7,7 @@ telegram_id: 245
 telegram_url: "https://t.me/makebreakreflect/245"
 ---
 
-\#aws \#costoptimization \#devops
+[\#aws](../../../tags/aws/) [\#costoptimization](../../../tags/costoptimization/) [\#devops](../../../tags/devops/)
 
 Затем я включил логирование (Standard log destinations) и положил все логи в S3 бакет. 
 Оставил на полдня, потом написал Bash-скрипт, который сделал простую выборку, например, top 20 requests by path с сортировкой по пути. 

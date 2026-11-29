@@ -7,7 +7,7 @@ telegram_id: 318
 telegram_url: "https://t.me/makebreakreflect/318"
 ---
 
-\#ai \#devops 
+[\#ai](../../../tags/ai/) [\#devops](../../../tags/devops/) 
 
 Совершенно ожидаемо и неожиданно одновременно Nvidia выпустила **бесплатные** эндпойнты к популярным LLM моделям.
 <https://build.nvidia.com/models?filters=nimType%3Anim_type_preview&orderBy=weightPopular%3ADESC>

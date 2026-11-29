@@ -7,7 +7,7 @@ telegram_id: 208
 telegram_url: "https://t.me/makebreakreflect/208"
 ---
 
-\#troubleshooting \#aws \#ssh \#retool \#paranoia \#linux
+[\#troubleshooting](../../../tags/troubleshooting/) [\#aws](../../../tags/aws/) [\#ssh](../../../tags/ssh/) [\#retool](../../../tags/retool/) [\#paranoia](../../../tags/paranoia/) [\#linux](../../../tags/linux/)
 
 Есть такая штука, называется `retool` <https://retool.com/>
 Какая-то платформа для менеджеров, я ей не пользовался никогда в бизнес уровне.

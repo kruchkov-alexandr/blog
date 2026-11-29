@@ -7,7 +7,7 @@ telegram_id: 121
 telegram_url: "https://t.me/makebreakreflect/121"
 ---
 
-\#devops
+[\#devops](../../../tags/devops/)
 
 Дотфайлы в репозитории: что, сколько?
 

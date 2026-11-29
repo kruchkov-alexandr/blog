@@ -7,7 +7,7 @@ telegram_id: 186
 telegram_url: "https://t.me/makebreakreflect/186"
 ---
 
-\#terraform \#aws
+[\#terraform](../../../tags/terraform/) [\#aws](../../../tags/aws/)
 
 Самая нелюбимая часть работы - terraform hell dependency и AnyCloudProvider(в данном примере AWS) deprecated resources/versions.
 Вишенка на торте - вкупе с публичными модулями.

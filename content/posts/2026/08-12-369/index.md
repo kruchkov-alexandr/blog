@@ -7,7 +7,7 @@ telegram_id: 369
 telegram_url: "https://t.me/makebreakreflect/369"
 ---
 
-\#kubernetes \#devops \#sre
+[\#kubernetes](../../../tags/kubernetes/) [\#devops](../../../tags/devops/) [\#sre](../../../tags/sre/)
 
 TLDR: это не пост с решением. 
 Скорее пост-размышление с очередным внутренним вопросом, на который я сам себе так и не ответил.

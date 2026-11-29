@@ -7,7 +7,7 @@ telegram_id: 246
 telegram_url: "https://t.me/makebreakreflect/246"
 ---
 
-\#aws \#eks \#kubernetes \#troubleshooting \#одинденьизжизни \#argocd
+[\#aws](../../../tags/aws/) [\#eks](../../../tags/eks/) [\#kubernetes](../../../tags/kubernetes/) [\#troubleshooting](../../../tags/troubleshooting/) [\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/) [\#argocd](../../../tags/argocd/)
 
 <em>"Алекс, у нас что-то приложение не раскатывается, деплой завис. Кластер новый, вроде ты деплоил, посмотри плиз".</em>
 
@@ -22,7 +22,7 @@ Processing, что же ты за зверь такой?
 
 Смотрю сперва "<em>а не может ли кто сражаться за ресурсы?</em>"
 Вдруг опять арго и оператор  вцепились как два деда.
-Я как-то выше писал старый пример про \#dapr.
+Я как-то выше писал старый пример про [\#dapr](../../../tags/dapr/).
 
 Смотрю:
 

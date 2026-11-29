@@ -7,7 +7,7 @@ telegram_id: 138
 telegram_url: "https://t.me/makebreakreflect/138"
 ---
 
-\#curl \#troubleshooting
+[\#curl](../../../tags/curl/) [\#troubleshooting](../../../tags/troubleshooting/)
 
 <em>История из жизни.</em>
 

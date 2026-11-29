@@ -7,7 +7,7 @@ telegram_id: 129
 telegram_url: "https://t.me/makebreakreflect/129"
 ---
 
-\#aws \#azure \#finops \#fuckup
+[\#aws](../../../tags/aws/) [\#azure](../../../tags/azure/) [\#finops](../../../tags/finops/) [\#fuckup](../../../tags/fuckup/)
 
 Ну что ж, истории про <u>мои</u> всратости и *заоблачные* прайсы в облаках.. 
 Критикал счетов не было, все терпимые и, к сожалению, за дело.

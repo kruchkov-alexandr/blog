@@ -7,7 +7,7 @@ telegram_id: 390
 telegram_url: "https://t.me/makebreakreflect/390"
 ---
 
-\#devops
+[\#devops](../../../tags/devops/)
 
 Был в дороге, прочитал в соседнем канале (да, я читаю другие каналы), что вышла новая версия гита с интересными фичами.
 

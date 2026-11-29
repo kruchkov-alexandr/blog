@@ -7,7 +7,7 @@ telegram_id: 419
 telegram_url: "https://t.me/makebreakreflect/419"
 ---
 
-\#security 
+[\#security](../../../tags/security/) 
 
 Приехали. Конечная. Выходим.
 

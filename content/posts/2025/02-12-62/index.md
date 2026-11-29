@@ -7,7 +7,7 @@ telegram_id: 62
 telegram_url: "https://t.me/makebreakreflect/62"
 ---
 
-\#alertmanager \#troubleshooting
+[\#alertmanager](../../../tags/alertmanager/) [\#troubleshooting](../../../tags/troubleshooting/)
 
 Сижу никого не трогаю.
 Прилетает алёрт - превышение IOPS для MongoDB в K8s кластере.

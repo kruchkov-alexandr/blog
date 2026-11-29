@@ -7,7 +7,7 @@ telegram_id: 343
 telegram_url: "https://t.me/makebreakreflect/343"
 ---
 
-\#devops \#ai 
+[\#devops](../../../tags/devops/) [\#ai](../../../tags/ai/) 
 
 Захотел я тут поставить себе на новую железку локального агента. 
 Полуавтономного такого, для микрозадач.

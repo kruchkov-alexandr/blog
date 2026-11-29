@@ -7,7 +7,7 @@ telegram_id: 347
 telegram_url: "https://t.me/makebreakreflect/347"
 ---
 
-\#aws \#TIL
+[\#aws](../../../tags/aws/) [\#TIL](../../../tags/til/)
 
 Век живи, век учись.
 Сегодня на работе узнал об ещё одном ограничении Амазона.

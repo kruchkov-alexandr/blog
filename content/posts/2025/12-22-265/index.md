@@ -7,7 +7,7 @@ telegram_id: 265
 telegram_url: "https://t.me/makebreakreflect/265"
 ---
 
-\#aws \#aurora \#rds \#troubleshooting
+[\#aws](../../../tags/aws/) [\#aurora](../../../tags/aurora/) [\#rds](../../../tags/rds/) [\#troubleshooting](../../../tags/troubleshooting/)
 
 Делаем бэкап параметр группы (привычка), потом выключаем в правильном порядке:
 Сначала проверяем, включён ли Enhanced Binlog:

@@ -7,7 +7,7 @@ telegram_id: 237
 telegram_url: "https://t.me/makebreakreflect/237"
 ---
 
-\#kubernetes  \#troubleshooting \#база
+[\#kubernetes](../../../tags/kubernetes/)  [\#troubleshooting](../../../tags/troubleshooting/) [\#база](../../../tags/%D0%B1%D0%B0%D0%B7%D0%B0/)
 
 Просыпаюсь, иду работать, ничего не предвещает беды.
 

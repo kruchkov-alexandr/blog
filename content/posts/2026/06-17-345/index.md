@@ -7,7 +7,7 @@ telegram_id: 345
 telegram_url: "https://t.me/makebreakreflect/345"
 ---
 
-\#kubernetes
+[\#kubernetes](../../../tags/kubernetes/)
 
 Допустим, есть задача поработать одновременно с двумя кластерами кубера.
 Исторически я делал это так:

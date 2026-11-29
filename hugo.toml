@@ -1,5 +1,6 @@
 baseURL = "https://kruchkov-alexandr.github.io/blog/"
 locale = "ru"
+capitalizeListTitles = false
 defaultContentLanguage = "ru"
 title = "Make. Build. Break. Reflect."
 

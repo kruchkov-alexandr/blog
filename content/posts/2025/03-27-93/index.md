@@ -7,7 +7,7 @@ telegram_id: 93
 telegram_url: "https://t.me/makebreakreflect/93"
 ---
 
-\#kubernetes \#azure \#troubleshooting
+[\#kubernetes](../../../tags/kubernetes/) [\#azure](../../../tags/azure/) [\#troubleshooting](../../../tags/troubleshooting/)
 <em>Материал уровень крепкий джун(на который я тут не потянул, лол, самоуверенное овно)</em>
 
 Никого не трогаю, прилетает алёрт.

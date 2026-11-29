@@ -23,6 +23,6 @@ telegram_url: "https://t.me/makebreakreflect/5"
 У меня это встроено в скедулед пайплайн, который срабатывает раз в месяц, я прост смотрю отчёт.
 В конечном итоге это нужно для оптимизации костов. 
 
-\#kubernetes \#CostOptimization
+[\#kubernetes](../../../tags/kubernetes/) [\#CostOptimization](../../../tags/costoptimization/)
 
 ![](photo_3%4019-12-2024_18-09-40.jpg)

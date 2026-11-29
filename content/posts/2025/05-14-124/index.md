@@ -7,7 +7,7 @@ telegram_id: 124
 telegram_url: "https://t.me/makebreakreflect/124"
 ---
 
-\#бытовое
+[\#бытовое](../../../tags/%D0%B1%D1%8B%D1%82%D0%BE%D0%B2%D0%BE%D0%B5/)
 
 Мечтал я о столе.
 Рабочий стол.

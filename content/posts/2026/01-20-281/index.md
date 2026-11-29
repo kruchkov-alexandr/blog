@@ -7,7 +7,7 @@ telegram_id: 281
 telegram_url: "https://t.me/makebreakreflect/281"
 ---
 
-\#kubernetes \#мысли
+[\#kubernetes](../../../tags/kubernetes/) [\#мысли](../../../tags/%D0%BC%D1%8B%D1%81%D0%BB%D0%B8/)
 
 Сижу, разбираюсь с `Crossplane` и провайдерами для Azure.
 - <https://docs.crossplane.io/latest/>

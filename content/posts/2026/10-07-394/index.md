@@ -7,7 +7,7 @@ telegram_id: 394
 telegram_url: "https://t.me/makebreakreflect/394"
 ---
 
-\#troubleshooting \#devops \#одинденьизжизни 
+[\#troubleshooting](../../../tags/troubleshooting/) [\#devops](../../../tags/devops/) [\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/) 
 
 Однажды пришёл на работу, я oncall, вижу алерт - поды рестартятся.
 

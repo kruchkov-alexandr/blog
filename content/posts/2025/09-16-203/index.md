@@ -7,7 +7,7 @@ telegram_id: 203
 telegram_url: "https://t.me/makebreakreflect/203"
 ---
 
-\#victoriametrics \#traces
+[\#victoriametrics](../../../tags/victoriametrics/) [\#traces](../../../tags/traces/)
 
 Я ждал-ждал и наконец-то дождался.
 Helm чарт трейсов в VM и саппорт в операторе.

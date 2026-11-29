@@ -32,4 +32,4 @@ telegram_url: "https://t.me/makebreakreflect/3"
 - Требует только написать письмо
 - Экономит реальные деньги, в моем случае аж $170 ежемесячно
 
-\#AWS  \#CostOptimization
+[\#AWS](../../../tags/aws/)  [\#CostOptimization](../../../tags/costoptimization/)

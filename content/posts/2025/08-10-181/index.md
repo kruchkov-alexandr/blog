@@ -7,7 +7,7 @@ telegram_id: 181
 telegram_url: "https://t.me/makebreakreflect/181"
 ---
 
-\#devops \#sql \#index
+[\#devops](../../../tags/devops/) [\#sql](../../../tags/sql/) [\#index](../../../tags/index/)
 
 <em>Индексы.</em>
 

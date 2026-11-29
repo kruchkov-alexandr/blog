@@ -7,7 +7,7 @@ telegram_id: 214
 telegram_url: "https://t.me/makebreakreflect/214"
 ---
 
-\#aws \#azure \#gcp \#kubernetes
+[\#aws](../../../tags/aws/) [\#azure](../../../tags/azure/) [\#gcp](../../../tags/gcp/) [\#kubernetes](../../../tags/kubernetes/)
 
 Допустим вы сменили место работы.
 На новом месте GCP, Azure, AWS. Миллионы куберов.

@@ -7,7 +7,7 @@ telegram_id: 188
 telegram_url: "https://t.me/makebreakreflect/188"
 ---
 
-\#gitlab \#github \#secrets \#security
+[\#gitlab](../../../tags/gitlab/) [\#github](../../../tags/github/) [\#secrets](../../../tags/secrets/) [\#security](../../../tags/security/)
 
 <em>История вторая. GitHub.</em>
 

@@ -7,7 +7,7 @@ telegram_id: 163
 telegram_url: "https://t.me/makebreakreflect/163"
 ---
 
-\#aws \#tampermonkey
+[\#aws](../../../tags/aws/) [\#tampermonkey](../../../tags/tampermonkey/)
 
 Мне очень нравятся shortcuts сервисов AWS.
 Однако очень бесит, что они стали *длинные* и мне не очень удобно "листать" вправо/влево в избранном или вводить в строке поиска. 

@@ -7,7 +7,7 @@ telegram_id: 368
 telegram_url: "https://t.me/makebreakreflect/368"
 ---
 
-\#ai
+[\#ai](../../../tags/ai/)
 
 Удивительное рядом.
 

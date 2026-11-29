@@ -7,7 +7,7 @@ telegram_id: 287
 telegram_url: "https://t.me/makebreakreflect/287"
 ---
 
-\#kubernetes \#golang \#troubleshooting
+[\#kubernetes](../../../tags/kubernetes/) [\#golang](../../../tags/golang/) [\#troubleshooting](../../../tags/troubleshooting/)
 
 Снова про операторы.
 

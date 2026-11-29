@@ -7,7 +7,7 @@ telegram_id: 190
 telegram_url: "https://t.me/makebreakreflect/190"
 ---
 
-\#zalando \#kubernetes \#troubleshooting
+[\#zalando](../../../tags/zalando/) [\#kubernetes](../../../tags/kubernetes/) [\#troubleshooting](../../../tags/troubleshooting/)
 
 <em>"Алекс, у нас там проблемы с БД, которая у вас в кубере - приложение не подключается к нему, пишет всякое".</em>
 

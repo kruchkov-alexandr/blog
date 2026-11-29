@@ -7,7 +7,7 @@ telegram_id: 380
 telegram_url: "https://t.me/makebreakreflect/380"
 ---
 
-\#мысли \#devops \#aws
+[\#мысли](../../../tags/%D0%BC%D1%8B%D1%81%D0%BB%D0%B8/) [\#devops](../../../tags/devops/) [\#aws](../../../tags/aws/)
 
 
 > Куча людей перешли на искусственный интеллект, так и не освоив собственный.

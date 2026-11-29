@@ -7,7 +7,7 @@ telegram_id: 297
 telegram_url: "https://t.me/makebreakreflect/297"
 ---
 
-\#ai \#kubernetes
+[\#ai](../../../tags/ai/) [\#kubernetes](../../../tags/kubernetes/)
 
 Удивительно, как быстро развивается мир моделек.
 

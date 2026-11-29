@@ -7,7 +7,7 @@ telegram_id: 251
 telegram_url: "https://t.me/makebreakreflect/251"
 ---
 
-\#eks \#aks \#kubernetes 
+[\#eks](../../../tags/eks/) [\#aks](../../../tags/aks/) [\#kubernetes](../../../tags/kubernetes/) 
 
 Апгрейд кластера кубернетис.
 С чего начинать?

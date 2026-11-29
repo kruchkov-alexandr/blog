@@ -7,7 +7,7 @@ telegram_id: 292
 telegram_url: "https://t.me/makebreakreflect/292"
 ---
 
-\#longread \#troubleshooting \#operators \#kubectl \#kubernetes \#одинденьизжизни 
+[\#longread](../../../tags/longread/) [\#troubleshooting](../../../tags/troubleshooting/) [\#operators](../../../tags/operators/) [\#kubectl](../../../tags/kubectl/) [\#kubernetes](../../../tags/kubernetes/) [\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/) 
 
 Внезапный и незапланированный лонгрид.
 

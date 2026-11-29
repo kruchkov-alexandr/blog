@@ -7,7 +7,7 @@ telegram_id: 359
 telegram_url: "https://t.me/makebreakreflect/359"
 ---
 
-\#ai \#devops
+[\#ai](../../../tags/ai/) [\#devops](../../../tags/devops/)
 
 Раз в 2-3 недели гоняю команду 
 `/insights `

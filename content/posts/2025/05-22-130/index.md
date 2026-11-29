@@ -7,7 +7,7 @@ telegram_id: 130
 telegram_url: "https://t.me/makebreakreflect/130"
 ---
 
-\#aws \#vanta \#ai \#azure
+[\#aws](../../../tags/aws/) [\#vanta](../../../tags/vanta/) [\#ai](../../../tags/ai/) [\#azure](../../../tags/azure/)
 
 На этом моём скриншоте прекрасно всё.
 Добро пожаловать в 2025 год.

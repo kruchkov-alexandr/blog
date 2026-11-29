@@ -7,7 +7,7 @@ telegram_id: 218
 telegram_url: "https://t.me/makebreakreflect/218"
 ---
 
-\#DNS \#cloudflare
+[\#DNS](../../../tags/dns/) [\#cloudflare](../../../tags/cloudflare/)
 
 Подстава, откуда не ждал.
 Наверное все знали, и лишь я не знал.

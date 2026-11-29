@@ -7,7 +7,7 @@ telegram_id: 234
 telegram_url: "https://t.me/makebreakreflect/234"
 ---
 
-\#terragrunt
+[\#terragrunt](../../../tags/terragrunt/)
 
 Интересную штуку подглядел у коллеги.
 

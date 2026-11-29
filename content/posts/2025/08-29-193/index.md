@@ -7,7 +7,7 @@ telegram_id: 193
 telegram_url: "https://t.me/makebreakreflect/193"
 ---
 
-\#kubernetes \#azure \#aks \#troubleshooting \#argo \#dapr \#api
+[\#kubernetes](../../../tags/kubernetes/) [\#azure](../../../tags/azure/) [\#aks](../../../tags/aks/) [\#troubleshooting](../../../tags/troubleshooting/) [\#argo](../../../tags/argo/) [\#dapr](../../../tags/dapr/) [\#api](../../../tags/api/)
 
 <strong>Ныряем в Azure AKS API.</strong>
 

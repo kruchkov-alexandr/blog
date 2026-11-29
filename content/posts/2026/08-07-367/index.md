@@ -7,7 +7,7 @@ telegram_id: 367
 telegram_url: "https://t.me/makebreakreflect/367"
 ---
 
-\#security \#docker \#devops и немного \#всратость 
+[\#security](../../../tags/security/) [\#docker](../../../tags/docker/) [\#devops](../../../tags/devops/) и немного [\#всратость](../../../tags/%D0%B2%D1%81%D1%80%D0%B0%D1%82%D0%BE%D1%81%D1%82%D1%8C/) 
 
 <em>Заметка носит скорее исследовательский и развлекательный характер.</em>
 <em>Никакого поиска правды, настаивании на этом мнении или призыва к действию.</em>

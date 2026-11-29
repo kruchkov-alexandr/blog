@@ -7,7 +7,7 @@ telegram_id: 412
 telegram_url: "https://t.me/makebreakreflect/412"
 ---
 
-\#aws \#security 
+[\#aws](../../../tags/aws/) [\#security](../../../tags/security/) 
 
 Я ничего сейчас на проде обновлять не собираюсь, у меня уже пятница вечер.
 Но вдруг кому скучно.

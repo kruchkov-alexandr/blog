@@ -7,7 +7,7 @@ telegram_id: 308
 telegram_url: "https://t.me/makebreakreflect/308"
 ---
 
-\#devops \#certificate
+[\#devops](../../../tags/devops/) [\#certificate](../../../tags/certificate/)
 
 Простая напоминалка (в том числе и себе) на 2026-2027 годы про TLS‑сертификаты.
 

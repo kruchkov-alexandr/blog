@@ -7,7 +7,7 @@ telegram_id: 387
 telegram_url: "https://t.me/makebreakreflect/387"
 ---
 
-\#kubernetes 
+[\#kubernetes](../../../tags/kubernetes/) 
 
 - <https://laravel-news.com/laravel-health-kubernetes-prometheus>
 

@@ -7,7 +7,7 @@ telegram_id: 413
 telegram_url: "https://t.me/makebreakreflect/413"
 ---
 
-\#kubernetes \#devops \#база
+[\#kubernetes](../../../tags/kubernetes/) [\#devops](../../../tags/devops/) [\#база](../../../tags/%D0%B1%D0%B0%D0%B7%D0%B0/)
 
 Давайте хоть немного забудем про нескончаемый поток уязвимостей и ИИстерию.
 Поворчу на другое 😬

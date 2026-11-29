@@ -7,7 +7,7 @@ telegram_id: 353
 telegram_url: "https://t.me/makebreakreflect/353"
 ---
 
-\#devops \#troubleshooting \#opensource 
+[\#devops](../../../tags/devops/) [\#troubleshooting](../../../tags/troubleshooting/) [\#opensource](../../../tags/opensource/) 
 
 Понадобилось мне тут на работе проверить есть ли троттлинг ЦПУ.
 Причём без создания, тупо взять квери, проверить в explore на графане с датасорса виктории метрикс и всё. 

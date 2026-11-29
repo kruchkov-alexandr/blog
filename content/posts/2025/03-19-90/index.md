@@ -7,7 +7,7 @@ telegram_id: 90
 telegram_url: "https://t.me/makebreakreflect/90"
 ---
 
-\#aws \#aurora \#terraform \#finops
+[\#aws](../../../tags/aws/) [\#aurora](../../../tags/aurora/) [\#terraform](../../../tags/terraform/) [\#finops](../../../tags/finops/)
 *Материал уровня senior*
 
 Мы умеем определять тип инстанса - по нагрузке на CPU/Memory и другим факторам.

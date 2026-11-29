@@ -7,7 +7,7 @@ telegram_id: 94
 telegram_url: "https://t.me/makebreakreflect/94"
 ---
 
-\#kubernetes \#databases \#azure \#longread
+[\#kubernetes](../../../tags/kubernetes/) [\#databases](../../../tags/databases/) [\#azure](../../../tags/azure/) [\#longread](../../../tags/longread/)
 <u>Лонгрид</u> на вечер.
 
 <u>Часть 1 из 4</u>

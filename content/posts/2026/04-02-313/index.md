@@ -7,7 +7,7 @@ telegram_id: 313
 telegram_url: "https://t.me/makebreakreflect/313"
 ---
 
-\#guardduty \#aws \#eks \#security \#troubleshooting
+[\#guardduty](../../../tags/guardduty/) [\#aws](../../../tags/aws/) [\#eks](../../../tags/eks/) [\#security](../../../tags/security/) [\#troubleshooting](../../../tags/troubleshooting/)
 
 <strong>Guardduty, фишинг. Часть 1 из 2.</strong>
 

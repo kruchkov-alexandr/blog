@@ -7,7 +7,7 @@ telegram_id: 157
 telegram_url: "https://t.me/makebreakreflect/157"
 ---
 
-\#kubernetes \#java
+[\#kubernetes](../../../tags/kubernetes/) [\#java](../../../tags/java/)
 
 Считаю, что java великолепный язык, но он не подходит для работы в Kubernetes из коробки.
 

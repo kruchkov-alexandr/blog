@@ -7,7 +7,7 @@ telegram_id: 85
 telegram_url: "https://t.me/makebreakreflect/85"
 ---
 
-\#aws \#eks \#sqs \#CostOptimization
+[\#aws](../../../tags/aws/) [\#eks](../../../tags/eks/) [\#sqs](../../../tags/sqs/) [\#CostOptimization](../../../tags/costoptimization/)
 <em>Материал уровня middle.</em>
 
 Снова про экономию.
