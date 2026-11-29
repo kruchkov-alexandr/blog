@@ -1,5 +1,5 @@
 ---
-title: "Материал уровня senior"
+title: "№ 90"
 date: 2025-03-19T15:19:12
 lastmod: 2025-03-19T15:35:01
 tags: ["aws", "aurora", "terraform", "finops"]
@@ -14,6 +14,7 @@ telegram_url: "https://t.me/makebreakreflect/90"
 ![](photo_39%4019-03-2025_15-19-13.jpg)
 
 [\#aws](../../../tags/aws/) [\#aurora](../../../tags/aurora/) [\#terraform](../../../tags/terraform/) [\#finops](../../../tags/finops/)
+*Материал уровня senior*
 
 Мы умеем определять тип инстанса - по нагрузке на CPU/Memory и другим факторам.
 Но насколько эффективно мы выбрали  `Cluster storage configuration` Авроры вашего проекта?

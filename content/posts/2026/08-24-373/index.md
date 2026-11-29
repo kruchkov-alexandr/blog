@@ -1,5 +1,5 @@
 ---
-title: "Часть 2 из 2"
+title: "№ 373"
 date: 2026-08-24T10:31:15
 lastmod: 2026-08-24T10:45:08
 tags: ["awscommunity", "aws", "longread", "rds", "aurora", "mysql", "airflow", "devops", "troubleshooting"]
@@ -10,6 +10,8 @@ telegram_url: "https://t.me/makebreakreflect/373"
 ![](photo_159%4024-08-2026_10-31-15.jpg)
 
 [\#AWScommunity](../../../tags/awscommunity/) [\#aws](../../../tags/aws/) [\#longread](../../../tags/longread/) [\#rds](../../../tags/rds/) [\#aurora](../../../tags/aurora/) [\#mysql](../../../tags/mysql/) [\#airflow](../../../tags/airflow/) [\#devops](../../../tags/devops/) [\#troubleshooting](../../../tags/troubleshooting/) 
+
+<em>Часть 2 из 2.</em>
 
 Внимательный читатель задаст вопрос 
 <em>"Алекс, кого ты лечишь? РДС не даёт рекомендации, если всего полчаса в день отставание, ты что-то упускаешь, кривой ETL не дал бы такой эффект"</em>. 
@@ -30,6 +32,7 @@ telegram_url: "https://t.me/makebreakreflect/373"
 > 2. Engineering traced the code path end-to-end (from the internal gauge, through information\_schema, to CloudWatch) and concluded: "Cosmetic metric anomaly only. No actual long-running transaction, no performance or availability impact." They explicitly found no code path that produces a real transaction behind these readings.
 > ...
 > Yes — it is safe to proceed the upgrade. 
+
 
 Тот дикий "возраст транзакции в 56 лет" оказался реальным, подтверждённым **багом** Aurora MySQL 3.\*.x на Гравитонах. Race condition в коде движка: поллер метрики иногда читает время старта транзакции чуть раньше, чем оно успело проинициализироваться, и считает возраст от почти нулевой эпохи<span class="ce" data-ce="2b82b0b23a63.webm">😬</span>. Никакой реальной транзакции за этим не стоит, чистая косметика в метрике.
 

@@ -1,5 +1,5 @@
 ---
-title: "В DevOps-практиках не хватает* термина alert fatigue"
+title: "№ 141"
 date: 2025-06-05T12:40:11
 lastmod: 2025-06-05T12:41:51
 tags: ["мысли"]

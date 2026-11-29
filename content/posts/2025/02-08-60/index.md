@@ -1,10 +1,12 @@
 ---
-title: "Airflow. Алёртинг"
+title: "№ 60"
 date: 2025-02-08T13:53:59
 lastmod: 2025-02-08T16:13:09
 telegram_id: 60
 telegram_url: "https://t.me/makebreakreflect/60"
 ---
+
+Airflow. Алёртинг.
 
 К сожалению я так и не нашёл нормального эспортёра для метрик.
 Пробовал около 5 разных, все не ок и пахнут коричневой магией.
@@ -22,6 +24,7 @@ repoURL: https://airflow.apache.org/
 targetRevision: 1.11.0
 chart: airflow
 ```
+
 
 Порядок действия:
 - добавляем новый git репозиторий для хранения файлов
@@ -104,6 +107,7 @@ config:
   - name: ORC_FAILURE_EMAIL
     value: "airflow-alerts@pupupu.ded"
 ```
+
 
 Финальная часть не забываем в глобал конфиге(уже в DAG) добавить в `global_config.py`
 

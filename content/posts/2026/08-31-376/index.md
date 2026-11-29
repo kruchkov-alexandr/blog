@@ -1,5 +1,5 @@
 ---
-title: "Просто набор интересных ссылок, которые у меня накопились для шаринга"
+title: "№ 376"
 date: 2026-08-31T09:01:39
 lastmod: 2026-08-31T09:08:33
 tags: ["devops", "tools"]
@@ -9,7 +9,9 @@ telegram_url: "https://t.me/makebreakreflect/376"
 
 [\#devops](../../../tags/devops/) [\#tools](../../../tags/tools/) 
 
+Просто набор интересных ссылок, которые у меня накопились для шаринга.
 По каждой отдельно писать немного странно, так что всё вместе будет.
+
 
 - <https://blog.cloudflare.com/dns-cache-memory-optimization-1111/>
 

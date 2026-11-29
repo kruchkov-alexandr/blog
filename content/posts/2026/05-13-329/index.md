@@ -1,5 +1,5 @@
 ---
-title: "Только-только отгремели два LPE"
+title: "№ 329"
 date: 2026-05-13T14:01:53
 lastmod: 2026-05-13T14:21:01
 tags: ["devops", "linux", "security"]
@@ -11,6 +11,7 @@ telegram_url: "https://t.me/makebreakreflect/329"
 
 [\#devops](../../../tags/devops/) [\#linux](../../../tags/linux/) [\#security](../../../tags/security/) 
 
+Только-только отгремели два LPE 
 - <https://copy.fail/>
 - <https://github.com/V4bel/dirtyfrag>
 

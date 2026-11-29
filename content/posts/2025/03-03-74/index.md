@@ -1,10 +1,12 @@
 ---
-title: "\"Busy busy busy busy, need a vacation\""
+title: "№ 74"
 date: 2025-03-03T13:28:45
 lastmod: 2025-03-03T13:32:10
 telegram_id: 74
 telegram_url: "https://t.me/makebreakreflect/74"
 ---
+
+<em>"Busy busy busy busy, need a vacation"</em>
 
 Чертовски обожаю эту фразу из фильма Константин 2005 года
 <https://youtu.be/xoD44rohrtU?si=YFBoQT1OATUEP2z-&t=103>

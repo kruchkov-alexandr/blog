@@ -1,11 +1,13 @@
 ---
-title: "Bottlerocket, storage"
+title: "№ 82"
 date: 2025-03-09T16:01:56
 lastmod: 2025-03-09T16:10:40
 tags: ["aws", "eks", "bottlerocket"]
 telegram_id: 82
 telegram_url: "https://t.me/makebreakreflect/82"
 ---
+
+Bottlerocket, storage.
 
 Ну а куда без боттлрокета.
 Допустим вы решили перейти на боттлрокет после моих постов - <https://t.me/makebreakreflect/35>
@@ -56,6 +58,7 @@ kubectl get nodes -o yaml | grep -i -A6 ephemeral-storage
 Начинаете перепроверять код, лаунчемплейт, ласт вершн и issue github.
 А нет ничего.
 У вас желаемое 200 гигов, а реально видно 20.
+
 
 И тут подстава, откуда вы не ждали.
 У `bottlerocket` не совсем типичный подход к монтированию томов.

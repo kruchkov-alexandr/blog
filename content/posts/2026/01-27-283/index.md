@@ -1,5 +1,5 @@
 ---
-title: "А давненько не было лонгридов"
+title: "№ 283"
 date: 2026-01-27T08:01:53
 lastmod: 2026-01-27T08:10:21
 tags: ["longread", "grafana", "kubernetes", "troubleshooting", "одинденьизжизни"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/283"
 ---
 
 [\#longread](../../../tags/longread/) [\#grafana](../../../tags/grafana/) [\#kubernetes](../../../tags/kubernetes/) [\#troubleshooting](../../../tags/troubleshooting/) [\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/)
+
+А давненько не было лонгридов.
 
 **Три дашборда на границе Grafana**
 <u>Часть 1 из 3.</u>
@@ -35,6 +37,7 @@ telegram_url: "https://t.me/makebreakreflect/283"
 ```json
 "title": "Service Metrics Overview [VictoriaLogs]"
 ```
+
 
 И UID с `service-metrics-overview-vl-draft` на `service-metrics-overview`.
 

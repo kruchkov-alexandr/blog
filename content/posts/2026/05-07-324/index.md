@@ -1,5 +1,5 @@
 ---
-title: "Пока был в отпуске дописал свой лонгрид по дебаггингу 502 ошибок в приложении…"
+title: "№ 324"
 date: 2026-05-07T14:00:17
 lastmod: 2026-05-07T14:02:54
 tags: ["awscommunity", "troubleshooting", "eks", "kubernetes", "nodejs", "aws", "longread", "sre"]

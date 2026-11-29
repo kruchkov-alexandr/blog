@@ -1,5 +1,5 @@
 ---
-title: "А какие же есть преимущества у ажура?"
+title: "№ 133"
 date: 2025-05-29T11:21:11
 lastmod: 2025-05-29T11:49:58
 tags: ["azure", "metrics", "aks"]
@@ -15,6 +15,7 @@ telegram_url: "https://t.me/makebreakreflect/133"
 
 [\#azure](../../../tags/azure/) [\#metrics](../../../tags/metrics/) [\#aks](../../../tags/aks/)
 
+А какие же есть преимущества у ажура?
 <strong>Всратость❤️</strong>.
 
 Взять, к примеру, метрики контрол плейна. 

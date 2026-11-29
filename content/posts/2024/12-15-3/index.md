@@ -1,11 +1,13 @@
 ---
-title: "ℹ️Оптимизация расходов на AWS RDS Proxy и CloudWatch"
+title: "№ 3"
 date: 2024-12-15T18:11:36
 lastmod: 2024-12-19T19:03:53
 tags: ["aws", "costoptimization"]
 telegram_id: 3
 telegram_url: "https://t.me/makebreakreflect/3"
 ---
+
+ℹ️<u>Оптимизация расходов на AWS RDS Proxy и CloudWatch</u>
 
 Если у вас есть RDS MySQL с read replica и RDS proxy, то вы можете сильно сэкономить на CloudWatch логах.
 <u>Проблема:</u>

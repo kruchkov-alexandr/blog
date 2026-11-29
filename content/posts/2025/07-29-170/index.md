@@ -1,5 +1,5 @@
 ---
-title: "Как узнать есть ли у тебя новая таска?"
+title: "№ 170"
 date: 2025-07-29T12:32:54
 lastmod: 2025-07-29T13:51:15
 telegram_id: 170
@@ -7,6 +7,8 @@ telegram_url: "https://t.me/makebreakreflect/170"
 ---
 
 ![](photo_81%4029-07-2025_12-32-54.jpg)
+
+Как узнать есть ли у тебя новая таска?
 
 - прочитать в новостях <https://github.com/bitnami/charts/issues/35164>
 
@@ -25,6 +27,7 @@ kubectl get pods --all-namespaces -o jsonpath='{range .items[*]}{.metadata.names
 ```shell
 kubectl get deployment,statefulset,daemonset,job,cronjob --all-namespaces -o jsonpath='{range .items[*]}{.metadata.namespace}{"\t"}{.metadata.name}{"\t"}{.kind}{"\t"}{.spec.template.spec.containers[*].image}{"\n"}{end}' | grep bitnami
 ```
+
 
 - осознать, что часть напрямую чарты, а часть просто депенденси (Redis<span class="ce" data-ce="61bd70b3542a.webm">🐒</span>) и теперь предстоит масса работы
 

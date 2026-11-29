@@ -1,5 +1,5 @@
 ---
-title: "Дефолты"
+title: "№ 351"
 date: 2026-07-06T18:59:57
 lastmod: 2026-07-06T19:05:17
 tags: ["aws", "awscommunity", "kubernetes", "eks", "troubleshooting", "база"]
@@ -8,6 +8,9 @@ telegram_url: "https://t.me/makebreakreflect/351"
 ---
 
 [\#aws](../../../tags/aws/) [\#AWScommunity](../../../tags/awscommunity/) [\#kubernetes](../../../tags/kubernetes/) [\#eks](../../../tags/eks/) [\#troubleshooting](../../../tags/troubleshooting/) [\#база](../../../tags/%D0%B1%D0%B0%D0%B7%D0%B0/)
+
+<strong>Дефолты.</strong>
+
 
 Однажды прилетает алёрт. Чот поломалось. Захожу в слак прочитать.
 Сперва поднялся трафик бизнес нагрузки. Затем поднялся лаг на топиках кафки.

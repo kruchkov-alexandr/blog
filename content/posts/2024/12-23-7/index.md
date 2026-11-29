@@ -1,5 +1,5 @@
 ---
-title: "Столкнулся с интересной проблемой в Kubernetes кластере с Bottlerocket AMI и…"
+title: "№ 7"
 date: 2024-12-23T13:46:42
 lastmod: 2025-01-21T10:06:39
 telegram_id: 7

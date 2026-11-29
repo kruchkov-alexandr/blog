@@ -1,5 +1,5 @@
 ---
-title: "Впервые в своей жизни отправил первый bug bounty report через…"
+title: "№ 185"
 date: 2025-08-16T15:44:32
 lastmod: 2025-08-22T23:13:31
 telegram_id: 185

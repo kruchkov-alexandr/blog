@@ -1,5 +1,5 @@
 ---
-title: "Что выбрать при создании нового AWS EKS кластера в 2026 году: стандартный режим…"
+title: "№ 389"
 date: 2026-09-28T13:40:01
 lastmod: 2026-09-28T13:48:15
 tags: ["aws", "awscommunity", "eks", "kubernetes"]

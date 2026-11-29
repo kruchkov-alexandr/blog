@@ -1,5 +1,5 @@
 ---
-title: "Ок, что же говорит ошибка. Текст типа"
+title: "№ 209"
 date: 2025-09-23T18:44:51
 lastmod: 2025-09-23T23:04:49
 tags: ["troubleshooting", "aws", "ssh", "retool", "paranoia", "linux"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/209"
 ---
 
 [\#troubleshooting](../../../tags/troubleshooting/) [\#aws](../../../tags/aws/) [\#ssh](../../../tags/ssh/) [\#retool](../../../tags/retool/) [\#paranoia](../../../tags/paranoia/) [\#linux](../../../tags/linux/)
+
+Ок, что же говорит ошибка. Текст типа
 
 ```
 Test connection failed (120.327s):(SSH) Channel open failure: open failed

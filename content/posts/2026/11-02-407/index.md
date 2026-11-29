@@ -1,5 +1,5 @@
 ---
-title: "Новости bleeding edge* технологий"
+title: "№ 407"
 date: 2026-11-02T08:55:17
 lastmod: 2026-11-02T08:58:44
 tags: ["devops", "aws", "azure"]

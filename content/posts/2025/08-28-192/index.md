@@ -1,11 +1,12 @@
 ---
-title: "Скоро обновлять подписку JetBrains"
+title: "№ 192"
 date: 2025-08-28T12:00:22
 lastmod: 2025-08-28T12:08:02
 telegram_id: 192
 telegram_url: "https://t.me/makebreakreflect/192"
 ---
 
+Скоро обновлять подписку JetBrains.
 Немного расстроен.
 
 Всегда любил продукты JetBrains.

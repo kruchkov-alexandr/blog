@@ -1,11 +1,12 @@
 ---
-title: "Мои подписчики часто спрашивают меня"
+title: "№ 69"
 date: 2025-02-21T17:18:07
 lastmod: 2025-02-21T17:23:08
 telegram_id: 69
 telegram_url: "https://t.me/makebreakreflect/69"
 ---
 
+~~Мои подписчики часто спрашивают меня~~
 Господи, надеюсь я никогда не буду нести чушь инфоцыганщины<span class="ce" data-ce="b827b25d6e1a.webm">🤣</span>
 
 Иногда я буду писать про *свою* `продуктивность`.
@@ -69,6 +70,7 @@ asdf install
 cut -d' ' -f1 ~/.tool-versions | xargs -I{} asdf plugin add {} && asdf install
 ```
 
+
 Вы только подумайте.
 Потерял ПК/заменил ПК/пересел на другое место(тем, кто в офис ходит и там стационар)/переобулся и стал маководом - засинкал файлы(удобным вам способом), ввел пару команд и у вас на вашем ПК:
 - все известные вам утилиты известных вам версий установлены
@@ -88,6 +90,7 @@ cut -d' ' -f1 ~/.tool-versions | xargs -I{} asdf plugin add {} && asdf install
 ```shell
 ln -s /mnt/c/Users/alex/OneDrive/wsl2/.bashrc ~/.bashrc
 ```
+
 
 Если вы хотите начать, но не знаете с чего начать с asdf, можете смело украсть примеры с гитхаба у людей.
 <https://github.com/search?q=path%3A**%2F.tool-versions+kubectl&type=code>

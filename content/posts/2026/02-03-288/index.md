@@ -1,5 +1,5 @@
 ---
-title: "Тихо и незаметно вышла мажорная версия AWS Load Balancer Controller - 3.0.0"
+title: "№ 288"
 date: 2026-02-03T06:04:52
 lastmod: 2026-02-03T08:23:21
 tags: ["kubernetes", "aws", "eks", "helm"]
@@ -11,6 +11,7 @@ telegram_url: "https://t.me/makebreakreflect/288"
 
 [\#kubernetes](../../../tags/kubernetes/) [\#aws](../../../tags/aws/) [\#eks](../../../tags/eks/) [\#helm](../../../tags/helm/)
 
+Тихо и незаметно вышла мажорная версия AWS Load Balancer Controller - 3.0.0.
 <https://github.com/kubernetes-sigs/aws-load-balancer-controller>
 Вместе с ней и Helm-чарт тоже прыгнул на 3.x.
 <https://github.com/aws/eks-charts/tree/master/stable/aws-load-balancer-controller>

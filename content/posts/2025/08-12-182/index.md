@@ -1,5 +1,5 @@
 ---
-title: "Tell me this is a joke. Please. 😢"
+title: "№ 182"
 date: 2025-08-12T15:06:00
 lastmod: 2025-08-12T15:07:09
 telegram_id: 182
@@ -7,6 +7,9 @@ telegram_url: "https://t.me/makebreakreflect/182"
 ---
 
 ![](photo_88%4012-08-2025_15-06-00.jpg)
+
+Tell me this is a joke. Please. <span class="ce" data-ce="47eed3cb6472.webm">😢</span>
+
 
 ```shell
 awk -F'@' '/^is-/ {print $1}' yarn.lock | sort -u

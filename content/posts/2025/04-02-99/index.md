@@ -1,5 +1,5 @@
 ---
-title: "Коллеги со связкой Azure AKS/ AWS EKS + ArgoCD"
+title: "№ 99"
 date: 2025-04-02T15:22:39
 lastmod: 2025-04-07T20:06:53
 telegram_id: 99
@@ -7,6 +7,8 @@ telegram_url: "https://t.me/makebreakreflect/99"
 ---
 
 *Переслано из: Alexandr Kruchkov*
+
+Коллеги со связкой Azure AKS/ AWS EKS + ArgoCD.
 
 У кого-то после последних апдейтов(просмто смена версии, автосесурити апдейт) поломал ли чего в кластере при взаимодействии ArgoCD -\> k8s API?
 Дикий бурст насилия. 

@@ -1,5 +1,5 @@
 ---
-title: "Baseline"
+title: "№ 365"
 date: 2026-08-03T12:59:54
 lastmod: 2026-08-09T09:42:14
 tags: ["kubernetes", "argocd", "ai", "agents", "devops"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/365"
 ---
 
 [\#kubernetes](../../../tags/kubernetes/) [\#argocd](../../../tags/argocd/) [\#ai](../../../tags/ai/) [\#agents](../../../tags/agents/) [\#devops](../../../tags/devops/)
+
+  <strong>Baseline.</strong>
 
 С появлением LLM/AI/agent я начал использовать технику **baseline**.
 Я даже не знаю, техника ли это или часть терминологии тестов для CICD, просто использую и всё. Откуда узнал - не знаю, может где вычитал.

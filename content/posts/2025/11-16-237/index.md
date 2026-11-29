@@ -1,5 +1,5 @@
 ---
-title: "Просыпаюсь, иду работать, ничего не предвещает беды"
+title: "№ 237"
 date: 2025-11-16T17:52:39
 lastmod: 2025-11-16T18:01:40
 tags: ["kubernetes", "troubleshooting", "база"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/237"
 ---
 
 [\#kubernetes](../../../tags/kubernetes/)  [\#troubleshooting](../../../tags/troubleshooting/) [\#база](../../../tags/%D0%B1%D0%B0%D0%B7%D0%B0/)
+
+Просыпаюсь, иду работать, ничего не предвещает беды.
 
 Хрен.
 Через пару часов падает часть подов. UI - таймауты. Бэкенд - 5xx. 

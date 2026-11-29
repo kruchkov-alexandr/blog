@@ -1,5 +1,5 @@
 ---
-title: "Часть 4 из 4"
+title: "№ 97"
 date: 2025-04-01T14:30:36
 lastmod: 2025-11-10T18:44:36
 tags: ["kubernetes", "databases", "azure", "longread"]
@@ -8,6 +8,7 @@ telegram_url: "https://t.me/makebreakreflect/97"
 ---
 
 [\#kubernetes](../../../tags/kubernetes/) [\#databases](../../../tags/databases/) [\#azure](../../../tags/azure/) [\#longread](../../../tags/longread/)
+<u>Часть 4 из 4</u>
 
 5. Операторы и типы баз данных.
 

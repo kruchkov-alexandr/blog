@@ -1,5 +1,5 @@
 ---
-title: "Сижу, разбираюсь с Crossplane и провайдерами для Azure"
+title: "№ 281"
 date: 2026-01-20T19:01:55
 lastmod: 2026-01-20T19:03:28
 tags: ["kubernetes", "мысли"]

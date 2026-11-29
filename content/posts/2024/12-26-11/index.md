@@ -1,5 +1,5 @@
 ---
-title: "Мой старый отзыв на PMM + Kubernetes"
+title: "№ 11"
 date: 2024-12-26T18:38:25
 lastmod: 2024-12-27T12:57:16
 tags: ["pmm", "kubernetes"]
@@ -7,6 +7,7 @@ telegram_id: 11
 telegram_url: "https://t.me/makebreakreflect/11"
 ---
 
+Мой старый отзыв на PMM + Kubernetes.
 Продублирую тут для истории.
 <https://docs.percona.com/percona-monitoring-and-management/2/index.html>
 

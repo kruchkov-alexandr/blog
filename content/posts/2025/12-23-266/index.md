@@ -1,5 +1,5 @@
 ---
-title: "Заметка ненависти"
+title: "№ 266"
 date: 2025-12-23T14:33:33
 lastmod: 2025-12-23T14:35:09
 telegram_id: 266
@@ -7,6 +7,8 @@ telegram_url: "https://t.me/makebreakreflect/266"
 ---
 
 ![](photo_113%4023-12-2025_14-33-33.jpg)
+
+Заметка ненависти.
 
 Бесят три типа переменных:
 1) `double negative` (Двойное/обратное отрицание).
@@ -47,6 +49,7 @@ variable "fqdnvmname" {
   default     = false
 }
 ```
+
 
 3)` cryptic names` (Криптические имена)
 Примеры:

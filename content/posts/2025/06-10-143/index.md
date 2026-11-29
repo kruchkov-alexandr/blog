@@ -1,10 +1,14 @@
 ---
-title: "* аригато Павел Дуров, половина сообщения пропала в предыдущем посте, но ладно.😭"
+title: "№ 143"
 date: 2025-06-10T13:19:31
 lastmod: 2025-06-10T13:29:47
 telegram_id: 143
 telegram_url: "https://t.me/makebreakreflect/143"
 ---
+
+<em>\* аригато Павел Дуров, половина сообщения пропала в предыдущем посте, но ладно.</em><em>😭</em>
+
+
 
 ```
 ****** 10 06:17:24 ******-vm-us-3 systemd-resolved[2663737]: Positive Trust Anchors:
@@ -18,6 +22,8 @@ telegram_url: "https://t.me/makebreakreflect/143"
 ****** 10 06:17:24 ******-vm-us-3 systemd[1]: Failed to start Network Name Resolution.
 ****** 10 06:17:24 ******-vm-us-3 systemd[1]: systemd-resolved.service: Scheduled restart job, restart counter is at 1.
 ```
+
+
 
 В общем что у нас есть:
 - пришёл автоапдейт пакетов операционной системы `unattended-upgrades`

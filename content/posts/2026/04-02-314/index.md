@@ -1,5 +1,5 @@
 ---
-title: "Guardduty, фишинг. Часть 2 из 2"
+title: "№ 314"
 date: 2026-04-02T13:02:09
 lastmod: 2026-04-02T13:06:50
 tags: ["guardduty", "aws", "eks", "security", "troubleshooting"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/314"
 ---
 
 [\#guardduty](../../../tags/guardduty/) [\#aws](../../../tags/aws/) [\#eks](../../../tags/eks/) [\#security](../../../tags/security/) [\#troubleshooting](../../../tags/troubleshooting/)
+
+<strong>Guardduty, фишинг. Часть 2 из 2.</strong>
 
 <u>Что произошло на самом деле</u>
 Схема простая до слёз:
@@ -24,6 +26,7 @@ DNS-запрос к x*****.cn с EKS ноды, на которой запуще�
         |
 GuardDuty: ALARM
 ```
+
 
 Никакой малвари. Нода не скомпрометирована. Credentials не угнаны.
 <u>Просто сервис резолвит любой домен из пользовательского контента - а юзер прислал фишинговую ссылку.</u>

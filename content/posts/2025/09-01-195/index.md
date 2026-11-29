@@ -1,5 +1,5 @@
 ---
-title: "Тупости и лени пост"
+title: "№ 195"
 date: 2025-09-01T18:12:01
 lastmod: 2025-09-01T22:29:58
 tags: ["kubernetes"]
@@ -10,6 +10,8 @@ telegram_url: "https://t.me/makebreakreflect/195"
 ![](photo_92%4001-09-2025_18-12-01.jpg)
 
 [\#kubernetes](../../../tags/kubernetes/) 
+
+Тупости и лени пост.
 
 Иногда бывает такое, что кластер обновился, развалился, автоматически секьюрити апдейтнулся(аригато, Azure), руками апгрейднулся(аригато, AWS, за принудительно-добровольные апгрейды, иначе денег-денег-денег дай).
 Всё тоже самое, но с релизами приложений.
@@ -35,6 +37,7 @@ Grafana красивее, нагляднее и удобнее, но привы�
 ```shell
 alias kkndp="k delete pod --field-selector 'status.phase!=Running' -A --force"
 ```
+
 
 ```shell
 alias kkndj="kubectl delete jobs --all-namespaces --field-selector status.successful=0"

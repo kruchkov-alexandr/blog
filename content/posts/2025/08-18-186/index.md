@@ -1,5 +1,5 @@
 ---
-title: "Самая нелюбимая часть работы - terraform hell dependency и AnyCloudProvider(в…"
+title: "№ 186"
 date: 2025-08-18T14:13:27
 lastmod: 2025-08-22T23:13:09
 tags: ["terraform", "aws"]

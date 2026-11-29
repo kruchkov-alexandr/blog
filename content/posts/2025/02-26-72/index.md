@@ -1,5 +1,5 @@
 ---
-title: "Slack приуныл по всему миру"
+title: "№ 72"
 date: 2025-02-26T18:00:16
 lastmod: 2025-02-27T11:22:38
 telegram_id: 72

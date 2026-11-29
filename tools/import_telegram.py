@@ -22,7 +22,6 @@ from pathlib import Path
 from urllib.parse import quote
 
 ALBUM_WINDOW_SEC = 2  # album items share (almost) the same timestamp
-TITLE_MAX = 80
 VIDEO_TYPES = {"video_file", "animation", "video_message"}
 AUDIO_TYPES = {"voice_message", "audio_file"}
 
@@ -255,18 +254,6 @@ def hashtags(msg: dict) -> list:
     return list(dict.fromkeys(t.lstrip("#").lower() for t in raw))
 
 
-def make_title(msg: dict) -> str:
-    for line in plain_text(msg).splitlines():
-        line = re.sub(r"#[\w\d_]+", "", line).strip(" .,:;-—")
-        line = re.sub(r"\s{2,}", " ", line)
-        if line:
-            if len(line) <= TITLE_MAX:
-                return line
-            cut = line[:TITLE_MAX].rsplit(" ", 1)[0].rstrip(" ,.:;-—")
-            return cut + "…"
-    return f"Пост #{msg['id']}"
-
-
 def media_of(msg: dict) -> list:
     """Return [(relative_path_in_export, kind)] for a message."""
     out = []
@@ -323,34 +310,6 @@ def yaml_str(s: str) -> str:
     return json.dumps(s, ensure_ascii=False)
 
 
-TAG_LINK = re.compile(r"\[\\#[^\]]+\]\([^)]*\)")
-
-
-def norm(text: str) -> str:
-    text = re.sub(r"<[^>]+>|\\|\*\*|~~|(?<!\w)\*|\*(?!\w)", "", text)
-    return re.sub(r"\s+", " ", text).strip(" .,:;-—!?")
-
-
-def drop_title_line(md: str, title: str) -> str:
-    """Remove the first text line when it just repeats the post title."""
-    if title.endswith("…"):
-        return md
-    lines = md.split("\n")
-    for i, line in enumerate(lines):
-        tags = TAG_LINK.findall(line)
-        rest = TAG_LINK.sub("", line)
-        if not rest.strip():
-            continue  # empty line or hashtags only
-        if line.lstrip().startswith(("```", "- ", "> ", "![", "<video", "<audio")):
-            return md
-        if norm(rest) != norm(title):
-            return md
-        lines[i] = " ".join(tags)
-        out = "\n".join(lines)
-        return re.sub(r"\n{3,}", "\n\n", out).strip()
-    return md
-
-
 def main_msg_of(post: dict) -> dict:
     """The message that carries the caption; it defines the post id and date."""
     return next((m for m in post["msgs"] if plain_text(m).strip()), post["msgs"][0])
@@ -382,8 +341,7 @@ def render_post(post: dict, export_dir: Path, bundle: Path, channel: str, stats:
             shutil.copy2(src, bundle / src.name)
         else:
             stats["missing_media"] += 1
-    title = make_title(main)
-    text_md = drop_title_line(text_md, title)
+    title = f"№ {main['id']}"  # Telegram post number, as in t.me/<channel>/<id>
     # Telegram shows attached media above the caption.
     if media_lines:
         body_parts.append("\n\n".join(media_lines))

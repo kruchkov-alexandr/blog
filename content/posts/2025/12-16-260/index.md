@@ -1,11 +1,13 @@
 ---
-title: "Приветствую всех"
+title: "№ 260"
 date: 2025-12-16T16:20:27
 lastmod: 2025-12-16T19:22:38
 tags: ["aws", "azure", "kubernetes", "troubleshooting", "costoptimization", "longread", "devops", "terragrunt", "victoriametrics", "git", "docker", "одинденьизжизни", "helm", "пятница", "всратость", "байки"]
 telegram_id: 260
 telegram_url: "https://t.me/makebreakreflect/260"
 ---
+
+Приветствую всех.
 
 Поскольку все читатели здесь ради контента, а не моей биографии, сразу перейду к сути.
 Этот блог - мои заметки на полях.

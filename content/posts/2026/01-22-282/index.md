@@ -1,5 +1,5 @@
 ---
-title: "Никакого рокетсайнса или, прости господи, лайфхаков, просто делюсь наблюдением"
+title: "№ 282"
 date: 2026-01-22T15:06:40
 lastmod: 2026-01-22T15:10:33
 tags: ["devops", "git"]
@@ -10,6 +10,8 @@ telegram_url: "https://t.me/makebreakreflect/282"
 ![](1.png)
 
 [\#devops](../../../tags/devops/) [\#git](../../../tags/git/)
+
+Никакого рокетсайнса или, прости господи, лайфхаков, просто делюсь наблюдением.
 
 Последние месяцы для работы со схемами/диаграммами вместо привычных ресурсов (draw.io excalidraw.com diagrams.mingrammer.com) перешёл на связку:
 - любой AI ассистент, любая модель
@@ -33,6 +35,7 @@ telegram_url: "https://t.me/makebreakreflect/282"
 ```
 Нарисуй flowchart в mermaid, который показывает, как Pod с toleration scheduling'ится на tainted node в Kubernetes
 ```
+
 
 Рандомный пример кода (в файлах формата `*.md`)
 

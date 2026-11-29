@@ -1,5 +1,5 @@
 ---
-title: "и немного"
+title: "№ 379"
 date: 2026-09-04T11:02:51
 lastmod: 2026-09-04T11:05:13
 tags: ["aws", "всратость"]
@@ -9,7 +9,7 @@ telegram_url: "https://t.me/makebreakreflect/379"
 
 <video controls preload="metadata" src="v2.mp4"></video>
 
-[\#aws](../../../tags/aws/) [\#всратость](../../../tags/%D0%B2%D1%81%D1%80%D0%B0%D1%82%D0%BE%D1%81%D1%82%D1%8C/)
+[\#aws](../../../tags/aws/) и немного [\#всратость](../../../tags/%D0%B2%D1%81%D1%80%D0%B0%D1%82%D0%BE%D1%81%D1%82%D1%8C/) 
 
 Честно говоря я немного разочарован последними UI изменениями, произошедшими в AWS docs.
 

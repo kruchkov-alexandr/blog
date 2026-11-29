@@ -1,10 +1,12 @@
 ---
-title: "Впервые созрел и поменял подпись PR от клод кода на честную"
+title: "№ 409"
 date: 2026-11-04T08:01:49
 lastmod: 2026-11-04T08:02:50
 telegram_id: 409
 telegram_url: "https://t.me/makebreakreflect/409"
 ---
+
+Впервые созрел и поменял подпись PR от клод кода на честную.
 
 <strong>~/.claude/settings.json</strong>
 

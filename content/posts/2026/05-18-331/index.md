@@ -1,5 +1,5 @@
 ---
-title: "Я, конечно, понимаю, что сейчас все вокруг ИИ агент-нейтив супер синёры и все…"
+title: "№ 331"
 date: 2026-05-18T18:02:20
 lastmod: 2026-05-18T18:03:15
 tags: ["kubernetes", "kubelet", "devops", "observability"]

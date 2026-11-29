@@ -1,5 +1,5 @@
 ---
-title: "Интересную штуку подглядел у коллеги"
+title: "№ 234"
 date: 2025-11-12T14:35:17
 lastmod: 2025-11-12T14:41:28
 tags: ["terragrunt"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/234"
 ---
 
 [\#terragrunt](../../../tags/terragrunt/)
+
+Интересную штуку подглядел у коллеги.
 
 ```
 provider "aws" {

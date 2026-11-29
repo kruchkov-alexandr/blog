@@ -1,5 +1,5 @@
 ---
-title: "Снова про операторы"
+title: "№ 287"
 date: 2026-02-02T16:03:29
 lastmod: 2026-02-02T16:04:38
 tags: ["kubernetes", "golang", "troubleshooting"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/287"
 ---
 
 [\#kubernetes](../../../tags/kubernetes/) [\#golang](../../../tags/golang/) [\#troubleshooting](../../../tags/troubleshooting/)
+
+Снова про операторы.
 
 У ресурса `Secret` в Kubernetes есть два поля для данных:
 - `Data map[string][]byte` - бинарные данные, в YAML выглядят как base64
@@ -20,6 +22,7 @@ telegram_url: "https://t.me/makebreakreflect/287"
 При чтении секрета из кластера поле `StringData` всегда пустое - его там просто нет.
 
 > Поэтому StringData - для людей и YAML-манифестов, а Data - для кода операторов.
+
 
 А теперь типичнейшая ошибка, на которую я снова попался. <span class="ce" data-ce="4be539f7ac4b.webm">😭</span>
 
@@ -133,6 +136,7 @@ func BuildCredentialsSecret(instance *v1alpha1.MyApp) *corev1.Secret {
     }
 }
 ```
+
 
 Теперь `secret.Data` заполнен, сравнение работает корректно, и ты случайно не затираешь данные nil-ом.
 🎉🎉🎉

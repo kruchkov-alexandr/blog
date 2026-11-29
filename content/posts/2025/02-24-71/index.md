@@ -1,11 +1,13 @@
 ---
-title: "Снова terragrunt"
+title: "№ 71"
 date: 2025-02-24T18:18:02
 lastmod: 2025-02-24T18:18:40
 tags: ["terragrunt", "terraform"]
 telegram_id: 71
 telegram_url: "https://t.me/makebreakreflect/71"
 ---
+
+Снова terragrunt.
 
 Рано или поздно все хотят шаблонов. 
 Появляется структура каталогов, файлов, модулей.
@@ -99,6 +101,7 @@ environments/dev/networking/
             └── ...
 ```
 
+
 Насколько мне известно нельзя полностью перетащить файлы модуля терраформа к бинарям, так как 
 - разные модули могут требовать разные версии одного и того же кода
 - при параллельном выполнении, например `terragrunt run-all `нужны <u>изолированные</u> рабочие каталоги
@@ -115,5 +118,6 @@ environments/dev/networking/
 >cat .gitignore |grep -i terra
 .terragrunt-cache/
 ```
+
 
 [\#terragrunt](../../../tags/terragrunt/) [\#terraform](../../../tags/terraform/)

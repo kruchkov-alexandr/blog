@@ -4,6 +4,6 @@
 <article class="item">
   <div class="meta">{{ .Date | time.Format "2 January 2006" }}</div>
   <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-  {{- with $summary }}<div>{{ . | truncate 220 }}</div>{{ end }}
+  {{- with $summary }}<div>{{ . | truncate 320 }}</div>{{ end }}
   {{- with .GetTerms "tags" }}<div class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</div>{{ end }}
 </article>

@@ -1,5 +1,5 @@
 ---
-title: "Однажды меня попросили сделать перенос старого SPA (Single Page…"
+title: "№ 272"
 date: 2026-01-08T09:01:23
 lastmod: 2026-01-08T09:13:40
 tags: ["cloudfront", "aws", "troubleshooting", "одинденьизжизни"]

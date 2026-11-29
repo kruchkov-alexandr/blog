@@ -1,5 +1,5 @@
 ---
-title: "Что у нас есть в пайплайнах?"
+title: "№ 132"
 date: 2025-05-28T01:12:18
 lastmod: 2025-11-10T18:48:26
 tags: ["docker", "devsecops", "paranoia", "devops"]
@@ -9,6 +9,7 @@ telegram_url: "https://t.me/makebreakreflect/132"
 
 [\#docker](../../../tags/docker/) [\#devsecops](../../../tags/devsecops/) [\#paranoia](../../../tags/paranoia/) [\#devops](../../../tags/devops/)
 
+Что у нас есть в пайплайнах?
 Линтер питон скриптов, валидация YAML, tflint для терраформа, checkov для безопасности, git-leaks, sonarqube,  скоринг кода, sast, dast и многое другое. Миллионы всего.
 Всем и всё это знакомо.
 
@@ -50,6 +51,7 @@ RUN wget --no-verbose https://github.com/hadolint/hadolint/releases/download/${H
   mv hadolint-Linux-x86_64 /kaniko/hadolint && \
   chmod +x /kaniko/hadolint
 ```
+
 
 Ок, базовый имадж есть.
 Теперь добавляем его в основной общий пайплайн. 

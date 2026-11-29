@@ -1,5 +1,5 @@
 ---
-title: "MCP, скиллы, ИИ, *уи"
+title: "№ 317"
 date: 2026-04-13T13:00:37
 lastmod: 2026-04-13T13:02:27
 tags: ["devops", "ai", "mcp", "skills", "troubleshooting"]
@@ -10,6 +10,8 @@ telegram_url: "https://t.me/makebreakreflect/317"
 ![](photo_135%4013-04-2026_13-00-37.jpg)
 
 [\#devops](../../../tags/devops/) [\#ai](../../../tags/ai/) [\#mcp](../../../tags/mcp/) [\#skills](../../../tags/skills/) [\#troubleshooting](../../../tags/troubleshooting/)
+
+<em>MCP, скиллы, ИИ, \*уи.</em>
 
 Последние месяцы отказываюсь от MCP серверов.
 Прям вот по минимуму оставляю и только от безысходности.

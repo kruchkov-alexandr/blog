@@ -1,5 +1,5 @@
 ---
-title: "Тихо и незаметно (для меня) NGINX 1.29.4 официально добавил поддержку Encrypted…"
+title: "№ 270"
 date: 2026-01-05T15:02:21
 lastmod: 2026-01-05T15:07:46
 tags: ["devops", "security", "nginx", "tls", "privacy"]

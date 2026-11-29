@@ -1,5 +1,5 @@
 ---
-title: "If you upgraded to macOS Tahoe and it feels super slow, you can disable…"
+title: "№ 213"
 date: 2025-10-01T16:53:39
 lastmod: 2025-10-03T20:12:32
 telegram_id: 213

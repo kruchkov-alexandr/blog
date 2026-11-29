@@ -1,5 +1,5 @@
 ---
-title: "Три дашборда на границе Grafana"
+title: "№ 284"
 date: 2026-01-27T08:01:53
 lastmod: 2026-01-27T08:10:14
 tags: ["longread", "grafana", "kubernetes", "troubleshooting", "одинденьизжизни"]
@@ -9,6 +9,7 @@ telegram_url: "https://t.me/makebreakreflect/284"
 
 [\#longread](../../../tags/longread/) [\#grafana](../../../tags/grafana/) [\#kubernetes](../../../tags/kubernetes/) [\#troubleshooting](../../../tags/troubleshooting/) [\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/)
 
+**Три дашборда на границе Grafana**
 <u>Часть 2 из 3.</u>
 
 Смотрю логи Grafana:
@@ -17,11 +18,13 @@ telegram_url: "https://t.me/makebreakreflect/284"
 kubectl logs -n grafana deployment/prod-region1-grafana -c grafana --since=1h | grep -iE "provision|dashboard"
 ```
 
+
 И вот оно:
 
 ```json
 {"error":"A dashboard with the same uid already exists","file":"/tmp/dashboards/MyApp/service-metrics-overview.json"}
 ```
+
 
 Grafana provisioning видит файл, пытается его применить, но не может - в базе уже есть дашборд с таким UID.
 Кстати в некоторых версиях Grafana логи могут не содержать сам UID. 
@@ -39,6 +42,7 @@ GRAFANA_PASS=$(kubectl get secret -n grafana creds-grafana-admin -o jsonpath='{.
 
 kubectl exec -n grafana deployment/prod-region1-grafana -c grafana -- curl -s -u "admin:${GRAFANA_PASS}" "http://localhost:3000/api/search?query=service%20metrics"
 ```
+
 
 И вижу:
 - `service-metrics-overview` 
@@ -72,11 +76,14 @@ kubectl exec -n grafana pg-monitoring-2 -c postgres -- psql -U postgres -d grafa
 # false = primary
 ```
 
+
 Смотрю что там:
 
 ```bash
 kubectl exec -n grafana pg-monitoring-2 -c postgres -- psql -U postgres -d grafana -c "SELECT id, uid, title, version FROM dashboard WHERE uid LIKE '%service-metrics%' ORDER BY uid;"
 ```
+
+
 
 ```
   id  |                uid                  |                      title                       | version 
@@ -85,6 +92,7 @@ kubectl exec -n grafana pg-monitoring-2 -c postgres -- psql -U postgres -d grafa
  3830 | service-metrics-overview-vl         | Service Metrics Overview [VictoriaLogs]          |       1
  3825 | service-metrics-overview-vl-draft   | Service Metrics Overview [VictoriaLogs Draft]    |       1
 ```
+
 
 Три записи от разных этапов миграции. 
 Файл один. 
@@ -109,11 +117,13 @@ kubectl exec -n grafana deployment/prod-region1-grafana -c grafana -- curl -s -X
 kubectl exec -n grafana pg-monitoring-2 -c postgres -- pg_dump -U postgres grafana > grafana_backup_$(date +%Y%m%d_%H%M%S).sql
 ```
 
+
 Затем удаление:
 
 ```bash
 kubectl exec -n grafana pg-monitoring-2 -c postgres -- psql -U postgres -d grafana -c "DELETE FROM dashboard WHERE uid IN ('service-metrics-overview', 'service-metrics-overview-vl', 'service-metrics-overview-vl-draft');"
 ```
+
 
 ```sql
 DELETE 3

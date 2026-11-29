@@ -1,5 +1,5 @@
 ---
-title: "Всё, метрики от клаудвоча в вашем прометиусе"
+title: "№ 31"
 date: 2025-01-17T17:59:40
 lastmod: 2025-01-18T12:11:38
 tags: ["aws"]
@@ -7,6 +7,7 @@ telegram_id: 31
 telegram_url: "https://t.me/makebreakreflect/31"
 ---
 
+Всё, метрики от клаудвоча в вашем прометиусе.
 Можете создавать любые алёрты.
 Например вот так для редиса:
 
@@ -33,6 +34,7 @@ telegram_url: "https://t.me/makebreakreflect/31"
   annotations:
     summary: '`{{ $labels.dbinstance_identifier }}` is using {{ $value }}% of CPU. <https://****.grafana-workspace.us-east-1.amazonaws.com/d/AWSRDSdbi/aws-rds?var-dbinstanceidentifier={{ $labels.dbinstance_identifier }}|Dashboard> | <https://***.pagerduty.com/incidents|PD>'
 ```
+
 
 ❤️Profit!
 Всё! Больше ничего делать не надо!

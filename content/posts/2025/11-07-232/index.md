@@ -1,5 +1,5 @@
 ---
-title: "Три прыжка"
+title: "№ 232"
 date: 2025-11-07T18:02:25
 lastmod: 2025-11-07T18:12:14
 tags: ["helm", "kubernetes"]
@@ -9,9 +9,13 @@ telegram_url: "https://t.me/makebreakreflect/232"
 
 [\#helm](../../../tags/helm/) [\#kubernetes](../../../tags/kubernetes/)
 
+Три прыжка. 
+
+
 ```
 Как же идёт порядок генерации манифестов по шаблону, сортировка и применение в кластере при использовании Helm v3?  
 ```
+
 
 <u>Прыжок в воду 1.</u>
 

@@ -1,5 +1,5 @@
 ---
-title: "https://github.com/kruchkov-alexandr/ai-will-replace-us-all"
+title: "№ 164"
 date: 2025-07-18T15:38:37
 lastmod: 2025-07-18T15:41:00
 tags: ["пятница"]

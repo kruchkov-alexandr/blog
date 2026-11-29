@@ -1,5 +1,5 @@
 ---
-title: "Приехали. Конечная. Выходим"
+title: "№ 419"
 date: 2026-11-18T17:19:01
 lastmod: 2026-11-18T17:28:33
 tags: ["security"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/419"
 ---
 
 [\#security](../../../tags/security/) 
+
+Приехали. Конечная. Выходим.
 
 <https://nginx2root.com/>
 

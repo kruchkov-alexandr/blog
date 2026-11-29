@@ -1,5 +1,5 @@
 ---
-title: "TLDR: это не пост с решением"
+title: "№ 369"
 date: 2026-08-12T17:59:52
 lastmod: 2026-08-12T18:01:20
 tags: ["kubernetes", "devops", "sre"]
@@ -9,7 +9,9 @@ telegram_url: "https://t.me/makebreakreflect/369"
 
 [\#kubernetes](../../../tags/kubernetes/) [\#devops](../../../tags/devops/) [\#sre](../../../tags/sre/)
 
+TLDR: это не пост с решением. 
 Скорее пост-размышление с очередным внутренним вопросом, на который я сам себе так и не ответил.
+
 
 Прилетает алерт.
 Смотрю чо там.

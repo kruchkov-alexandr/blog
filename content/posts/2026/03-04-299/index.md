@@ -1,5 +1,5 @@
 ---
-title: "\"Алекс, у нас пропали логи"
+title: "№ 299"
 date: 2026-03-04T10:10:17
 lastmod: 2026-03-04T10:12:20
 tags: ["opensearch", "kubernetes", "troubleshooting", "одинденьизжизни"]
@@ -9,6 +9,7 @@ telegram_url: "https://t.me/makebreakreflect/299"
 
 [\#opensearch](../../../tags/opensearch/) [\#kubernetes](../../../tags/kubernetes/) [\#troubleshooting](../../../tags/troubleshooting/) [\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/)
 
+<em>"Алекс, у нас пропали логи.
 Но только на стейдже."</em>
 
 Иду смотреть. 

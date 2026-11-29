@@ -1,5 +1,5 @@
 ---
-title: "Валидации, проверки, линтеры"
+title: "№ 160"
 date: 2025-07-12T15:19:11
 lastmod: 2025-07-12T15:23:00
 tags: ["helm", "devops"]
@@ -11,6 +11,7 @@ telegram_url: "https://t.me/makebreakreflect/160"
 
 [\#helm](../../../tags/helm/) [\#devops](../../../tags/devops/)
 
+Валидации, проверки, линтеры.
 Как много мы о них говорим, но и как это иногда важно.
 
 У меня есть helm chart.
@@ -33,6 +34,7 @@ helm lint helm-chart
 helm package helm-chart
 ```
 
+
 Чарт готов, чарт проверен в пайплайне и пре-коммит хуками.
 
 А что с values файлами на стороне приложений?
@@ -54,6 +56,7 @@ helm package helm-chart
 git clone git@github.com:cloudnative-pg/charts.git
 ```
 
+
 Затем мне надо написать схему.
 Буду ли я просить нейронки? 
 <span class="ce" data-ce="a6acc2e644c9.webm">👎</span>Да пошли они в хер, с ними голова вообще перестала работать.<span class="ce" data-ce="61bd70b3542a.webm">🐒</span>
@@ -73,6 +76,7 @@ tar -xvf helm-schema_0.18.1_Linux_x86_64.tar.gz
 chmod +x helm-schema
 sudo cp helm-schema /usr/local/bin/
 ```
+
 
 Теперь иду в свой склонированный cnpg репозиторий
 

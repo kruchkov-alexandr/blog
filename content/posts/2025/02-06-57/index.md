@@ -1,10 +1,12 @@
 ---
-title: "Мониторинг. Алёртинг. Трейсинг"
+title: "№ 57"
 date: 2025-02-06T13:16:44
 lastmod: 2025-02-06T13:21:51
 telegram_id: 57
 telegram_url: "https://t.me/makebreakreflect/57"
 ---
+
+Мониторинг. Алёртинг. Трейсинг.
 
 Мы любим всё мониторить и алёртить.
 Смотрим на показатели `kube-state-metrics` и его метриками, чтобы узнать как часто поды рестартились `kube_pod_container_status_restarts_total`.

@@ -1,5 +1,5 @@
 ---
-title: "Я ещё буду писать про bottlerocket для AWS EKS и, особенно, про его тюнинг, там…"
+title: "№ 36"
 date: 2025-01-20T10:46:36
 lastmod: 2025-01-20T10:48:53
 telegram_id: 36

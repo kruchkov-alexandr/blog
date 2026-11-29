@@ -1,5 +1,5 @@
 ---
-title: "Господи, помоги 🫠"
+title: "№ 420"
 date: 2026-11-19T08:36:07
 lastmod: 2026-11-19T08:36:59
 tags: ["security"]
@@ -10,6 +10,8 @@ telegram_url: "https://t.me/makebreakreflect/420"
 ![](photo_189%4019-11-2026_08-36-07.jpg)
 
 [\#security](../../../tags/security/)
+
+Господи, помоги 🫠
 
 <https://www.php.net/archive/2026.php#2026-11-18-1>
 

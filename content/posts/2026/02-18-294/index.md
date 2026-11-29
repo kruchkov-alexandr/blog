@@ -1,5 +1,5 @@
 ---
-title: "Перешёл на Ask every time в Cursor IDE"
+title: "№ 294"
 date: 2026-02-18T12:06:49
 lastmod: 2026-02-18T12:08:06
 telegram_id: 294
@@ -7,6 +7,8 @@ telegram_url: "https://t.me/makebreakreflect/294"
 ---
 
 ![](photo_123%4018-02-2026_12-06-49.jpg)
+
+Перешёл на **Ask every time** в Cursor IDE.
 
 Устал разгребать дерьмо от агента.
 Прям утомился и устал.

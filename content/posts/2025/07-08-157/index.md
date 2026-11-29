@@ -1,5 +1,5 @@
 ---
-title: "Считаю, что java великолепный язык, но он не подходит для работы в Kubernetes…"
+title: "№ 157"
 date: 2025-07-08T11:50:19
 lastmod: 2025-07-08T11:53:42
 tags: ["kubernetes", "java"]

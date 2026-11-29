@@ -1,5 +1,5 @@
 ---
-title: "А иногда вообще ничего из существующих финансовых алертов не помогает"
+title: "№ 244"
 date: 2025-11-23T17:52:11
 lastmod: 2025-11-23T18:08:10
 tags: ["aws", "costoptimization", "devops"]
@@ -9,6 +9,7 @@ telegram_url: "https://t.me/makebreakreflect/244"
 
 [\#aws](../../../tags/aws/) [\#costoptimization](../../../tags/costoptimization/) [\#devops](../../../tags/devops/)
 
+<strong>А иногда вообще ничего из существующих финансовых алертов не помогает. 
 Нужен глубокий, живой человеческий анализ.</strong>
 
 Был случай: проект, всё на AWS, стартап. 

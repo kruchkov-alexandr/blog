@@ -1,5 +1,5 @@
 ---
-title: "Очень важный апдейт со стороны let's encrypt"
+title: "№ 54"
 date: 2025-02-04T11:11:02
 lastmod: 2025-02-04T11:11:36
 tags: ["alertmanager", "monitoring"]
@@ -9,6 +9,7 @@ telegram_url: "https://t.me/makebreakreflect/54"
 
 ![](photo_20%4004-02-2025_11-11-02.jpg)
 
+Очень важный апдейт со стороны let's encrypt. 
 <https://letsencrypt.org/2025/01/22/ending-expiration-emails/>
 Надеюсь, что у всех настроен мониторинг и алертинг протухшести сертификатов.
 <u>Пример</u> на базе `nginx ingress controller` + `alertmanager` для `kubernetes`:

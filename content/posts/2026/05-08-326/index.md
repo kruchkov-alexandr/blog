@@ -1,5 +1,5 @@
 ---
-title: "Сорри за частые посты сегодня☔️"
+title: "№ 326"
 date: 2026-05-08T17:01:38
 lastmod: 2026-05-08T17:09:51
 tags: ["aws", "eks", "kubernetes", "bottlerocket", "troubleshooting", "security", "linux", "cve"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/326"
 ---
 
 [\#aws](../../../tags/aws/) [\#eks](../../../tags/eks/) [\#kubernetes](../../../tags/kubernetes/) [\#bottlerocket](../../../tags/bottlerocket/) [\#troubleshooting](../../../tags/troubleshooting/) [\#security](../../../tags/security/) [\#linux](../../../tags/linux/) [\#CVE](../../../tags/cve/)
+
+<span class="spoiler">Сорри за частые посты сегодня</span><span class="spoiler">☔️</span>
 
 Пока я был в отпуске и спал, снова сломали все интернеты.
 
@@ -33,6 +35,7 @@ kubectl debug node/<имя_ноды> -it --image=busybox -- sh
 ```
 chroot /host modprobe algif_aead
 ```
+
 
 Если в ответ получаете:
 
@@ -129,6 +132,7 @@ aws ssm send-command \
   --region us-east-1
 ```
 
+
 Смотрим результат:
 
 ```shell
@@ -158,6 +162,7 @@ aws ssm get-command-invocation \
 }
 ```
 
+
 Если патч не применён, только lockdown, без modules:
 
 ```json
@@ -169,6 +174,7 @@ aws ssm get-command-invocation \
   }
 }
 ```
+
 
 Это показывает конфиг именно так, как его видит сама OS. 
 Лучше чем смотреть файлы руками.

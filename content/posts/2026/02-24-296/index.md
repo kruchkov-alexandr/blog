@@ -1,5 +1,5 @@
 ---
-title: "Приходят как-то коллеги, говорят - нет прав включить Enhanced Logging на RDS…"
+title: "№ 296"
 date: 2026-02-24T08:02:41
 lastmod: 2026-02-24T08:05:11
 tags: ["aws", "rds", "troubleshooting"]

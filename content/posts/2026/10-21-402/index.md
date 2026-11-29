@@ -1,5 +1,5 @@
 ---
-title: "Обычный день инженера в 2026 - сраные CVE и факапы со всех сторон"
+title: "№ 402"
 date: 2026-10-21T12:45:11
 lastmod: 2026-10-21T12:47:08
 tags: ["devops"]
@@ -11,6 +11,7 @@ telegram_url: "https://t.me/makebreakreflect/402"
 
 [\#devops](../../../tags/devops/) 
 
+Обычный день инженера в 2026 - сраные CVE и факапы со всех сторон.
 <https://www.youtube.com/watch?v=mr834Cs9ncs>
 
 <span class="spoiler">Бл, да дайте просто поработать </span><span class="spoiler">😢</span>

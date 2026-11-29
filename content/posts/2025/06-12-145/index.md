@@ -1,5 +1,5 @@
 ---
-title: "Часть 2 из 2"
+title: "№ 145"
 date: 2025-06-12T12:49:27
 lastmod: 2025-06-12T12:54:00
 tags: ["security", "git", "devops"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/145"
 ---
 
 [\#security](../../../tags/security/) [\#git](../../../tags/git/) [\#devops](../../../tags/devops/)
+
+<u>Часть 2 из 2.</u>
 
 - теперь мы выдыхаем, принимаем решение и чистим
 

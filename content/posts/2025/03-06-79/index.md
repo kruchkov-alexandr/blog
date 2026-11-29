@@ -1,5 +1,5 @@
 ---
-title: "Пост #79"
+title: "№ 79"
 date: 2025-03-06T14:22:59
 lastmod: 2025-03-06T15:55:49
 telegram_id: 79

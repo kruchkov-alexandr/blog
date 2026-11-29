@@ -1,5 +1,5 @@
 ---
-title: "Самобичевание, часть 2 из 2"
+title: "№ 280"
 date: 2026-01-16T20:00:01
 lastmod: 2026-01-16T20:07:41
 tags: ["victorialogs", "victoriametrics", "grafana", "troubleshooting"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/280"
 ---
 
 [\#victorialogs](../../../tags/victorialogs/) [\#victoriametrics](../../../tags/victoriametrics/) [\#grafana](../../../tags/grafana/) [\#troubleshooting](../../../tags/troubleshooting/)
+
+**Самобичевание**, <u>часть 2 из 2</u>.
 
 <u>Особенности Grafana, о которых я забыл</u>
 Потом всплыли нюансы самой Grafana. 

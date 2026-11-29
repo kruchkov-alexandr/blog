@@ -1,5 +1,5 @@
 ---
-title: "Лонгрид \"история одного бага\""
+title: "№ 119"
 date: 2025-04-20T18:59:26
 lastmod: 2025-11-10T18:47:01
 tags: ["aws", "aurora", "eks", "troubleshooting", "longread"]
@@ -9,6 +9,7 @@ telegram_url: "https://t.me/makebreakreflect/119"
 
 [\#aws](../../../tags/aws/) [\#aurora](../../../tags/aurora/) [\#eks](../../../tags/eks/) [\#troubleshooting](../../../tags/troubleshooting/) [\#longread](../../../tags/longread/)
 
+<em>Лонгрид "история одного бага".</em>
 <u>Часть 2 из 3.</u>
 
 *Observability, v3*

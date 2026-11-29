@@ -1,5 +1,5 @@
 ---
-title: "https://calif.io/java4shell/"
+title: "№ 418"
 date: 2026-11-18T06:58:16
 lastmod: 2026-11-18T07:08:12
 telegram_id: 418

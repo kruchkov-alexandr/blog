@@ -1,5 +1,5 @@
 ---
-title: "У bottlerocket нет дефолтных значений"
+title: "№ 38"
 date: 2025-01-21T09:43:47
 lastmod: 2025-01-21T09:46:31
 tags: ["aws", "eks", "bottlerocket"]

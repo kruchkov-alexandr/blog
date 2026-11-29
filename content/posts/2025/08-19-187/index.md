@@ -1,5 +1,5 @@
 ---
-title: "Спустили с небес на землю"
+title: "№ 187"
 date: 2025-08-19T12:08:29
 lastmod: 2025-08-22T23:12:59
 tags: ["gitlab", "github", "secrets", "security"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/187"
 ---
 
 [\#gitlab](../../../tags/gitlab/) [\#github](../../../tags/github/) [\#secrets](../../../tags/secrets/) [\#security](../../../tags/security/)
+
+<strong>Спустили с небес на землю.</strong>
 
 [Недавно я решил](https://t.me/makebreakreflect/185), что я мамкин хакер(нет), даже отправил несколько репортов, от medium до high severity.
 Вот буквально сегодня в ночи получил ответ. Вкратце: "*спасибо, мы знаем, тикет закрыт, пробуйте ещё*".

@@ -1,5 +1,5 @@
 ---
-title: "Три дашборда на границе Grafana"
+title: "№ 285"
 date: 2026-01-27T08:01:53
 lastmod: 2026-01-27T08:10:09
 tags: ["longread", "grafana", "kubernetes", "troubleshooting", "одинденьизжизни"]
@@ -9,6 +9,7 @@ telegram_url: "https://t.me/makebreakreflect/285"
 
 [\#longread](../../../tags/longread/) [\#grafana](../../../tags/grafana/) [\#kubernetes](../../../tags/kubernetes/) [\#troubleshooting](../../../tags/troubleshooting/) [\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/)
 
+**Три дашборда на границе Grafana**
 <u>Часть 3 из 3.</u>
 
 Жду 30 секунд (updateIntervalSeconds в provisioning конфиге).
@@ -19,11 +20,14 @@ telegram_url: "https://t.me/makebreakreflect/285"
 kubectl exec -n grafana pg-monitoring-2 -c postgres -- psql -U postgres -d grafana -c "SELECT id, uid, title FROM dashboard WHERE uid LIKE '%service-metrics%';"
 ```
 
+
+
 ```
   id  |            uid              |                   title                    
 ------+-----------------------------+--------------------------------------------
  3838 | service-metrics-overview    | Service Metrics Overview [VictoriaLogs]
 ```
+
 
 Одна запись. Правильный title. Правильный UID.
 
@@ -71,6 +75,7 @@ providers:
       path: /tmp/dashboards
 ```
 
+
 <u>Альтернативный подход, без прямого доступа к БД - когда его нет или страшно (предполагаю, что это правильный путь, но я не проверял):</u>
 - временно переименовать ConfigMap (например добавить суффикс `-old`)
 - дождаться, пока Grafana удалит дашборды (если `disableDeletion: false`)
@@ -83,6 +88,7 @@ providers:
 > Прямое изменение базы данных Grafana - неофициальная практика!
 > Это не является моим советом или рекомендацией!
 > Просто поделился своей историей.
+
 
 - - -
 - <https://github.com/grafana/grafana/issues/12411>

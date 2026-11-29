@@ -1,5 +1,5 @@
 ---
-title: "Есть такое устойчивое выражение"
+title: "№ 339"
 date: 2026-06-01T21:36:51
 lastmod: 2026-06-01T21:57:21
 tags: ["mcp", "ai", "devops", "troubleshooting"]
@@ -8,6 +8,9 @@ telegram_url: "https://t.me/makebreakreflect/339"
 ---
 
 [\#mcp](../../../tags/mcp/) [\#ai](../../../tags/ai/) [\#devops](../../../tags/devops/) [\#troubleshooting](../../../tags/troubleshooting/)
+
+
+Есть такое устойчивое выражение 
 
 > "дело было не в бобине"
 

@@ -1,5 +1,5 @@
 ---
-title: "Новости opensource мира"
+title: "№ 316"
 date: 2026-04-09T11:02:45
 lastmod: 2026-04-09T11:04:15
 tags: ["opensource", "alertmanager", "devops"]
@@ -10,6 +10,8 @@ telegram_url: "https://t.me/makebreakreflect/316"
 ![](photo_134%4009-04-2026_11-02-45.jpg)
 
 [\#opensource](../../../tags/opensource/) [\#alertmanager](../../../tags/alertmanager/) [\#devops](../../../tags/devops/)
+
+Новости **opensource** мира.
 
 У продукта Alertmanager есть неприятная недоработка.
 Все уведомления в Slack он отправляет <u>двумя</u> сообщениями:
@@ -88,6 +90,7 @@ receivers:
         color: '{{ if eq .Status "firing" }}danger{{ else }}good{{ end }}'
 ```
 
+
 Запустить alertmanager v0.32.0 через Docker:
 
 ```bash
@@ -101,6 +104,7 @@ docker run -d \
   prom/alertmanager:v0.32.0
 ```
 
+
 Стрельнуть алертом:
 
 ```bash
@@ -111,6 +115,7 @@ curl -X POST http://localhost:9093/api/v2/alerts \
     "annotations": {"summary": "This is a test alert - will resolve in the same message"}
   }]'
 ```
+
 
 Подождать ~10–15 секунд - в Slack появится сообщение с 🔴.
 
@@ -125,6 +130,7 @@ curl -X POST http://localhost:9093/api/v2/alerts \
     "endsAt": "'$(date -u +%Y-%m-%dT%H:%M:%SZ)'"
   }]'
 ```
+
 
 Подождать ~10 секунд - **то же самое сообщение** изменится на 🟢. 
 Нового сообщения не будет!

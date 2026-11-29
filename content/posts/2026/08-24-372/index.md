@@ -1,5 +1,5 @@
 ---
-title: "Часть 1 из 2"
+title: "№ 372"
 date: 2026-08-24T10:31:15
 lastmod: 2026-08-24T10:43:26
 tags: ["awscommunity", "aws", "longread", "rds", "aurora", "mysql", "airflow", "devops", "troubleshooting"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/372"
 ---
 
 [\#AWScommunity](../../../tags/awscommunity/) [\#aws](../../../tags/aws/) [\#longread](../../../tags/longread/) [\#rds](../../../tags/rds/) [\#aurora](../../../tags/aurora/) [\#mysql](../../../tags/mysql/) [\#airflow](../../../tags/airflow/) [\#devops](../../../tags/devops/) [\#troubleshooting](../../../tags/troubleshooting/) 
+
+<em>Часть 1 из 2.</em>
 
 Короче, понадобилось нам обновлять Aurora MySQL с одной мажорной версии на другую.
 
@@ -58,6 +60,7 @@ telegram_url: "https://t.me/makebreakreflect/372"
 # User@Host: airflow[airflow] @  [10.0.x.x]
 # Query_time: 1738.868051  Lock_time: 0.000002  Rows_sent: 6232112  Rows_examined: 19477050
 ```
+
 
 Запрос от airflow, 1738 секунд, это почти 29 минут. Причём это не единичный случай, за одно окно таких штук пять, самая длинная под полчаса, самая прожорливая разбирает 235 миллионов строк за один присест (!!!). И всё это на ридере, не на райтере!!!. 
 То есть гипотеза номер один была не совсем мимо, просто немного не в ту сторону: эйрфлоу правда виноват, просто сидит не там, где я думал.

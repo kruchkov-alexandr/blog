@@ -1,5 +1,5 @@
 ---
-title: "https://laravel-news.com/laravel-health-kubernetes-prometheus"
+title: "№ 387"
 date: 2026-09-25T09:25:01
 lastmod: 2026-09-25T09:30:51
 tags: ["kubernetes"]

@@ -1,5 +1,5 @@
 ---
-title: "Там Daniele Polencic обновил статью про k8s API"
+title: "№ 290"
 date: 2026-02-09T10:08:49
 lastmod: 2026-02-09T10:12:08
 telegram_id: 290

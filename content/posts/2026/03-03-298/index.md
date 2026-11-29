@@ -1,5 +1,5 @@
 ---
-title: "Какие интересные письма порой приходят"
+title: "№ 298"
 date: 2026-03-03T20:30:25
 lastmod: 2026-03-03T21:28:33
 tags: ["awscommunity", "aws"]
@@ -11,6 +11,7 @@ telegram_url: "https://t.me/makebreakreflect/298"
 
 [\#AWScommunity](../../../tags/awscommunity/) [\#aws](../../../tags/aws/)
 
+Какие интересные письма порой приходят.
 И это отлично.
 
 Впереди будет много интересного и, надеюсь, полезного.

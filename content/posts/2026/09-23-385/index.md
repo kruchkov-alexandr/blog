@@ -1,10 +1,12 @@
 ---
-title: "В удивительнейшее время живём"
+title: "№ 385"
 date: 2026-09-23T12:31:37
 lastmod: 2026-09-23T13:02:18
 telegram_id: 385
 telegram_url: "https://t.me/makebreakreflect/385"
 ---
+
+В удивительнейшее время живём.
 
 - <https://typesafe.ai/blog/introducing-system-one-models-and-jev> 
 TypeSafe анонсировали `Jev`, свою первую "System One" модель - быстрые типизированные решения вместо генерации текста.
@@ -49,6 +51,7 @@ WHERE u.created_at >= '2026-01-01'
 GROUP BY u.id, u.name;
 """
 
+
 QUESTIONS = {
     "needs_optimization": {
         "type": "noul",
@@ -66,6 +69,7 @@ QUESTIONS = {
     },
 }
 
+
 def triage(agent, sql):
     answers = agent.predict(sql, QUESTIONS)["answers"]
     p_slow = answers["needs_optimization"]["noul"]
@@ -73,6 +77,7 @@ def triage(agent, sql):
     print(f"[laya] needs_optimization p={p_slow:.2f}")
     print(f"[laya] issue={issue} probs={answers['issue']['probabilities']}")
     return p_slow >= THRESHOLD and issue != "fine", issue
+
 
 def optimize(sql, issue):
     token = os.environ.get("HF_TOKEN")
@@ -94,6 +99,7 @@ def optimize(sql, issue):
     )
     return resp.choices[0].message.content
 
+
 def main():
     sql = open(sys.argv[1]).read() if len(sys.argv) > 1 else SAMPLE_SQL
     agent = laya_mlx.load()  # convaiinnovations/laya, downloaded once to the HF cache
@@ -103,6 +109,7 @@ def main():
         return
     print(f"[hf] escalating to {HF_MODEL} ...\n")
     print(optimize(sql, issue))
+
 
 if __name__ == "__main__":
     main()
@@ -119,6 +126,7 @@ if __name__ == "__main__":
 ```
 
 Магия магией.
+
 
 <strong>Важно: это триаж локальной моделью (Laya), а не замена ревью!!!
 Ни она, ни HF-модель при эскалации не трогают базу, они только советуют. Финальное решение (индекс добавлять или нет) всё равно за человеком!</strong>

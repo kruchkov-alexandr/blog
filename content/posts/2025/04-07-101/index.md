@@ -1,5 +1,5 @@
 ---
-title: "Задача уровня junior+/middle"
+title: "№ 101"
 date: 2025-04-07T18:56:22
 lastmod: 2025-04-07T19:00:27
 tags: ["aws", "eks", "kubernetes"]

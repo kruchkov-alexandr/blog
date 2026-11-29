@@ -1,5 +1,5 @@
 ---
-title: "Материал уровня middle"
+title: "№ 85"
 date: 2025-03-12T11:45:37
 lastmod: 2025-03-12T16:04:43
 tags: ["aws", "eks", "sqs", "costoptimization"]
@@ -8,6 +8,7 @@ telegram_url: "https://t.me/makebreakreflect/85"
 ---
 
 [\#aws](../../../tags/aws/) [\#eks](../../../tags/eks/) [\#sqs](../../../tags/sqs/) [\#CostOptimization](../../../tags/costoptimization/)
+<em>Материал уровня middle.</em>
 
 Снова про экономию.
 
@@ -107,5 +108,6 @@ spec:
       scaleOnInFlight: "false"   << - - вот это вот важное нам
 ...
 ```
+
 
 Отлично. Теперь самая точная и потрясающая настройка.

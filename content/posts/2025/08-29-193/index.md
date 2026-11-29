@@ -1,5 +1,5 @@
 ---
-title: "Ныряем в Azure AKS API"
+title: "№ 193"
 date: 2025-08-29T10:41:59
 lastmod: 2025-08-29T13:50:17
 tags: ["kubernetes", "azure", "aks", "troubleshooting", "argo", "dapr", "api"]
@@ -10,6 +10,8 @@ telegram_url: "https://t.me/makebreakreflect/193"
 ![](photo_91%4029-08-2025_10-41-59.jpg)
 
 [\#kubernetes](../../../tags/kubernetes/) [\#azure](../../../tags/azure/) [\#aks](../../../tags/aks/) [\#troubleshooting](../../../tags/troubleshooting/) [\#argo](../../../tags/argo/) [\#dapr](../../../tags/dapr/) [\#api](../../../tags/api/)
+
+<strong>Ныряем в Azure AKS API.</strong>
 
 <u>Часть 1 из 2.</u>
 

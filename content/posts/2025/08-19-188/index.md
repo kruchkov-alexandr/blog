@@ -1,5 +1,5 @@
 ---
-title: "История вторая. GitHub"
+title: "№ 188"
 date: 2025-08-19T12:09:14
 lastmod: 2025-08-22T23:12:48
 tags: ["gitlab", "github", "secrets", "security"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/188"
 ---
 
 [\#gitlab](../../../tags/gitlab/) [\#github](../../../tags/github/) [\#secrets](../../../tags/secrets/) [\#security](../../../tags/security/)
+
+<em>История вторая. GitHub.</em>
 
 Однажды мне надо было в моём личном репозитории кое-чего вывести в лог текстом. Ну буквально `echo "hello Barbie!"`
 В логах же я увидел `"hello ***bie!"`

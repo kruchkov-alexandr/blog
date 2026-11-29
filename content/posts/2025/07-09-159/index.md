@@ -1,5 +1,5 @@
 ---
-title: "Часть 2 из 2"
+title: "№ 159"
 date: 2025-07-09T18:25:19
 lastmod: 2025-07-09T18:31:01
 tags: ["troubleshooting", "одинденьизжизни"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/159"
 ---
 
 [\#troubleshooting](../../../tags/troubleshooting/) [\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/)
+
+<u>Часть 2 из 2.</u>
 
 Собираемся удалять сертификаты..
 

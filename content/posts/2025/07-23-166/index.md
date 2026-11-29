@@ -1,5 +1,5 @@
 ---
-title: "Заметка капитана очевидности"
+title: "№ 166"
 date: 2025-07-23T13:12:38
 lastmod: 2025-11-10T18:50:57
 tags: ["github", "devops"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/166"
 ---
 
 [\#github](../../../tags/github/) [\#devops](../../../tags/devops/)
+
+<em>Заметка капитана очевидности.</em>
 
 Когда мне надо что-то найти для задачи/работы, но <em>"я пока не знаю что"</em>, то я начинаю запрос с `awesome`.
 Иногда ищу в Google, иногда сразу на GitHub.

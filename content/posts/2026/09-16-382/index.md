@@ -1,5 +1,5 @@
 ---
-title: "Новости из моей страны Слоупокии"
+title: "№ 382"
 date: 2026-09-16T09:15:05
 lastmod: 2026-09-16T09:17:57
 tags: ["kubernetes", "aws", "devops"]

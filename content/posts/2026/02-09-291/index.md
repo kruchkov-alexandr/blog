@@ -1,5 +1,5 @@
 ---
-title: "Тихий убийца времени"
+title: "№ 291"
 date: 2026-02-09T14:02:15
 lastmod: 2026-02-09T14:03:09
 tags: ["gitlab", "troubleshooting", "одинденьизжизни"]

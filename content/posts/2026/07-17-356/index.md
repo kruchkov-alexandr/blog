@@ -1,5 +1,5 @@
 ---
-title: "Амазон такие: \" а давайте уволим инженеров и заменим на ИИ, что может произойти\""
+title: "№ 356"
 date: 2026-07-17T12:28:39
 lastmod: 2026-07-17T12:43:10
 telegram_id: 356
@@ -7,6 +7,8 @@ telegram_url: "https://t.me/makebreakreflect/356"
 ---
 
 ![](photo_152%4017-07-2026_12-28-39.jpg)
+
+Амазон такие: " а давайте уволим инженеров и заменим на ИИ, что может произойти"
 
 <https://www.reddit.com/r/jobs/comments/1uwdxs9/amazon_replaced_a_50person_team_with_5_guys_and/>
 

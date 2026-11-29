@@ -1,5 +1,5 @@
 ---
-title: "Опять observability"
+title: "№ 66"
 date: 2025-02-13T19:27:38
 lastmod: 2025-02-13T19:42:05
 tags: ["observability", "alertmanager"]

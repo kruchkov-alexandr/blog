@@ -1,5 +1,5 @@
 ---
-title: "Kubernetes не решает проблемы хуёвого софта"
+title: "№ 393"
 date: 2026-10-05T14:00:53
 lastmod: 2026-10-05T14:01:14
 tags: ["kubernetes", "devops"]

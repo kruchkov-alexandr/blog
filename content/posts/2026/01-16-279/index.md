@@ -1,5 +1,5 @@
 ---
-title: "Когда простая задача превращается в тупик"
+title: "№ 279"
 date: 2026-01-16T20:00:01
 lastmod: 2026-01-16T21:27:42
 tags: ["victorialogs", "victoriametrics", "grafana", "troubleshooting"]
@@ -10,6 +10,8 @@ telegram_url: "https://t.me/makebreakreflect/279"
 ![](photo_119%4016-01-2026_20-00-01.jpg)
 
 [\#victorialogs](../../../tags/victorialogs/) [\#victoriametrics](../../../tags/victoriametrics/) [\#grafana](../../../tags/grafana/) [\#troubleshooting](../../../tags/troubleshooting/) 
+
+Когда простая задача превращается в тупик: 
 
 > миграция дашбордов с Loki на VictoriaLogs
 

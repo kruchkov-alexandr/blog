@@ -1,5 +1,5 @@
 ---
-title: "Сижу никого не трогаю"
+title: "№ 62"
 date: 2025-02-12T19:11:38
 lastmod: 2025-11-10T18:42:37
 tags: ["alertmanager", "troubleshooting"]
@@ -9,6 +9,7 @@ telegram_url: "https://t.me/makebreakreflect/62"
 
 [\#alertmanager](../../../tags/alertmanager/) [\#troubleshooting](../../../tags/troubleshooting/)
 
+Сижу никого не трогаю.
 Прилетает алёрт - превышение IOPS для MongoDB в K8s кластере.
 Алёрт и метрики [я писал сам](https://t.me/makebreakreflect/42), стало интересно, а чо прям можно упереться в максимум премиум ссд, вы там, бл, майните что-ли?
 <span class="spoiler">(на самом деле ссыканул, думал моя арифметика сбоит и алёрт фейк говно).</span>

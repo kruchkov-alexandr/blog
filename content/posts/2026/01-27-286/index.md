@@ -1,5 +1,5 @@
 ---
-title: "Пока я спал там взломали все инторнеты и все кубернетисы"
+title: "№ 286"
 date: 2026-01-27T09:51:23
 lastmod: 2026-01-29T15:16:18
 tags: ["kubernetes"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/286"
 ---
 
 [\#kubernetes](../../../tags/kubernetes/)
+
+Пока я спал там взломали все инторнеты и все кубернетисы.
 
 Источник на английском с глубоким разбором.
 - <https://grahamhelton.com/blog/nodes-proxy-rce>

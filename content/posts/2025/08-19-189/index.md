@@ -1,5 +1,5 @@
 ---
-title: "История третья. GitHub"
+title: "№ 189"
 date: 2025-08-19T12:12:32
 lastmod: 2025-08-22T23:12:36
 tags: ["gitlab", "github", "secrets", "security"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/189"
 ---
 
 [\#gitlab](../../../tags/gitlab/) [\#github](../../../tags/github/) [\#secrets](../../../tags/secrets/) [\#security](../../../tags/security/)
+
+<em>История третья. GitHub.</em>
 
 Третья история это не баг репорт, а собственное исследование в целях повышения опыта и экспертизы в вопросах безопасности.
 **НЕ ПОВТОРЯТЬ, ЭТО ПРОТИВОЗАКОННО, НЕЛЬЗЯ ПОВТОРЯТЬ**
@@ -45,6 +47,7 @@ telegram_url: "https://t.me/makebreakreflect/189"
 ```
 org:*****  path:.github/workflows/ "pull_request_target" "${{ secrets." "install"
 ```
+
 
 В общем и целом это помогает злоумышленнику получить доступ к вашим секретам через форк и пулл реквест.
 Однако когда я начал писать об этом репорт, я уже решил почитать документацию и везде написано, что такие действия опасные. 

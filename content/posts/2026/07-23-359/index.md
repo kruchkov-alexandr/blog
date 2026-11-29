@@ -1,5 +1,5 @@
 ---
-title: "Раз в 2-3 недели гоняю команду"
+title: "№ 359"
 date: 2026-07-23T13:59:54
 lastmod: 2026-07-23T14:01:01
 tags: ["ai", "devops"]
@@ -11,6 +11,7 @@ telegram_url: "https://t.me/makebreakreflect/359"
 
 [\#ai](../../../tags/ai/) [\#devops](../../../tags/devops/)
 
+Раз в 2-3 недели гоняю команду 
 `/insights `
 в claude code.
 
@@ -29,6 +30,7 @@ telegram_url: "https://t.me/makebreakreflect/359"
 Для кодекса и курсора есть НЕ нативные аналоги, но я сам их не тестировал, лишь видел в чатах обсуждение:
 - <https://github.com/tim-hilde/opencode-insights>
 - <https://github.com/rapidrabbit76/OpenCodeInsights>
+
 
 - - -
 Всегда стрёмно такое постить - сейчас вокруг все дохера умные, что ни напиши - "*я и так знаю*".<span class="ce" data-ce="2b82b0b23a63.webm">😬</span>

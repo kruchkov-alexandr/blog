@@ -1,5 +1,5 @@
 ---
-title: "\"Алекс, у нас снова траты по амазон, глянь по биллингу, чего можно скостить\""
+title: "№ 262"
 date: 2025-12-18T08:00:56
 lastmod: 2025-12-18T08:03:25
 tags: ["costoptimization", "aws", "cloudwatch", "одинденьизжизни"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/262"
 ---
 
 [\#costoptimization](../../../tags/costoptimization/) [\#aws](../../../tags/aws/) [\#cloudwatch](../../../tags/cloudwatch/) [\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/)
+
+<em>"Алекс, у нас снова траты по амазон, глянь по биллингу, чего можно скостить".</em>
 
 Иду в billing, выбираю последний месяц.
 Дааа, много всего опять зачарджило. Чего можно убрать?

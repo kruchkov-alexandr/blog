@@ -1,5 +1,5 @@
 ---
-title: "Guardduty, фишинг. Часть 1 из 2"
+title: "№ 313"
 date: 2026-04-02T13:02:09
 lastmod: 2026-04-02T15:18:55
 tags: ["guardduty", "aws", "eks", "security", "troubleshooting"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/313"
 ---
 
 [\#guardduty](../../../tags/guardduty/) [\#aws](../../../tags/aws/) [\#eks](../../../tags/eks/) [\#security](../../../tags/security/) [\#troubleshooting](../../../tags/troubleshooting/)
+
+<strong>Guardduty, фишинг. Часть 1 из 2.</strong>
 
 Никого не трогаю. Прилетает алёрт от AWS GuardDuty.
 

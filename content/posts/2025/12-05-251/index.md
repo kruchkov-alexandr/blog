@@ -1,5 +1,5 @@
 ---
-title: "Апгрейд кластера кубернетис"
+title: "№ 251"
 date: 2025-12-05T13:00:04
 lastmod: 2025-12-10T21:44:38
 tags: ["eks", "aks", "kubernetes"]
@@ -11,6 +11,7 @@ telegram_url: "https://t.me/makebreakreflect/251"
 
 [\#eks](../../../tags/eks/) [\#aks](../../../tags/aks/) [\#kubernetes](../../../tags/kubernetes/) 
 
+Апгрейд кластера кубернетис.
 С чего начинать?
 
 Начать сперва с проверки совместимости.

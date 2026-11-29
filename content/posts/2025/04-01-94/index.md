@@ -1,5 +1,5 @@
 ---
-title: "Лонгрид на вечер"
+title: "№ 94"
 date: 2025-04-01T14:28:10
 lastmod: 2025-11-10T18:44:15
 tags: ["kubernetes", "databases", "azure", "longread"]
@@ -8,6 +8,7 @@ telegram_url: "https://t.me/makebreakreflect/94"
 ---
 
 [\#kubernetes](../../../tags/kubernetes/) [\#databases](../../../tags/databases/) [\#azure](../../../tags/azure/) [\#longread](../../../tags/longread/)
+<u>Лонгрид</u> на вечер.
 
 <u>Часть 1 из 4</u>
 

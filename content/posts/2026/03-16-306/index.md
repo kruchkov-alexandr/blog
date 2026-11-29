@@ -1,5 +1,5 @@
 ---
-title: "Понедельник начинается с кофе прохождения AI adoption survey 🤡"
+title: "№ 306"
 date: 2026-03-16T10:16:45
 lastmod: 2026-03-16T10:17:23
 telegram_id: 306

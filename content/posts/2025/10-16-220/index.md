@@ -1,5 +1,5 @@
 ---
-title: "Заметка для самых маленьких"
+title: "№ 220"
 date: 2025-10-16T17:17:01
 lastmod: 2025-10-16T17:18:14
 tags: ["troubleshooting", "alertmanager"]
@@ -8,6 +8,8 @@ telegram_url: "https://t.me/makebreakreflect/220"
 ---
 
 [\#troubleshooting](../../../tags/troubleshooting/) [\#alertmanager](../../../tags/alertmanager/) 
+
+Заметка для самых маленьких.
 
 Прилетает алерт "`KubernetesStatefulsetDown`".
 Брр, ну ок, смотрю что не так.

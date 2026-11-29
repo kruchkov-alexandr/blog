@@ -1,5 +1,5 @@
 ---
-title: "Часть 3 из 4"
+title: "№ 96"
 date: 2025-04-01T14:29:40
 lastmod: 2025-11-10T18:44:27
 tags: ["kubernetes", "databases", "azure", "longread"]
@@ -8,6 +8,7 @@ telegram_url: "https://t.me/makebreakreflect/96"
 ---
 
 [\#kubernetes](../../../tags/kubernetes/) [\#databases](../../../tags/databases/) [\#azure](../../../tags/azure/) [\#longread](../../../tags/longread/)
+<u>Часть 3 из 4</u>
 
 3. Сетевой стек
 

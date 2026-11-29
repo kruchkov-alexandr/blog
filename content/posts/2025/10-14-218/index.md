@@ -1,5 +1,5 @@
 ---
-title: "Подстава, откуда не ждал"
+title: "№ 218"
 date: 2025-10-14T18:28:17
 lastmod: 2025-10-15T12:40:50
 tags: ["dns", "cloudflare"]
@@ -9,6 +9,7 @@ telegram_url: "https://t.me/makebreakreflect/218"
 
 [\#DNS](../../../tags/dns/) [\#cloudflare](../../../tags/cloudflare/)
 
+Подстава, откуда не ждал.
 Наверное все знали, и лишь я не знал.
 
 Надо было для одной задачи проверить кое-что.

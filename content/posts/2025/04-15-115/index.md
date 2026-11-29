@@ -1,5 +1,5 @@
 ---
-title: "Короткий материал на уровне senior+"
+title: "№ 115"
 date: 2025-04-15T18:54:35
 lastmod: 2025-04-15T19:13:35
 tags: ["aws", "rds"]
@@ -10,6 +10,7 @@ telegram_url: "https://t.me/makebreakreflect/115"
 ![](photo_53%4015-04-2025_18-54-35.jpg)
 
 [\#aws](../../../tags/aws/) [\#rds](../../../tags/rds/)
+<em>Короткий материал на уровне senior+</em>
 
 Нырни на самое дно. Без страховки.
 

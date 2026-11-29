@@ -1,5 +1,5 @@
 ---
-title: "Вот оно"
+title: "№ 273"
 date: 2026-01-08T09:01:23
 lastmod: 2026-01-08T09:28:05
 tags: ["cloudfront", "aws", "troubleshooting", "одинденьизжизни"]
@@ -9,6 +9,7 @@ telegram_url: "https://t.me/makebreakreflect/273"
 
 [\#cloudfront](../../../tags/cloudfront/) [\#aws](../../../tags/aws/) [\#troubleshooting](../../../tags/troubleshooting/) [\#одинденьизжизни](../../../tags/%D0%BE%D0%B4%D0%B8%D0%BD%D0%B4%D0%B5%D0%BD%D1%8C%D0%B8%D0%B7%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8/)
 
+Вот оно.
 Два разных SPA с разными static assets в одном CloudFront distribution.
 Legacy paths идут на старый bucket, но их` ./static/*` резолвится как` /static/*` и летит на default origin - новый bucket.
 А там этих файлов нет.
@@ -44,6 +45,7 @@ Legacy paths идут на старый bucket, но их` ./static/*` резо�
    /login-*                включая /static/* ❌
 ```
 
+
 Ну или вот так, что не работало (красиво только на ПК):
 
 ```
@@ -75,6 +77,7 @@ Legacy paths идут на старый bucket, но их` ./static/*` резо�
      |  "Server Error"             |                             |
      |  JS parser: WTF?!           |                             |
 ```
+
 
 <u>Мораль: </u>
 Нельзя без дополнительной логики **безопасно** смешать два SPA с разными static assets в одном CloudFront distribution, если они используют пересекающиеся пути (/static/\*) и простой path-based routing.

@@ -1,5 +1,5 @@
 ---
-title: "На Windows (реестр, куда ж без него)"
+title: "№ 276"
 date: 2026-01-09T19:02:35
 lastmod: 2026-01-09T19:11:25
 tags: ["байки", "пятница", "tcp", "networking"]
@@ -9,11 +9,14 @@ telegram_url: "https://t.me/makebreakreflect/276"
 
 [\#байки](../../../tags/%D0%B1%D0%B0%D0%B9%D0%BA%D0%B8/) [\#пятница](../../../tags/%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D0%B0/) [\#tcp](../../../tags/tcp/) [\#networking](../../../tags/networking/) 
 
+На Windows (реестр, куда ж без него):
+
 ```
 HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters
 TcpWindowSize = 65535 (или больше с window scaling)
 Tcp1323Opts = 3 (timestamps + window scaling)
 ```
+
 
 Помогает? Да, частично. 
 Но есть нюансы:
@@ -43,6 +46,7 @@ Client          Satellite (700ms)           Server
    │                 700 ms                    │
    │───── DATA ───────────────────────────────>│
    │            Total: очень медленно          │
+
 
 С PEP (хитрый обман):
 

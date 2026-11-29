@@ -1,5 +1,5 @@
 ---
-title: "Правило пяти"
+title: "№ 155"
 date: 2025-07-07T15:44:10
 lastmod: 2025-07-07T16:12:16
 telegram_id: 155
@@ -7,6 +7,8 @@ telegram_url: "https://t.me/makebreakreflect/155"
 ---
 
 ![](photo_74%4007-07-2025_15-44-10.jpg)
+
+Правило пяти.
 
 Последние годы я выработал в себе привычку "правила пяти" - обновлять на новые версии только с 6 патча.
 Сколько же я разных проблем находил: Argo CD, Apache Superset, Kubernetes, Debezium, Trino, Laravel и сотни их было.
