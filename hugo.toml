@@ -4,6 +4,7 @@ capitalizeListTitles = false
 timeZone = "Europe/Berlin"  # CET/CEST; dates from the Telegram export have no offset
 defaultContentLanguage = "ru"
 title = "Make. Build. Break. Reflect."
+buildFuture = true  # standalone stories can be dated ahead of their announcement
 
 [params]
   description = "DevOps/SRE notes, mirrored from Telegram"
