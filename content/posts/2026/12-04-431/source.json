@@ -1,0 +1,246 @@
+[
+ {
+  "id": 431,
+  "type": "message",
+  "date": "2026-12-04T08:01:53+01:00",
+  "date_unixtime": "1796367713",
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#tools"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#ai"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#TIL"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nОказывается, у Claude Code под капотом "
+   },
+   {
+    "type": "code",
+    "text": "grep"
+   },
+   {
+    "type": "plain",
+    "text": " и "
+   },
+   {
+    "type": "code",
+    "text": "find"
+   },
+   {
+    "type": "plain",
+    "text": " вовсе не системные.\nВ своём Bash инструменте он подменяет их функциями, которые вызывают встроенные в его же бинарник "
+   },
+   {
+    "type": "code",
+    "text": "ugrep"
+   },
+   {
+    "type": "plain",
+    "text": " и "
+   },
+   {
+    "type": "code",
+    "text": "bfs"
+   },
+   {
+    "type": "plain",
+    "text": " (по крайней мере при нативной установке, как у меня).\n\nА я всё думал: почему у меня локально в терминале один результат, а у клода другой, да ещё и быстрее "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤔",
+    "custom_emoji_id": "5337315267003296972",
+    "document_id": "emoji/5337315267003296972.webm"
+   },
+   {
+    "type": "plain",
+    "text": "\nОтвет простой: мой "
+   },
+   {
+    "type": "code",
+    "text": "grep"
+   },
+   {
+    "type": "plain",
+    "text": " - это старенький BSD grep из macOS, он честно лезет везде.\nА клод вызывает "
+   },
+   {
+    "type": "code",
+    "text": "ugrep"
+   },
+   {
+    "type": "plain",
+    "text": " с флагами "
+   },
+   {
+    "type": "code",
+    "text": "--ignore-files --hidden -I --exclude-dir=.git"
+   },
+   {
+    "type": "plain",
+    "text": ": он увожает .gitignore, пропускает .git и бинарники, но при этом заглядывает в скрытые файлы.\n\nЗаодно сравнил с "
+   },
+   {
+    "type": "code",
+    "text": "ripgrep"
+   },
+   {
+    "type": "plain",
+    "text": ", который взял из списка modern-unix:\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/ibraheemdev/modern-unix"
+   },
+   {
+    "type": "plain",
+    "text": "\n"
+   },
+   {
+    "type": "link",
+    "text": "https://github.com/BurntSushi/ripgrep"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nТест на публичном репо aws-cli (~204 МБ) - таблица на скрине.\nПо скорости обе замены в 7-10 раз быстрее BSD "
+   },
+   {
+    "type": "code",
+    "text": "grep"
+   },
+   {
+    "type": "plain",
+    "text": ".\nПо токенам на чистом репо разницы почти нет. Мелкие расхождения между "
+   },
+   {
+    "type": "code",
+    "text": "ugrep"
+   },
+   {
+    "type": "plain",
+    "text": " и "
+   },
+   {
+    "type": "code",
+    "text": "ripgrep"
+   },
+   {
+    "type": "plain",
+    "text": " - из-за скрытых файлов: "
+   },
+   {
+    "type": "code",
+    "text": "ripgrep"
+   },
+   {
+    "type": "plain",
+    "text": " их по умолчанию пропускает.\nЭкономия появляется там, где много игнорируемого мусора: node_modules, сборки, worktree.\nДостаточно сделать в репо pip install -e . в .tox/, как любой контрибьютор, и по TODO BSD "
+   },
+   {
+    "type": "code",
+    "text": "grep"
+   },
+   {
+    "type": "plain",
+    "text": " выдаёт уже 300 строк вместо 64 - почти в 6 раз больше токенов. У "
+   },
+   {
+    "type": "code",
+    "text": "ugrep"
+   },
+   {
+    "type": "plain",
+    "text": " и "
+   },
+   {
+    "type": "code",
+    "text": "ripgrep"
+   },
+   {
+    "type": "plain",
+    "text": " - те же 60 и 57. Правда, зависит от шаблона: по ClientError разница всего 358 строк против 325.\n\n"
+   },
+   {
+    "type": "code",
+    "text": "ripgrep"
+   },
+   {
+    "type": "plain",
+    "text": " не хуже, но клоду он ничего не даст: у него и так быстро, разница 20 мс.\nА вот себе в терминал - однозначно.\n\nНюанс: с "
+   },
+   {
+    "type": "italic",
+    "text": "некоторыми"
+   },
+   {
+    "type": "plain",
+    "text": " флагами (-z, --null, --config) враппер отдаёт команду обратно системному "
+   },
+   {
+    "type": "code",
+    "text": "grep"
+   },
+   {
+    "type": "plain",
+    "text": ".\nХотите проверить у себя - попросите клода выполнить "
+   },
+   {
+    "type": "code",
+    "text": "typeset -f grep find"
+   },
+   {
+    "type": "plain",
+    "text": " в его шелле.\n\nВек живи - век "
+   },
+   {
+    "type": "strikethrough",
+    "text": "удивляйся"
+   },
+   {
+    "type": "plain",
+    "text": " учись.\n\n- - - \nCodex и pi "
+   },
+   {
+    "type": "code",
+    "text": "grep"
+   },
+   {
+    "type": "plain",
+    "text": " не трогают - они кладут в PATH свой "
+   },
+   {
+    "type": "code",
+    "text": "ripgrep"
+   },
+   {
+    "type": "plain",
+    "text": ", а в промпте просят модель искать через "
+   },
+   {
+    "type": "code",
+    "text": "rg"
+   },
+   {
+    "type": "plain",
+    "text": ".\n\nА вот если вы писали своего агента с нуля и не думали об этом - самое время подумать 🌚"
+   }
+  ],
+  "edited": "2026-12-04T08:02:59+01:00",
+  "photo": "photos/431_AQADVCRrG-m0aEh-.jpg"
+ }
+]
