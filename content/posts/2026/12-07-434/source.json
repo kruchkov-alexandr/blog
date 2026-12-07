@@ -1,0 +1,22 @@
+[
+ {
+  "id": 434,
+  "type": "message",
+  "date": "2026-12-07T16:32:51+01:00",
+  "date_unixtime": "1796657571",
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nСкучали?\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk"
+   }
+  ]
+ }
+]
