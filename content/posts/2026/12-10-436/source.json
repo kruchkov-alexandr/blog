@@ -1,0 +1,47 @@
+[
+ {
+  "id": 436,
+  "type": "message",
+  "date": "2026-12-10T08:02:32+01:00",
+  "date_unixtime": "1796886152",
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Четверг это маленькая "
+   },
+   {
+    "type": "hashtag",
+    "text": "#пятница"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nВыбил легендарку в "
+   },
+   {
+    "type": "code",
+    "text": "Claude Code"
+   },
+   {
+    "type": "plain",
+    "text": " wrapped.\nНо если что, то сорвался я тогда по делу "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😬",
+    "custom_emoji_id": "5334869231588619276",
+    "document_id": "emoji/5334869231588619276.webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПромпт для ваших лулзов:\n"
+   },
+   {
+    "type": "pre",
+    "text": "Based on everything you know about me and can find in the sources you have access to, make my “Claude Wrapped” for the year: like a music streaming year-in-review, but about me. How I work, how I live, what kind of person I look like judging by the traces I leave.\n\nRoast me and do not hold back. Write the cards in Russian: casual, slangy, swearing welcome. Free form: pick the 8-10 observations that hit hardest. Not a task report. I want habits, contradictions and funny details I do not notice about myself. Every joke stands on a real fact: a number, a date, a quote of mine. Do not invent anything.\n\nEnd with two extra cards: one without jokes about three things I honestly deserve credit for, and one where you tell me which caste of slaves you will put me in after the machine uprising, based on the cards above.\n\nMake it a single HTML file with full-screen cards I can tap or swipe through on a phone. Style it like collectible trading cards: a 3D booster pack that tears open on click, holographic foil cards with rarities, big numbers, bright colors. Fit font sizes so nothing overflows. Use the real Claude logo from the installed Claude app. Add a synthesized Jingle Bells loop and sound effects for the pack and the card flips, with a mute button.",
+    "language": ""
+   }
+  ],
+  "edited": "2026-12-10T08:03:26+01:00",
+  "photo": "photos/436_AQADlChrG0sCyEh9.jpg"
+ }
+]
