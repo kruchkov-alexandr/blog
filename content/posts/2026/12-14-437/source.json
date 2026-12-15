@@ -1,0 +1,128 @@
+[
+ {
+  "id": 437,
+  "type": "message",
+  "date": "2026-12-14T12:04:16+01:00",
+  "date_unixtime": "1797246256",
+  "text_entities": [
+   {
+    "type": "plain",
+    "text": "Моему авторскому каналу два года.\n\nПоэтому сегодня без "
+   },
+   {
+    "type": "italic",
+    "text": "troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": ", просто спасибо.\nСпасибо всем, кто читает заметки, а не пролистывает ("
+   },
+   {
+    "type": "spoiler",
+    "text": "а то для кого я стараюсь, эй! алё! "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "custom_emoji_id": "5337305337038909906",
+    "document_id": "emoji/5337305337038909906.webm"
+   },
+   {
+    "type": "plain",
+    "text": ").\nСпасибо тем, кто ставит реакции и пишет комментарии.\nЭто мой "
+   },
+   {
+    "type": "italic",
+    "text": "monitoring"
+   },
+   {
+    "type": "plain",
+    "text": ": только по нему я понимаю, зашла заметка или получилась херня.\nСпасибо тем, кто пересылает заметки друзьям в личку.\nЭто мой "
+   },
+   {
+    "type": "italic",
+    "text": "distributed tracing"
+   },
+   {
+    "type": "plain",
+    "text": ", только без trace ID: не вижу, куда уходит заметка, но знаю, что она где-то живёт.\n\nИ отдельное огромное спасибо каналам, которые репостили и цитировали мои материалы.\nЭто мой "
+   },
+   {
+    "type": "italic",
+    "text": "CDN"
+   },
+   {
+    "type": "plain",
+    "text": ": благодаря вам заметки долетают туда, куда я сам никогда бы не дотянулся.\n\nЗа этот год вышло 166 постов, из них около 80 полноценных заметок, остальное - шутки-минутки и короткие посты про очередные CVE. \nВсе заметки у меня лежат в гите, поэтому я натравил на них и на статистику телеграма локальный квен. Попросил показать, что зашло лучше всего, без security новостей, инцидентов и шуток-минуток: это не совсем авторское.\n\nВот что получилось "
+   },
+   {
+    "type": "italic",
+    "text": "по версии квена"
+   },
+   {
+    "type": "plain",
+    "text": ":\n- "
+   },
+   {
+    "type": "text_link",
+    "text": "Валера и слак",
+    "href": "https://t.me/makebreakreflect/330"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "text_link",
+    "text": "всратость инфобезы финтеха",
+    "href": "https://t.me/makebreakreflect/268"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "text_link",
+    "text": "кубер - это просто",
+    "href": "https://t.me/makebreakreflect/399"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "text_link",
+    "text": "nocurlbash",
+    "href": "https://t.me/makebreakreflect/375"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "text_link",
+    "text": "helm",
+    "href": "https://t.me/makebreakreflect/370"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "text_link",
+    "text": "дефолты и скейлинг",
+    "href": "https://t.me/makebreakreflect/351"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nКанал по-прежнему чисто для души.\nПоэтому и спасибо вам от души "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "❤️",
+    "custom_emoji_id": "5890911279870119913",
+    "document_id": "emoji/5890911279870119913.webm"
+   }
+  ]
+ }
+]
