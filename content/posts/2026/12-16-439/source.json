@@ -1,0 +1,402 @@
+[
+ {
+  "id": 439,
+  "type": "message",
+  "date": "2026-12-16T10:20:51+01:00",
+  "date_unixtime": "1797412851",
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#longread"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#kubernetes"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#docker"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#troubleshooting"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#devops"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nОбычный день. Ничего не предвещало.\nВпрочем, как и всегда.\n\nСоседняя команда выпустила новый релиз "
+   },
+   {
+    "type": "underline",
+    "text": "своего"
+   },
+   {
+    "type": "plain",
+    "text": " образа (nginx на alpine), а мы этот образ "
+   },
+   {
+    "type": "underline",
+    "text": "пере"
+   },
+   {
+    "type": "plain",
+    "text": "использовали у себя в чарте.\nВсё было по классике:\n- бампнули версию образа\n- прогнали тесты\n- МР, ревью, апрув\n- выпустили новую версию своего чарта\n- зарелизили\n\nВсе тесты были зелёные, раскатка прошла, мониторинг молчал, графики ровные.\nКрасота. Можно было идти пить чай.\n\nНо спустя время написал саппорт:\n"
+   },
+   {
+    "type": "italic",
+    "text": "\"У клиента ничего не стартует, беда беда огорчение\""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНырнул. Под в "
+   },
+   {
+    "type": "code",
+    "text": "CrashLoopBackOff"
+   },
+   {
+    "type": "plain",
+    "text": ", в логах:\n"
+   },
+   {
+    "type": "pre",
+    "text": "nginx: [emerg] open() \"/.../custom_error.html\" failed (13: Permission denied)\n.",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nКак так-то, тесты же были зелёные?\nПосмотрел внимательнее: падало не везде, а только там, где была включена кастомная страница ошибки из образа. Где её не было - всё живое и зелёное. В тестах её, само собой, не было.\n\nПервая мысль: соседи в новой версии поменяли права на файл.\nПосмотрел диф Dockerfile между версиями.\nПусто. "
+   },
+   {
+    "type": "underline",
+    "text": "Ноль изменений."
+   },
+   {
+    "type": "plain",
+    "text": "\nНу охуеть теперь.\nДальше смешнее: между двумя версиями в их репе вообще ни одного коммита. \nНе Dockerfile не поменялся, а вообще ничего. Просто пересобрали.\n\nЛадно, полез в сам образ. Запускать его не обязательно, достаточно вытащить файлы и посмотреть, кто там вообще живёт:\n"
+   },
+   {
+    "type": "pre",
+    "text": "crane export <image>:old - | tar -xOf - etc/passwd\ncrane export <image>:new - | tar -xOf - etc/passwd",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nСтарый образ:\n"
+   },
+   {
+    "type": "pre",
+    "text": "nginx:x:100:101:nginx:/var/lib/nginx:/sbin/nologin\nwww-data:x:101:82:www-data:/var/www:/sbin/nologin",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nНовый образ:\n"
+   },
+   {
+    "type": "pre",
+    "text": "klogd:x:100:101:klogd:/dev/null:/sbin/nologin\nnginx:x:101:102:nginx:/var/lib/nginx:/sbin/nologin\nwww-data:x:102:82:www-data:/var/www:/sbin/nologin",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\nВот оно.\nВсе uid "
+   },
+   {
+    "type": "underline",
+    "text": "сдвинулись"
+   },
+   {
+    "type": "plain",
+    "text": " на единичку, а на месте сотого сидел какой-то "
+   },
+   {
+    "type": "code",
+    "text": "klogd"
+   },
+   {
+    "type": "plain",
+    "text": ", которого раньше там не было.\nКто ты такой, мужик?\n\nОказалось, это "
+   },
+   {
+    "type": "code",
+    "text": "busybox"
+   },
+   {
+    "type": "plain",
+    "text": ".\nЕго "
+   },
+   {
+    "type": "code",
+    "text": "post-upgrade"
+   },
+   {
+    "type": "plain",
+    "text": " скрипт при каждом обновлении пакета создаёт системного юзера klogd через\n"
+   },
+   {
+    "type": "pre",
+    "text": "adduser -S",
+    "language": "shell"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nБез явного uid, просто первый свободный системный. \nТак с 2023 года, но срабатывает он, только когда busybox реально обновляется:\n"
+   },
+   {
+    "type": "link",
+    "text": "https://gitlab.alpinelinux.org/alpine/aports/-/commit/b870258c717220a2ea3f8803e54578ee80820979"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nВ базовом alpine:3.24 стоял busybox 1.37.0-r31, никакого "
+   },
+   {
+    "type": "code",
+    "text": "klogd"
+   },
+   {
+    "type": "plain",
+    "text": " там не было. \n1 декабря в Alpine выкатили r32 с фиксом для busybox "
+   },
+   {
+    "type": "code",
+    "text": "httpd"
+   },
+   {
+    "type": "plain",
+    "text": " (которым в образе, разумеется, никто не пользуется"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "custom_emoji_id": "6032969427719294302",
+    "document_id": "emoji/6032969427719294302.webp"
+   },
+   {
+    "type": "plain",
+    "text": "). \nНа следующий день соседи-коллеги пересобрали образ, "
+   },
+   {
+    "type": "italic",
+    "text": "невинный"
+   },
+   {
+    "type": "plain",
+    "text": " apk upgrade в "
+   },
+   {
+    "type": "code",
+    "text": "Dockerfile"
+   },
+   {
+    "type": "plain",
+    "text": " обновил "
+   },
+   {
+    "type": "code",
+    "text": "busybox"
+   },
+   {
+    "type": "plain",
+    "text": ", "
+   },
+   {
+    "type": "code",
+    "text": "post-upgrade"
+   },
+   {
+    "type": "plain",
+    "text": " отработал, и klogd занял первый свободный uid. Первый свободный был 100.\nА дальше всё по цепочке:\n- пакет "
+   },
+   {
+    "type": "code",
+    "text": "nginx"
+   },
+   {
+    "type": "plain",
+    "text": " создавал своего юзера тоже без фиксированного uid и получил 101 (было 100)\n- www-data в Dockerfile создавался без -u и получил 102 (было 101)\n\nDockerfile тот же, код тот же, а результат другой, потому что apk upgrade при каждой сборке тянет то, что сегодня лежит в репозитории. Воспроизводимые сборки, ага. Ебать детерминированность.\n\nТеперь почему падало.\nФайл этой страницы в образе:\n"
+   },
+   {
+    "type": "pre",
+    "text": "-r-------- www-data www-data custom_error.html",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\n\nchmod 400, читать может только владелец.\nА в helm-чарте контейнер запускался с runAsUser: 101.\nЧислом, не именем, потому что кубер про /etc/passwd внутри образа ничего не знает и знать не хочет.\nРаньше 101 был www-data и всё работало.\nТеперь 101 стал nginx, а www-data стал 102. Файл принадлежал 102, читать его мог только 102, nginx стартовал под 101 и получал Permission denied.\n\nКрасота в том, что нигде ничего не сломалось \"явно\": ни один файл в репе не поменялся, ни один тест не упал, в changelog ни слова. Просто поменялось, что значит число 101.\n"
+   },
+   {
+    "type": "blockquote",
+    "text": "Прод уронил фикс для httpd, которого в образе даже не запускают."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nЯ кое-как налепил временный "
+   },
+   {
+    "type": "bold",
+    "text": "костыль"
+   },
+   {
+    "type": "plain",
+    "text": " (стыднооо, ой стыднооо, показывать не буду) на своей стороне, чтобы клиент ожил, и написал коллегушкам:\n- пинить uid/gid явно и создавать www-data до любого apk\n- писать такие вещи в release notes. Смена uid это breaking change, даже если \"Dockerfile не менялся\"\n\nСоседи за пару часов воспроизвели и подтвердили ровно эту цепочку, а вечером того же дня уже выпустили фикс-релиз: www-data снова uid 101, создаётся с фиксированным uid до установки любых пакетов, и никакой апдейт пакетов его больше не сдвинет.\nА себе в CI я добавил проверку uid в образе при каждом бампе, чтобы в следующий раз узнать об этом от пайплайна, а не от саппорта и кастомеров.\n\n"
+   },
+   {
+    "type": "underline",
+    "text": "Итог:"
+   },
+   {
+    "type": "plain",
+    "text": "\n- "
+   },
+   {
+    "type": "underline",
+    "text": "uid в образе это часть контракта"
+   },
+   {
+    "type": "plain",
+    "text": ". Если чарт, "
+   },
+   {
+    "type": "code",
+    "text": "securityContext"
+   },
+   {
+    "type": "plain",
+    "text": ", "
+   },
+   {
+    "type": "code",
+    "text": "volume"
+   },
+   {
+    "type": "plain",
+    "text": ", "
+   },
+   {
+    "type": "code",
+    "text": "COPY --chown"
+   },
+   {
+    "type": "plain",
+    "text": " или кто угодно снаружи ссылается на uid числом, то этот uid обязан быть запинен. adduser без -u это \"какой-нибудь uid, какой будет свободен в день сборки\"\n- "
+   },
+   {
+    "type": "code",
+    "text": "apk upgrade"
+   },
+   {
+    "type": "plain",
+    "text": " (как и "
+   },
+   {
+    "type": "code",
+    "text": "apt-get upgrade"
+   },
+   {
+    "type": "plain",
+    "text": ") в "
+   },
+   {
+    "type": "code",
+    "text": "Dockerfile"
+   },
+   {
+    "type": "plain",
+    "text": " означает, что одинаковый "
+   },
+   {
+    "type": "code",
+    "text": "Dockerfile"
+   },
+   {
+    "type": "plain",
+    "text": " собирает разные образы. Сегодня busybox добавил юзера, завтра ещё кто-нибудь"
+   },
+   {
+    "type": "spoiler",
+    "text": ", послезавтра вообще на rust всё перепишет"
+   },
+   {
+    "type": "plain",
+    "text": "\n- chmod 400 на статику, которую должен читать другой процесс, это хрупко. 0444 и спокойный сон\n\nТак что если в следующий раз кто-то скажет \""
+   },
+   {
+    "type": "italic",
+    "text": "да там ничего не менялось, просто пересобрали"
+   },
+   {
+    "type": "plain",
+    "text": "\", молча доставай "
+   },
+   {
+    "type": "code",
+    "text": "crane export"
+   },
+   {
+    "type": "plain",
+    "text": " и сравнивай "
+   },
+   {
+    "type": "code",
+    "text": "passwd"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😢",
+    "custom_emoji_id": "5197248832928227386",
+    "document_id": "emoji/5197248832928227386.webm"
+   },
+   {
+    "type": "plain",
+    "text": "\nА если у вас "
+   },
+   {
+    "type": "code",
+    "text": "alpine"
+   },
+   {
+    "type": "plain",
+    "text": " и "
+   },
+   {
+    "type": "code",
+    "text": "adduser без -u"
+   },
+   {
+    "type": "plain",
+    "text": ", вы уже знаете, чем сегодня заняться после этого поста, лол "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "😁",
+    "custom_emoji_id": "5337305337038909906",
+    "document_id": "emoji/5337305337038909906.webm"
+   }
+  ]
+ }
+]
