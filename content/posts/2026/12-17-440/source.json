@@ -1,0 +1,62 @@
+[
+ {
+  "id": 440,
+  "type": "message",
+  "date": "2026-12-17T09:03:49+01:00",
+  "date_unixtime": "1797494629",
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nСвежая CVE-"
+   },
+   {
+    "type": "phone",
+    "text": "2026-145930"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "code",
+    "text": "Dirty Wrap"
+   },
+   {
+    "type": "plain",
+    "text": " - любой локальный пользователь или код в контейнере получает root через баг в kTLS. "
+   },
+   {
+    "type": "underline",
+    "text": "Публичный эксплойт уже есть."
+   },
+   {
+    "type": "plain",
+    "text": "\n\nПроверил все машины в домашней лаборатории (кроме кубера): да, я под огнём. \nЧто на работе, не скажу, NDA.\n\nПаниковать не надо, удалённо это не эксплуатируется, сначала нужно выполнить код на машине. \nНо и расслабляться рано: на дефолтных Ubuntu, Debian, RHEL, SLES и Amazon Linux условия выполняются из коробки.\n\nДоброе утро.\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://agus.red/DirtyWrap#exploit"
+   },
+   {
+    "type": "plain",
+    "text": " (только для "
+   },
+   {
+    "type": "underline",
+    "text": "исследовательских"
+   },
+   {
+    "type": "plain",
+    "text": " целей)\n"
+   },
+   {
+    "type": "link",
+    "text": "https://www.cve.org/CVERecord?id=CVE-2026-145930"
+   }
+  ]
+ }
+]
