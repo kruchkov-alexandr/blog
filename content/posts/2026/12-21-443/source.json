@@ -1,0 +1,85 @@
+[
+ {
+  "id": 443,
+  "type": "message",
+  "date": "2026-12-21T18:22:27+01:00",
+  "date_unixtime": "1797873747",
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#всратость"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "hashtag",
+    "text": "#tools"
+   },
+   {
+    "type": "plain",
+    "text": " \n \nКак вы знаете, недавно мир узнал, что мак был дырявый, как мои носки до работы в айти.\n"
+   },
+   {
+    "type": "link",
+    "text": "https://seriot.ch/security/macos_securityd_system.html"
+   },
+   {
+    "type": "plain",
+    "text": " \nНу что ж, время обновления до 27.3.\n\nБагов почти нет, я доволен, но появилась другая проблема.\nПривычные мне софтинки типа "
+   },
+   {
+    "type": "code",
+    "text": "Vorssaint"
+   },
+   {
+    "type": "plain",
+    "text": " и другие "
+   },
+   {
+    "type": "underline",
+    "text": "перестали работать. "
+   },
+   {
+    "type": "plain",
+    "text": "\nПо новой политике Apple надо самому заапрувить ВСЁ. \nВСЁ нахуй, а там прям вот чёрным по белому:\n\n"
+   },
+   {
+    "type": "italic",
+    "text": "- Read, Change, Delete, and Export All Your Data\n- View Hidden and Recently Deleted Photos\n- View History and Browse As You on Websites, including bank and medical accounts\n- Control Your Mac, Apps, and Settings\n- Read and Monitor Everything: see everything you type, which could reveal passwords"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nИ на каждый пункт нужно отдельно нажать OK, иначе кнопка Allow не активна.\nНе многовато ли, блядь, для менеджера окошек и пара удобных фичей?\n\nДа, можно возразить \""
+   },
+   {
+    "type": "italic",
+    "text": "а тебе это раньше и не мешало))"
+   },
+   {
+    "type": "plain",
+    "text": "\", но теперь то я знаю и я не имею права это использовать. \n\nНу а так как у меня рабочий ноут, я теперь так делать не могу: SOC2, аудит. \nКороче, я остался без утилиты и как дурак переключаюсь дефолтом от мака. \nПечаль "
+   },
+   {
+    "type": "custom_emoji",
+    "text": "☔️",
+    "custom_emoji_id": "5462904152302558403",
+    "document_id": "emoji/5462904152302558403.webm"
+   },
+   {
+    "type": "plain",
+    "text": "\n\nВыбирая между секьюрити и удобством в 2026/2027, выбираю секьюрити."
+   }
+  ],
+  "edited": "2026-12-21T18:23:19+01:00"
+ }
+]
