@@ -1,0 +1,44 @@
+[
+ {
+  "id": 445,
+  "type": "message",
+  "date": "2026-12-23T09:24:46+01:00",
+  "date_unixtime": "1798014286",
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nОбновляем/патчим наши Графаны.\n"
+   },
+   {
+    "type": "blockquote",
+    "text": "Grafana remote code execution in SQL expressions "
+   },
+   {
+    "type": "spoiler",
+    "text": "(enabled by default"
+   },
+   {
+    "type": "custom_emoji",
+    "text": "🤡",
+    "custom_emoji_id": "6032969427719294302",
+    "document_id": "emoji/6032969427719294302.webp"
+   },
+   {
+    "type": "spoiler",
+    "text": ")"
+   },
+   {
+    "type": "plain",
+    "text": "\n\n"
+   },
+   {
+    "type": "link",
+    "text": "https://grafana.com/security/security-advisories/cve-2026-142621/"
+   }
+  ]
+ }
+]

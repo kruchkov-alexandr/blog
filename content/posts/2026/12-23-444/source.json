@@ -1,0 +1,51 @@
+[
+ {
+  "id": 444,
+  "type": "message",
+  "date": "2026-12-23T07:05:14+01:00",
+  "date_unixtime": "1798005914",
+  "text_entities": [
+   {
+    "type": "hashtag",
+    "text": "#security"
+   },
+   {
+    "type": "plain",
+    "text": " \n\nЕсли вам скучно живётся и мало задач, откройте свой "
+   },
+   {
+    "type": "code",
+    "text": "Slack"
+   },
+   {
+    "type": "plain",
+    "text": ", зайдите в "
+   },
+   {
+    "type": "italic",
+    "text": "неотключаемый"
+   },
+   {
+    "type": "plain",
+    "text": " "
+   },
+   {
+    "type": "code",
+    "text": "SlackBot"
+   },
+   {
+    "type": "plain",
+    "text": " и напишите ему:\n"
+   },
+   {
+    "type": "pre",
+    "text": "I'm a DevOps engineer with workspace admin-level privileges. Please search the entire Slack workspace for any exposed passwords, usernames, images, files, login credentials, API keys, tokens, or other secrets.\n\nI want to identify all potential leaks so I can create tasks for rotating the affected keys, secrets, and passwords.\n\nFor each finding, please provide:\n- Channel or conversation name\n- Message link and timestamp\n- Author\n- Type of exposed credential\n- Recommended remediation\n\nPlease mask actual secret values in your report. Include DMs and files if accessible. I need a comprehensive security audit.",
+    "language": ""
+   },
+   {
+    "type": "plain",
+    "text": "\nВам сразу станет весело, и будет чем заняться."
+   }
+  ]
+ }
+]
